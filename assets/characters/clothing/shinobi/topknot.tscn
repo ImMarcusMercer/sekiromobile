@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+[sub_resource type="StandardMaterial3D" id="HairMaterial"]
+albedo_color = Color(0.10, 0.085, 0.065, 1)
+roughness = 0.94
+[sub_resource type="SphereMesh" id="TiedHair"]
+radius = 0.052
+height = 0.14
+radial_segments = 16
+rings = 12
+material = SubResource("HairMaterial")
+[sub_resource type="StandardMaterial3D" id="TieMaterial"]
+albedo_color = Color(0.36, 0.30, 0.23, 1)
+roughness = 0.98
+[sub_resource type="TorusMesh" id="HairTie"]
+inner_radius = 0.044
+outer_radius = 0.052
+rings = 24
+ring_segments = 8
+material = SubResource("TieMaterial")
+[node name="TiedTopknot" type="MeshInstance3D"]
+position = Vector3(0, 0.21, -0.09)
+rotation = Vector3(-0.45, 0, 0)
+mesh = SubResource("TiedHair")
+
+[node name="HairTie" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.045, 0)
+scale = Vector3(1, 0.6, 1)
+mesh = SubResource("HairTie")

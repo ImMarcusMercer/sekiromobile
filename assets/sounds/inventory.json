@@ -1,0 +1,110 @@
+{
+  "banks": [
+    {
+      "file": "sm10.fsb",
+      "bytes": 26278976,
+      "sha256": "17b21efa2ee8a84c177febb7e624796ac891e1484d50c0909f67680172fb8f08",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\sm10.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "sm11.fsb",
+      "bytes": 85606304,
+      "sha256": "a938781ee3b0b51e1f0594cdfe78f148e5f76383ff5db8ad154bdc7985b9f8da",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\sm11.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "sm13.fsb",
+      "bytes": 10373024,
+      "sha256": "222157efdac2311f6ee2805a5a48ffb56ec52f56ca98e356bd90d4bcb6a336e9",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\sm13.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "sm15.fsb",
+      "bytes": 26975168,
+      "sha256": "f1733945a6dae5fa67d256874a4fe12428f7601eaebafb8c5cd546a8882f8706",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\sm15.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "sm17.fsb",
+      "bytes": 24398688,
+      "sha256": "c22da39ae9a8e44be92ee15fd18df520405202116a76092cfcd93f2b286f49d6",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\sm17.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "sm20.fsb",
+      "bytes": 19673696,
+      "sha256": "d5b2b378c33955dc1f31c128a46760daf7e842b82a2c7873b8503fd90a1bb537",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\sm20.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "sm25.fsb",
+      "bytes": 35725056,
+      "sha256": "01e32464557fca75b6dd10ffbbff6a05ee35683c81f940b130e11c391fa0efef",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\sm25.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "smain.fsb",
+      "bytes": 4586208,
+      "sha256": "bd0e25ce8feb280b1597e9e4e79e7691475c7eea1575d020496b3d17e2227ab7",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\smain.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "smain_ded.fsb",
+      "bytes": 4712736,
+      "sha256": "53b879c7700acc7fa4ab2c34cf2f2bda2af82719fe3fc988135c278d917659b1",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\smain_ded.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "smain_enu.fsb",
+      "bytes": 4715424,
+      "sha256": "ccc1aa64a5452f5bccb975e1222b18b03ff372205fb8694c2707c27a62a7d0f0",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\smain_enu.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "smain_ese.fsb",
+      "bytes": 4716032,
+      "sha256": "eb14a75b7d073bce9f5a1807f7ddfa0794712edcabf1893f0c118b4514788078",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\smain_ese.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "smain_frf.fsb",
+      "bytes": 4710528,
+      "sha256": "3874d3302f512a88547086069ad1e2238fba738cd3cc192561e973cf43a2dabe",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\smain_frf.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "smain_iti.fsb",
+      "bytes": 4716704,
+      "sha256": "829277b09dee9498229737bc23d80ad525e583c4a1a194ab7d2e5a6a1e16105e",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\smain_iti.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    },
+    {
+      "file": "smain_jaj.fsb",
+      "bytes": 4532992,
+      "sha256": "34efe82b7471b02bab1ece918b49b0fef9855cd8b1085f3a21e14812b838e69f",
+      "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sekiro\\sound\\smain_jaj.fsb",
+      "format": "Original FSB bank; not extracted audio"
+    }
+  ],
+  "missing": [],
+  "combat_effects": {
+    "bank": "source_banks/main.fsb",
+    "archive": "Sekiro/Data1.bdt",
+    "samples_manifest": "sfx/sources.json",
+    "wav_count": 22,
+    "music_integrated": false
+  }
+}

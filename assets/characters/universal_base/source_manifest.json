@@ -1,0 +1,234 @@
+{
+  "archive": "Universal Base Characters[Standard].zip",
+  "archive_sha256": "fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40",
+  "license": "CC0 1.0; see License_Standard.txt",
+  "files": [
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.bin",
+      "file": "models/Superhero_Female_FullBody.bin",
+      "source_sha256": "3a8220a485b33d05d879115a50697728b45a151781106033afb8b8c243fca208"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+      "file": "models/Superhero_Female_FullBody.gltf",
+      "source_sha256": "adedf28000a0716f689b009a70314506fc62f827498f77ba852acb5610f3f3f4"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.bin",
+      "file": "models/Superhero_Male_FullBody.bin",
+      "source_sha256": "459003f9745853ae562a85506a2b94dd56515c1f37728f9fa3d2ce1a3e4cd92f"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+      "file": "models/Superhero_Male_FullBody.gltf",
+      "source_sha256": "e7fcea214ecf8855afbf910b50de6f9c7d1decfb71ca28bad8a4481452dafeb4"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Brown.png",
+      "file": "models/T_Eye_Brown.png",
+      "source_sha256": "d08e3356a83211bc6ca21fe3a8e39f4b5c1a3b8f85457fc2c0fb57be09935025"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Eye_Normal.png",
+      "file": "models/T_Eye_Normal.png",
+      "source_sha256": "9ed61f7726a54fe346a78b9e5a18905d8e2b88f86235d97f53cd207a26f3f8c7"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_BaseColor.png",
+      "file": "models/T_Hair_1_BaseColor.png",
+      "source_sha256": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_BaseColor_png.png",
+      "file": "models/T_Hair_1_BaseColor_png.png",
+      "source_sha256": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal.png",
+      "file": "models/T_Hair_1_Normal.png",
+      "source_sha256": "57fd0ad8c96a4d01b38769637e066cecaa285b456f6e48ce00863754a457affb"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_2_BaseColor.png",
+      "file": "models/T_Hair_2_BaseColor.png",
+      "source_sha256": "f9f4f2fb3eeeefb0b6f0fdef38b0770fd6607640c1c680b8139dd76697e9f9b3"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_2_BaseColor_png.png",
+      "file": "models/T_Hair_2_BaseColor_png.png",
+      "source_sha256": "f9f4f2fb3eeeefb0b6f0fdef38b0770fd6607640c1c680b8139dd76697e9f9b3"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_2_Normal.png",
+      "file": "models/T_Hair_2_Normal.png",
+      "source_sha256": "172f230aae0d4366c3cfc0402b2e6d1811b11f8487344bff28605eeacac1558d"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Superhero_Female_Dark_BaseColor.png",
+      "file": "models/T_Superhero_Female_Dark_BaseColor.png",
+      "source_sha256": "d366843ee7d9e9f37ec87a0e1c98c7f2e45573c08eeb80a51a6d9344e68cf288"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Superhero_Female_Normal.png",
+      "file": "models/T_Superhero_Female_Normal.png",
+      "source_sha256": "cf922460b43ccd31e983e34db05514c9d451dd2f9cdd01a843978e797719f859"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Superhero_Female_Roughness.png",
+      "file": "models/T_Superhero_Female_Roughness.png",
+      "source_sha256": "d2beabf2bd0313e32c68dcdbb80dca371a6e994fabf96efa97128bf9f14fa57b"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Superhero_Male_Dark.png",
+      "file": "models/T_Superhero_Male_Dark.png",
+      "source_sha256": "df680cbc1967a61e85998bfafb8f7bc0a36dd604bb3266486c4b06b1a184bb45"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Superhero_Male_Normal.png",
+      "file": "models/T_Superhero_Male_Normal.png",
+      "source_sha256": "9b25cf9200216eb754b79cf4c63b5380c419780788322f3c57cdd2b3e02679a6"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Superhero_Male_Roughness.png",
+      "file": "models/T_Superhero_Male_Roughness.png",
+      "source_sha256": "c70dabf48574cda55644d556beae1ee7cf1bdcf68a50d259d20f2f2358f27991"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Textures/T_Superhero_Female_Light_BaseColor.png",
+      "file": "models/T_Superhero_Female_Light_BaseColor.png",
+      "source_sha256": "743f811857db0b950f3ad09a0733dfa4888801ead332313ca25becea14c54f8d"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Base Characters/Textures/T_Superhero_Male_Ligh.png",
+      "file": "models/T_Superhero_Male_Ligh.png",
+      "source_sha256": "419f96dbb8811511e2d515bcdabc085ff2f219ec7b8b4e91050a84cba6888fe9"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Eyebrows_Female.bin",
+      "file": "hair/Eyebrows_Female.bin",
+      "source_sha256": "f2efdf2b9d44137630ff4df01cfd9068fe3c3f8c2896c009860404ea17989dbf"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Eyebrows_Female.gltf",
+      "file": "hair/Eyebrows_Female.gltf",
+      "source_sha256": "9d24b43ac63197c3c242349d54d599d7d8dd5bdee6e7ce37847224f3ff1fb14d"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Eyebrows_Regular.bin",
+      "file": "hair/Eyebrows_Regular.bin",
+      "source_sha256": "434c62e704037b5d2a12a0c7237513617806fc6cf53d67608f120b0908dd3396"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Eyebrows_Regular.gltf",
+      "file": "hair/Eyebrows_Regular.gltf",
+      "source_sha256": "a91059d18fad4bd3af7546a4226976d8a2139eb82c3fe0790a1c5287c6ac6ed8"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Hair_Beard.bin",
+      "file": "hair/Hair_Beard.bin",
+      "source_sha256": "781cf9b719d75a9f8d73881d2ca0713fe580d774edc96adaded392aad37a72b7"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Hair_Beard.gltf",
+      "file": "hair/Hair_Beard.gltf",
+      "source_sha256": "c91ef54606aad25a9d1191deaba90cb411c0067d8cef262b2f4819f242e5b365"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Hair_Buns.bin",
+      "file": "hair/Hair_Buns.bin",
+      "source_sha256": "4f6d4c010201278483da8d6d46ec40e3beb8d9e679ec2139bed216c561bccd38"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Hair_Buns.gltf",
+      "file": "hair/Hair_Buns.gltf",
+      "source_sha256": "2bb3593575e21c9af39a53e48c42c1314b0a894e9577f3f14abffcb145cd56c5"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Hair_Buzzed.bin",
+      "file": "hair/Hair_Buzzed.bin",
+      "source_sha256": "89992fc7a5319df6f2908e44a3b694329fac4b500629a573224702e5fdd16f77"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Hair_Buzzed.gltf",
+      "file": "hair/Hair_Buzzed.gltf",
+      "source_sha256": "43752a4c8f2464eb2494a8ab179bf7ad237638a3d47fb3de0a38361db40e1451"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Hair_BuzzedFemale.bin",
+      "file": "hair/Hair_BuzzedFemale.bin",
+      "source_sha256": "6f1ab9bc997b01311dc0635ee165edfe27bd9715222718bc4cf4265e10b933af"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Hair_BuzzedFemale.gltf",
+      "file": "hair/Hair_BuzzedFemale.gltf",
+      "source_sha256": "3f30e5a7b0fc6d04d2980a4e937cc5e4b03ca923c9247869168ef13e1b40b747"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Hair_Long.bin",
+      "file": "hair/Hair_Long.bin",
+      "source_sha256": "13996da35c7afbf8cb5097da37207ee5b7c2e2904d4ab9e2ace9843030fff8d5"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Hair_Long.gltf",
+      "file": "hair/Hair_Long.gltf",
+      "source_sha256": "94500e2e37e09efc8b8b920b8c6437ef1c76ca35863992b82d0d5de6e77122e9"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Hair_SimpleParted.bin",
+      "file": "hair/Hair_SimpleParted.bin",
+      "source_sha256": "57c6359703a37e346ee38a9c7ba55c8dee761c0a02da99847d06f5a91728f3cc"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/Hair_SimpleParted.gltf",
+      "file": "hair/Hair_SimpleParted.gltf",
+      "source_sha256": "ce6c666d00bcca2baa0c58d0442505f90f8feff952592effc4697a2341e9e56d"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/T_Hair_1_BaseColor.png",
+      "file": "hair/T_Hair_1_BaseColor.png",
+      "source_sha256": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/T_Hair_1_Normal.png",
+      "file": "hair/T_Hair_1_Normal.png",
+      "source_sha256": "57fd0ad8c96a4d01b38769637e066cecaa285b456f6e48ce00863754a457affb"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/T_Hair_2_BaseColor.png",
+      "file": "hair/T_Hair_2_BaseColor.png",
+      "source_sha256": "f9f4f2fb3eeeefb0b6f0fdef38b0770fd6607640c1c680b8139dd76697e9f9b3"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Hairstyles/Origin at 0/glTF (Godot)/T_Hair_2_Normal.png",
+      "file": "hair/T_Hair_2_Normal.png",
+      "source_sha256": "172f230aae0d4366c3cfc0402b2e6d1811b11f8487344bff28605eeacac1558d"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/License_Standard.txt",
+      "file": "License_Standard.txt",
+      "source_sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e"
+    },
+    {
+      "source": "Universal Base Characters[Standard]/Preview.png",
+      "file": "Preview.png",
+      "source_sha256": "84933b9356eb69987e0e07f7fb187c04fbc6ba0639f742868d662e31abf5fcda"
+    }
+  ],
+  "uri_repairs": [
+    {
+      "file": "Superhero_Female_FullBody.gltf",
+      "from": "T_Eye_Normal_png.png",
+      "to": "T_Eye_Normal.png"
+    },
+    {
+      "file": "Superhero_Male_FullBody.gltf",
+      "from": "T_Hair_1_Normal_png.png",
+      "to": "T_Hair_1_Normal.png"
+    },
+    {
+      "file": "Superhero_Male_FullBody.gltf",
+      "from": "T_Eye_Normal_png.png",
+      "to": "T_Eye_Normal.png"
+    }
+  ]
+}

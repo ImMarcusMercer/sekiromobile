@@ -1,0 +1,32 @@
+[
+  {
+    "file": "main_theme.ogg",
+    "bank": "smain.fsb",
+    "stream": 4,
+    "sample_name": "m000000001",
+    "seconds": 75.936,
+    "sample_rate": 48000,
+    "channels": 2,
+    "sha256": "e2e31561b49836eb78ca4716c4d30a273be183915814cb7edf70997f56c2d33b"
+  },
+  {
+    "file": "battle_theme.ogg",
+    "bank": "sm10.fsb",
+    "stream": 8,
+    "sample_name": "m100000000",
+    "seconds": 137.51873015873016,
+    "sample_rate": 44100,
+    "channels": 2,
+    "sha256": "9a9dd73b140f424823905865a0f5c4e008c1ddd792d78e36359ecb3018e29dde"
+  },
+  {
+    "file": "castle_theme.ogg",
+    "bank": "sm11.fsb",
+    "stream": 14,
+    "sample_name": "m110000000",
+    "seconds": 152.47761904761904,
+    "sample_rate": 44100,
+    "channels": 2,
+    "sha256": "2d44a58a9f94b946ca45887d4a26d811f9e88fad00d4d637161f96af9317e964"
+  }
+]

@@ -1,0 +1,71 @@
+# Godot-generated caches. Keep *.import and *.uid asset metadata in Git.
+.godot/
+.import/
+
+# Exported builds and generated Android files.
+/build/
+/builds/
+/dist/
+/exports/
+/android/build/
+.gradle/
+*.apk
+*.aab
+*.exe
+*.msi
+*.pck
+*.keystore
+*.jks
+
+# Downloaded originals and duplicate asset staging files.
+/Downloads/
+
+# Archives and reference PDFs.
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.bz2
+*.xz
+*.pdf
+
+# Original game audio/archive banks; runtime WAV/OGG assets stay tracked.
+*.fsb
+*.fev
+*.bhd
+*.bdt
+
+# Temporary files, backups and logs.
+*.tmp
+*.temp
+*.bak
+*.old
+*.log
+*.dmp
+*~
+*.swp
+*.swo
+*.blend1
+*.blend2
+
+# Python caches and local environments used by conversion tools.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local editor and operating-system state.
+.vscode/
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local secrets; example configuration files may be committed.
+.env
+.env.*
+!.env.example
+!.env.template

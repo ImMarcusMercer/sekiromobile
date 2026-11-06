@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="ArrayMesh" path="res://assets/characters/clothing/shinobi/female_outfit.res" id="1"]
+[ext_resource type="Skin" path="res://assets/characters/clothing/shinobi/female_skin.tres" id="2"]
+[node name="ShinobiOutfit" type="Node3D"]
+[node name="Garments" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1")
+skin = ExtResource("2")

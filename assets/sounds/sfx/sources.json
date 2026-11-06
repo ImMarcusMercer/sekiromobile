@@ -1,0 +1,227 @@
+{
+  "decoder": "vgmstream r2168",
+  "bank_archive": "Sekiro/Data1.bdt",
+  "effects_only": true,
+  "samples": [
+    {
+      "file": "slash_01.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 1391,
+      "decoder_stream_one_based": 1392,
+      "source_name": "swing-katana",
+      "duration_seconds": 0.4441,
+      "channels": 1,
+      "sha256": "e47506e8f5c37c3f4410b7d1fb154201651884b261667d6d69767398c42dac7a"
+    },
+    {
+      "file": "slash_02.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 1401,
+      "decoder_stream_one_based": 1402,
+      "source_name": "swing-sword",
+      "duration_seconds": 0.3403,
+      "channels": 1,
+      "sha256": "9f72a2a9a9b5d37e2aa5ca9e4e0f026a99818405922d3867a44da4a36c609140"
+    },
+    {
+      "file": "slash_03.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 1402,
+      "decoder_stream_one_based": 1403,
+      "source_name": "swing-sword2",
+      "duration_seconds": 0.386,
+      "channels": 1,
+      "sha256": "1342734f964c069172871347885c9d13089f788123c4e1e7270316b7bf69182a"
+    },
+    {
+      "file": "thrust_01.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 1395,
+      "decoder_stream_one_based": 1396,
+      "source_name": "swing-stab",
+      "duration_seconds": 0.6093,
+      "channels": 1,
+      "sha256": "1f16380b292142037962170865457b3f07b35bee7a321266f4619501df33db16"
+    },
+    {
+      "file": "thrust_02.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 1396,
+      "decoder_stream_one_based": 1397,
+      "source_name": "swing-stab2",
+      "duration_seconds": 0.595,
+      "channels": 1,
+      "sha256": "76fa69405880d41ca35d751bb7092c7314df66f9f9959b188f212c727559bc84"
+    },
+    {
+      "file": "dash.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 42,
+      "decoder_stream_one_based": 43,
+      "source_name": "body-lobe-rolling",
+      "duration_seconds": 0.5657,
+      "channels": 1,
+      "sha256": "58716fc21c4540ce189fca56f06effdbd0631f015831891d8db601e07739d2a9"
+    },
+    {
+      "file": "block_01.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 1404,
+      "decoder_stream_one_based": 1405,
+      "source_name": "sword-x-sword1",
+      "duration_seconds": 0.8272,
+      "channels": 1,
+      "sha256": "60fa33b6738ffeefd03528f105ef6f258d5108040468379c0074588a2a679a32"
+    },
+    {
+      "file": "block_02.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 1405,
+      "decoder_stream_one_based": 1406,
+      "source_name": "sword-x-sword2",
+      "duration_seconds": 0.3973,
+      "channels": 1,
+      "sha256": "0ec56792fab44ae606f93facf8efb30412071a10a953cdfd00e03fa67fe1f254"
+    },
+    {
+      "file": "block_03.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 1406,
+      "decoder_stream_one_based": 1407,
+      "source_name": "sword-x-sword3",
+      "duration_seconds": 0.5412,
+      "channels": 1,
+      "sha256": "9161b5a5e69212b5765b1032b9c8c57565a542a485a72be9395646b75e6b0eb0"
+    },
+    {
+      "file": "deflect_01.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 670,
+      "decoder_stream_one_based": 671,
+      "source_name": "199999980b",
+      "duration_seconds": 2.7461,
+      "channels": 1,
+      "sha256": "8a4bbfa77c7d8b9d1222e44a5fdbef4f53e000bc8a6ba68d484032670586a318"
+    },
+    {
+      "file": "deflect_02.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 671,
+      "decoder_stream_one_based": 672,
+      "source_name": "199999980c",
+      "duration_seconds": 1.7845,
+      "channels": 1,
+      "sha256": "7a115e50d89228484070233905c97a3608cc6984bb0aa2d244b88207712fa285"
+    },
+    {
+      "file": "deflect_03.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 672,
+      "decoder_stream_one_based": 673,
+      "source_name": "199999980d",
+      "duration_seconds": 2.0526,
+      "channels": 1,
+      "sha256": "d11d52eb58d30fd0f73255a53f36cae64091934f3ec2d1bf7af98104e5bc5b9e"
+    },
+    {
+      "file": "deflect_04.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 673,
+      "decoder_stream_one_based": 674,
+      "source_name": "199999980e",
+      "duration_seconds": 1.7078,
+      "channels": 1,
+      "sha256": "74132ab0f11632208c07292866bc388167bc79e40e01f81abc5b0abc32fbefc5"
+    },
+    {
+      "file": "hit_01.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 687,
+      "decoder_stream_one_based": 688,
+      "source_name": "damage_SE",
+      "duration_seconds": 1.4003,
+      "channels": 1,
+      "sha256": "7fa7825b85b91f6c3dcae4f3ce9b7497f132eb84941e703a8a1abd3d26c4c9a0"
+    },
+    {
+      "file": "hit_02.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 688,
+      "decoder_stream_one_based": 689,
+      "source_name": "damage_SE2",
+      "duration_seconds": 1.2026,
+      "channels": 1,
+      "sha256": "b261c7bb2ff32437888ac13a9723eee69e99b17866766288aeea0036289756c9"
+    },
+    {
+      "file": "thrust_hit.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 708,
+      "decoder_stream_one_based": 709,
+      "source_name": "iron-stab-meat",
+      "duration_seconds": 0.6168,
+      "channels": 1,
+      "sha256": "63e7fd1c54d6501c0ee842e38eee3f013f5d6bb01faf57ae6f461a4b2c807212"
+    },
+    {
+      "file": "mikiri_01.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 401,
+      "decoder_stream_one_based": 402,
+      "source_name": "c999999900",
+      "duration_seconds": 0.6458,
+      "channels": 1,
+      "sha256": "ea5ca446ce90f8da661002f6ee3f2e60d43a4fef286cdbe9d496fa2648e4be07"
+    },
+    {
+      "file": "mikiri_02.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 402,
+      "decoder_stream_one_based": 403,
+      "source_name": "c999999900b",
+      "duration_seconds": 1.6429,
+      "channels": 2,
+      "sha256": "7195bd867512d522ed6ba627576e1be72aa4342df8d17deba63702a56a39b5ce"
+    },
+    {
+      "file": "stagger.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 411,
+      "decoder_stream_one_based": 412,
+      "source_name": "c999999984b",
+      "duration_seconds": 2.8203,
+      "channels": 1,
+      "sha256": "14901eb89f9ba811e3eac14f4e7e321da86e5ec6e1ce762fb60958a0b2b2f52b"
+    },
+    {
+      "file": "perilous_warning.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 1270,
+      "decoder_stream_one_based": 1271,
+      "source_name": "s000600035",
+      "duration_seconds": 2.98,
+      "channels": 2,
+      "sha256": "2c315e401d4208edf6e57616e701208bf7134f4fc18e0c3fbaea7912e0a9f35d"
+    },
+    {
+      "file": "deathblow.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 417,
+      "decoder_stream_one_based": 418,
+      "source_name": "c999999989",
+      "duration_seconds": 4.8056,
+      "channels": 2,
+      "sha256": "25bd75c6b4999ec53687b721eb22ada77f528614e38196b35d0b723c20abbad1"
+    },
+    {
+      "file": "player_death.wav",
+      "source_bank": "main.fsb",
+      "sample_index_zero_based": 990,
+      "decoder_stream_one_based": 991,
+      "source_name": "voice-m-dead",
+      "duration_seconds": 2.1987,
+      "channels": 1,
+      "sha256": "e9e4b4647fee0928d09c6b91c631f7ba2c3498c67bbc6313565da38a47306f32"
+    }
+  ]
+}
