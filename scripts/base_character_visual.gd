@@ -31,6 +31,8 @@ func setup(fighter: Fighter, variant: String) -> void:
 	garments.global_transform = skeleton.global_transform
 	garments.skeleton = garments.get_path_to(skeleton)
 	if not fighter.is_player: set_coat_tint(Color("#58696d"))
+	if fighter.get_meta("preview_iron_reed_coat", false):
+		preload("res://scripts/iron_reed_outfit.gd").apply(self, variant, outfit)
 	var hand := socket("KatanaHand", "hand_r")
 	var mount := Node3D.new()
 	mount.name = "KatanaMount"
@@ -97,9 +99,18 @@ func setup(fighter: Fighter, variant: String) -> void:
 	outfit.add_child(underrobe)
 	underrobe.global_transform = skeleton.global_transform
 	underrobe.skeleton = underrobe.get_path_to(skeleton)
+	if fighter.get_meta("preview_iron_reed_coat", false): underrobe.hide()
 	var details := preload("res://assets/characters/clothing/shinobi/layered_details.tscn").instantiate()
 	outfit.add_child(details)
 	details.setup(self, fighter)
+	var secondary := SecondaryMotion.new()
+	secondary.name = "SecondaryMotion"
+	add_child(secondary)
+	secondary.setup(fighter)
+	secondary.add_part(scabbard, 0.24)
+	if head.has_node("TiedTopknot"): secondary.add_part(head.get_node("TiedTopknot"), 0.18)
+	for sash in details.hanging: secondary.add_part(sash, 0.65)
+	details.set_process(false)
 	var trail := WeaponTrail.new()
 	fighter.add_child(trail)
 	trail.setup(fighter)
@@ -107,6 +118,13 @@ func setup(fighter: Fighter, variant: String) -> void:
 	pose_driver.name = "CombatPose"
 	skeleton.add_child(pose_driver)
 	pose_driver.setup(fighter, skeleton)
+	if fighter.base_character_model == "samurai" and not NetworkManager.current().cli_server:
+		preload("res://scripts/samurai_base.gd").apply(fighter)
+	if fighter.get_meta("preview_iron_reed_armor", false):
+		var armor_fit := preload("res://scripts/shoulder_armor_fit.gd").new()
+		armor_fit.name = "ShoulderArmorFit"
+		skeleton.add_child(armor_fit)
+		armor_fit.setup(skeleton)
 
 func socket(label: String, bone: String) -> BoneAttachment3D:
 	var attachment := BoneAttachment3D.new()
@@ -116,6 +134,8 @@ func socket(label: String, bone: String) -> BoneAttachment3D:
 	return attachment
 
 func set_coat_tint(tint: Color) -> void:
+	var samurai := get_node_or_null("SamuraiSecondBase")
+	if samurai != null: samurai.apply_outfit_tint(tint)
 	for surface in range(garments.mesh.get_surface_count()):
 		if garments.mesh.surface_get_name(surface) in ["Coat", "Sleeves", "SplitCoatTails"]:
 			var mat := garments.mesh.surface_get_material(surface).duplicate() as StandardMaterial3D

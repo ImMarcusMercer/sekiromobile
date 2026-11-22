@@ -6,17 +6,18 @@ signal binding_finished
 var save_path := "user://preferences.cfg"
 var capture_action := ""
 var data := {}
+const TOUCH_RANGES := {"music_volume": [0.0, 1.0],"touch_scale": [0.75, 1.4], "touch_opacity": [0.3, 1.0], "joystick_deadzone": [0.0, 0.4], "safe_margin": [0.0, 48.0]}
 const KEYS := {"move_left": KEY_A, "move_right": KEY_D, "move_forward": KEY_W, "move_back": KEY_S, "attack": KEY_J, "heavy": KEY_K, "guard": KEY_L, "jump": KEY_SPACE, "dash": KEY_SHIFT, "item_1": KEY_E, "item_2": KEY_Q, "art_1": KEY_1, "art_2": KEY_2, "art_3": KEY_3, "deathblow": KEY_F, "lock_on": KEY_TAB}
 
 static func current() -> GamePreferences:
 	return (Engine.get_main_loop() as SceneTree).root.get_node("Preferences") as GamePreferences
 
 func defaults() -> Dictionary:
-	return {"enable_sound": true, "sfx_volume": 1.0, "muted": false, "camera_distance": 5.2, "reduced_motion": false, "high_contrast": false, "show_hints": false, "controls_tutorial_dismissed": false, "button_layout": {}, "camera_sensitivity": 1.0, "invert_camera_y": false, "pause_unfocused": true, "bindings": KEYS.duplicate()}
+	return {"ai_debug": false, "advanced_enemy_ai": true, "expanded_boss_weapons": true, "downloaded_boss_models": true, "warden_model": "orc", "base_character_model": "samurai", "outfit": "default", "practice_feedback": true, "subtitles": true, "music_volume": 1.0, "touch_scale": 1.0, "touch_opacity": 1.0, "joystick_deadzone": 0.12, "safe_margin": 16.0, "graphics_preset": "high", "render_scale": 1.0, "shadow_quality": 2, "particle_density": 1.0, "fps_limit": 60, "enable_sound": true, "sfx_volume": 1.0, "muted": false, "camera_distance": 5.2, "reduced_motion": false, "high_contrast": false, "show_hints": false, "controls_tutorial_dismissed": false, "button_layout": {}, "button_scales": {}, "camera_sensitivity": 1.0, "invert_camera_y": false, "pause_unfocused": true, "bindings": KEYS.duplicate()}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	get_tree().root.title = "Sekiro Mobile"
+	get_tree().root.title = "Mortal Blade"
 	load_settings()
 
 func load_settings() -> void:
@@ -25,7 +26,17 @@ func load_settings() -> void:
 	if file.load(save_path) == OK:
 		for key in data:
 			var value: Variant = file.get_value("settings", key, data[key])
-			if key == "bindings":
+			if key == "base_character_model":
+				if value is String and value in ["samurai", "original"]: data[key] = value
+			elif key == "warden_model":
+				if value is String and value in ["orc", "giant"]: data[key] = value
+			elif key == "outfit":
+				if value is String and value in ["default", "veil_dancer", "twin_beasts", "father_memory", "ash_demon"]: data[key] = value
+			elif key in TOUCH_RANGES:
+				if valid_touch_setting(key, value): data[key] = value
+			elif key in GraphicsQuality.DEFAULTS:
+				if GraphicsQuality.valid_setting(key, value): data[key] = value
+			elif key == "bindings":
 				if value is Dictionary:
 					var seen := []
 					var migrated := {}
@@ -39,6 +50,10 @@ func load_settings() -> void:
 						seen.append(code)
 						migrated[action] = code
 					if valid: data.bindings = migrated
+			elif key == "button_scales":
+				if value is Dictionary:
+					for id in value:
+						if ControlLayout.BUTTONS.has(id) and valid_button_scale(value[id]): data.button_scales[id] = float(value[id])
 			elif key == "button_layout":
 				if value is Dictionary:
 					for id in value:
@@ -53,8 +68,18 @@ func load_settings() -> void:
 
 func set_option(key: String, value: Variant) -> Error:
 	if not data.has(key): return ERR_INVALID_PARAMETER
+	if key == "base_character_model" and value not in ["samurai", "original"]: return ERR_INVALID_PARAMETER
+	if key == "warden_model" and value not in ["orc", "giant"]: return ERR_INVALID_PARAMETER
+	if key == "downloaded_boss_models" and not value is bool: return ERR_INVALID_PARAMETER
+	if key == "button_scales":
+		if not value is Dictionary: return ERR_INVALID_PARAMETER
+		for id in value:
+			if not ControlLayout.BUTTONS.has(id) or not valid_button_scale(value[id]): return ERR_INVALID_PARAMETER
+	if key in TOUCH_RANGES and not valid_touch_setting(key, value): return ERR_INVALID_PARAMETER
+	if key in GraphicsQuality.DEFAULTS and not GraphicsQuality.valid_setting(key, value): return ERR_INVALID_PARAMETER
 	var next := data.duplicate(true)
 	next[key] = value
+	if key in GraphicsQuality.DEFAULTS and key != "graphics_preset": next.graphics_preset = "custom"
 	return commit(next)
 
 func commit(next: Dictionary) -> Error:
@@ -92,3 +117,10 @@ func _input(event: InputEvent) -> void:
 	capture_action = ""
 	get_viewport().set_input_as_handled()
 	binding_finished.emit()
+
+static func valid_touch_setting(key: String, value: Variant) -> bool:
+	var limits: Array = TOUCH_RANGES[key]
+	return (value is float or value is int) and is_finite(float(value)) and value >= limits[0] and value <= limits[1]
+
+static func valid_button_scale(value: Variant) -> bool:
+	return (value is float or value is int) and is_finite(float(value)) and value >= 0.6 and value <= 1.8

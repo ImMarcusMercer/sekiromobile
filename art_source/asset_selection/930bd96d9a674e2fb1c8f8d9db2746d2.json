@@ -1,0 +1,192 @@
+{
+  "animationCount": 0,
+  "categories": [
+    {
+      "uid": "f825c721edb541dbbc8cd210123616c7",
+      "name": "Architecture",
+      "slug": "architecture",
+      "uri": "https://api.sketchfab.com/v3/categories/f825c721edb541dbbc8cd210123616c7",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/0d6c3fa023a12c3d7aa493c542afd1b8-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/f825c721edb541dbbc8cd210123616c7/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/f825c721edb541dbbc8cd210123616c7/800x450.png"
+        }
+      ]
+    }
+  ],
+  "commentCount": 0,
+  "createdAt": "2022-05-02T11:24:53.516627",
+  "embedUrl": "https://sketchfab.com/models/930bd96d9a674e2fb1c8f8d9db2746d2/embed",
+  "faceCount": 44627,
+  "isAgeRestricted": false,
+  "license": {
+    "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+    "label": "CC Attribution",
+    "fullName": "Creative Commons Attribution",
+    "requirements": "Author must be credited. Commercial use is allowed.",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "slug": "by"
+  },
+  "likeCount": 301,
+  "name": "Japanese Temple Roof",
+  "publishedAt": "2022-05-02T11:27:52.890604",
+  "soundCount": 0,
+  "staffpickedAt": null,
+  "tags": [
+    {
+      "name": "buddha",
+      "slug": "buddha",
+      "uri": "https://api.sketchfab.com/v3/tags/buddha"
+    },
+    {
+      "name": "japan",
+      "slug": "japan",
+      "uri": "https://api.sketchfab.com/v3/tags/japan"
+    },
+    {
+      "name": "roof",
+      "slug": "roof",
+      "uri": "https://api.sketchfab.com/v3/tags/roof"
+    },
+    {
+      "name": "asia",
+      "slug": "asia",
+      "uri": "https://api.sketchfab.com/v3/tags/asia"
+    },
+    {
+      "name": "asian",
+      "slug": "asian",
+      "uri": "https://api.sketchfab.com/v3/tags/asian"
+    },
+    {
+      "name": "buddhist",
+      "slug": "buddhist",
+      "uri": "https://api.sketchfab.com/v3/tags/buddhist"
+    },
+    {
+      "name": "jinja",
+      "slug": "jinja",
+      "uri": "https://api.sketchfab.com/v3/tags/jinja"
+    },
+    {
+      "name": "gameasset",
+      "slug": "gameasset",
+      "uri": "https://api.sketchfab.com/v3/tags/gameasset"
+    },
+    {
+      "name": "temple",
+      "slug": "temple",
+      "uri": "https://api.sketchfab.com/v3/tags/temple"
+    },
+    {
+      "name": "japanese",
+      "slug": "japanese",
+      "uri": "https://api.sketchfab.com/v3/tags/japanese"
+    }
+  ],
+  "thumbnails": {
+    "images": [
+      {
+        "uid": "96adb4c8a1b14aabbf136306e7c66bed",
+        "width": 1920,
+        "height": 1080,
+        "size": 465511,
+        "url": "https://media.sketchfab.com/models/930bd96d9a674e2fb1c8f8d9db2746d2/thumbnails/bd1d7894fac94045aa1e50240182c754/30146f8089ba4154957c3bc32043b77f.jpeg"
+      },
+      {
+        "uid": "b9398d7808e948ad8d4894bfbc1853a0",
+        "width": 1024,
+        "height": 576,
+        "size": 68059,
+        "url": "https://media.sketchfab.com/models/930bd96d9a674e2fb1c8f8d9db2746d2/thumbnails/bd1d7894fac94045aa1e50240182c754/1b7826ee3c7a43228ef7960b8bf608c4.jpeg"
+      },
+      {
+        "uid": "4daa815073dc4553aa621f73c082848d",
+        "width": 720,
+        "height": 405,
+        "size": 31513,
+        "url": "https://media.sketchfab.com/models/930bd96d9a674e2fb1c8f8d9db2746d2/thumbnails/bd1d7894fac94045aa1e50240182c754/85e15663892642aea06df0d4471ab660.jpeg"
+      },
+      {
+        "uid": "be07d2da10224efd906165ff5b1ff725",
+        "width": 256,
+        "height": 144,
+        "size": 4945,
+        "url": "https://media.sketchfab.com/models/930bd96d9a674e2fb1c8f8d9db2746d2/thumbnails/bd1d7894fac94045aa1e50240182c754/86884ddb25e045cb97d30891eb9cbb3c.jpeg"
+      },
+      {
+        "uid": "9a47c65b9f824bfd90e0edf3e582b5f6",
+        "width": 64,
+        "height": 36,
+        "size": 924,
+        "url": "https://media.sketchfab.com/models/930bd96d9a674e2fb1c8f8d9db2746d2/thumbnails/bd1d7894fac94045aa1e50240182c754/acaf8841386544e1b2868d7e1fc168aa.jpeg"
+      }
+    ]
+  },
+  "uid": "930bd96d9a674e2fb1c8f8d9db2746d2",
+  "uri": "https://api.sketchfab.com/v3/models/930bd96d9a674e2fb1c8f8d9db2746d2",
+  "user": {
+    "uid": "22abb42650714fa59d73ba42d4ac571a",
+    "username": "Tokuwa",
+    "displayName": "Tokuwa",
+    "account": "basic",
+    "profileUrl": "https://sketchfab.com/Tokuwa",
+    "avatar": {
+      "uid": "546df5da9ff040a1a578b8a0192577f8",
+      "uri": "https://api.sketchfab.com/v3/avatars/546df5da9ff040a1a578b8a0192577f8",
+      "images": [
+        {
+          "width": 32,
+          "height": 32,
+          "size": 2156,
+          "url": "https://media.sketchfab.com/avatars/546df5da9ff040a1a578b8a0192577f8/eac121ce585c41e0b45679c755a2393a.png"
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "size": 4570,
+          "url": "https://media.sketchfab.com/avatars/546df5da9ff040a1a578b8a0192577f8/217783c07c834292b8815f4e14164903.png"
+        },
+        {
+          "width": 90,
+          "height": 90,
+          "size": 15491,
+          "url": "https://media.sketchfab.com/avatars/546df5da9ff040a1a578b8a0192577f8/ef140dd9c5254ca7a6870fcc5ef87c8a.png"
+        },
+        {
+          "width": 100,
+          "height": 100,
+          "size": 19050,
+          "url": "https://media.sketchfab.com/avatars/546df5da9ff040a1a578b8a0192577f8/6b2235e8eb9a4d2ca9bb7f4b9b96f730.png"
+        }
+      ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/22abb42650714fa59d73ba42d4ac571a"
+  },
+  "vertexCount": 22986,
+  "viewCount": 11631,
+  "viewerUrl": "https://sketchfab.com/3d-models/japanese-temple-roof-930bd96d9a674e2fb1c8f8d9db2746d2",
+  "isDownloadable": true,
+  "isProtected": false,
+  "description": "Japanese temple roof",
+  "price": null,
+  "downloadCount": 3343,
+  "editorUrl": "https://sketchfab.com/models/930bd96d9a674e2fb1c8f8d9db2746d2/edit",
+  "status": {
+    "warning": {},
+    "processing": "SUCCEEDED"
+  },
+  "source": "website",
+  "hasCommentsDisabled": false,
+  "updatedAt": "2023-01-13T08:29:42.741597",
+  "pbrType": null,
+  "textureCount": 0,
+  "materialCount": 2
+}

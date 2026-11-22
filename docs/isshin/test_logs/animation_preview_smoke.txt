@@ -1,0 +1,8 @@
+﻿Godot: 4.7.2.stable.official.ed1daf0bf
+Command: godot --headless --path . --script tests/animation_preview_smoke.gd
+Exit: 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS oath preview: 34 authored contact poses, reachable palm targets and player/boss subject switching; maximum palm-target error=0.0557m
+PASS animation preview: all clips finite, no combat simulation, reset and collinear IK
+

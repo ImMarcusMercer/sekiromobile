@@ -1,0 +1,7 @@
+﻿Godot: 4.7.2.stable.official.ed1daf0bf
+Command: godot --headless --path . --script tests/level_combat_smoke.gd
+Exit: 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: all 54 live stage enemies approach/attack and take actual weapon hits after objective completion
+

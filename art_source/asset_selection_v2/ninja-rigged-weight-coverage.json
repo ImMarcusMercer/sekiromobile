@@ -1,0 +1,29 @@
+{
+  "asset": "ninja-rigged",
+  "weighted_vertices_by_bone": {
+    "LeftHand": 7836,
+    "LeftForeArm": 12173,
+    "LeftArm": 12438,
+    "LeftShoulder": 16143,
+    "LeftUpLeg": 83992,
+    "RightUpLeg": 84323,
+    "LeftLeg": 28061,
+    "Spine02": 41477,
+    "Spine01": 26031,
+    "Hips": 56077,
+    "LeftFoot": 7857,
+    "Head": 14023,
+    "neck": 11595,
+    "LeftToeBase": 2573,
+    "headfront": 8017,
+    "RightShoulder": 18894,
+    "Spine": 2266,
+    "RightLeg": 23462,
+    "head_end": 81,
+    "RightFoot": 7909,
+    "RightArm": 12231,
+    "RightToeBase": 2464,
+    "RightForeArm": 11671,
+    "RightHand": 7192
+  }
+}

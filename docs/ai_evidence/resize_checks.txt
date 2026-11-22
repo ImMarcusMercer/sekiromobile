@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: touch settings persistence, invalid values, notch/gesture conversion, layouts at four ratios and three sizes, joystick dead zone, mapping bounds

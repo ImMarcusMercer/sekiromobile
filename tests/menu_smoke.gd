@@ -16,6 +16,7 @@ func settle() -> void:
 	await process_frame
 
 func check() -> void:
+	preload("res://tests/oath_test_fixture.gd").isolate("menu")
 	root.size = Vector2i(1280, 720)
 	root.content_scale_size = root.size
 	assert(ProjectSettings.get_setting("application/run/main_scene") == GameSession.MENU_SCENE)
@@ -23,7 +24,10 @@ func check() -> void:
 	await settle()
 	var menu = current_scene
 	assert(menu.page == "main")
-	assert(buttons(menu) == ["Single Player", "Multiplayer", "Reflection Of Strength", "Options", "Quit"])
+	var expected: Array[String] = ["Single Player", "Multiplayer", "Reflection Of Strength", "Options"]
+	if GameSession.dev_mode_available(): expected.append("Dev Mode")
+	expected.append("Quit")
+	assert(buttons(menu) == expected)
 	for child in menu.menu_column.get_children():
 		if child is Button: assert(child.icon != null)
 	menu.show_campaign()
@@ -44,16 +48,16 @@ func check() -> void:
 	assert(buttons(menu) == ["Practice PvP", "Classic", "Ranked", "Back"])
 	for mode in ["practice", "classic", "ranked"]:
 		menu.show_online_mode(mode)
-		assert(menu.page == "online_" + mode)
+		assert(menu.page == ("lan" if mode == "practice" else "online_" + mode))
 	menu.show_options()
 	assert(menu.page == "options")
 	assert(menu.find_children("*", "HSlider", true, false).is_empty())
 	menu.settings_panel.open_section("camera")
 	assert(menu.find_children("*", "HSlider", true, false).size() == 2)
 	menu.settings_panel.open_section("sound")
-	assert(menu.find_children("*", "HSlider", true, false).size() == 1)
+	assert(menu.find_children("*", "HSlider", true, false).size() == 2) # Music and SFX volume.
 	menu.show_reflections()
-	var reflection_buttons = menu.menu_column.find_children("*", "Button", true, false)
+	var reflection_buttons = menu.menu_column.find_children("*", "Button", true, false).filter(func(control): return not control is OptionButton)
 	assert(reflection_buttons.size() == GameSession.BOSSES.size() + 2)
 	# Entries require both a saved unlock and actual encounter content.
 	for button in reflection_buttons:
@@ -62,7 +66,37 @@ func check() -> void:
 			if button.text.begins_with(boss.name):
 				assert(button.disabled == not GameSession.current().reflection_available(boss.id))
 	menu.show_main()
-	# Development arena remains accessible to test tools, not the player menu.
+	if GameSession.dev_mode_available():
+		menu.show_dev_mode()
+		assert(menu.page == "dev_mode")
+		var boss_buttons: Array[Node] = menu.menu_column.find_children("*", "Button", true, false)
+		for boss in GameSession.BOSSES:
+			assert(boss_buttons.any(func(button): return button.text == boss.name and not button.disabled))
+		var session := GameSession.current()
+		var memories := session.unlocked_bosses.duplicate()
+		session.unlocked_bosses.clear()
+		assert(session.open_dev_boss("invalid_boss") == ERR_UNAVAILABLE)
+		assert(session.open_dev_boss("last_oath") == OK)
+		await settle()
+		assert(session.dev_boss_test and session.mode == "reflection")
+		assert(current_scene.enemy.ai_style == "oath" and current_scene.enemy.hearts == 3)
+		assert(not session.permits_rewards() and not session.uses_persistent_inventory())
+		assert(session.unlocked_bosses.is_empty())
+		session.unlocked_bosses.assign(memories)
+		assert(session.open_menu() == OK)
+		await settle()
+		assert(not session.dev_boss_test)
+		session.dev_art_candidates = true
+		assert(session.open_dev_boss("last_oath") == OK)
+		await settle()
+		assert(current_scene.dev_art_review_enabled())
+		assert(current_scene.player.base_character.find_child("IronReedTravelCoat", true, false) != null)
+		assert(current_scene.enemy.base_character.find_child("OathRegaliaCandidate", true, false) != null)
+		assert(current_scene.enemy.hearts == 3 and current_scene.enemy.max_hp == 1000.0)
+		assert(session.open_menu() == OK)
+		await settle()
+		session.dev_art_candidates = false
+	# Development arena remains accessible to test tools.
 	assert(GameSession.current().start_duel(0, true) == OK)
 	await settle()
 	assert(current_scene.name == "Main")
@@ -73,7 +107,7 @@ func check() -> void:
 	await settle()
 	menu = current_scene
 	menu.show_single_player()
-	assert(buttons(menu) == ["Campaign", "Guided Training", "Offline Duels", "Back"])
+	assert(buttons(menu).filter(func(title): return title != "Resume saved run") == ["Campaign", "Guided Training", "Optional Challenges", "Focused Practice", "Offline Duels", "Back"])
 	menu.show_offline_duels()
 	assert(buttons(menu) == ["Ember Rooftop", "Windswept Reed Field", "Celestial Court", "Ravine Bridge", "Echo Monastery", "Back"])
 	assert(GameSession.current().start_duel(1) == OK)

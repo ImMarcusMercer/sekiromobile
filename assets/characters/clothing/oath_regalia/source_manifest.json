@@ -1,0 +1,26 @@
+{
+  "status": "garment candidate; visual review required",
+  "artwork": "Original project garment foundation plus newly modeled curved armor lames, rims, tassets, shoulder assemblies and ceremonial relief; candidate, not finished hero asset",
+  "reference": "CC0 Quaternius Universal Base Characters; assets/characters/universal_base/License_Standard.txt",
+  "sources": "art_source/oath_regalia/travel_coat_male.blend",
+  "builder": "tools/build_oath_regalia.py",
+  "variants": [
+    {
+      "variant": "male",
+      "triangles": 23468,
+      "editable_pieces": 71,
+      "runtime_surfaces": 9,
+      "modules": [
+        "OathTravelCoat",
+        "OathTrousers",
+        "OathFootwear"
+      ],
+      "joints": 65
+    }
+  ],
+  "limitations": [
+    "Not a completed character overhaul",
+    "No Android performance approval",
+    "No LODs yet"
+  ]
+}

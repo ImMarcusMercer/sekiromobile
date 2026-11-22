@@ -1,6 +1,8 @@
 class_name ThemeAudio
 extends Node
 
+var fading: AudioStreamPlayer
+var transition: Tween
 var player: AudioStreamPlayer
 var enabled := true
 var context := "menu"
@@ -42,12 +44,30 @@ func set_context(value: String) -> void:
 func apply_settings() -> void:
 	if not is_instance_valid(player): return
 	var prefs := GamePreferences.current()
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), -12.0 + linear_to_db(maxf(0.0001, float(prefs.data.music_volume))))
 	AudioServer.set_bus_mute(AudioServer.get_bus_index("Music"), not prefs.data.enable_sound)
 	if not enabled or not prefs.data.enable_sound:
 		player.stop()
+		if is_instance_valid(fading): fading.stop()
+		if transition: transition.kill()
+		player.volume_db = 0
 		return
 	var path: String = TRACKS[context]
 	if path != current_path:
+		if transition: transition.kill()
+		if is_instance_valid(fading): fading.queue_free()
+		if player.playing:
+			fading = AudioStreamPlayer.new()
+			fading.bus = "Music"
+			fading.stream = player.stream
+			fading.volume_db = player.volume_db
+			add_child(fading)
+			fading.play(player.get_playback_position())
+			player.volume_db = -45
+			transition = create_tween().set_parallel(true)
+			transition.tween_property(fading, "volume_db", -45.0, 0.8)
+			transition.tween_property(player, "volume_db", 0.0, 0.8)
+			transition.chain().tween_callback(fading.queue_free)
 		current_path = path
 		player.stream = load(path) as AudioStream
 	if not player.playing: player.play()

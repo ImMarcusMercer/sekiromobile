@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: native imported boss pilots and all Last Oath tiers run advanced AI through real simulation: [{ "boss": "marsh_colossus", "hearts": 3, "hp_start": 1000, "attacks": 6, "weapon_attacks": 6 }, { "boss": "storm_heir", "hearts": 3, "hp_start": 1000, "attacks": 3, "weapon_attacks": 1 }, { "boss": "bridge_guardian", "hearts": 3, "hp_start": 1000, "attacks": 7, "weapon_attacks": 7 }, { "boss": "last_oath", "hearts": 3, "hp_start": 1000, "attacks": 12, "weapon_attacks": 0 }, { "boss": "last_oath", "hearts": 1, "hp_start": 800, "attacks": 11, "weapon_attacks": 0 }, { "boss": "last_oath", "hearts": 1, "hp_start": 200, "attacks": 13, "weapon_attacks": 0 }]

@@ -1,0 +1,109 @@
+{
+	"models": [
+		{
+			"attack_serial": 0,
+			"boss": "gate_warden",
+			"deflect": false,
+			"puzzle_locked": false,
+			"role": "warden_orc",
+			"seconds": 4
+		},
+		{
+			"attack_serial": 0,
+			"boss": "gate_warden",
+			"deflect": false,
+			"puzzle_locked": false,
+			"role": "warden_giant",
+			"seconds": 4
+		},
+		{
+			"attack_serial": 0,
+			"boss": "storm_heir",
+			"deflect": false,
+			"puzzle_locked": false,
+			"role": "storm",
+			"seconds": 4
+		},
+		{
+			"attack_serial": 0,
+			"boss": "hall_of_echoes",
+			"deflect": false,
+			"puzzle_locked": true,
+			"role": "illusion",
+			"seconds": 4
+		},
+		{
+			"attack_serial": 1,
+			"boss": "marsh_colossus",
+			"deflect": false,
+			"puzzle_locked": false,
+			"role": "colossus",
+			"seconds": 4
+		},
+		{
+			"attack_serial": 0,
+			"boss": "mist_sentinel",
+			"deflect": false,
+			"puzzle_locked": false,
+			"role": "mist",
+			"seconds": 4
+		},
+		{
+			"attack_serial": 1,
+			"boss": "dusk_father",
+			"deflect": false,
+			"puzzle_locked": false,
+			"role": "father",
+			"seconds": 4
+		},
+		{
+			"attack_serial": 0,
+			"boss": "bridge_guardian",
+			"deflect": false,
+			"puzzle_locked": false,
+			"role": "guardian",
+			"seconds": 4
+		},
+		{
+			"attack_serial": 0,
+			"boss": "sky_dragon",
+			"deflect": false,
+			"puzzle_locked": false,
+			"role": "dragon",
+			"seconds": 4
+		},
+		{
+			"attack_serial": 2,
+			"boss": "veil_dancer",
+			"deflect": true,
+			"puzzle_locked": false,
+			"role": "veil",
+			"seconds": 4
+		},
+		{
+			"attack_serial": 0,
+			"boss": "twin_beasts",
+			"deflect": false,
+			"puzzle_locked": false,
+			"role": "wolf_one",
+			"seconds": 4
+		},
+		{
+			"attack_serial": 0,
+			"boss": "twin_beasts",
+			"deflect": false,
+			"puzzle_locked": false,
+			"role": "wolf_two",
+			"seconds": 4
+		},
+		{
+			"attack_serial": 0,
+			"boss": "ash_demon",
+			"deflect": false,
+			"puzzle_locked": false,
+			"role": "demon",
+			"seconds": 4
+		}
+	],
+	"scope": "52s normal-speed snippets of actual assigned encounters, fixed 30 FPS offline MovieWriter; not real-time FPS. Hall puzzle remains locked; second wolf selected by wave-transition harness. Silent."
+}

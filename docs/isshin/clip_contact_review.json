@@ -1,0 +1,354 @@
+{
+	"clips": [
+		{
+			"blade_base": "(-0.818785, 3.750114, 0.316251)",
+			"blade_length_world": 1.47525131702423,
+			"blade_tip": "(-1.504064, 5.056544, 0.316251)",
+			"clip": "oath/equip",
+			"duration": 1.75,
+			"frame_at_60fps": 48,
+			"impact_seconds": 0.8,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.3795, 2.050711, -2.08725)",
+			"blade_length_world": 1.47525131702423,
+			"blade_tip": "(0.624594, 2.05187, -3.541998)",
+			"clip": "oath/oath_fivefold_gale_0",
+			"duration": 2.85,
+			"frame_at_60fps": 49,
+			"impact_seconds": 0.82,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.3795, 2.050711, -2.08725)",
+			"blade_length_world": 1.47525131702423,
+			"blade_tip": "(0.624594, 2.05187, -3.541998)",
+			"clip": "oath/oath_fivefold_gale_thrust_0",
+			"duration": 1.58,
+			"frame_at_60fps": 49,
+			"impact_seconds": 0.82,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.151799, 1.987461, -2.618549)",
+			"blade_length_world": 1.47525155544281,
+			"blade_tip": "(0.396893, 1.988621, -4.073298)",
+			"clip": "oath/oath_fivefold_gale_thrust_1",
+			"duration": 1.27,
+			"frame_at_60fps": 36,
+			"impact_seconds": 0.6,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.089333, 1.973538, -1.272745)",
+			"blade_length_world": 1.2346396446228,
+			"blade_tip": "(-0.031488, 1.729218, -2.476923)",
+			"clip": "oath/oath_last_breath_reprise_0",
+			"duration": 0.63,
+			"frame_at_60fps": 37,
+			"impact_seconds": 0.62,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.010271, 2.025411, -2.587585)",
+			"blade_length_world": 1.47525131702423,
+			"blade_tip": "(0.138324, 2.02657, -4.057268)",
+			"clip": "oath/oath_last_breath_reprise_1",
+			"duration": 0.73,
+			"frame_at_60fps": 43,
+			"impact_seconds": 0.72,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.1265, 1.49491, -2.404187)",
+			"blade_length_world": 1.47525143623352,
+			"blade_tip": "(0.371593, 0.95639, -3.755591)",
+			"clip": "oath/oath_last_breath_reprise_2",
+			"duration": 1.99,
+			"frame_at_60fps": 67,
+			"impact_seconds": 1.12,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.1265, 1.464693, -2.41697)",
+			"blade_length_world": 1.4752516746521,
+			"blade_tip": "(0.371593, 0.953307, -3.778873)",
+			"clip": "oath/oath_leaping_standard_0",
+			"duration": 1.85,
+			"frame_at_60fps": 66,
+			"impact_seconds": 1.1,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.089333, 1.973538, -1.272745)",
+			"blade_length_world": 1.23463904857636,
+			"blade_tip": "(-0.031488, 1.729218, -2.476923)",
+			"clip": "oath/oath_mixed_standard_0",
+			"duration": 0.53,
+			"frame_at_60fps": 31,
+			"impact_seconds": 0.52,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.291412, 2.224708, -1.094104)",
+			"blade_length_world": 1.23463904857636,
+			"blade_tip": "(0.438843, 2.312043, -2.316794)",
+			"clip": "oath/oath_mixed_standard_1",
+			"duration": 0.34,
+			"frame_at_60fps": 20,
+			"impact_seconds": 0.33,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.010271, 2.025411, -2.587584)",
+			"blade_length_world": 1.47525131702423,
+			"blade_tip": "(0.138324, 2.026569, -4.057267)",
+			"clip": "oath/oath_mixed_standard_2",
+			"duration": 0.61,
+			"frame_at_60fps": 36,
+			"impact_seconds": 0.6,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.1265, 1.494911, -2.404188)",
+			"blade_length_world": 1.47525131702423,
+			"blade_tip": "(0.371593, 0.956392, -3.755591)",
+			"clip": "oath/oath_mixed_standard_3",
+			"duration": 0.52,
+			"frame_at_60fps": 31,
+			"impact_seconds": 0.51,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.010271, 2.02541, -2.587584)",
+			"blade_length_world": 1.47525131702423,
+			"blade_tip": "(0.138325, 2.026569, -4.057267)",
+			"clip": "oath/oath_mixed_standard_4",
+			"duration": 1.25,
+			"frame_at_60fps": 39,
+			"impact_seconds": 0.65,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.089333, 1.973538, -1.272745)",
+			"blade_length_world": 1.23463928699493,
+			"blade_tip": "(-0.031488, 1.729217, -2.476923)",
+			"clip": "oath/oath_oathkeepers_exchange_0",
+			"duration": 0.55,
+			"frame_at_60fps": 32,
+			"impact_seconds": 0.54,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.291412, 2.224708, -1.094104)",
+			"blade_length_world": 1.23463904857636,
+			"blade_tip": "(0.438843, 2.312043, -2.316794)",
+			"clip": "oath/oath_oathkeepers_exchange_1",
+			"duration": 0.34,
+			"frame_at_60fps": 20,
+			"impact_seconds": 0.33,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.089334, 1.973538, -1.272745)",
+			"blade_length_world": 1.23463952541351,
+			"blade_tip": "(-0.031488, 1.729217, -2.476923)",
+			"clip": "oath/oath_oathkeepers_exchange_2",
+			"duration": 0.34,
+			"frame_at_60fps": 20,
+			"impact_seconds": 0.33,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.134494, 1.957712, -1.183296)",
+			"blade_length_world": 1.23463940620422,
+			"blade_tip": "(0.134493, 1.500672, -2.330226)",
+			"clip": "oath/oath_oathkeepers_exchange_3",
+			"duration": 1.24,
+			"frame_at_60fps": 35,
+			"impact_seconds": 0.59,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.089333, 1.973538, -1.272745)",
+			"blade_length_world": 1.23463952541351,
+			"blade_tip": "(-0.031488, 1.729218, -2.476923)",
+			"clip": "oath/oath_parry_retort_0",
+			"duration": 0.47,
+			"frame_at_60fps": 28,
+			"impact_seconds": 0.46,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.2622, 2.224743, -1.193642)",
+			"blade_length_world": 1.23463976383209,
+			"blade_tip": "(0.2622, 3.084925, -2.079318)",
+			"clip": "oath/oath_parry_retort_1",
+			"duration": 0.32,
+			"frame_at_60fps": 19,
+			"impact_seconds": 0.31,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.159793, 1.964394, -1.313087)",
+			"blade_length_world": 1.23463952541351,
+			"blade_tip": "(0.159793, 1.965378, -2.547727)",
+			"clip": "oath/oath_parry_retort_2",
+			"duration": 1.06,
+			"frame_at_60fps": 36,
+			"impact_seconds": 0.6,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.010271, 2.02541, -2.587584)",
+			"blade_length_world": 1.47525131702423,
+			"blade_tip": "(0.138325, 2.026569, -4.057267)",
+			"clip": "oath/oath_retreating_standard_0",
+			"duration": 1.15,
+			"frame_at_60fps": 27,
+			"impact_seconds": 0.45,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.087978, 2.192094, -1.09651)",
+			"blade_length_world": 1.23463976383209,
+			"blade_tip": "(-0.03528, 2.193078, -2.324981)",
+			"clip": "oath/oath_silent_draw_0",
+			"duration": 0.83,
+			"frame_at_60fps": 49,
+			"impact_seconds": 0.82,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.291412, 2.224708, -1.094104)",
+			"blade_length_world": 1.23463904857636,
+			"blade_tip": "(0.438843, 2.312043, -2.316794)",
+			"clip": "oath/oath_silent_draw_1",
+			"duration": 0.77,
+			"frame_at_60fps": 20,
+			"impact_seconds": 0.33,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.087978, 2.192094, -1.096509)",
+			"blade_length_world": 1.23463928699493,
+			"blade_tip": "(-0.035281, 2.193078, -2.32498)",
+			"clip": "oath/oath_silent_draw_charged_0",
+			"duration": 2.81,
+			"frame_at_60fps": 168,
+			"impact_seconds": 2.8,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.291412, 2.224708, -1.094104)",
+			"blade_length_world": 1.23463904857636,
+			"blade_tip": "(0.438843, 2.312043, -2.316794)",
+			"clip": "oath/oath_silent_draw_charged_1",
+			"duration": 0.97,
+			"frame_at_60fps": 20,
+			"impact_seconds": 0.33,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.2622, 2.224743, -1.193642)",
+			"blade_length_world": 1.2346396446228,
+			"blade_tip": "(0.2622, 3.084926, -2.079317)",
+			"clip": "oath/oath_silent_draw_charged_close_0",
+			"duration": 0.36,
+			"frame_at_60fps": 21,
+			"impact_seconds": 0.35,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.096762, 1.18151, -1.008949)",
+			"blade_length_world": 1.23463952541351,
+			"blade_tip": "(-0.006393, 0.505721, -2.037055)",
+			"clip": "oath/oath_silent_draw_charged_close_1",
+			"duration": 1.29,
+			"frame_at_60fps": 38,
+			"impact_seconds": 0.64,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.010271, 2.025411, -2.587584)",
+			"blade_length_world": 1.47525131702423,
+			"blade_tip": "(0.138324, 2.026569, -4.057267)",
+			"clip": "oath/oath_standard_of_ruin_0",
+			"duration": 0.86,
+			"frame_at_60fps": 51,
+			"impact_seconds": 0.85,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.132843, 2.53033, -2.427639)",
+			"blade_length_world": 1.47525107860565,
+			"blade_tip": "(0.377938, 2.877254, -3.840416)",
+			"clip": "oath/oath_standard_of_ruin_1",
+			"duration": 0.53,
+			"frame_at_60fps": 31,
+			"impact_seconds": 0.52,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.1265, 1.49491, -2.404187)",
+			"blade_length_world": 1.47525143623352,
+			"blade_tip": "(0.371593, 0.95639, -3.755591)",
+			"clip": "oath/oath_standard_of_ruin_2",
+			"duration": 1.26,
+			"frame_at_60fps": 28,
+			"impact_seconds": 0.47,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.1265, 1.577955, -2.434897)",
+			"blade_length_world": 1.47525095939636,
+			"blade_tip": "(0.371594, 1.10765, -3.811526)",
+			"clip": "oath/oath_storm_spear_verdict_0",
+			"duration": 2.65,
+			"frame_at_60fps": 108,
+			"impact_seconds": 1.8,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(-0.040811, 1.577955, -2.426524)",
+			"blade_length_world": 1.47525084018707,
+			"blade_tip": "(0.065625, 1.10765, -3.820744)",
+			"clip": "oath/oath_storm_spear_verdict_storm_0",
+			"duration": 2.75,
+			"frame_at_60fps": 111,
+			"impact_seconds": 1.85,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.159793, 1.964394, -1.313087)",
+			"blade_length_world": 1.23463952541351,
+			"blade_tip": "(0.159793, 1.965378, -2.547727)",
+			"clip": "oath/oath_vow_piercer_0",
+			"duration": 1.65,
+			"frame_at_60fps": 60,
+			"impact_seconds": 1.0,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.134494, 1.979159, -1.1924)",
+			"blade_length_world": 1.23463916778564,
+			"blade_tip": "(0.134494, 1.580013, -2.36074)",
+			"clip": "oath/oath_wind_cleaving_oath_0",
+			"duration": 2.05,
+			"frame_at_60fps": 75,
+			"impact_seconds": 1.25,
+			"weapon": "sword"
+		}
+	],
+	"scope": "AnimationPreview rendered playback and contact poses; authored markers, not footage measurements",
+	"slow_motion_playback": true,
+	"speeds": [
+		0.25,
+		1.0
+	],
+	"views": [
+		"front",
+		"side"
+	]
+}

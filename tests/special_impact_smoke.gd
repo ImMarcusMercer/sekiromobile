@@ -47,7 +47,7 @@ func check() -> void:
 			for frame in range(12):
 				victim._physics_process(1.0/60)
 				await physics_frame
-			assert(victim.position.z-start.z>0.55 and victim.position.z-start.z<0.95,"Thrust must physically push away against movement input: %s %.3f" % [kind,victim.position.z-start.z])
+			assert(victim.position.z-start.z>0.9 and victim.position.z-start.z<1.35,"Stronger thrust must physically push away against movement input: %s %.3f" % [kind,victim.position.z-start.z])
 			assert(victim.knockback_left<=0.00001)
 		await prepare(victim,attacker)
 		victim.begin_guard()

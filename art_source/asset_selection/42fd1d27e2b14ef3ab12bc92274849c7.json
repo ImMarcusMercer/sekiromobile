@@ -1,0 +1,221 @@
+{
+  "animationCount": 0,
+  "categories": [
+    {
+      "uid": "f825c721edb541dbbc8cd210123616c7",
+      "name": "Architecture",
+      "slug": "architecture",
+      "uri": "https://api.sketchfab.com/v3/categories/f825c721edb541dbbc8cd210123616c7",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/0d6c3fa023a12c3d7aa493c542afd1b8-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/f825c721edb541dbbc8cd210123616c7/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/f825c721edb541dbbc8cd210123616c7/800x450.png"
+        }
+      ]
+    },
+    {
+      "uid": "c51b29706d4e4e93a82e5eea7cbe6f91",
+      "name": "Places & Travel",
+      "slug": "places-travel",
+      "uri": "https://api.sketchfab.com/v3/categories/c51b29706d4e4e93a82e5eea7cbe6f91",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/49547fe422db0fdef3c06c199f367b2a-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/c51b29706d4e4e93a82e5eea7cbe6f91/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/c51b29706d4e4e93a82e5eea7cbe6f91/800x450.png"
+        }
+      ]
+    }
+  ],
+  "commentCount": 0,
+  "createdAt": "2023-05-23T07:38:41.203231",
+  "embedUrl": "https://sketchfab.com/models/42fd1d27e2b14ef3ab12bc92274849c7/embed",
+  "faceCount": 29702,
+  "isAgeRestricted": false,
+  "license": {
+    "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+    "label": "CC Attribution",
+    "fullName": "Creative Commons Attribution",
+    "requirements": "Author must be credited. Commercial use is allowed.",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "slug": "by"
+  },
+  "likeCount": 126,
+  "name": "Japanese Temple Blender 3D Model",
+  "publishedAt": "2023-05-23T08:06:43.389710",
+  "soundCount": 0,
+  "staffpickedAt": null,
+  "tags": [
+    {
+      "name": "pagoda",
+      "slug": "pagoda",
+      "uri": "https://api.sketchfab.com/v3/tags/pagoda"
+    },
+    {
+      "name": "japanese-house",
+      "slug": "japanese-house",
+      "uri": "https://api.sketchfab.com/v3/tags/japanese-house"
+    },
+    {
+      "name": "temples",
+      "slug": "temples",
+      "uri": "https://api.sketchfab.com/v3/tags/temples"
+    },
+    {
+      "name": "japanese-legends",
+      "slug": "japanese-legends",
+      "uri": "https://api.sketchfab.com/v3/tags/japanese-legends"
+    },
+    {
+      "name": "japanese-culture",
+      "slug": "japanese-culture",
+      "uri": "https://api.sketchfab.com/v3/tags/japanese-culture"
+    },
+    {
+      "name": "japanese-style",
+      "slug": "japanese-style",
+      "uri": "https://api.sketchfab.com/v3/tags/japanese-style"
+    },
+    {
+      "name": "japanese-heritages",
+      "slug": "japanese-heritages",
+      "uri": "https://api.sketchfab.com/v3/tags/japanese-heritages"
+    },
+    {
+      "name": "temple-architecture",
+      "slug": "temple-architecture",
+      "uri": "https://api.sketchfab.com/v3/tags/temple-architecture"
+    },
+    {
+      "name": "temple",
+      "slug": "temple",
+      "uri": "https://api.sketchfab.com/v3/tags/temple"
+    },
+    {
+      "name": "japanese",
+      "slug": "japanese",
+      "uri": "https://api.sketchfab.com/v3/tags/japanese"
+    },
+    {
+      "name": "japanheritage",
+      "slug": "japanheritage",
+      "uri": "https://api.sketchfab.com/v3/tags/japanheritage"
+    },
+    {
+      "name": "temple-relief",
+      "slug": "temple-relief",
+      "uri": "https://api.sketchfab.com/v3/tags/temple-relief"
+    }
+  ],
+  "thumbnails": {
+    "images": [
+      {
+        "uid": "a02ed2e924ea4a80919d1c41ea49438c",
+        "width": 1920,
+        "height": 1080,
+        "size": 147230,
+        "url": "https://media.sketchfab.com/models/42fd1d27e2b14ef3ab12bc92274849c7/thumbnails/5450109fb2184d3db5364bc9d17639de/f24d497f2e8b4e708d8f6397d2bb0ae8.jpeg"
+      },
+      {
+        "uid": "762c67368fad43daa5b47b57d67338f6",
+        "width": 1024,
+        "height": 576,
+        "size": 51249,
+        "url": "https://media.sketchfab.com/models/42fd1d27e2b14ef3ab12bc92274849c7/thumbnails/5450109fb2184d3db5364bc9d17639de/7b86a2d1dabc4c138091fbd3ad932537.jpeg"
+      },
+      {
+        "uid": "e1846c271f174107a727111ca65adcb8",
+        "width": 720,
+        "height": 405,
+        "size": 30228,
+        "url": "https://media.sketchfab.com/models/42fd1d27e2b14ef3ab12bc92274849c7/thumbnails/5450109fb2184d3db5364bc9d17639de/bd80231d26d340ed8aa5cd24fdd2fb49.jpeg"
+      },
+      {
+        "uid": "f4be1e00f12b4a3bb0a207e7759a75c5",
+        "width": 256,
+        "height": 144,
+        "size": 6495,
+        "url": "https://media.sketchfab.com/models/42fd1d27e2b14ef3ab12bc92274849c7/thumbnails/5450109fb2184d3db5364bc9d17639de/2a28ac72ebcf43a3abbd5dee5ca38519.jpeg"
+      },
+      {
+        "uid": "0d620984e0be4101b33ff213054080d1",
+        "width": 64,
+        "height": 36,
+        "size": 1368,
+        "url": "https://media.sketchfab.com/models/42fd1d27e2b14ef3ab12bc92274849c7/thumbnails/5450109fb2184d3db5364bc9d17639de/e9217128b6ac419892f56d2b4280385b.jpeg"
+      }
+    ]
+  },
+  "uid": "42fd1d27e2b14ef3ab12bc92274849c7",
+  "uri": "https://api.sketchfab.com/v3/models/42fd1d27e2b14ef3ab12bc92274849c7",
+  "user": {
+    "uid": "e5c669e4c78040b2857016a8f6e71bd7",
+    "username": "NeyoZ",
+    "displayName": "Dinendra Neyo",
+    "account": "basic",
+    "profileUrl": "https://sketchfab.com/NeyoZ",
+    "avatar": {
+      "uid": "2f1029d7ca3a4739a86b3fc708943adc",
+      "uri": "https://api.sketchfab.com/v3/avatars/2f1029d7ca3a4739a86b3fc708943adc",
+      "images": [
+        {
+          "width": 32,
+          "height": 32,
+          "size": 1111,
+          "url": "https://media.sketchfab.com/avatars/2f1029d7ca3a4739a86b3fc708943adc/df782f69f66340d0993a82d514b629f5.jpeg"
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "size": 1565,
+          "url": "https://media.sketchfab.com/avatars/2f1029d7ca3a4739a86b3fc708943adc/1a09911301734854aca43dcb16913e94.jpeg"
+        },
+        {
+          "width": 90,
+          "height": 90,
+          "size": 3306,
+          "url": "https://media.sketchfab.com/avatars/2f1029d7ca3a4739a86b3fc708943adc/8689e3b03fc64ad49fd93fa504c13fac.jpeg"
+        },
+        {
+          "width": 100,
+          "height": 100,
+          "size": 3763,
+          "url": "https://media.sketchfab.com/avatars/2f1029d7ca3a4739a86b3fc708943adc/a4c6b26a7ee648ac9db250e72a0f3407.jpeg"
+        }
+      ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/e5c669e4c78040b2857016a8f6e71bd7"
+  },
+  "vertexCount": 16608,
+  "viewCount": 8667,
+  "viewerUrl": "https://sketchfab.com/3d-models/japanese-temple-blender-3d-model-42fd1d27e2b14ef3ab12bc92274849c7",
+  "isDownloadable": true,
+  "isProtected": false,
+  "description": "A game-ready mid-poly Japanese Temple/Shrine for free for your game. It was made in Blender 2.79, painted in Substance Painter and rendered in Blender Cycles.\n\nTextures:\nThe model comes with five 4K (4096 x 4096) resolution PBR textures which includes the following:\n- Albedo\n- Normal\n- Metallic\n- Roughness\n- Ambient Occlusion\n\nModel Format:\n- Blender Native (.blend)\n- FBX\n- OBJ\n\nImage Format:\n- PNG\n\nYou can also use this model for static renders.\n\nby SpEcTra_7",
+  "price": null,
+  "downloadCount": 1458,
+  "editorUrl": "https://sketchfab.com/models/42fd1d27e2b14ef3ab12bc92274849c7/edit",
+  "status": {
+    "warning": {},
+    "processing": "SUCCEEDED"
+  },
+  "source": "website",
+  "hasCommentsDisabled": false,
+  "updatedAt": "2023-05-23T08:10:38.507325",
+  "pbrType": null,
+  "textureCount": 0,
+  "materialCount": 1
+}

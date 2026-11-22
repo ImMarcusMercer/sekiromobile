@@ -7,11 +7,13 @@ signal landed
 signal item_feedback(message: String)
 signal struck(victim: Fighter, result: String)
 signal attack_started(fighter: Fighter, kind: String)
+signal named_move_announced(label: String)
 signal staggered(victim: Fighter)
 signal lost_heart(victim: Fighter)
 signal eliminated(victim: Fighter)
 
 @export_enum("male", "female") var character_variant := "male"
+@export_enum("original", "samurai") var base_character_model := "original"
 var base_character: BaseCharacterVisual
 
 var hp := CombatRules.MAX_HP
@@ -20,15 +22,38 @@ var hearts := CombatRules.STARTING_HEARTS
 var guarding := false
 var deflect_left := 0.0
 var recovery_wait := 0.0
+var combat_quiet_time := 0.0
+var enemy_ai: EnemyAIController
+var weapon_controller: BossWeaponController
+var weapon_strike_profile := {}
 var attack_left := 0.0
 var attack_impact_left := 0.0
 var attack_done := true
+var boss_strike_profile := {}
+var oath_contact_serial := -1
 var swing_sound_done := true
 var attack_kind := "light"
 var opponent: Fighter
 var is_player := false
+var combatant_state: CombatantState
+var externally_simulated := false
+var network_replica := false
+var replicated_grounded := true
+
+func presentation_grounded() -> bool:
+	return replicated_grounded if network_replica else (is_on_floor() or not is_physics_processing())
+
+# Offline keeps its existing persistent-session adapter. Private authorities
+# inject independent temporary state before adding each human fighter to the tree.
+func item_state() -> Variant:
+	return combatant_state if combatant_state != null else GameSession.current()
 var ai_clock := 0.0
 var move_axis := Vector2.ZERO
+var animation_builder: FighterAnimations
+var move_sequence: BossMoveSequence
+var ai_planned_move := ""
+var scripted_effect_active := false
+var phase_transition_left := 0.0
 var rng := RandomNumberGenerator.new()
 var sword_pivot: Node3D
 var visual: Node3D
@@ -84,6 +109,7 @@ var training_invulnerable := false
 var ai_pressure := 1.0
 var special_hit_left := 0.0
 var knockback_left := 0.0
+var knockback_speed := 0.0
 var knockback_direction := Vector3.ZERO
 var forced_motion_last_frame := false
 var ai_defense_left := -1.0
@@ -103,6 +129,10 @@ const MOVE_SPEED := 4.0
 const ATTACK_REACH := 2.65
 
 func _ready() -> void:
+	move_sequence = BossMoveSequence.new()
+	move_sequence.actor = self
+	animation_builder = FighterAnimations.new()
+	animation_builder.actor = self
 	scale = Vector3.ONE * 1.15
 	rng.randomize()
 	journal.record("seed", {"seed": rng.seed})
@@ -115,7 +145,7 @@ func _ready() -> void:
 	collider.shape = shape
 	add_child(collider)
 	build_combat_volumes()
-	if is_player and GameSession.current().mode in ["campaign", "single_player"]:
+	if combatant_state == null and is_player and GameSession.current().mode in ["campaign", "single_player"]:
 		max_hp += PlayerProgress.current().data.upgrades.vitality * 25.0
 		max_posture += PlayerProgress.current().data.upgrades.posture * 20.0
 	hp = health_cap()
@@ -154,7 +184,7 @@ func submit_command(sequence: int, simulation_tick: int, action: String, payload
 		var direction: Variant = payload.get("direction", Vector2.ZERO)
 		if not direction is Vector2 or not direction.is_finite() or direction.length() > 1.01: return false
 	if action == "art" and (not payload.get("slot") is int or payload.slot < 0 or payload.slot >= 3): return false
-	if action == "item" and (not payload.get("id") is String or not GameSession.current().item_slots.has(payload.id)): return false
+	if action == "item" and (not payload.get("id") is String or not item_state().item_slots.has(payload.id)): return false
 	command_sequence = sequence
 	journal.record("input", {"sequence": sequence, "input_tick": simulation_tick, "action": action, "payload": payload})
 	match action:
@@ -180,7 +210,7 @@ func part(parent: Node3D, name_: String, size: Vector3, pos: Vector3, color: Col
 	mat.albedo_color = color
 	mat.roughness = 0.85
 	m.material_override = mat
-	parent.add_child(m)
+	parent.add_child(m, true)
 	return m
 
 func build_model() -> void:
@@ -214,232 +244,30 @@ func build_model() -> void:
 	build_animations()
 	anim_player.play("idle")
 	base_character = BaseCharacterVisual.new()
+	if is_player and base_character_model == "original": base_character_model = GameSession.current().base_character_choice
 	visual.add_child(base_character)
 	base_character.setup(self, character_variant)
 
 func animation_track(animation: Animation, path: String, keys: Array) -> void:
-	var track := animation.add_track(Animation.TYPE_VALUE)
-	animation.track_set_path(track, NodePath("EditableLowPolyVisual" + ("" if path.begins_with(":") else "/") + path))
-	animation.track_set_interpolation_type(track, Animation.INTERPOLATION_LINEAR)
-	for key in keys:
-		animation.track_insert_key(track, key[0], key[1])
+	animation_builder.animation_track(animation, path, keys)
 
 func build_animations() -> void:
-	var library := AnimationLibrary.new()
-	# Every clip keys the same joints, keeping transitions and interrupted attacks clean.
-	for clip in ["idle", "light", "heavy", "block", "deflect", "parry", "block_hit", "hit", "stagger", "charge", "dash", "mikiri"]:
-		var animation := Animation.new()
-		var duration := 1.8
-		var times: Array = [0.0, 0.9, 1.8]
-		var sword: Array = [Vector3(-0.25, 0, -0.12), Vector3(-0.28, 0, -0.12), Vector3(-0.25, 0, -0.12)]
-		var torso: Array = [Vector3.ZERO, Vector3(0.015, 0.025, 0), Vector3.ZERO]
-		var right: Array = [Vector3(-0.12, 0, 0), Vector3(-0.14, 0, 0), Vector3(-0.12, 0, 0)]
-		var left: Array = [Vector3.ZERO, Vector3(-0.03, 0, 0.03), Vector3.ZERO]
-		var shift: Array = [Vector3(0, 1, 0), Vector3(0, 1.015, 0), Vector3(0, 1, 0)]
-		if clip == "light" or clip == "heavy":
-			var heavy: bool = clip == "heavy"
-			var profile := CombatRules.attack_profile("heavy" if heavy else "light")
-			var impact: float = profile.startup
-			duration = impact + profile.recovery
-			times = [0.0, impact * 0.65, impact - 0.06, impact, duration]
-			sword = [Vector3(-0.25, 0, -0.12), Vector3(0.4, 0.2, -0.5), Vector3(0.55, 0.1, -0.5), Vector3(-1.65, -0.4, 0.55), Vector3(-0.25, 0, -0.12)]
-			torso = [Vector3.ZERO, Vector3(-0.12, -0.6 if heavy else -0.4, -0.06), Vector3(-0.12, -0.65 if heavy else -0.42, -0.06), Vector3(0.2, 0.55, 0.06), Vector3.ZERO]
-			right = [Vector3(-0.12, 0, 0), Vector3(-1.7 if heavy else -0.8, -0.25, -0.5), Vector3(-1.7 if heavy else -0.8, -0.3, -0.5), Vector3(-0.8, 0.65, 0.3), Vector3(-0.12, 0, 0)]
-			left = [Vector3.ZERO, Vector3(-0.9, 0.3, 0.5), Vector3(-0.9, 0.3, 0.5), Vector3(-0.45, -0.25, 0.3), Vector3.ZERO]
-			shift = [Vector3(0, 1, 0), Vector3(0, 0.93, 0.08), Vector3(0, 0.93, 0.08), Vector3(0, 0.95, -0.22 if heavy else -0.13), Vector3(0, 1, 0)]
-		elif clip in ["block", "deflect", "parry", "block_hit"]:
-			duration = 1.2 if clip == "block" else (0.18 if clip == "deflect" else 0.26)
-			times = [0.0, duration * 0.35, duration]
-			sword = [Vector3(-0.35, 0, 1.0), Vector3(-0.45, 0.1, 1.1), Vector3(-0.35, 0, 1.0)]
-			torso = [Vector3(0.06, -0.15, 0), Vector3(0.08, -0.12, 0), Vector3(0.06, -0.15, 0)]
-			right = [Vector3(-0.95, 0, -0.22), Vector3(-1.0, 0, -0.22), Vector3(-0.95, 0, -0.22)]
-			left = [Vector3(-1.0, -0.3, 0.4), Vector3(-1.04, -0.3, 0.4), Vector3(-1.0, -0.3, 0.4)]
-			shift = [Vector3(0, 0.95, 0), Vector3(0, 0.94, 0.02), Vector3(0, 0.95, 0)]
-			if clip == "parry" or clip == "block_hit":
-				sword[1] = Vector3(-0.75, -0.3, 1.45 if clip == "parry" else 0.75)
-				torso[1] = Vector3(-0.16, 0.25 if clip == "parry" else -0.3, -0.08)
-				shift[1] = Vector3(0, 0.9, 0.12)
-		elif clip == "hit":
-			duration = 0.3
-			times = [0.0, 0.07, duration]
-			torso = [Vector3.ZERO, Vector3(-0.25, 0.2, -0.13), Vector3.ZERO]
-			right = [Vector3(-0.12, 0, 0), Vector3(0.2, 0, -0.5), Vector3(-0.12, 0, 0)]
-			shift = [Vector3(0, 1, 0), Vector3(0, 0.94, 0.12), Vector3(0, 1, 0)]
-		elif clip == "stagger":
-			duration = STAGGER_DURATION if is_player else CombatRules.DEATHBLOW_WINDOW
-			times = [0.0, 0.42, duration]
-			torso = [Vector3.ZERO, Vector3(0.65, 0, -0.18), Vector3(0.5, 0, 0.12)]
-			right = [Vector3(-0.12, 0, 0), Vector3(0.2, 0, -0.3), Vector3(0.15, 0, -0.2)]
-			left = [Vector3.ZERO, Vector3(-0.35, 0, 0.4), Vector3(-0.3, 0, 0.2)]
-			shift = [Vector3(0, 1, 0), Vector3(0, 0.65, 0.15), Vector3(0, 0.7, 0.1)]
-		elif clip == "charge":
-			duration = 0.3
-			times = [0.0, 0.16, duration]
-			sword = [Vector3(-0.25, 0, -0.12), Vector3(-1.2, 0, -0.1), Vector3(-1.2, 0, -0.1)]
-			right = [Vector3(-0.12, 0, 0), Vector3(-0.35, -0.2, -0.1), Vector3(-0.35, -0.2, -0.1)]
-			torso = [Vector3.ZERO, Vector3(0.05, -0.3, 0), Vector3(0.05, -0.3, 0)]
-		elif clip == "dash" or clip == "mikiri":
-			duration = CombatRules.DASH_DURATION if clip == "dash" else 0.55
-			times = [0.0, duration * 0.35, duration]
-			torso = [Vector3.ZERO, Vector3(0.4, 0.1, 0), Vector3(0.12, 0, 0)]
-			shift = [Vector3(0, 1, 0), Vector3(0, 0.78, -0.1), Vector3(0, 0.95, 0)]
-			right = [Vector3(-0.12, 0, 0), Vector3(0.4, 0.2, -0.3), Vector3(-0.12, 0, 0)]
-			if clip == "mikiri":
-				left = [Vector3.ZERO, Vector3(-0.8, 0, 0.5), Vector3.ZERO]
-			else:
-				times = [0.0, duration * 0.18, duration * 0.5, duration * 0.82, duration]
-				shift = [Vector3(0, 1, 0), Vector3(0, 0.88, 0.02), Vector3(0, 0.82, -0.04), Vector3(0, 0.9, -0.03), Vector3(0, 1, 0)]
-				torso = [Vector3.ZERO, Vector3(0.25, -0.12, 0), Vector3(0.32, -0.1, 0), Vector3(0.15, 0.04, 0), Vector3.ZERO]
-				right = [Vector3(-0.12, 0, 0), Vector3(0.12, -0.12, -0.18), Vector3(0.3, -0.12, -0.2), Vector3(0.1, 0, -0.1), Vector3(-0.12, 0, 0)]
-				left = [Vector3.ZERO, Vector3(-0.2, 0.1, 0.2), Vector3(-0.45, 0.2, 0.25), Vector3(-0.2, 0, 0.1), Vector3.ZERO]
-				sword = [Vector3(-0.25, 0, -0.12), Vector3(0.55, 0, -0.4), Vector3(0.75, 0, -0.5), Vector3(0.3, 0, -0.3), Vector3(-0.25, 0, -0.12)]
-		if clip == "stagger":
-			torso = [Vector3.ZERO, Vector3(-0.45, 0, -0.08), Vector3(-0.4, 0, 0.06)]
-			right = [Vector3(-0.12, 0, 0), Vector3(0.3, 0.2, -0.25), Vector3(0.2, 0.1, -0.2)]
-			left = [Vector3.ZERO, Vector3(0.75, 0.1, 0.3), Vector3(0.65, 0, 0.25)]
-			shift = [Vector3(0, 1, 0), Vector3(0, 0.52, 0.04), Vector3(0, 0.52, 0.04)]
-		animation.length = duration
-		if clip in ["idle", "block", "charge"]:
-			animation.loop_mode = Animation.LOOP_LINEAR
-		var paths := ["UpperBody/RightArm/SwordPivot:rotation", "UpperBody:rotation", "UpperBody/RightArm:rotation", "UpperBody/LeftArm:rotation", "UpperBody:position"]
-		var poses := [sword, torso, right, left, shift]
-		for i in range(paths.size()):
-			var keys: Array = []
-			for j in range(times.size()):
-				keys.append([times[j], poses[i][j]])
-			animation_track(animation, paths[i], keys)
-		animation_track(animation, "UpperBody/RightArm/SwordPivot:position", [[0.0, Vector3(0.01, -0.17, -0.05)], [duration, Vector3(0.01, -0.17, -0.05)]])
-		animation_track(animation, "LeftBoot:position", [[0.0, Vector3(-0.2, 0.1, -0.09)], [duration * 0.35, Vector3(-0.2, 0.35, -0.45) if clip == "mikiri" else Vector3(-0.2, 0.1, -0.09)], [duration, Vector3(-0.2, 0.1, -0.09)]])
-		if clip == "idle":
-			# Deathblow animates the visual root; idle must own its reset too.
-			animation_track(animation, ":rotation:x", [[0.0, 0.0], [duration, 0.0]])
-			animation_track(animation, ":rotation:z", [[0.0, 0.0], [duration, 0.0]])
-			animation_track(animation, ":position", [[0.0, Vector3.ZERO], [duration, Vector3.ZERO]])
-		if clip == "stagger":
-			for side in [-1.0, 1.0]:
-				var label := "Left" if side < 0 else "Right"
-				animation_track(animation, label + "Trouser:rotation", [[0, Vector3.ZERO], [0.42, Vector3(-1.15, 0, 0)], [duration, Vector3(-1.15, 0, 0)]])
-				animation_track(animation, label + "Trouser:position", [[0, Vector3(side * 0.2, 0.52, 0)], [0.42, Vector3(side * 0.25, 0.36, -0.08)], [duration, Vector3(side * 0.25, 0.36, -0.08)]])
-				animation_track(animation, label + "ShinGuard:rotation", [[0, Vector3.ZERO], [0.42, Vector3(1.35, 0, 0)], [duration, Vector3(1.35, 0, 0)]])
-				animation_track(animation, label + "ShinGuard:position", [[0, Vector3(side * 0.2, 0.36, -0.02)], [0.42, Vector3(side * 0.25, 0.13, 0.2)], [duration, Vector3(side * 0.25, 0.13, 0.2)]])
-		library.add_animation(clip, animation)
-	build_utility_animations(library)
-	build_deathblow_animations(library)
-	build_attack_variations(library)
-	build_special_animations(library)
-	build_art_animations(library)
-	for name_ in library.get_animation_list():
-		if name_ == "stagger" or name_ in ["deathblow", "deathblow_victim"]: continue
-		var clip := library.get_animation(name_)
-		for side in [-1.0, 1.0]:
-			var label := "Left" if side < 0 else "Right"
-			animation_track(clip, label + "Trouser:rotation", [[0, Vector3.ZERO], [clip.length, Vector3.ZERO]])
-			animation_track(clip, label + "Trouser:position", [[0, Vector3(side * 0.2, 0.52, 0)], [clip.length, Vector3(side * 0.2, 0.52, 0)]])
-			animation_track(clip, label + "ShinGuard:rotation", [[0, Vector3.ZERO], [clip.length, Vector3.ZERO]])
-			animation_track(clip, label + "ShinGuard:position", [[0, Vector3(side * 0.2, 0.36, -0.02)], [clip.length, Vector3(side * 0.2, 0.36, -0.02)]])
-	build_stagger_recovery(library)
-	build_locomotion(library)
-	build_motion_refinements(library)
-	if not is_player: build_peril_windups(library)
-	anim_player.add_animation_library("", library)
+	animation_builder.build_animations()
 
 func replace_pose_track(clip: Animation, path: String, keys: Array) -> void:
-	var full_path := NodePath("EditableLowPolyVisual/" + path)
-	var old := clip.find_track(full_path, Animation.TYPE_VALUE)
-	if old >= 0: clip.remove_track(old)
-	animation_track(clip, path, keys)
-	clip.track_set_interpolation_type(clip.get_track_count() - 1, Animation.INTERPOLATION_CUBIC)
+	animation_builder.replace_pose_track(clip, path, keys)
 
 func build_stagger_recovery(library: AnimationLibrary) -> void:
-	var source := library.get_animation("stagger")
-	var idle := library.get_animation("idle")
-	var recovery := Animation.new()
-	recovery.length = 0.38
-	for index in range(source.get_track_count()):
-		var path := source.track_get_path(index)
-		var finish_track := idle.find_track(path, Animation.TYPE_VALUE)
-		if finish_track < 0: continue
-		var start: Variant = source.track_get_key_value(index, source.track_get_key_count(index) - 1)
-		var finish: Variant = idle.track_get_key_value(finish_track, 0)
-		var track := recovery.add_track(Animation.TYPE_VALUE)
-		recovery.track_set_path(track, path)
-		for sample in [[0.0, 0.0], [0.10, 0.15], [0.28, 0.85], [0.38, 1.0]]:
-			var value: Variant = start.lerp(finish, sample[1]) if start is Vector3 else lerpf(start, finish, sample[1])
-			recovery.track_insert_key(track, sample[0], value)
-	library.add_animation("stagger_recover", recovery)
+	animation_builder.build_stagger_recovery(library)
 
 func build_art_animations(library: AnimationLibrary) -> void:
-	for pair in [["art_whirlwind", "spin"], ["art_gale", "thrust"], ["art_descent", "heavy"], ["art_flow", "light"], ["art_reversal", "parry"], ["flow_return", "light_reverse"]]:
-		var clip := library.get_animation(pair[1]).duplicate(true) as Animation
-		var duration := 0.45 if pair[0] == "art_reversal" else (clip.length if pair[0] == "flow_return" else float(CombatRules.attack_profile(pair[0]).startup + CombatRules.attack_profile(pair[0]).recovery))
-		var original_duration := clip.length
-		clip.length = duration
-		for track in range(clip.get_track_count()):
-			for key in range(clip.track_get_key_count(track)):
-				var time := clip.track_get_key_time(track, key)
-				if pair[0] == "art_flow":
-					if is_equal_approx(time, original_duration): clip.track_set_key_time(track, key, duration)
-				else: clip.track_set_key_time(track, key, time * duration / original_duration)
-		var profile := CombatRules.attack_profile(pair[0])
-		var impact := minf(duration * 0.8, float(profile.startup))
-		if pair[0] == "art_gale":
-			replace_pose_track(clip, "UpperBody:position", [[0, Vector3(0, 1, 0)], [impact * 0.7, Vector3(0, 0.86, 0.15)], [impact, Vector3(0, 0.95, -0.28)], [duration, Vector3(0, 1, 0)]])
-		elif pair[0] == "art_descent":
-			replace_pose_track(clip, "UpperBody:position", [[0, Vector3(0, 1, 0)], [impact * 0.75, Vector3(0, 1.04, 0.08)], [impact, Vector3(0, 0.75, -0.20)], [duration, Vector3(0, 1, 0)]])
-			replace_pose_track(clip, "UpperBody/RightArm:rotation", [[0, Vector3(-0.12, 0, 0)], [impact * 0.75, Vector3(-2.5, -0.1, -0.2)], [impact, Vector3(-0.5, 0, 0)], [duration, Vector3(-0.12, 0, 0)]])
-		elif pair[0] == "art_whirlwind":
-			replace_pose_track(clip, "UpperBody:rotation", [[0, Vector3(0, 0, 0)], [impact, Vector3(0.12, -PI, 0)], [duration, Vector3(0, -TAU, 0)]])
-			replace_pose_track(clip, "UpperBody:position", [[0, Vector3(0, 1, 0)], [impact, Vector3(0, 0.84, 0)], [duration, Vector3(0, 1, 0)]])
-		elif pair[0] == "art_reversal":
-			replace_pose_track(clip, "UpperBody:rotation", [[0, Vector3(0.04, -0.35, 0)], [0.22, Vector3(0.02, -0.25, 0)], [duration, Vector3(0.04, -0.35, 0)]])
-		library.add_animation(pair[0], clip)
+	animation_builder.build_art_animations(library)
 
 func build_locomotion(library: AnimationLibrary) -> void:
-	for guarded in [false, true]:
-		var source := library.get_animation("block" if guarded else "idle")
-		var clip := source.duplicate(true) as Animation
-		clip.length = 0.9 if guarded else 0.72
-		clip.loop_mode = Animation.LOOP_LINEAR
-		for track in range(clip.get_track_count()):
-			for key in range(clip.track_get_key_count(track)):
-				clip.track_set_key_time(track, key, source.track_get_key_time(track, key) * clip.length / source.length)
-		var hips := []
-		var torso := []
-		var right := []
-		var left := []
-		for sample in range(9):
-			var phase := float(sample) / 8 * TAU
-			var time := float(sample) / 8 * clip.length
-			hips.append([time, Vector3(0, (0.97 if guarded else 1.0) - (1 - cos(phase * 2)) * 0.013, 0)])
-			torso.append([time, Vector3(0.06 if guarded else 0.035, sin(phase) * (0.025 if guarded else 0.055), sin(phase) * 0.018)])
-			right.append([time, Vector3(-0.95 if guarded else -0.12 + sin(phase) * 0.07, 0, -0.22 if guarded else -0.025)])
-			left.append([time, Vector3(-1.0 if guarded else -sin(phase) * 0.15, -0.3 if guarded else 0, 0.4 if guarded else 0.02)])
-		replace_pose_track(clip, "UpperBody:position", hips)
-		replace_pose_track(clip, "UpperBody:rotation", torso)
-		replace_pose_track(clip, "UpperBody/RightArm:rotation", right)
-		replace_pose_track(clip, "UpperBody/LeftArm:rotation", left)
-		library.add_animation("guard_walk" if guarded else "walk", clip)
+	animation_builder.build_locomotion(library)
 
 func build_peril_windups(library: AnimationLibrary) -> void:
-	for kind in ["thrust", "spin", "sweep", "grab", "art_gale"]:
-		var source_name: String = "thrust" if kind == "art_gale" else kind
-		var source := library.get_animation(source_name)
-		var clip := source.duplicate(true) as Animation
-		var rate := 0.55 if kind == "thrust" else 1.0
-		var windup := CombatRules.peril_windup(kind)
-		clip.length = windup + source.length / rate
-		for track in range(source.get_track_count()):
-			var count := source.track_get_key_count(track)
-			if count == 0: continue
-			# Establish the recognizable ready pose in 120ms, hold, then strike.
-			var ready_pose: Variant = source.track_get_key_value(track, mini(1, count - 1))
-			for key in range(count - 1, -1, -1): clip.track_remove_key(track, key)
-			clip.track_insert_key(track, 0.0, source.track_get_key_value(track, 0))
-			clip.track_insert_key(track, 0.12, ready_pose)
-			clip.track_insert_key(track, windup, ready_pose)
-			for key in range(1, count):
-				clip.track_insert_key(track, windup + source.track_get_key_time(track, key) / rate, source.track_get_key_value(track, key))
-		library.add_animation("peril_" + kind, clip)
+	animation_builder.build_peril_windups(library)
 
 func restore_standing_pose() -> void:
 	# Stop the outgoing root-motion tracks before restoring transforms. Blending
@@ -454,113 +282,13 @@ func restore_standing_pose() -> void:
 	if is_instance_valid(base_character): base_character.pose_driver.reset_blend()
 
 func build_special_animations(library: AnimationLibrary) -> void:
-	for kind in ["aerial", "sweep", "grab"]:
-		var profile := CombatRules.attack_profile(kind)
-		var impact: float = profile.startup
-		var duration: float = impact + profile.recovery
-		var clip := Animation.new()
-		clip.length = duration
-		var torso := Vector3(0.35, -0.3, 0)
-		var right := Vector3(-1.3, 0, -0.45)
-		var left := Vector3(-0.8, 0.2, 0.3)
-		var shift := Vector3(0, 0.85, 0)
-		var sword := Vector3(-0.5, 0, -0.8)
-		if kind == "sweep":
-			torso = Vector3(0.45, -1.1, 0)
-			right = Vector3(0.3, -0.8, -0.7)
-			shift = Vector3(0, 0.55, 0)
-			sword = Vector3(0, 0, -1.4)
-		elif kind == "grab":
-			torso = Vector3(0.1, 0, 0)
-			right = Vector3(0.3, 0.4, -0.8)
-			left = Vector3(-1.45, 0, 0.1)
-			sword = Vector3(0.7, 0, -1.8)
-		var poses := {"UpperBody:rotation": [Vector3.ZERO, torso, Vector3(0.4, 0.65, 0), Vector3.ZERO], "UpperBody/RightArm:rotation": [Vector3(-0.12, 0, 0), right, Vector3(-1.0, 0.5, 0.2), Vector3(-0.12, 0, 0)], "UpperBody/LeftArm:rotation": [Vector3.ZERO, left, left, Vector3.ZERO], "UpperBody:position": [Vector3(0, 1, 0), shift, shift, Vector3(0, 1, 0)], "UpperBody/RightArm/SwordPivot:rotation": [Vector3(-0.25, 0, -0.12), sword, Vector3(-1.0, 0, 0.8), Vector3(-0.25, 0, -0.12)]}
-		var times := [0.0, impact * 0.7, impact, duration]
-		for path in poses:
-			var keys := []
-			for i in range(4): keys.append([times[i], poses[path][i]])
-			animation_track(clip, path, keys)
-		animation_track(clip, "UpperBody/RightArm/SwordPivot:position", [[0, Vector3(0.01, -0.17, -0.05)], [duration, Vector3(0.01, -0.17, -0.05)]])
-		animation_track(clip, "LeftBoot:position", [[0, Vector3(-0.2, 0.1, -0.09)], [duration, Vector3(-0.2, 0.1, -0.09)]])
-		library.add_animation(kind, clip)
+	animation_builder.build_special_animations(library)
 
 func build_attack_variations(library: AnimationLibrary) -> void:
-	for kind in ["light", "light_reverse", "advancing", "retreat", "spin", "thrust", "cross_cut", "rising_cut", "overhead_cut", "double_cut"]:
-		var profile := CombatRules.attack_profile(kind)
-		var impact: float = profile.startup
-		var duration: float = impact + profile.recovery
-		var times: Array = [0.0, impact * 0.65, impact - 0.04, impact, duration]
-		var sign_: float = -1.0 if kind == "light_reverse" else 1.0
-		var sword: Array = [Vector3(-0.25, 0, -0.12), Vector3(0.25, 0, -1.0 * sign_), Vector3(0.3, 0, -1.0 * sign_), Vector3(-1.0, 0, 1.0 * sign_), Vector3(-0.25, 0, -0.12)]
-		var torso: Array = [Vector3.ZERO, Vector3(-0.1, -0.4 * sign_, 0), Vector3(-0.1, -0.45 * sign_, 0), Vector3(0.16, 0.45 * sign_, 0), Vector3.ZERO]
-		var right: Array = [Vector3(-0.12, 0, 0), Vector3(-0.5, -0.3 * sign_, -0.3 * sign_), Vector3(-0.5, -0.3 * sign_, -0.3 * sign_), Vector3(-0.8, 0.3 * sign_, 0.1), Vector3(-0.12, 0, 0)]
-		var left: Array = [Vector3.ZERO, Vector3(-0.8, 0.3, 0.5), Vector3(-0.8, 0.3, 0.5), Vector3(-0.4, -0.2, 0.2), Vector3.ZERO]
-		var shift: Array = [Vector3(0, 1, 0), Vector3(0, 0.95, 0.06), Vector3(0, 0.95, 0.06), Vector3(0, 0.94, -0.18), Vector3(0, 1, 0)]
-		var grip: Array = [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
-		if kind == "spin":
-			torso = [Vector3.ZERO, Vector3(0.04, -2.0, 0), Vector3(0.08, -4.2, 0), Vector3(0.12, -TAU, 0), Vector3(0, -TAU, 0)]
-			right = [Vector3(-0.12, 0, 0), Vector3(-0.4, 0, -0.9), Vector3(-0.4, 0, -0.9), Vector3(-0.4, 0, -0.9), Vector3(-0.12, 0, 0)]
-			sword = [Vector3(-0.25, 0, -0.12), Vector3(-0.8, 0, -0.8), Vector3(-0.8, 0, -0.8), Vector3(-0.8, 0, -0.8), Vector3(-0.25, 0, -0.12)]
-		elif kind == "thrust":
-			sword = [Vector3(-1.2, 0, -0.1), Vector3(-1.2, 0, -0.1), Vector3(-1.2, 0, -0.1), Vector3(-1.2, 0, 0), Vector3(-0.25, 0, -0.12)]
-			right = [Vector3(-0.35, 0, 0), Vector3(-0.35, -0.2, 0), Vector3(-0.35, -0.2, 0), Vector3(-0.35, 0, 0), Vector3(-0.12, 0, 0)]
-			torso = [Vector3(0, -0.25, 0), Vector3(0, -0.35, 0), Vector3(0, -0.35, 0), Vector3(0.18, 0.15, 0), Vector3.ZERO]
-			grip = [Vector3(0.01, -0.1, 0.12), Vector3(0.01, -0.1, 0.2), Vector3(0.01, -0.1, 0.2), Vector3(0.01, -0.08, -0.48), Vector3(0.01, -0.17, -0.05)]
-		elif kind == "cross_cut":
-			sword[1] = Vector3(0.55, -0.25, -1.4)
-			sword[2] = sword[1]
-			sword[3] = Vector3(-1.2, 0.3, 1.35)
-			right[1] = Vector3(-1.05, -0.45, -0.5)
-			right[2] = right[1]
-			torso[1] = Vector3(-0.06, -0.65, -0.09)
-			torso[2] = torso[1]
-		elif kind == "rising_cut":
-			sword = [Vector3(-0.25, 0, -0.12), Vector3(1.2, 0, 0.65), Vector3(1.2, 0, 0.65), Vector3(-1.3, 0, -0.9), Vector3(-0.25, 0, -0.12)]
-			right = [right[0], Vector3(0.3, -0.25, 0.3), Vector3(0.3, -0.25, 0.3), Vector3(-1.6, 0.3, -0.3), right[4]]
-			shift[1] = Vector3(0, 0.83, 0.04)
-			shift[2] = shift[1]
-			shift[3] = Vector3(0, 1.04, -0.1)
-		elif kind == "overhead_cut":
-			sword = [sword[0], Vector3(0.6, 0, -0.1), Vector3(0.7, 0, -0.1), Vector3(-1.8, 0, 0.1), sword[4]]
-			right = [right[0], Vector3(-2.0, 0, -0.15), Vector3(-2.1, 0, -0.15), Vector3(-0.5, 0, 0), right[4]]
-			torso = [Vector3.ZERO, Vector3(-0.14, -0.08, 0), Vector3(-0.14, -0.08, 0), Vector3(0.32, 0.1, 0), Vector3.ZERO]
-		var animation := Animation.new()
-		animation.length = duration
-		var paths := ["UpperBody/RightArm/SwordPivot:rotation", "UpperBody:rotation", "UpperBody/RightArm:rotation", "UpperBody/LeftArm:rotation", "UpperBody:position", "UpperBody/RightArm/SwordPivot:position"]
-		var poses := [sword, torso, right, left, shift, grip]
-		for i in range(paths.size()):
-			var keys: Array = []
-			for j in range(times.size()): keys.append([times[j], poses[i][j]])
-			animation_track(animation, paths[i], keys)
-		animation_track(animation, "LeftBoot:position", [[0.0, Vector3(-0.2, 0.1, -0.09)], [duration, Vector3(-0.2, 0.1, -0.09)]])
-		if library.has_animation(kind): library.remove_animation(kind)
-		library.add_animation(kind, animation)
+	animation_builder.build_attack_variations(library)
 
 func build_utility_animations(library: AnimationLibrary) -> void:
-	for kind in ["jump", "heal"]:
-		var clip := Animation.new()
-		clip.length = 0.7 if kind == "jump" else HEAL_DURATION
-		var times := [0.0, 0.12, 0.35, 0.7] if kind == "jump" else [0.0, 0.25, 0.9, HEAL_DURATION]
-		var torso := [Vector3.ZERO, Vector3(0.2, 0, 0), Vector3(0.1, 0, 0), Vector3.ZERO]
-		var right := [Vector3(-0.12, 0, 0), Vector3(-0.6, 0, -0.4), Vector3(-0.35, 0, -0.2), Vector3(-0.12, 0, 0)]
-		var left := [Vector3.ZERO, Vector3(-0.6, 0, 0.4), Vector3(-0.35, 0, 0.2), Vector3.ZERO]
-		var shift := [Vector3(0, 1, 0), Vector3(0, 0.85, 0), Vector3(0, 0.93, 0), Vector3(0, 1, 0)]
-		if kind == "heal":
-			torso = [Vector3.ZERO, Vector3(-0.08, 0.1, 0), Vector3(-0.08, 0.1, 0), Vector3.ZERO]
-			right = [Vector3(-0.12, 0, 0), Vector3(0.2, 0, -0.2), Vector3(0.2, 0, -0.2), Vector3(-0.12, 0, 0)]
-			left = [Vector3.ZERO, Vector3(-2.4, 0, 0.65), Vector3(-2.4, 0, 0.65), Vector3.ZERO]
-			shift = [Vector3(0, 1, 0), Vector3(0, 0.96, 0), Vector3(0, 0.96, 0), Vector3(0, 1, 0)]
-		var paths := ["UpperBody:rotation", "UpperBody/RightArm:rotation", "UpperBody/LeftArm:rotation", "UpperBody:position"]
-		var poses := [torso, right, left, shift]
-		for i in range(paths.size()):
-			var keys: Array = []
-			for j in range(times.size()): keys.append([times[j], poses[i][j]])
-			animation_track(clip, paths[i], keys)
-		animation_track(clip, "UpperBody/RightArm/SwordPivot:rotation", [[0.0, Vector3(-0.25, 0, -0.12)], [clip.length, Vector3(-0.25, 0, -0.12)]])
-		animation_track(clip, "UpperBody/RightArm/SwordPivot:position", [[0.0, Vector3(0.01, -0.17, -0.05)], [clip.length, Vector3(0.01, -0.17, -0.05)]])
-		animation_track(clip, "LeftBoot:position", [[0.0, Vector3(-0.2, 0.1, -0.09)], [clip.length, Vector3(-0.2, 0.1, -0.09)]])
-		library.add_animation(kind, clip)
+	animation_builder.build_utility_animations(library)
 
 func request_jump() -> bool:
 	if not is_on_floor() or jump_buffer_left > 0: jump_counter_buffer = 0.28
@@ -585,7 +313,7 @@ func begin_use_item(id: String) -> bool:
 	if id == "steadfast_charm" and posture <= 0:
 		item_feedback.emit("POSTURE CLEAR")
 		return false
-	if GameSession.current().available_item(id) <= 0:
+	if item_state().available_item(id) <= 0:
 		item_feedback.emit("NO " + str(SkillCatalog.ITEMS[id].short))
 		return false
 	clear_actions()
@@ -602,7 +330,7 @@ func finish_heal() -> void:
 	flask_model.hide()
 	if combat_locked or hearts <= 0: return
 	if pending_item == "vitality_flask" and hp >= health_cap(): return
-	var error := GameSession.current().activate_item(pending_item)
+	var error: Error = item_state().activate_item(pending_item)
 	if error == OK:
 		item_cooldown = SkillCatalog.ITEM_COOLDOWN
 		match pending_item:
@@ -612,22 +340,25 @@ func finish_heal() -> void:
 				buff_id = pending_item
 				buff_left = 10.0 if buff_id == "blood_oath_sugar" else SkillCatalog.BUFF_DURATION
 				hp = minf(hp, health_cap())
-		journal.record("item_confirm", {"item": pending_item, "sequence": GameSession.current().confirmed_sequence})
+		journal.record("item_confirm", {"item": pending_item, "sequence": item_state().confirmed_sequence})
 		item_feedback.emit(str(SkillCatalog.ITEMS[pending_item].short) + " ACTIVATED")
 	else:
 		item_feedback.emit("NO STOCK" if error == ERR_UNAVAILABLE else "SAVE FAILED - ITEM CANCELLED")
 	anim_player.play("idle", 0.1)
 
 func use_art(slot: int) -> bool:
-	var slots := GameSession.current().art_slots
+	var slots: Array = item_state().art_slots
 	if slot < 0 or slot >= slots.size(): return false
 	return activate_art(str(slots[slot]))
 
 func activate_art(id: String) -> bool:
 	if not SkillCatalog.ARTS.has(id) or not journal.can_act(self): return false
-	var session := GameSession.current()
-	if not session.art_slots.has(id): return false
-	if session.mode not in ["test", "tutorial"] and not PlayerProgress.current().data.owned_arts.has(id): return false
+	if combatant_state != null:
+		if not combatant_state.allows_art(id): return false
+	else:
+		var session := GameSession.current()
+		if not session.art_slots.has(id): return false
+		if session.mode not in ["test", "tutorial"] and not PlayerProgress.current().data.owned_arts.has(id): return false
 	var art: Dictionary = SkillCatalog.ARTS[id]
 	if focus < float(art.focus) or float(art_cooldowns.get(id, 0)) > 0:
 		item_feedback.emit("ART NOT READY / BUILD FOCUS BY DEFLECTING")
@@ -666,48 +397,7 @@ func try_jump_counter() -> bool:
 	return true
 
 func build_deathblow_animations(library: AnimationLibrary) -> void:
-	var times: Array = [0.0, 0.28, 0.60, 0.90, 1.15, 1.60, 2.40]
-	for victim in [false, true]:
-		var clip := Animation.new()
-		clip.length = 2.4
-		var sword: Array = [Vector3(-0.25, 0, -0.12), Vector3(-1.1, 0, -0.15), Vector3(-1.2, 0, -0.1), Vector3(-1.0, 0, 0), Vector3(-1.0, 0, 0), Vector3(-0.5, 0, -0.2), Vector3(-0.25, 0, -0.12)]
-		var right: Array = [Vector3(-0.12, 0, 0), Vector3(-0.35, -0.3, -0.12), Vector3(-0.35, -0.3, -0.12), Vector3(-0.65, 0.1, 0), Vector3(-0.65, 0.1, 0), Vector3(-0.3, 0.15, -0.1), Vector3(-0.12, 0, 0)]
-		var left: Array = [Vector3.ZERO, Vector3(1.25, 0.25, 0.35), Vector3(1.55, 0.25, 0.35), Vector3(1.4, 0.2, 0.3), Vector3(0.9, 0, 0.3), Vector3(0.35, 0, 0.2), Vector3.ZERO]
-		var torso: Array = [Vector3.ZERO, Vector3(0.06, -0.25, 0), Vector3(0.1, -0.4, 0), Vector3(-0.28, 0.18, 0), Vector3(-0.16, 0.25, 0), Vector3(0.05, 0.1, 0), Vector3.ZERO]
-		var shift: Array = [Vector3(0, 1, 0), Vector3(0, 0.93, 0.04), Vector3(0, 0.9, 0.08), Vector3(0, 0.76, -0.18), Vector3(0, 0.8, -0.18), Vector3(0, 0.95, 0.04), Vector3(0, 1, 0)]
-		var grip: Array = [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.1, 0.2), Vector3(0.01, -0.1, 0.3), Vector3(0.01, -0.1, -0.48), Vector3(0.01, -0.1, -0.48), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
-		if victim:
-			sword = [Vector3(-0.25, 0, -0.12), Vector3(0.1, 0, -0.6), Vector3(0.1, 0, -0.6), Vector3(0.3, 0, -1.0), Vector3(0.4, 0, -1.2), Vector3(0.2, 0, -1.2), Vector3(0.2, 0, -1.2)]
-			right = [Vector3.ZERO, Vector3(0.1, 0, -0.1), Vector3(0.1, 0, -0.1), Vector3(0.4, 0, -0.3), Vector3(0.5, 0, -0.4), Vector3(0.2, 0, -0.6), Vector3(0.2, 0, -0.6)]
-			left = [Vector3.ZERO, Vector3(-0.35, 0, 0.3), Vector3(-0.35, 0, 0.3), Vector3(-0.7, 0, 0.5), Vector3(-0.6, 0, 0.5), Vector3(0.1, 0, 0.5), Vector3(0.1, 0, 0.5)]
-			torso = [Vector3.ZERO, Vector3(0.35, 0, -0.08), Vector3(0.35, 0, -0.08), Vector3(-0.2, 0, 0.12), Vector3(-0.15, 0, 0.1), Vector3.ZERO, Vector3.ZERO]
-			shift = [Vector3(0, 0.52, 0.04), Vector3(0, 0.52, 0.04), Vector3(0, 0.52, 0.04), Vector3(0, 0.58, 0.08), Vector3(0, 0.65, 0.1), Vector3(0, 0.8, 0), Vector3(0, 0.8, 0)]
-			grip = []
-			for _time in times: grip.append(Vector3(0.01, -0.17, -0.05))
-		var paths := ["UpperBody/RightArm/SwordPivot:rotation", "UpperBody:rotation", "UpperBody/RightArm:rotation", "UpperBody/LeftArm:rotation", "UpperBody:position", "UpperBody/RightArm/SwordPivot:position"]
-		var poses := [sword, torso, right, left, shift, grip]
-		for i in range(paths.size()):
-			var keys: Array = []
-			for j in range(times.size()): keys.append([times[j], poses[i][j]])
-			animation_track(clip, paths[i], keys)
-		animation_track(clip, "LeftBoot:position", [[0.0, Vector3(-0.2, 0.1, -0.09)], [2.4, Vector3(-0.2, 0.1, -0.09)]])
-		for side in [-1.0, 1.0]:
-			var leg_name := "Left" if side < 0 else "Right"
-			if victim:
-				animation_track(clip, leg_name + "Trouser:rotation", [[0, Vector3(-1.15, 0, 0)], [0.9, Vector3(-1.15, 0, 0)], [1.7, Vector3(-0.35, 0, 0)], [2.4, Vector3(-0.35, 0, 0)]])
-				animation_track(clip, leg_name + "Trouser:position", [[0, Vector3(side * 0.25, 0.36, -0.08)], [1.15, Vector3(side * 0.25, 0.36, -0.08)], [2.4, Vector3(side * 0.2, 0.4, 0)]])
-				animation_track(clip, leg_name + "ShinGuard:rotation", [[0, Vector3(1.35, 0, 0)], [1.15, Vector3(1.35, 0, 0)], [2.4, Vector3(0.35, 0, 0)]])
-				animation_track(clip, leg_name + "ShinGuard:position", [[0, Vector3(side * 0.25, 0.13, 0.2)], [1.15, Vector3(side * 0.25, 0.13, 0.2)], [2.4, Vector3(side * 0.2, 0.2, 0.2)]])
-			else:
-				animation_track(clip, leg_name + "Trouser:rotation", [[0, Vector3.ZERO], [0.28, Vector3(-0.3 if side < 0 else 0.1, 0, 0)], [0.9, Vector3(-0.4 if side < 0 else 0.1, 0, 0)], [2.4, Vector3.ZERO]])
-				animation_track(clip, leg_name + "Trouser:position", [[0, Vector3(side * 0.2, 0.52, 0)], [0.28, Vector3(side * 0.2, 0.48, -0.18 if side < 0 else 0.12)], [1.15, Vector3(side * 0.2, 0.48, -0.18 if side < 0 else 0.12)], [2.4, Vector3(side * 0.2, 0.52, 0)]])
-				animation_track(clip, leg_name + "ShinGuard:rotation", [[0, Vector3.ZERO], [2.4, Vector3.ZERO]])
-				animation_track(clip, leg_name + "ShinGuard:position", [[0, Vector3(side * 0.2, 0.36, -0.02)], [2.4, Vector3(side * 0.2, 0.36, -0.02)]])
-		if victim:
-			# Roll the entire silhouette onto its back and hold the final pose.
-			animation_track(clip, ":rotation:x", [[0.0, 0.0], [0.9, 0.0], [1.15, 0.25], [1.7, PI * 0.5], [2.4, PI * 0.5]])
-			animation_track(clip, ":position:y", [[0.0, 0.0], [1.15, 0.0], [1.7, 0.25], [2.4, 0.25]])
-		library.add_animation("deathblow_victim" if victim else "deathblow", clip)
+	animation_builder.build_deathblow_animations(library)
 
 func lock_for_deathblow(victim: bool) -> void:
 	clear_actions()
@@ -727,11 +417,12 @@ func lock_for_deathblow(victim: bool) -> void:
 	anim_player.advance(0.0)
 
 func _on_animation_finished(clip: StringName) -> void:
-	if clip in ["spin", "peril_spin", "art_whirlwind"]: visual.get_node("UpperBody").rotation.y = 0.0
+	if clip.trim_prefix("named_") in ["spin", "peril_spin", "art_whirlwind"]: visual.get_node("UpperBody").rotation.y = 0.0
 	if not combat_locked and hearts > 0 and attack_left <= 0.0 and stagger_left <= 0.0 and not light_pending and healing_left <= 0.0:
 		anim_player.play("block" if guarding else "idle", 0.08)
 
 func reset_for_practice() -> void:
+	if move_sequence != null: move_sequence.reset()
 	combat_locked = false
 	visual.rotation.x = 0.0
 	visual.rotation.z = 0.0
@@ -749,6 +440,8 @@ func reset_for_practice() -> void:
 	dash_cooldown = 0.0
 	combo_step = 0
 	combo_left = 0.0
+	for key in ["deflect_bag", "attack_bag", "attack_bag_key"]:
+		if has_meta(key): remove_meta(key)
 	ai_attack_step = 0
 	ai_defense_left = -1
 	ai_opening_left = 0.0
@@ -762,6 +455,9 @@ func reset_for_practice() -> void:
 	reaction_left = 0.0
 	stagger_left = 0.0
 	recovery_wait = 0.0
+	combat_quiet_time = 0.0
+	enemy_ai = null
+	if weapon_controller != null: weapon_controller.cancel()
 	ai_clock = 0.7
 	guarding = false
 	deflect_left = 0.0
@@ -770,11 +466,33 @@ func reset_for_practice() -> void:
 	if anim_player != null: restore_standing_pose()
 
 func _physics_process(delta: float) -> void:
+	if externally_simulated: return
+	simulate_step(delta)
+
+# One owner advances combat. The offline driver and authority share this path.
+func simulate_step(delta: float) -> void:
 	journal.step(self, delta)
+	if weapon_controller != null: weapon_controller.step(delta)
+	if enemy_ai != null:
+		if phase_transition_left > 0: enemy_ai.transition(EnemyAIController.State.PHASE_TRANSITION,true)
+		elif stagger_left > 0: enemy_ai.transition(EnemyAIController.State.POSTURE_BROKEN,true)
 	if combat_locked or hearts <= 0: return
+	if attack_left > 0.0 or light_pending:
+		combat_quiet_time = 0.0
+	else:
+		combat_quiet_time += delta
+	if phase_transition_left > 0:
+		phase_transition_left = maxf(0, phase_transition_left - delta)
+		if has_node("OathEquipment"): get_node("OathEquipment").step_transition()
+		velocity.x = 0
+		velocity.z = 0
+		velocity.y -= 20 * delta
+		move_and_slide()
+		if phase_transition_left <= 0: anim_player.play("idle", 0.15)
+		return
 	# Posture can also arrive from counters, effects or restored state. Crossing
 	# its cap creates a stagger opportunity; it never spends a heart by itself.
-	if hp > 0 and posture >= max_posture and stagger_left <= 0:
+	if hp > 0 and posture >= max_posture and stagger_left <= 0 and not has_peril_armor():
 		begin_stagger()
 	special_hit_left = maxf(0.0, special_hit_left - delta)
 	if global_position.y < -8.0:
@@ -826,7 +544,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= 20.0 * delta
 		move_and_slide()
 		if stagger_left <= 0.0:
-			posture = 0.0 if is_player else max_posture * 0.75
+			posture = 0.0 if is_player and combatant_state == null else max_posture * 0.75
 			recovery_wait = CombatRules.POSTURE_DELAY
 			anim_player.play("stagger_recover", 0.0)
 		return
@@ -842,7 +560,7 @@ func _physics_process(delta: float) -> void:
 			request_attack("thrust")
 	if attack_left > 0 and not attack_done and not peril_glint_done and attack_impact_left - delta <= CombatRules.glint_lead(attack_kind) and not CombatRules.warning_type(attack_kind).is_empty():
 		peril_glint_done = true
-		CombatEffects.weapon_glint(katana_model)
+		CombatEffects.weapon_glint(presentation_weapon())
 	if attack_left > 0 and attack_kind == "thrust" and not thrust_lunge_started and attack_impact_left - delta <= 0.12:
 		thrust_lunge_started = true
 		thrust_lunge_left = CombatRules.DASH_DURATION if is_player else 0.16
@@ -854,6 +572,10 @@ func _physics_process(delta: float) -> void:
 		if not attack_done and attack_impact_left <= 0.0:
 			attack_done = true
 			resolve_attack()
+	if attack_left <= 0.0 and posture >= max_posture and stagger_left <= 0 and hp > 0:
+		# Cash in a deferred perilous posture break before AI/queued attacks run.
+		begin_stagger()
+		return
 	if attack_left <= 0.0 and queued_attack != "" and reaction_left <= 0.0:
 		var next := queued_attack
 		queued_attack = ""
@@ -867,7 +589,7 @@ func _physics_process(delta: float) -> void:
 	if attack_left > 0.0: direction *= 0.2
 	if attack_left > 0.0:
 		if attack_kind == "retreat": direction = Vector3(move_axis.x, 0, move_axis.y) * 0.65
-		elif attack_kind == "advancing" and not attack_done: direction += -visual.global_basis.z * 0.45
+		elif attack_kind == "advancing" and not attack_done and (weapon_controller == null or not weapon_controller.owns_contact()): direction += -visual.global_basis.z * 0.45
 	if light_pending: direction *= 0.45
 	if healing_left > 0.0: direction *= 0.2
 	if reaction_left > 0.0 and attack_left <= 0.0: direction *= 0.3
@@ -909,7 +631,7 @@ func _physics_process(delta: float) -> void:
 		# Movement input cannot overwrite it; walls still stop the body.
 		var active_time := minf(delta, knockback_left)
 		var strength := (knockback_left - active_time * 0.5) / CombatRules.THRUST_KNOCKBACK_DURATION
-		var push := knockback_direction * CombatRules.THRUST_KNOCKBACK_SPEED * strength * active_time / maxf(delta, 0.00001)
+		var push := knockback_direction * knockback_speed * strength * active_time / maxf(delta, 0.00001)
 		velocity.x = push.x
 		velocity.z = push.z
 		knockback_left = maxf(0.0, knockback_left - delta)
@@ -924,7 +646,10 @@ func _physics_process(delta: float) -> void:
 		var walking := Vector2(velocity.x, velocity.z).length() > 0.2
 		var locomotion := ("guard_walk" if guarding else "walk") if walking else ("block" if guarding else "idle")
 		if anim_player.current_animation != locomotion: anim_player.play(locomotion, 0.1)
-	if opponent != null and opponent.hearts > 0 and not committed_peril and (not is_player or target_locked):
+	var named_committed := move_sequence != null and move_sequence.active_id != "" and attack_left > 0 and attack_impact_left <= 0.12
+	if weapon_controller != null and weapon_controller.owns_contact() and attack_impact_left <= .12: named_committed = true
+	if ai_style == "oath" and move_sequence.active_id != "" and scripted_effect_active: named_committed = true
+	if opponent != null and opponent.hearts > 0 and not named_committed and not committed_peril and (not is_player or target_locked):
 		var target := opponent.global_position - global_position
 		target.y = 0
 		if target.length() > 0.01:
@@ -933,13 +658,32 @@ func _physics_process(delta: float) -> void:
 		visual.rotation.y = lerp_angle(visual.rotation.y, atan2(-velocity.x, -velocity.z), 1.0 - exp(-12 * delta))
 	if recovery_wait <= 0.0 and attack_left <= 0.0 and not light_pending and reaction_left <= 0.0 and healing_left <= 0.0:
 		var recovery := CombatRules.recovery_per_second(hp / health_cap())
-		posture = maxf(0.0, posture - recovery * (1.5 if guarding else 1.0) * delta)
+		var multiplier := 1.5 if guarding else 1.0
+		if is_player: multiplier = 1.0
+		if is_player and guarding and combat_quiet_time >= CombatRules.GUARDED_RECOVERY_DELAY:
+			multiplier = CombatRules.GUARDED_RECOVERY_MULTIPLIER
+		posture = maxf(0.0, posture - recovery * multiplier * delta)
 
 func think(delta: float) -> void:
+	if GamePreferences.current().data.get("advanced_enemy_ai", true):
+		if enemy_ai == null:
+			enemy_ai = EnemyAIController.new()
+			enemy_ai.setup(self)
+		if weapon_controller == null and GamePreferences.current().data.get("expanded_boss_weapons",true) and has_meta("boss_model_role") and ai_style in ["colossus","storm","guardian"]:
+			weapon_controller = BossWeaponController.new()
+			weapon_controller.setup(self)
+		enemy_ai.tick(delta)
+		return
 	EnemyBrain.step(self, delta)
 
 func clear_actions() -> void:
+	if weapon_controller != null: weapon_controller.cancel()
+	phase_transition_left = 0.0
+	if move_sequence != null: move_sequence.cancel()
+	boss_strike_profile.clear()
+	ai_planned_move = ""
 	knockback_left = 0.0
+	knockback_speed = 0.0
 	forced_motion_last_frame = false
 	knockback_direction = Vector3.ZERO
 	special_hit_left = 0
@@ -1007,7 +751,7 @@ func select_light_attack() -> String:
 	combo_step += 1
 	return kind
 
-func start_attack(kind: String) -> void:
+func start_attack(kind: String, requested_startup := -1.0, choreography: Dictionary = {}) -> void:
 	if special_hit_left > 0: return
 	if healing_left > 0.0 or combat_locked or hearts <= 0 or attack_left > 0.0 or stagger_left > 0.0 or dash_left > 0.0 or reaction_left > 0.0: return
 	light_pending = false
@@ -1019,6 +763,22 @@ func start_attack(kind: String) -> void:
 	# must not silently turn a planned light into a much longer perilous spin.
 	if kind == "light" and is_player: kind = select_light_attack()
 	attack_kind = kind
+	combat_quiet_time = 0.0
+	weapon_strike_profile.clear()
+	boss_strike_profile.clear()
+	var oath_scripted := ai_style == "oath" and not choreography.is_empty() and move_sequence != null and move_sequence.active_id != ""
+	if oath_scripted:
+		boss_strike_profile = {"scripted":true}
+		if choreography.get("weapon", "sword") == "polearm":
+			boss_strike_profile.merge({"reach":4.1,"width":3.4,"height":1.6,"thickness":1.0})
+		if choreography.get("pose", "") == "overhead": boss_strike_profile.width = 1.1
+		if choreography.get("pose", "") in ["draw","reverse"]:
+			boss_strike_profile.merge({"reach":2.4,"height":1.8,"thickness":1.0},true)
+		if choreography.get("pose", "") == "palm": boss_strike_profile.merge({"reach":1.0,"width":.8,"height":1.7,"thickness":.6},true)
+		if kind == "thrust":
+			boss_strike_profile.merge({"width":.65,"thickness":.65,"height":1.6},true)
+			if choreography.get("weapon","sword") == "sword": boss_strike_profile.reach = 2.65
+		if kind == "sweep": boss_strike_profile.merge({"reach":2.15,"width":4.1,"height":.45,"thickness":.35},true)
 	attack_serial += 1
 	hit_serial = -1
 	journal.record("attack", {"kind": kind, "serial": attack_serial})
@@ -1028,6 +788,19 @@ func start_attack(kind: String) -> void:
 	peril_windup_left = CombatRules.peril_windup(kind) if warned else 0.0
 	attack_impact_left = profile.startup / playback_rate + peril_windup_left
 	attack_left = (profile.startup + profile.recovery) / playback_rate + peril_windup_left
+	var original_startup := attack_impact_left
+	if requested_startup > attack_impact_left:
+		attack_left += requested_startup - attack_impact_left
+		attack_impact_left = requested_startup
+	if oath_scripted:
+		attack_impact_left = float(choreography.startup)
+		attack_left = attack_impact_left + float(choreography.recovery)
+		peril_windup_left = 0
+	if choreography.get("weapon_attack",false):
+		weapon_strike_profile = choreography.profile.duplicate()
+		attack_impact_left = float(choreography.startup)
+		attack_left = attack_impact_left + float(choreography.recovery)
+		peril_windup_left = 0
 	if warned and opponent != null:
 		var facing := opponent.global_position - global_position
 		if Vector2(facing.x, facing.z).length_squared() > 0.001: visual.rotation.y = atan2(-facing.x, -facing.z)
@@ -1035,6 +808,8 @@ func start_attack(kind: String) -> void:
 	if kind == "thrust":
 		thrust_lunge_left = 0.0
 		thrust_lunge_started = false
+		if oath_scripted: thrust_lunge_started = true
+		if choreography.get("weapon_attack",false): thrust_lunge_started = true
 	attack_done = false
 	peril_glint_done = false
 	swing_sound_done = false
@@ -1048,6 +823,10 @@ func start_attack(kind: String) -> void:
 	var clip := str(art.animation) if not art.is_empty() else kind
 	if kind in ["bite", "peck"]: clip = "advancing" if kind == "bite" else "light"
 	if warned: clip = "peril_" + kind
+	if requested_startup > original_startup:
+		clip = animation_builder.retime_startup(clip, original_startup, attack_impact_left, attack_left)
+	if oath_scripted: clip = str(choreography.clip)
+	if choreography.get("weapon_attack",false): clip = str(choreography.clip)
 	# Keep telegraph animation aligned with the actual startup and recovery.
 	var clip_duration := anim_player.get_animation(clip).length
 	anim_player.play(clip, 0.035, 1.0 if kind == "art_flow" else clip_duration / attack_left)
@@ -1055,6 +834,8 @@ func start_attack(kind: String) -> void:
 	if kind in ["art_flow", "double_cut"]:
 		followup_left = 0.49 if kind == "art_flow" else 0.48
 		followup_windup = false
+	if oath_scripted: followup_left = 0
+	if choreography.get("weapon_attack",false): followup_left = 0
 	attack_started.emit(self, kind)
 	if not CombatRules.warning_type(kind).is_empty() and not is_player:
 		CombatAudio.play("perilous_warning", 0.0, 0.85)
@@ -1062,6 +843,9 @@ func start_attack(kind: String) -> void:
 func play_swing_sound() -> void:
 	if swing_sound_done or combat_locked: return
 	swing_sound_done = true
+	if weapon_controller != null and weapon_controller.owns_contact():
+		CombatAudio.play("thrust" if weapon_controller.mode in ["bow","spear"] else "slash",-2,.65 if weapon_controller.mode == "hammer" else 1.1)
+		return
 	CombatAudio.play("thrust" if SkillCatalog.is_thrust(attack_kind) else "slash", 0.0, 0.9 if attack_kind in ["heavy", "art_descent"] else 1.0)
 
 func start_dash(input_direction: Vector2 = Vector2.ZERO) -> bool:
@@ -1098,18 +882,30 @@ func end_guard() -> void:
 	guarding = false
 
 func resolve_attack() -> void:
-	if combat_locked or opponent == null or opponent.hearts <= 0 or stagger_left > 0.0: return
+	if combat_locked or phase_transition_left > 0 or opponent == null or opponent.hearts <= 0 or stagger_left > 0.0: return
 	if opponent.combat_locked:
 		if opponent.seal_protected and hit_serial != attack_serial and CombatGeometry.overlaps(self, opponent, CombatRules.attack_profile(attack_kind)):
 			hit_serial = attack_serial
 			struck.emit(opponent, "SEALED / TOUCH THE GOLD LANTERNS")
 		return
 	play_swing_sound()
-	var profile := CombatRules.attack_profile(attack_kind)
+	var weapon_contact := weapon_controller != null and weapon_controller.owns_contact()
+	if weapon_contact and weapon_controller.mode == "bow":
+		if hit_serial != attack_serial:
+			hit_serial = attack_serial
+			weapon_controller.launch_arrow()
+		return
+	if not boss_strike_profile.is_empty():
+		if oath_contact_serial == attack_serial: return
+		oath_contact_serial = attack_serial
+		journal.record("oath_contact", {"serial":attack_serial,"kind":attack_kind,"move":move_sequence.active_id})
+	var profile := active_attack_profile()
 	var facing := -visual.global_transform.basis.z
-	CombatEffects.sword_sweep(get_parent(), global_position + Vector3.UP * float(profile.get("height", 1.5)) + facing * 1.25, attack_kind == "light_reverse", SkillCatalog.is_thrust(attack_kind))
+	if boss_strike_profile.is_empty() and not weapon_contact: CombatEffects.sword_sweep(get_parent(), global_position + Vector3.UP * float(profile.get("height", 1.5)) + facing * 1.25, attack_kind == "light_reverse", SkillCatalog.is_thrust(attack_kind))
 	if hit_serial == attack_serial: return
-	if not CombatGeometry.overlaps(self, opponent, profile): return
+	if weapon_contact:
+		if not weapon_controller.overlap(opponent): return
+	elif not CombatGeometry.overlaps(self, opponent, profile): return
 	hit_serial = attack_serial
 	var damage := CombatRules.roll_damage(profile, rng)
 	if buff_left > 0:
@@ -1118,19 +914,50 @@ func resolve_attack() -> void:
 	journal.record("hit_attempt", {"kind": attack_kind, "damage": damage})
 	var result := opponent.receive_attack(damage, attack_kind, self)
 	struck.emit(opponent, result)
+	apply_strike_result(damage,result)
+
+func apply_strike_result(damage: Dictionary, result: String) -> void:
 	if result == "DEFLECT":
+		set_meta("last_deflected_at", journal.elapsed)
 		posture += damage.posture * rng.randf_range(1.2, 1.4)
-		if posture >= max_posture: begin_stagger()
+		if posture >= max_posture and not has_peril_armor(): begin_stagger()
 	elif result not in ["MIKIRI", "DODGE"]:
 		focus = minf(100.0, focus + 4.0)
+
+func active_attack_profile() -> Dictionary:
+	var profile := CombatRules.attack_profile(attack_kind)
+	if ai_style == "oath": profile.merge(boss_strike_profile,true)
+	profile.merge(weapon_strike_profile,true)
+	return profile
+
+func oath_animation_marker() -> void:
+	# Presentation marker only. Fighter's timer remains the sole melee resolver.
+	if ai_style == "oath": journal.record("oath_animation_marker", {"serial":attack_serial})
+
+func presentation_weapon() -> Node3D:
+	if weapon_controller != null and weapon_controller.mode != "sword":
+		return weapon_controller.models[weapon_controller.mode]
+	var equipment := get_node_or_null("OathEquipment")
+	if equipment != null:
+		if equipment.mode == "polearm": return equipment.polearm
+		if equipment.mode == "sheathed" and equipment.sheathed_sword != null: return equipment.sheathed_sword
+	return katana_model
+
+func blade_segment() -> PackedVector3Array:
+	if weapon_controller != null and weapon_controller.mode in ["hammer","spear"]: return weapon_controller.segment()
+	var weapon := presentation_weapon()
+	var equipment := get_node_or_null("OathEquipment")
+	if equipment != null and equipment.mode == "polearm":
+		return PackedVector3Array([weapon.to_global(Vector3(0,1.12,0)),weapon.to_global(Vector3(.155,2.04,0))])
+	return PackedVector3Array([weapon.to_global(Vector3(-.12,.025,0)),weapon.to_global(Vector3(.49,.025,0))])
 
 func has_peril_armor() -> bool:
 	return not is_player and attack_left > 0.0 and not CombatRules.warning_type(attack_kind).is_empty()
 
 func receive_attack(damage: Dictionary, kind: String = "light", attacker: Fighter = null) -> String:
-	if combat_locked or hearts <= 0: return ""
+	if combat_locked or hearts <= 0 or phase_transition_left > 0: return ""
 	var thrust := SkillCatalog.is_thrust(kind)
-	var unblockable := kind in ["sweep", "grab", "lightning"]
+	var unblockable := kind in ["sweep", "grab", "lightning", "ring_burst"]
 	journal.record("incoming", {"kind": kind, "damage": damage})
 	if thrust and mikiri_left > 0.0 and attacker != null:
 		var incoming := attacker.global_position - global_position
@@ -1146,16 +973,24 @@ func receive_attack(damage: Dictionary, kind: String = "light", attacker: Fighte
 			attacker.recovery_wait = CombatRules.POSTURE_DELAY
 			attacker.posture = minf(attacker.max_posture, attacker.posture + 260.0)
 			attacker.anim_player.play("hit", 0.03)
+			if is_instance_valid(attacker.base_character): attacker.base_character.pose_driver.counter_recoil_left = 0.75
 			if attacker.posture >= attacker.max_posture: attacker.begin_stagger()
 			CombatEffects.burst(get_parent(), global_position + Vector3.UP * 0.45, "MIKIRI")
 			CombatAudio.play("mikiri")
 			return "MIKIRI"
 	if dash_left > CombatRules.DASH_DURATION - 0.13 and (not thrust or directional_dash): return "DODGE"
+	if float(damage.get("hp",0)) > 0 or float(damage.get("posture",0)) > 0: combat_quiet_time = 0.0
 	recovery_wait = 0.5 if guarding else CombatRules.POSTURE_DELAY
 	var contact := global_position + Vector3.UP * 1.45
 	if attacker != null: contact = (global_position + attacker.global_position) * 0.5 + Vector3.UP * 1.45
 	contact += visual.global_basis.x * 0.65 + Vector3.UP * 0.35
+	if attacker != null and (attacker.ai_style == "oath" or ai_style == "oath"):
+		var incoming_blade := attacker.blade_segment()
+		var guarding_blade := blade_segment()
+		var closest := Geometry3D.get_closest_points_between_segments(incoming_blade[0],incoming_blade[1],guarding_blade[0],guarding_blade[1])
+		contact = (closest[0]+closest[1])*.5 if closest[0].distance_to(closest[1])<1.0 else Geometry3D.get_closest_point_to_segment(hurt_volume.global_position,incoming_blade[0],incoming_blade[1])
 	if guarding and deflect_left > 0.0 and not unblockable:
+		set_meta("last_successful_deflect_at", journal.elapsed)
 		reaction_left = 0.26
 		anim_player.play("parry", 0.025)
 		posture += damage.posture * rng.randf_range(0.1, 0.2)
@@ -1169,6 +1004,7 @@ func receive_attack(damage: Dictionary, kind: String = "light", attacker: Fighte
 			attacker.receive_attack({"hp": 45.0, "posture": 70.0}, "reversal_cut", self)
 		return "DEFLECT"
 	if guarding and not thrust and not unblockable:
+		set_meta("last_successful_block_at",journal.elapsed)
 		reaction_left = 0.26
 		anim_player.play("block_hit", 0.025)
 		posture += damage.posture * rng.randf_range(0.9, 1.1) * CombatRules.BLOCK_POSTURE_MULTIPLIER
@@ -1188,7 +1024,9 @@ func receive_attack(damage: Dictionary, kind: String = "light", attacker: Fighte
 	var previous_hp := hp
 	hp = maxf(0.0, hp - damage.hp)
 	if training_invulnerable: hp = maxf(1.0, hp)
-	if previous_hp > hp: damage_received.emit(previous_hp - hp)
+	if previous_hp > hp:
+		if is_instance_valid(base_character): base_character.pose_driver.notify_hit(kind, previous_hp - hp)
+		damage_received.emit(previous_hp - hp)
 	# Thrust bonus applies only to a landed hit: deflect, Mikiri and dodge
 	# returned above, so their existing counter/posture behavior is preserved.
 	posture = minf(max_posture, posture + damage.posture * (CombatRules.THRUST_POSTURE_MULTIPLIER if thrust else 1.0))
@@ -1196,26 +1034,27 @@ func receive_attack(damage: Dictionary, kind: String = "light", attacker: Fighte
 		lose_heart()
 	elif stagger_left > 0.0:
 		return "HIT"
-	elif posture >= max_posture:
-		begin_stagger()
 	elif has_peril_armor():
 		# Damage still lands, but repeated slashes cannot flinch a committed
 		# special out of its preparation, strike or recovery animation.
 		journal.record("armored_hit", {"kind": attack_kind, "hp": hp, "posture": posture})
+	elif posture >= max_posture:
+		begin_stagger()
 	else:
 		clear_actions()
 		guarding = false
 		reaction_left = CombatRules.SWEEP_HIT_LOCK if kind == "sweep" else 0.3
 		anim_player.play("hit", 0.035)
-	if hp > 0 and stagger_left <= 0:
+	if hp > 0 and stagger_left <= 0 and not has_peril_armor():
 		if not CombatRules.warning_type(kind).is_empty():
 			special_hit_left = CombatRules.SWEEP_HIT_LOCK if kind == "sweep" else CombatRules.SPECIAL_HIT_LOCK
-		if thrust and (damage.hp > 0 or damage.posture > 0):
+		if damage.hp > 0 or (thrust and damage.posture > 0):
 			knockback_direction = global_position - attacker.global_position if is_instance_valid(attacker) else visual.global_basis.z
 			knockback_direction.y = 0
 			if knockback_direction.length_squared() < 0.001: knockback_direction = visual.global_basis.z
 			knockback_direction = knockback_direction.normalized()
 			knockback_left = CombatRules.THRUST_KNOCKBACK_DURATION
+			knockback_speed = CombatRules.THRUST_KNOCKBACK_SPEED if thrust else CombatRules.HIT_KNOCKBACK_SPEED
 	return "HIT"
 
 func begin_stagger() -> void:
@@ -1223,7 +1062,7 @@ func begin_stagger() -> void:
 	clear_actions()
 	posture = max_posture
 	journal.record("posture_break", {"hp": hp, "hearts": hearts})
-	stagger_left = STAGGER_DURATION if is_player else CombatRules.DEATHBLOW_WINDOW
+	stagger_left = STAGGER_DURATION if is_player and combatant_state == null else CombatRules.DEATHBLOW_WINDOW
 	attack_left = 0.0
 	attack_impact_left = 0.0
 	attack_done = true
@@ -1262,33 +1101,4 @@ func lose_heart() -> void:
 	anim_player.play("idle")
 
 func build_motion_refinements(library: AnimationLibrary) -> void:
-	# Lower-body choreography shares the attack's real impact timestamps.
-	# This runs before the extended enemy windups are generated.
-	for name_ in ["light", "light_reverse", "advancing", "retreat", "cross_cut", "rising_cut", "overhead_cut", "double_cut", "heavy", "thrust", "spin", "sweep", "grab", "art_whirlwind", "art_gale", "art_descent", "art_flow", "flow_return", "art_reversal"]:
-		if not library.has_animation(name_): continue
-		var clip := library.get_animation(name_)
-		var kind: String = "light_reverse" if name_ == "flow_return" else name_
-		var impact := minf(float(CombatRules.attack_profile(kind).startup), clip.length * 0.8)
-		var reverse: bool = name_ in ["light_reverse", "flow_return", "retreat"]
-		var low: bool = name_ in ["sweep", "art_whirlwind", "rising_cut"]
-		for side in [-1.0, 1.0]:
-			var label := "Left" if side < 0 else "Right"
-			var leading: bool = (side < 0) != reverse
-			var step := -0.27 if leading else 0.16
-			if name_ in ["thrust", "art_gale"]: step *= 1.45
-			if name_ == "art_reversal": step *= 0.4
-			var base := Vector3(side * 0.2, 0.1, -0.09)
-			var coil := base + Vector3(side * 0.035, 0, step * 0.35)
-			var strike := base + Vector3(side * (0.11 if low else 0.05), 0, step)
-			replace_pose_track(clip, label + "Boot:position", [[0, base], [impact * 0.65, coil], [impact, strike], [clip.length * 0.9, strike.lerp(base, 0.35)], [clip.length, base]])
-		# More distinct whole-body skills: recoil, coil, extension, follow-through.
-		if name_ == "art_gale":
-			replace_pose_track(clip, "UpperBody:rotation", [[0, Vector3(0,-0.2,0)], [impact*0.72,Vector3(-0.08,-0.65,-0.08)], [impact,Vector3(0.25,0.25,0.04)], [clip.length,Vector3.ZERO]])
-		elif name_ == "art_flow":
-			replace_pose_track(clip, "UpperBody:rotation", [[0,Vector3.ZERO], [impact*0.7,Vector3(-0.08,-0.55,-0.06)], [impact,Vector3(0.12,0.55,0.07)], [0.46,Vector3(-0.06,0.38,0)], [clip.length,Vector3.ZERO]])
-		elif name_ == "art_descent":
-			replace_pose_track(clip, "UpperBody:rotation", [[0,Vector3.ZERO], [impact*0.7,Vector3(-0.22,-0.15,0)], [impact,Vector3(0.38,0.12,0)], [impact+0.08,Vector3(0.29,0.12,0)], [clip.length,Vector3.ZERO]])
-	# Crouched push-off, low transit, braking step; no change to dash invulnerability.
-	var dash := library.get_animation("dash")
-	replace_pose_track(dash, "UpperBody:position", [[0,Vector3(0,0.95,0)], [0.04,Vector3(0,0.78,-0.06)], [0.14,Vector3(0,0.83,-0.1)], [dash.length,Vector3(0,1,0)]])
-	replace_pose_track(dash, "UpperBody:rotation", [[0,Vector3(0.12,0,0)], [0.05,Vector3(0.32,-0.1,0)], [0.15,Vector3(0.22,0.06,0)], [dash.length,Vector3.ZERO]])
+	animation_builder.build_motion_refinements(library)

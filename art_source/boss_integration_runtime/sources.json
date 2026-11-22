@@ -1,0 +1,172 @@
+{
+  "warden_orc": {
+    "source_file": "gate_warden_1_low.glb",
+    "source_sha256": "d58c0e014db2f1f206a6bb24810fb32bf58c0fb8993127e15bd9257486e0a23c",
+    "attribution": {
+      "author": "Riltariki (https://sketchfab.com/Riltariki)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/low-poly-orc-62f1637181cb4f6aa38897f5b7ab5edf",
+      "title": "Low-poly orc"
+    },
+    "auto_rig_required": false,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  },
+  "warden_giant": {
+    "source_file": "gate_warden_2_low.glb",
+    "source_sha256": "c91698437a4a57c3b501fcac4afb84370d4987e4c988b362874950b276e90824",
+    "attribution": {
+      "author": "luch.pok (https://sketchfab.com/lvintoniyak)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/lowpoly-giant-warrior-rigged-66588f8fd6f64212abe49c7c6cababa9",
+      "title": "Lowpoly Giant Warrior (rigged)"
+    },
+    "auto_rig_required": false,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  },
+  "storm": {
+    "source_file": "storm_heir_low_quality.glb",
+    "source_sha256": "eeb6e04ec7f7abfdd5043ff134464ab377612fdb4a2b7fce93495dbf40be5e9a",
+    "attribution": {
+      "author": "dark_igorek (https://sketchfab.com/dark_igorek)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/shadowflame-samurai-03def921ed814b3a9de5c5962b86a45c",
+      "title": "Shadowflame Samurai"
+    },
+    "auto_rig_required": false,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  },
+  "illusion": {
+    "source_file": "hall_of_echoes_low.glb",
+    "source_sha256": "007f1b21555acb9edd4e10605287d2233c9be1ce75dfd207a85810059c2560aa",
+    "attribution": {
+      "author": "creator424 (https://sketchfab.com/creator4241)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/monk-a37a0ea77f654aee830920ed148ec0f2",
+      "title": "Monk"
+    },
+    "auto_rig_required": true,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  },
+  "colossus": {
+    "source_file": "colossus_low.glb",
+    "source_sha256": "ea9a0036e20d797600eb51e077c288642571cff905d7b3c70794c1ddb0561e6b",
+    "attribution": {
+      "author": "Robin.Mikalsen (https://sketchfab.com/Robin.Mikalsen)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/troll-a2b22d2fd97e4f63909fcb9fb8cb53d6",
+      "title": "TROLL"
+    },
+    "auto_rig_required": true,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  },
+  "mist": {
+    "source_file": "mist_sentinel_low.glb",
+    "source_sha256": "32ceb31821b66852fbd92bbd9e398595f60a1b7bbf84fb3b4d734be18749b179",
+    "attribution": {
+      "author": "bigrad1 (https://sketchfab.com/bigrad1)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/warriror-monk-e7280e57dd9a4ce08bdcb671d1b66147",
+      "title": "Warriror Monk"
+    },
+    "auto_rig_required": false,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  },
+  "father": {
+    "source_file": "dusk_father.glb",
+    "source_sha256": "525458e3dd5a030bbd26e510b3b93007c28fbd452b59c129e54cddb7b194bd8d",
+    "attribution": {
+      "author": "dj256 (https://sketchfab.com/dj256)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/ronin-1ba5693b714c4e9fbf5f3689b16909ae",
+      "title": "RONIN"
+    },
+    "auto_rig_required": true,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  },
+  "guardian": {
+    "source_file": "bridge_guardian_low.glb",
+    "source_sha256": "bb8b74da1d404093623f4365fab13a167b26d76f2793d4a409ce1756377a8719",
+    "attribution": {
+      "author": "Chenchanchong (https://sketchfab.com/Chenchanchong)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/female-warrior-4146f2baae544bde97a1cfa2d3c16b28",
+      "title": "Female Warrior"
+    },
+    "auto_rig_required": false,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  },
+  "dragon": {
+    "source_file": "sky_dragon_low.glb",
+    "source_sha256": "5a11a37395be922cf9196d2029a4baa9548617801e6a7cf25734954c46a2b206",
+    "attribution": {
+      "author": "MAXDESIGN-3D (https://sketchfab.com/MAXDESIGN)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/chinese-dragon-a5ad5ec06f43461f95bb93e95fe7553b",
+      "title": "Chinese dragon"
+    },
+    "auto_rig_required": false,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  },
+  "veil": {
+    "source_file": "veil_dancer_low.glb",
+    "source_sha256": "052cdabf327d0b34f53af279f0b3c7bf0ba2b659310073e0323d49aeff21aa28",
+    "attribution": {
+      "author": "infinitymanpk (https://sketchfab.com/infinitymanpk)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/anime-dancer-fully-rigged-3d-model-7b400503a66f4c9bafd267e9f77b05c1",
+      "title": "Anime Dancer - Fully Rigged 3D Model"
+    },
+    "auto_rig_required": false,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  },
+  "wolf_one": {
+    "source_file": "twin_beasts_1.glb",
+    "source_sha256": "9f009a16244ff4cfa0dd96a1dc5caafdce67efd1100d7ea5e34c18ab67e60231",
+    "attribution": {
+      "author": "emptypen2477 (https://sketchfab.com/emptypen2477)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/animated-wolf-0d82257ee1454f87a05458980e43f1b2",
+      "title": "Animated Wolf",
+      "modifications": "All 98 supplied animations removed. Runtime uses newly authored quadruped motion; original mesh/skin unchanged. Prototype provenance review remains open."
+    },
+    "auto_rig_required": false,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  },
+  "wolf_two": {
+    "source_file": "twin_beasts_2_low.glb",
+    "source_sha256": "9cecd86488c7fd1f6e6afb14f4001b7b36a61512d3dc1464c21973a8c2cbe4aa",
+    "attribution": {
+      "author": "Pigcraft (https://sketchfab.com/s8819296)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/black-wolf-pale-eyed-fierce-dark-predator-d14d5e0957f5450eb025a18635bb0d77",
+      "title": "Black Wolf – Pale-Eyed Fierce Dark Predator"
+    },
+    "auto_rig_required": true,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  },
+  "demon": {
+    "source_file": "ash_demon_low.glb",
+    "source_sha256": "d7f0c877398dc2e7bcb2d4a2a7abe7339e5b45082aa49313bc5c16f9ae7f0930",
+    "attribution": {
+      "author": "sunita.gupta198011 (https://sketchfab.com/sunita.gupta198011)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/lava-monster-rigged-42b6480b0dec45d8b5aa03b41fb2521c",
+      "title": "Lava Monster (Rigged)"
+    },
+    "auto_rig_required": false,
+    "triangle_policy": "Original full geometry; no decimation. Supplied low texture version where available.",
+    "animation_policy": "Original gameplay clips retargeted; wolf source clips removed, original quadruped motion only."
+  }
+}

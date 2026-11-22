@@ -1,0 +1,33 @@
+{
+  "engine": "Godot 4.7.2 GL Compatibility",
+  "checks": {
+    "advanced_ai_checks": "PASS",
+    "weapon_checks": "PASS",
+    "pilot_checks": "PASS",
+    "resize_checks": "PASS",
+    "branding_checks": "PASS",
+    "guard_ui_checks": "PASS",
+    "menu_checks": "PASS",
+    "mortal_visual_checks": "PASS",
+    "phone_feedback_checks": "PASS",
+    "peril_checks": "PASS",
+    "impact_checks": "PASS",
+    "phone_hud_checks": "PASS",
+    "checks": "PASS",
+    "animation_continuity_smoke": "PASS",
+    "animation_preview_smoke": "PASS",
+    "boss_move_catalog_smoke": "PASS",
+    "boss_move_effects_smoke": "PASS",
+    "boss_move_sequence_smoke": "PASS",
+    "combat_smoke": "PASS",
+    "level_combat_smoke": "PASS"
+  },
+  "defense_trial_contacts": {
+    "BLOCK": 5,
+    "HIT": 3,
+    "DEFLECT": 8
+  },
+  "phone_performance": "UNTESTED",
+  "animation_status": "PROTOTYPE",
+  "movies": "Fixed 30FPS, normal simulation time; not a device benchmark"
+}

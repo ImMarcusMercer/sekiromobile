@@ -22,6 +22,52 @@ const CHAPTERS := [
 	{"name": "Skyward Steps", "boss": "sky_dragon", "title": "Sky Dragon", "style": "dragon", "arena": 2, "lore": "Watch the ground when the heavens begin to speak."},
 	{"name": "Last Dawn", "boss": "last_oath", "title": "The Last Oath", "style": "oath", "arena": 0, "lore": "At dawn, choose which promise deserves to survive."},
 ]
+const OPTIONAL := {
+  "veil_dancer": {
+    "id": 101,
+    "title": "Veil Dancer",
+    "enemy": "Veil Dancer",
+    "style": "veil",
+    "arena": 4,
+    "goal": "Defeat the dancer. Punish the retreat before the next turn.",
+    "credits": 0,
+    "boss": "veil_dancer"
+  },
+  "twin_beasts": {
+    "id": 102,
+    "title": "Twin Beasts",
+    "enemy": "First Beast",
+    "style": "hound",
+    "arena": 1,
+    "goal": "Defeat both beasts in sequence without replenishing supplies.",
+    "credits": 0,
+    "boss": "twin_beasts",
+    "waves": [
+      "hound",
+      "hound"
+    ]
+  },
+  "father_memory": {
+    "id": 103,
+    "title": "Memory of the Father",
+    "enemy": "Memory of the Father",
+    "style": "memory",
+    "arena": 2,
+    "goal": "Defeat the memory. Do not heal inside its reach.",
+    "credits": 0,
+    "boss": "father_memory"
+  },
+  "ash_demon": {
+    "id": 104,
+    "title": "Ash Demon",
+    "enemy": "Ash Demon",
+    "style": "demon",
+    "arena": 0,
+    "goal": "Defeat the demon. Evade grabs and jump the sweep.",
+    "credits": 0,
+    "boss": "ash_demon"
+  }
+}
 static var STAGES: Array = build_catalog()
 
 static func build_catalog() -> Array:
@@ -40,6 +86,9 @@ static func build_catalog() -> Array:
 			if not boss_stage and local_stage >= 4: waves.append("elite" if local_stage == 4 else "shinobi")
 			if not boss_stage and local_stage == 5 and chapter >= 5: waves.append("guardian")
 			result[-1]["waves"] = waves
+			if not boss_stage and local_stage == 4:
+				result[-1]["bell"] = true
+				result[-1]["goal"] += " Touch the bronze bell once to disrupt enemy posture."
 	return result
 
 static func stage(id: int) -> Dictionary:
@@ -48,6 +97,7 @@ static func stage(id: int) -> Dictionary:
 	return {}
 
 static func boss(id: String) -> Dictionary:
+	if OPTIONAL.has(id): return OPTIONAL[id].duplicate(true)
 	for entry in STAGES:
 		if entry.boss == id: return entry.duplicate(true)
 	return {}

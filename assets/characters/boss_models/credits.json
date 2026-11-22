@@ -1,0 +1,110 @@
+[
+  {
+    "role": "warden_orc",
+    "author": "Riltariki (https://sketchfab.com/Riltariki)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/low-poly-orc-62f1637181cb4f6aa38897f5b7ab5edf",
+    "title": "Low-poly orc",
+    "modifications": "Native skin retargeted to existing game controls; source clips not used for combat.",
+    "animation_hold": false
+  },
+  {
+    "role": "warden_giant",
+    "author": "luch.pok (https://sketchfab.com/lvintoniyak)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/lowpoly-giant-warrior-rigged-66588f8fd6f64212abe49c7c6cababa9",
+    "title": "Lowpoly Giant Warrior (rigged)",
+    "modifications": "Native skin retargeted to existing game controls; source clips not used for combat.",
+    "animation_hold": false
+  },
+  {
+    "role": "storm",
+    "author": "dark_igorek (https://sketchfab.com/dark_igorek)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/shadowflame-samurai-03def921ed814b3a9de5c5962b86a45c",
+    "title": "Shadowflame Samurai",
+    "modifications": "Native skin retargeted to existing game controls; source clips not used for combat.",
+    "animation_hold": false
+  },
+  {
+    "role": "illusion",
+    "author": "creator424 (https://sketchfab.com/creator4241)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/monk-a37a0ea77f654aee830920ed148ec0f2",
+    "title": "Monk",
+    "modifications": "Experimental automatic weighted rig; original geometry/UVs retained.",
+    "animation_hold": false
+  },
+  {
+    "role": "colossus",
+    "author": "Robin.Mikalsen (https://sketchfab.com/Robin.Mikalsen)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/troll-a2b22d2fd97e4f63909fcb9fb8cb53d6",
+    "title": "TROLL",
+    "modifications": "Experimental automatic weighted rig; original geometry/UVs retained.",
+    "animation_hold": false
+  },
+  {
+    "role": "mist",
+    "author": "bigrad1 (https://sketchfab.com/bigrad1)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/warriror-monk-e7280e57dd9a4ce08bdcb671d1b66147",
+    "title": "Warriror Monk",
+    "modifications": "Native skin retargeted to existing game controls; source clips not used for combat.",
+    "animation_hold": false
+  },
+  {
+    "role": "father",
+    "author": "dj256 (https://sketchfab.com/dj256)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/ronin-1ba5693b714c4e9fbf5f3689b16909ae",
+    "title": "RONIN",
+    "modifications": "Experimental automatic weighted rig; one supplied RONIN figure selected; source pair preserved.",
+    "animation_hold": false
+  },
+  {
+    "role": "guardian",
+    "author": "Chenchanchong (https://sketchfab.com/Chenchanchong)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/female-warrior-4146f2baae544bde97a1cfa2d3c16b28",
+    "title": "Female Warrior",
+    "modifications": "Native skin retargeted to existing game controls; source clips not used for combat.",
+    "animation_hold": false
+  },
+  {
+    "role": "dragon",
+    "author": "MAXDESIGN-3D (https://sketchfab.com/MAXDESIGN)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/chinese-dragon-a5ad5ec06f43461f95bb93e95fe7553b",
+    "title": "Chinese dragon",
+    "modifications": "Native skin retargeted to existing game controls; source clips not used for combat.",
+    "animation_hold": false
+  },
+  {
+    "role": "veil",
+    "author": "infinitymanpk (https://sketchfab.com/infinitymanpk)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/anime-dancer-fully-rigged-3d-model-7b400503a66f4c9bafd267e9f77b05c1",
+    "title": "Anime Dancer - Fully Rigged 3D Model",
+    "modifications": "Native skin retargeted to existing game controls; source clips not used for combat.",
+    "animation_hold": false
+  },
+  {
+    "role": "wolf_one",
+    "author": "emptypen2477 (https://sketchfab.com/emptypen2477)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/animated-wolf-0d82257ee1454f87a05458980e43f1b2",
+    "title": "Animated Wolf",
+    "modifications": "Native skin retargeted to existing game controls; source clips not used for combat.",
+    "animation_hold": true
+  },
+  {
+    "role": "demon",
+    "author": "sunita.gupta198011 (https://sketchfab.com/sunita.gupta198011)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/lava-monster-rigged-42b6480b0dec45d8b5aa03b41fb2521c",
+    "title": "Lava Monster (Rigged)",
+    "modifications": "Native skin retargeted to existing game controls; source clips not used for combat.",
+    "animation_hold": false
+  }
+]

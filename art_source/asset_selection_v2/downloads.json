@@ -1,0 +1,120 @@
+[
+  {
+    "file": "ninja-rigged.glb",
+    "url": "https://grab3d.com/dl/ninja-rigged/ninja-rigged.glb",
+    "bytes": 14039864,
+    "sha256": "dcaedffe5f363db7a07bdca70edb72d364288f8dff6d4b5539560c5ce1bb9bfb"
+  },
+  {
+    "file": "samurai-rigged.glb",
+    "url": "https://grab3d.com/dl/samurai-rigged/samurai-rigged.glb",
+    "bytes": 14701088,
+    "sha256": "9d7873cbde9425cb9ad664fb479eab679692fa6baca11bce3d686a40d722becf"
+  },
+  {
+    "file": "ninja-LICENSE.txt",
+    "url": "https://grab3d.com/dl/ninja/LICENSE.txt",
+    "bytes": 665,
+    "sha256": "a15412842aa03ed7746551767e80808a9303edbbca02a06cfbcf354dfbd0ad27"
+  },
+  {
+    "file": "samurai-LICENSE.txt",
+    "url": "https://grab3d.com/dl/samurai/LICENSE.txt",
+    "bytes": 665,
+    "sha256": "a15412842aa03ed7746551767e80808a9303edbbca02a06cfbcf354dfbd0ad27"
+  },
+  {
+    "file": "grab3d-developers.html",
+    "url": "https://grab3d.com/developers/",
+    "bytes": 95017,
+    "sha256": "70e20b770088b5e3aa42f4e952d747f68284c0df3ba0079768ced349f688e3fe"
+  },
+  {
+    "file": "japanese-house.glb",
+    "url": "https://grab3d.com/dl/japanese-house/japanese-house.glb",
+    "bytes": 1855548,
+    "sha256": "79cd7641a26b33cef954b01bb41d6f7e59430a022a689042b45f044c46859751"
+  },
+  {
+    "file": "japanese-house-LICENSE.txt",
+    "url": "https://grab3d.com/dl/japanese-house/LICENSE.txt",
+    "bytes": 760,
+    "sha256": "01908a56d6cada52704b20c5094c2aa16c9d8be6f124349c986764067abfd921"
+  },
+  {
+    "file": "shrine-hall.glb",
+    "url": "https://cdn.3dassets.dev/assets/26373/v1/model.glb",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "shrine-hall-source.html",
+    "url": "https://3dassets.dev/assets/feudal-japan-castle-town-shrine-hall-fda8cd9c",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "house-source.html",
+    "url": "https://grab3d.com/models/buildings/japanese-house/",
+    "bytes": 219147,
+    "sha256": "26fdf22cb083d052e6801f865ed3e3a9b82b4b605298b748c782b10edf28237f"
+  },
+  {
+    "file": "ninja-source.html",
+    "url": "https://grab3d.com/models/characters/ninja/",
+    "bytes": 193127,
+    "sha256": "7d49e234e97e2b753f6730ce18d25cd38ac3b22bc047e5cc8c19f279f13b4d8c"
+  },
+  {
+    "file": "samurai-source.html",
+    "url": "https://grab3d.com/models/characters/samurai/",
+    "bytes": 192408,
+    "sha256": "e55005c53bd040259e363ca277d7a50ed9f005461f8f81fd28ed87e53ac21f58"
+  },
+  {
+    "file": "japanese-bridge.glb",
+    "url": "https://grab3d.com/dl/japanese-bridge/japanese-bridge.glb",
+    "bytes": 1137132,
+    "sha256": "b9be40f7da3f61a455cfb26df7411bc8e005bc98bedfd1eba4b195141edf8555"
+  },
+  {
+    "file": "japanese-bridge-LICENSE.txt",
+    "url": "https://grab3d.com/dl/japanese-bridge/LICENSE.txt",
+    "bytes": 760,
+    "sha256": "01908a56d6cada52704b20c5094c2aa16c9d8be6f124349c986764067abfd921"
+  },
+  {
+    "file": "ninja-rigged-LICENSE.txt",
+    "url": "https://grab3d.com/dl/ninja-rigged/LICENSE.txt",
+    "bytes": 758,
+    "sha256": "66eda0cadb138a0b94a4c7b850ee0e074b537d66368cd41cd312ba8f23d65347"
+  },
+  {
+    "file": "ninja-rigged-manifest.json",
+    "url": "https://grab3d.com/dl/ninja-rigged/manifest.json",
+    "bytes": 1095,
+    "sha256": "c98a15ef9c974df308f3fb565cccd324eac9a8ccb0b5db2c9692844d0769bb1a"
+  },
+  {
+    "file": "ninja-rigged.blend",
+    "url": "https://grab3d.com/dl/ninja-rigged/ninja-rigged.blend",
+    "bytes": 14824047,
+    "sha256": "9c8ba611526f8962e7102b4bff61af9196b8cc55ef0f5bb866d3843ff0464060"
+  },
+  {
+    "file": "samurai-rigged-LICENSE.txt",
+    "url": "https://grab3d.com/dl/samurai-rigged/LICENSE.txt",
+    "bytes": 818,
+    "sha256": "3e198bc4f11dadedad3b9486072e5b6756e693fe0df95960dfe7855974329476"
+  },
+  {
+    "file": "samurai-rigged-manifest.json",
+    "url": "https://grab3d.com/dl/samurai-rigged/manifest.json",
+    "bytes": 1181,
+    "sha256": "44864063bbfaa43d75ae53b73ad2770fc0d082499f1e505a8d43fbd146b0c294"
+  },
+  {
+    "file": "samurai-rigged.blend",
+    "url": "https://grab3d.com/dl/samurai-rigged/samurai-rigged.blend",
+    "bytes": 16069519,
+    "sha256": "5ccb59af55e2df4f1b8935450c3397a1aa0f9600fc5427e21e43e34c351fd8f7"
+  }
+]

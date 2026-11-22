@@ -1,0 +1,231 @@
+{
+  "animationCount": 0,
+  "categories": [
+    {
+      "uid": "f825c721edb541dbbc8cd210123616c7",
+      "name": "Architecture",
+      "slug": "architecture",
+      "uri": "https://api.sketchfab.com/v3/categories/f825c721edb541dbbc8cd210123616c7",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/0d6c3fa023a12c3d7aa493c542afd1b8-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/f825c721edb541dbbc8cd210123616c7/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/f825c721edb541dbbc8cd210123616c7/800x450.png"
+        }
+      ]
+    },
+    {
+      "uid": "86f23935367b4a1f9647c8a20e03d716",
+      "name": "Cultural Heritage & History",
+      "slug": "cultural-heritage-history",
+      "uri": "https://api.sketchfab.com/v3/categories/86f23935367b4a1f9647c8a20e03d716",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/bb22d75450272105e64c47756c323f1f-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/86f23935367b4a1f9647c8a20e03d716/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/86f23935367b4a1f9647c8a20e03d716/800x450.png"
+        }
+      ]
+    }
+  ],
+  "commentCount": 1,
+  "createdAt": "2026-04-07T14:30:46.718701",
+  "embedUrl": "https://sketchfab.com/models/8c9e6031fc334dac89e436b1975a52ce/embed",
+  "faceCount": 8604,
+  "isAgeRestricted": false,
+  "license": {
+    "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+    "label": "CC Attribution",
+    "fullName": "Creative Commons Attribution",
+    "requirements": "Author must be credited. Commercial use is allowed.",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "slug": "by"
+  },
+  "likeCount": 23,
+  "name": "Japanese Shrine | Temple",
+  "publishedAt": "2026-04-07T14:47:28.915930",
+  "soundCount": 0,
+  "staffpickedAt": null,
+  "tags": [
+    {
+      "name": "castle",
+      "slug": "castle",
+      "uri": "https://api.sketchfab.com/v3/tags/castle"
+    },
+    {
+      "name": "red",
+      "slug": "red",
+      "uri": "https://api.sketchfab.com/v3/tags/red"
+    },
+    {
+      "name": "japan",
+      "slug": "japan",
+      "uri": "https://api.sketchfab.com/v3/tags/japan"
+    },
+    {
+      "name": "environment-assets",
+      "slug": "environment-assets",
+      "uri": "https://api.sketchfab.com/v3/tags/environment-assets"
+    },
+    {
+      "name": "shrine-japan",
+      "slug": "shrine-japan",
+      "uri": "https://api.sketchfab.com/v3/tags/shrine-japan"
+    },
+    {
+      "name": "japanese-culture",
+      "slug": "japanese-culture",
+      "uri": "https://api.sketchfab.com/v3/tags/japanese-culture"
+    },
+    {
+      "name": "japanese-heritages",
+      "slug": "japanese-heritages",
+      "uri": "https://api.sketchfab.com/v3/tags/japanese-heritages"
+    },
+    {
+      "name": "maya",
+      "slug": "maya",
+      "uri": "https://api.sketchfab.com/v3/tags/maya"
+    },
+    {
+      "name": "architecture",
+      "slug": "architecture",
+      "uri": "https://api.sketchfab.com/v3/tags/architecture"
+    },
+    {
+      "name": "substance-painter",
+      "slug": "substance-painter",
+      "uri": "https://api.sketchfab.com/v3/tags/substance-painter"
+    },
+    {
+      "name": "gameasset",
+      "slug": "gameasset",
+      "uri": "https://api.sketchfab.com/v3/tags/gameasset"
+    },
+    {
+      "name": "street",
+      "slug": "street",
+      "uri": "https://api.sketchfab.com/v3/tags/street"
+    },
+    {
+      "name": "temple",
+      "slug": "temple",
+      "uri": "https://api.sketchfab.com/v3/tags/temple"
+    },
+    {
+      "name": "japanese",
+      "slug": "japanese",
+      "uri": "https://api.sketchfab.com/v3/tags/japanese"
+    }
+  ],
+  "thumbnails": {
+    "images": [
+      {
+        "uid": "e14b4f1b784b4f96bd8cae6edb61ea32",
+        "width": 1920,
+        "height": 1080,
+        "size": 177687,
+        "url": "https://media.sketchfab.com/models/8c9e6031fc334dac89e436b1975a52ce/thumbnails/3f6d1c45f9c64e6997e52ed82ad28c4e/79d87eed8a27419990f33816ca3c98d0.jpeg"
+      },
+      {
+        "uid": "3410282364274a53bd8037153bd31494",
+        "width": 1024,
+        "height": 576,
+        "size": 52709,
+        "url": "https://media.sketchfab.com/models/8c9e6031fc334dac89e436b1975a52ce/thumbnails/3f6d1c45f9c64e6997e52ed82ad28c4e/c8c597f2591842fb987b0d1012d50519.jpeg"
+      },
+      {
+        "uid": "39db797df9f5487394defefe9ac86ddc",
+        "width": 720,
+        "height": 405,
+        "size": 28727,
+        "url": "https://media.sketchfab.com/models/8c9e6031fc334dac89e436b1975a52ce/thumbnails/3f6d1c45f9c64e6997e52ed82ad28c4e/77b3e6e739234bc9a696e1fd2f74c05c.jpeg"
+      },
+      {
+        "uid": "92fbf86df89c40ebbd09c0a5d0a4b525",
+        "width": 256,
+        "height": 144,
+        "size": 5572,
+        "url": "https://media.sketchfab.com/models/8c9e6031fc334dac89e436b1975a52ce/thumbnails/3f6d1c45f9c64e6997e52ed82ad28c4e/f25f17314bcc476985afca6b202b69d8.jpeg"
+      },
+      {
+        "uid": "003b9fa27e6d4f2fac619ab6b92f307c",
+        "width": 64,
+        "height": 36,
+        "size": 1244,
+        "url": "https://media.sketchfab.com/models/8c9e6031fc334dac89e436b1975a52ce/thumbnails/3f6d1c45f9c64e6997e52ed82ad28c4e/436a3d5cc28044b8839fc622ac382115.jpeg"
+      }
+    ]
+  },
+  "uid": "8c9e6031fc334dac89e436b1975a52ce",
+  "uri": "https://api.sketchfab.com/v3/models/8c9e6031fc334dac89e436b1975a52ce",
+  "user": {
+    "uid": "81a7fedba3cd4508952db6e9aa1fa8dc",
+    "username": "nandana.sethu.10",
+    "displayName": "nandana.sethu.10",
+    "account": "basic",
+    "profileUrl": "https://sketchfab.com/nandana.sethu.10",
+    "avatar": {
+      "uid": "80edac77853c4639b6b4b9ed4b442b2d",
+      "uri": "https://api.sketchfab.com/v3/avatars/80edac77853c4639b6b4b9ed4b442b2d",
+      "images": [
+        {
+          "width": 32,
+          "height": 32,
+          "size": 1104,
+          "url": "https://media.sketchfab.com/avatars/80edac77853c4639b6b4b9ed4b442b2d/f0cb5e99b8a343549a6c11b78a89a35d.jpeg"
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "size": 1588,
+          "url": "https://media.sketchfab.com/avatars/80edac77853c4639b6b4b9ed4b442b2d/ddbfdef1636e40b598654b0e36f7c11e.jpeg"
+        },
+        {
+          "width": 90,
+          "height": 90,
+          "size": 3315,
+          "url": "https://media.sketchfab.com/avatars/80edac77853c4639b6b4b9ed4b442b2d/3f823bab566a4ea7b5a43133dfabf080.jpeg"
+        },
+        {
+          "width": 100,
+          "height": 100,
+          "size": 3821,
+          "url": "https://media.sketchfab.com/avatars/80edac77853c4639b6b4b9ed4b442b2d/29fcab8ffc6342b6a712ff4829126069.jpeg"
+        }
+      ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/81a7fedba3cd4508952db6e9aa1fa8dc"
+  },
+  "vertexCount": 5568,
+  "viewCount": 1612,
+  "viewerUrl": "https://sketchfab.com/3d-models/japanese-shrine-temple-8c9e6031fc334dac89e436b1975a52ce",
+  "isDownloadable": true,
+  "isProtected": false,
+  "description": "Realtime ready Japanese Shrine, setup with PBR textures & clean topology for use in 3d development.",
+  "price": null,
+  "downloadCount": 330,
+  "editorUrl": "https://sketchfab.com/models/8c9e6031fc334dac89e436b1975a52ce/edit",
+  "status": {
+    "warning": {},
+    "processing": "SUCCEEDED"
+  },
+  "source": "website",
+  "hasCommentsDisabled": false,
+  "updatedAt": "2026-04-07T14:47:29.454388",
+  "pbrType": "metalness",
+  "textureCount": 105,
+  "materialCount": 21
+}

@@ -216,3 +216,22 @@ func _celestial() -> void:
 	for i in range(8):
 		var x := -28.0 + i*8.0
 		orb("FloatingCloud",Vector3(x,-1.2,-30),Vector3(6.0,1.0,3.0),"#e5e6e3")
+
+func decorate_chapter(chapter: int) -> void:
+	if chapter < 1: return
+	var palette := ["#a36a48", "#6a8292", "#8c7358", "#526951", "#878b9c", "#684953", "#77716c", "#a4c9c4", "#c08c52"]
+	var tint: String = palette[posmod(chapter - 1, palette.size())]
+	# Keep the bridge travel lane clear; vary silhouettes along its banks.
+	var bank := 7.0 if style == 3 else 6.0
+	for side in [-1.0, 1.0]:
+		for index in range(2 + chapter % 3):
+			var point := Vector3(side * bank, 0, -7 + index * 4)
+			match chapter % 3:
+				0:
+					block("ChapterPillar", point + Vector3.UP * 1.6, Vector3(0.6,3.2,0.6), tint, style != 3)
+					block("ChapterLintel", point + Vector3.UP * 3.3, Vector3(2.4,0.2,0.8), tint)
+				1:
+					cylinder("ChapterLanternPost", point + Vector3.UP * 1.2, 0.12, 2.4, "#3c3028", 12)
+					orb("ChapterLantern", point + Vector3.UP * 2.5, Vector3(0.4,0.6,0.4), tint)
+				2:
+					block("ChapterStone", point + Vector3.UP * 0.65, Vector3(1.0,1.3,1.5), tint, style != 3, Vector3(0,chapter * 13,0))

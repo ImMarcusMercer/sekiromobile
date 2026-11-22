@@ -1,0 +1,7 @@
+{
+  "source_files_unchanged": 27,
+  "restricted_assets_no_production_copy": true,
+  "production_scripts_and_scenes_no_lab_references": true,
+  "download_and_lab_export_exclusions": true,
+  "apk_contents_tested": false
+}

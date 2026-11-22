@@ -1,6 +1,8 @@
 class_name LayoutDragHandle
 extends CombatButton
 
+signal selected
+
 var drag_pointer := -1
 var dragging := false
 var grab_offset := Vector2.ZERO
@@ -35,12 +37,15 @@ func _has_point(point: Vector2) -> bool:
 	return super._has_point(point) if is_equal_approx(size.x, size.y) else Rect2(Vector2.ZERO, size).has_point(point)
 
 func place(point: Vector2) -> void:
-	position = (point - grab_offset).clamp(Vector2(0, 82), get_viewport_rect().size - size)
+	var bounds := ControlLayout.safe_rect(get_viewport())
+	var minimum := bounds.position.max(Vector2(0, 150))
+	position = (point - grab_offset).clamp(minimum, (bounds.end - size).max(minimum))
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed and drag_pointer == -1 and get_global_rect().has_point(event.position):
 			drag_pointer = event.index
+			selected.emit()
 			grab_offset = event.position - global_position
 			set_held(true)
 			get_viewport().set_input_as_handled()
@@ -55,6 +60,7 @@ func _input(event: InputEvent) -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		dragging = event.pressed
+		if dragging: selected.emit()
 		grab_offset = get_global_mouse_position() - global_position
 		set_held(dragging)
 		accept_event()

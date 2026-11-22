@@ -1,5 +1,7 @@
 extends Node3D
 
+const SHOULDER_ARMOR_PATH := "res://assets/characters/equipment/iron_reed/shoulder_armor.glb"
+
 var hanging: Array[Node3D] = []
 var fighter: Fighter
 var phase := 0.0
@@ -28,6 +30,7 @@ func fabric(color: Color) -> StandardMaterial3D:
 func setup(visual: BaseCharacterVisual, actor: Fighter) -> void:
 	fighter = actor
 	cloth = fabric(Color("#563c2b") if actor.is_player else Color("#333c43"))
+	if actor.get_meta("preview_iron_reed_coat", false): cloth.albedo_color = Color("#34434b")
 	leather = fabric(Color("#39332b"))
 	linen = fabric(Color("#aca38c"))
 	var rig := visual.skeleton
@@ -35,19 +38,30 @@ func setup(visual: BaseCharacterVisual, actor: Fighter) -> void:
 	# Separate overlapping lapels and under-robe; fitted in the supplied rig's
 	# rest coordinates, then attached to the appropriate body bone.
 	for side in [-1.0,1.0]:
-		strip(visual,"spine_03",[Vector3(side*0.13,1.51,0.105),Vector3(side*0.10,1.39,0.16),Vector3(-side*0.045,1.18,0.17),Vector3(-side*0.075,1.02,0.15)],0.045,linen,factor)
-		strip(visual,"spine_03",[Vector3(side*0.16,1.50,0.11),Vector3(side*0.13,1.37,0.17),Vector3(side*0.02,1.18,0.18),Vector3(-side*0.04,1.02,0.16)],0.021,cloth,factor)
+		if not actor.get_meta("preview_iron_reed_coat", false):
+			strip(visual,"spine_03",[Vector3(side*0.13,1.51,0.105),Vector3(side*0.10,1.39,0.16),Vector3(-side*0.045,1.18,0.17),Vector3(-side*0.075,1.02,0.15)],0.045,linen,factor)
+			strip(visual,"spine_03",[Vector3(side*0.16,1.50,0.11),Vector3(side*0.13,1.37,0.17),Vector3(side*0.02,1.18,0.18),Vector3(-side*0.04,1.02,0.16)],0.021,cloth,factor)
 		# Ribbed bracers and greaves add visible wrapped layers, not body paint.
 		for index in range(7):
 			var arm_x: float = side*(0.51+index*0.024)
 			band(visual,"lowerarm_l" if side>0 else "lowerarm_r",Vector3(arm_x,1.455,-0.065),Vector3(0,0,PI/2),Vector3(0.048,0.011,0.043),linen,factor)
-		for index in range(6):
-			band(visual,"calf_l" if side>0 else "calf_r",Vector3(side*0.114,0.20+index*0.038,-0.045),Vector3.ZERO,Vector3(0.073,0.012,0.065),linen,factor)
+		if not actor.get_meta("preview_iron_reed_coat", false):
+			for index in range(6):
+				band(visual,"calf_l" if side>0 else "calf_r",Vector3(side*0.114,0.20+index*0.038,-0.045),Vector3.ZERO,Vector3(0.073,0.012,0.065),linen,factor)
 		# Layered shoulder reinforcement and belt pouches.
-		for index in range(3):
-			var plate := BoxMesh.new()
-			plate.size = Vector3(0.075,0.018,0.14)*factor
-			attach(visual,"upperarm_l" if side>0 else "upperarm_r",plate,Vector3(side*(0.235+index*0.043),1.51-index*0.014,-0.04)*factor,leather)
+		if actor.get_meta("preview_iron_reed_armor", false):
+			var arm := "upperarm_l" if side > 0 else "upperarm_r"
+			var armor_socket := visual.socket("IronReedShoulder", arm)
+			var armor := load(SHOULDER_ARMOR_PATH).instantiate() as Node3D
+			armor_socket.add_child(armor)
+			# Candidate only: guard pose fit has not passed visual QA.
+			var fitted := Transform3D(Basis.from_scale(Vector3(side, 1, 1) * factor), Vector3.ZERO)
+			armor.transform = rig.get_bone_global_rest(rig.find_bone(arm)).affine_inverse() * fitted
+		else:
+			for index in range(3):
+				var plate := BoxMesh.new()
+				plate.size = Vector3(0.075,0.018,0.14)*factor
+				attach(visual,"upperarm_l" if side>0 else "upperarm_r",plate,Vector3(side*(0.235+index*0.043),1.51-index*0.014,-0.04)*factor,leather)
 		var pouch := CapsuleMesh.new()
 		pouch.radius = 0.047*factor
 		pouch.height = 0.13*factor

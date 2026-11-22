@@ -1,0 +1,468 @@
+[
+  {
+    "file": "japanese-bridge.glb",
+    "triangles": 18264,
+    "materials": 1,
+    "mesh_count": 1,
+    "primitives": 1,
+    "skins": [],
+    "animations": [],
+    "images": [
+      {
+        "name": "japanese-bridge_body_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "decode": "PASS"
+      },
+      {
+        "name": "japanese-bridge_body_basecolor",
+        "size": [
+          2048,
+          2048
+        ],
+        "decode": "PASS"
+      },
+      {
+        "name": "japanese-bridge_body_metallic-japanese-bridge_body_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "decode": "PASS"
+      }
+    ],
+    "material_definitions": [
+      {
+        "doubleSided": true,
+        "name": "japanese-bridge_body_pbr",
+        "normalTexture": {
+          "index": 0
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          }
+        }
+      }
+    ],
+    "extensions_required": [],
+    "external_files": []
+  },
+  {
+    "file": "japanese-house.glb",
+    "triangles": 28552,
+    "materials": 12,
+    "mesh_count": 5,
+    "primitives": 15,
+    "skins": [],
+    "animations": [],
+    "images": [
+      {
+        "name": "japanese-house_body_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "decode": "PASS"
+      },
+      {
+        "name": "japanese-house_body_basecolor",
+        "size": [
+          2048,
+          2048
+        ],
+        "decode": "PASS"
+      },
+      {
+        "name": "japanese-house_body_metallic-japanese-house_body_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "decode": "PASS"
+      }
+    ],
+    "material_definitions": [
+      {
+        "doubleSided": true,
+        "name": "japanese-house_body_pbr",
+        "normalTexture": {
+          "index": 0
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "japanese-house_timber_x",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1946178376674652,
+            0.08437620848417282,
+            0.039546236395835876,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "japanese-house_paper_x",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.9646862745285034,
+            0.9386857151985168,
+            0.8962693810462952,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.75
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "japanese-house_lattice_x",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6514056324958801,
+            0.3277781009674072,
+            0.11443537473678589,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6000000238418579
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "japanese-house_veranda_x",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7681511640548706,
+            0.4969329833984375,
+            0.23839756846427917,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "japanese-house_wainscot_x",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.2622506618499756,
+            0.10224173218011856,
+            0.045186202973127365,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.699999988079071
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "japanese-house_stone_x",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.48514994978904724,
+            0.4564110338687897,
+            0.423267662525177,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.8500000238418579
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "japanese-house_dark_x",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.045186202973127365,
+            0.04970656707882881,
+            0.06847816705703735,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.949999988079071
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "japanese-house_leaves_x",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.23839756846427917,
+            0.48514994978904724,
+            0.2541520893573761,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.699999988079071
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "japanese-house_blossom_x",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.9046611785888672,
+            0.38132601976394653,
+            0.533276379108429,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6000000238418579
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "japanese-house_roof_tiles_x",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.34191441535949707,
+            0.3762621283531189,
+            0.43965718150138855,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6000000238418579
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "japanese-house_ridge_x",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.045186202973127365,
+            0.04970656707882881,
+            0.06847816705703735,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6000000238418579
+        }
+      }
+    ],
+    "extensions_required": [],
+    "external_files": []
+  },
+  {
+    "file": "ninja-rigged.glb",
+    "triangles": 300000,
+    "materials": 1,
+    "mesh_count": 1,
+    "primitives": 1,
+    "skins": [
+      {
+        "joints": 24,
+        "names": [
+          "Hips",
+          "LeftUpLeg",
+          "LeftLeg",
+          "LeftFoot",
+          "LeftToeBase",
+          "RightUpLeg",
+          "RightLeg",
+          "RightFoot",
+          "RightToeBase",
+          "Spine02",
+          "Spine01",
+          "Spine",
+          "LeftShoulder",
+          "LeftArm",
+          "LeftForeArm",
+          "LeftHand",
+          "neck",
+          "Head",
+          "head_end",
+          "headfront",
+          "RightShoulder",
+          "RightArm",
+          "RightForeArm",
+          "RightHand"
+        ]
+      }
+    ],
+    "animations": [
+      "run",
+      "walk"
+    ],
+    "images": [
+      {
+        "name": "rig_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "decode": "PASS"
+      },
+      {
+        "name": "rig_basecolor",
+        "size": [
+          2048,
+          2048
+        ],
+        "decode": "PASS"
+      },
+      {
+        "name": "rig_metallic-rig_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "decode": "PASS"
+      }
+    ],
+    "material_definitions": [
+      {
+        "name": "Material_0",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          }
+        },
+        "normalTexture": {
+          "index": 1
+        }
+      }
+    ],
+    "extensions_required": [],
+    "external_files": []
+  },
+  {
+    "file": "samurai-rigged.glb",
+    "triangles": 295015,
+    "materials": 1,
+    "mesh_count": 1,
+    "primitives": 1,
+    "skins": [
+      {
+        "joints": 54,
+        "names": [
+          "Hips",
+          "LeftUpLeg",
+          "LeftLeg",
+          "LeftFoot",
+          "LeftToeBase",
+          "RightUpLeg",
+          "RightLeg",
+          "RightFoot",
+          "RightToeBase",
+          "Spine02",
+          "Spine01",
+          "Spine",
+          "LeftShoulder",
+          "LeftArm",
+          "LeftForeArm",
+          "LeftHand",
+          "LeftHandIndex1",
+          "LeftHandIndex2",
+          "LeftHandIndex3",
+          "LeftHandMiddle1",
+          "LeftHandMiddle2",
+          "LeftHandMiddle3",
+          "LeftHandPinky1",
+          "LeftHandPinky2",
+          "LeftHandPinky3",
+          "LeftHandRing1",
+          "LeftHandRing2",
+          "LeftHandRing3",
+          "LeftHandThumb1",
+          "LeftHandThumb2",
+          "LeftHandThumb3",
+          "neck",
+          "Head",
+          "head_end",
+          "headfront",
+          "RightShoulder",
+          "RightArm",
+          "RightForeArm",
+          "RightHand",
+          "RightHandIndex1",
+          "RightHandIndex2",
+          "RightHandIndex3",
+          "RightHandMiddle1",
+          "RightHandMiddle2",
+          "RightHandMiddle3",
+          "RightHandPinky1",
+          "RightHandPinky2",
+          "RightHandPinky3",
+          "RightHandRing1",
+          "RightHandRing2",
+          "RightHandRing3",
+          "RightHandThumb1",
+          "RightHandThumb2",
+          "RightHandThumb3"
+        ]
+      }
+    ],
+    "animations": [
+      "walk",
+      "run"
+    ],
+    "images": [
+      {
+        "name": "rig_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "decode": "PASS"
+      },
+      {
+        "name": "rig_basecolor",
+        "size": [
+          2048,
+          2048
+        ],
+        "decode": "PASS"
+      },
+      {
+        "name": "rig_metallic-rig_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "decode": "PASS"
+      }
+    ],
+    "material_definitions": [
+      {
+        "name": "Material_1",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          }
+        },
+        "normalTexture": {
+          "index": 1
+        }
+      }
+    ],
+    "extensions_required": [],
+    "external_files": []
+  }
+]

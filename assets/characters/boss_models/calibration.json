@@ -1,0 +1,179 @@
+{
+  "warden_orc": {
+    "min": [
+      -0.6493358457600161,
+      -1.9599634158382706,
+      -0.291858533337539
+    ],
+    "max": [
+      1.0239126531622271,
+      0.5661288797636064,
+      0.4280660168490451
+    ],
+    "hidden_meshes": [
+      "Axe_07 - Default_0"
+    ],
+    "method": "glTF worldJoint * inverseBind * weightedPosition rest bounds"
+  },
+  "warden_giant": {
+    "min": [
+      -0.4681619907054514,
+      -0.6603398102155561,
+      -0.38623865619672876
+    ],
+    "max": [
+      0.47261080248637277,
+      0.8102429544489552,
+      0.31522279475914
+    ],
+    "hidden_meshes": [],
+    "method": "glTF worldJoint * inverseBind * weightedPosition rest bounds"
+  },
+  "storm": {
+    "min": [
+      -0.5480889021822537,
+      -0.00207727054247944,
+      -0.25077507984913233
+    ],
+    "max": [
+      0.4803128051012925,
+      1.8976283257613962,
+      0.2282919440927135
+    ],
+    "hidden_meshes": [
+      "Samurai_weapon_mat_0",
+      "katana_weapon_mat_0"
+    ],
+    "method": "glTF worldJoint * inverseBind * weightedPosition rest bounds"
+  },
+  "illusion": {
+    "min": [
+      -1.0856585583376268,
+      1.326434293809203e-07,
+      -0.38916553448447794
+    ],
+    "max": [
+      1.0856583023643434,
+      2.3999995948342976,
+      0.3891657131964372
+    ],
+    "hidden_meshes": [],
+    "method": "glTF worldJoint * inverseBind * weightedPosition rest bounds"
+  },
+  "colossus": {
+    "min": [
+      -0.7403574842596333,
+      3.4054911756046036e-08,
+      -0.626569609359512
+    ],
+    "max": [
+      0.7403574842596262,
+      2.3999998243717373,
+      0.6265697473178335
+    ],
+    "hidden_meshes": [],
+    "method": "glTF worldJoint * inverseBind * weightedPosition rest bounds"
+  },
+  "mist": {
+    "min": [
+      -1.0924581340694195,
+      0.009693717380292278,
+      -0.8784933991991049
+    ],
+    "max": [
+      0.8723347833358606,
+      5.268112566622965,
+      1.1949014928006323
+    ],
+    "hidden_meshes": [
+      "Katana_Katana_0"
+    ],
+    "method": "glTF worldJoint * inverseBind * weightedPosition rest bounds"
+  },
+  "father": {
+    "min": [
+      -1.0624277065812475,
+      4.2981061458154075e-08,
+      -0.698426082653212
+    ],
+    "max": [
+      1.062426636324142,
+      2.399999832046767,
+      0.698426207853144
+    ],
+    "hidden_meshes": [],
+    "method": "glTF worldJoint * inverseBind * weightedPosition rest bounds"
+  },
+  "guardian": {
+    "min": [
+      -0.5160413553554207,
+      -0.0002689871560415313,
+      -0.17392058193007795
+    ],
+    "max": [
+      0.5160414255239231,
+      1.640328371137261,
+      0.12951119281915585
+    ],
+    "hidden_meshes": [
+      "Object_3"
+    ],
+    "method": "glTF worldJoint * inverseBind * weightedPosition rest bounds"
+  },
+  "dragon": {
+    "min": [
+      -762.2877777153176,
+      -9.295633094932787,
+      -1500.7227313422945
+    ],
+    "max": [
+      1629.796546576126,
+      926.5478602459432,
+      838.4781576573994
+    ],
+    "hidden_meshes": [],
+    "method": "glTF worldJoint * inverseBind * weightedPosition rest bounds"
+  },
+  "veil": {
+    "min": [
+      -0.6944772725367897,
+      -1.403360066539153e-07,
+      -0.28040816369983523
+    ],
+    "max": [
+      0.6944768815664931,
+      1.6267909304212034,
+      0.3120307054417854
+    ],
+    "hidden_meshes": [],
+    "method": "glTF worldJoint * inverseBind * weightedPosition rest bounds"
+  },
+  "wolf_one": {
+    "min": [
+      -0.7314025919783794,
+      -0.026744788688150153,
+      -3.146236870033779
+    ],
+    "max": [
+      0.6787603966381391,
+      3.001380153585574,
+      2.393349080586876
+    ],
+    "hidden_meshes": [],
+    "method": "glTF worldJoint * inverseBind * weightedPosition rest bounds"
+  },
+  "demon": {
+    "min": [
+      -0.6864352592057245,
+      -1.2250916327252913e-07,
+      -0.49368691705572176
+    ],
+    "max": [
+      0.686435223622955,
+      1.87999986526835,
+      0.4936867087358946
+    ],
+    "hidden_meshes": [],
+    "method": "glTF worldJoint * inverseBind * weightedPosition rest bounds"
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "scope": "Static imported mesh inventory, not runtime profiling or visual approval",
+  "triangle_count_note": "Unique primitive geometry; excludes instance multiplicity and generated runtime meshes",
+  "assets": [
+    {
+      "file": "assets/characters/clothing/iron_reed/travel_coat_female.glb",
+      "sha256": "52fec2e2931a8ff47df1ae0f9e3bfbf481431709eb17bfe3b2913fc1e5f42abb",
+      "file_bytes": 822532,
+      "triangles_unique_meshes": 11436,
+      "vertices": 5858,
+      "surfaces": 7,
+      "materials": 5,
+      "skins_joint_counts": [
+        65
+      ],
+      "embedded_animations": [],
+      "images": 3,
+      "unskinned_meshes": [],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/clothing/iron_reed/travel_coat_male.glb",
+      "sha256": "450d3741201eb87267b82eef233ab6f3ec39c2ff9e3f2db75572b45c5684dc03",
+      "file_bytes": 822640,
+      "triangles_unique_meshes": 11436,
+      "vertices": 5858,
+      "surfaces": 7,
+      "materials": 5,
+      "skins_joint_counts": [
+        65
+      ],
+      "embedded_animations": [],
+      "images": 3,
+      "unskinned_meshes": [],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/clothing/oath_regalia/travel_coat_male.glb",
+      "sha256": "3a10d2bc6f1c4dd9e7c74497f09a98c7ec100621f2cb956c87eff3ffa898b112",
+      "file_bytes": 1270312,
+      "triangles_unique_meshes": 23468,
+      "vertices": 12798,
+      "surfaces": 9,
+      "materials": 7,
+      "skins_joint_counts": [
+        65
+      ],
+      "embedded_animations": [],
+      "images": 3,
+      "unskinned_meshes": [],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/equipment/iron_reed/shoulder_armor.glb",
+      "sha256": "576b852221372ed6fe16ded429a741a16962f46e42975bbe762f1d75125184ed",
+      "file_bytes": 178004,
+      "triangles_unique_meshes": 2816,
+      "vertices": 4904,
+      "surfaces": 4,
+      "materials": 4,
+      "skins_joint_counts": [],
+      "embedded_animations": [],
+      "images": 0,
+      "unskinned_meshes": [
+        "Lamella_01"
+      ],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/universal_base/hair/Eyebrows_Female.gltf",
+      "sha256": "f4e43cbdfca9b75d38be1c6f98d95d8664761b407338c79487ea879b8dbf4004",
+      "file_bytes": 3720,
+      "triangles_unique_meshes": 1480,
+      "vertices": 912,
+      "surfaces": 1,
+      "materials": 1,
+      "skins_joint_counts": [],
+      "embedded_animations": [],
+      "images": 2,
+      "unskinned_meshes": [
+        "Eyes.011"
+      ],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/universal_base/hair/Eyebrows_Regular.gltf",
+      "sha256": "faf7fd2f026ff042ba61d82e03b174d26e43aeec2ab9d1d9c6a43a3ca015f65d",
+      "file_bytes": 2632,
+      "triangles_unique_meshes": 984,
+      "vertices": 646,
+      "surfaces": 1,
+      "materials": 1,
+      "skins_joint_counts": [],
+      "embedded_animations": [],
+      "images": 2,
+      "unskinned_meshes": [
+        "Cube.001"
+      ],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/universal_base/hair/Hair_Beard.gltf",
+      "sha256": "0a7b50e6a56e36638ddf6b9526319aec38a3c3a85afefd145cf480a3e61257e4",
+      "file_bytes": 2619,
+      "triangles_unique_meshes": 1034,
+      "vertices": 596,
+      "surfaces": 1,
+      "materials": 1,
+      "skins_joint_counts": [],
+      "embedded_animations": [],
+      "images": 2,
+      "unskinned_meshes": [
+        "Plane.006"
+      ],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/universal_base/hair/Hair_Buns.gltf",
+      "sha256": "d1d40d6cc8cffb6b2fd6a1a0c6e1641777bddd24909b4edb2ef597d6f624dc6b",
+      "file_bytes": 2916,
+      "triangles_unique_meshes": 3284,
+      "vertices": 3502,
+      "surfaces": 1,
+      "materials": 1,
+      "skins_joint_counts": [],
+      "embedded_animations": [],
+      "images": 2,
+      "unskinned_meshes": [
+        "NurbsCurve.056_Retopology.001"
+      ],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/universal_base/hair/Hair_Buzzed.gltf",
+      "sha256": "a2ae64197a593e2e2751b15ddd24aaa1ee68b5b61821ec6be3b665db6ca139a1",
+      "file_bytes": 2620,
+      "triangles_unique_meshes": 830,
+      "vertices": 466,
+      "surfaces": 1,
+      "materials": 1,
+      "skins_joint_counts": [],
+      "embedded_animations": [],
+      "images": 2,
+      "unskinned_meshes": [
+        "Cylinder.002"
+      ],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/universal_base/hair/Hair_BuzzedFemale.gltf",
+      "sha256": "2f76e836ae2cca78662877a80d1cbb930977d99c91ea88d567e23b2f593fce1e",
+      "file_bytes": 2858,
+      "triangles_unique_meshes": 830,
+      "vertices": 466,
+      "surfaces": 1,
+      "materials": 1,
+      "skins_joint_counts": [],
+      "embedded_animations": [],
+      "images": 2,
+      "unskinned_meshes": [
+        "Plane.004"
+      ],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/universal_base/hair/Hair_Long.gltf",
+      "sha256": "1844efd499c2c7fb5c30c936d680e2dafdbe55881374977d18acc6fa19a404c6",
+      "file_bytes": 2676,
+      "triangles_unique_meshes": 2906,
+      "vertices": 3080,
+      "surfaces": 1,
+      "materials": 1,
+      "skins_joint_counts": [],
+      "embedded_animations": [],
+      "images": 2,
+      "unskinned_meshes": [
+        "NurbsCurve.065"
+      ],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/universal_base/hair/Hair_SimpleParted.gltf",
+      "sha256": "aa9323df6a08f748526283d52d9b1d1936929e3abf29abcd7aafc52eaeecb2cb",
+      "file_bytes": 2624,
+      "triangles_unique_meshes": 1301,
+      "vertices": 757,
+      "surfaces": 1,
+      "materials": 1,
+      "skins_joint_counts": [],
+      "embedded_animations": [],
+      "images": 2,
+      "unskinned_meshes": [
+        "Plane.002"
+      ],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/universal_base/models/Superhero_Female_FullBody.gltf",
+      "sha256": "fdb0433c3b4e7ab49677e0a8c14232a81ed0e8094d7f515ccfcfaa629f3bc6f8",
+      "file_bytes": 41095,
+      "triangles_unique_meshes": 15060,
+      "vertices": 8844,
+      "surfaces": 3,
+      "materials": 3,
+      "skins_joint_counts": [
+        65
+      ],
+      "embedded_animations": [],
+      "images": 7,
+      "unskinned_meshes": [],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/characters/universal_base/models/Superhero_Male_FullBody.gltf",
+      "sha256": "4ab3fbfdc658931be47eca339313558d60896308e27402864617ee48d9cf1838",
+      "file_bytes": 40251,
+      "triangles_unique_meshes": 14318,
+      "vertices": 8483,
+      "surfaces": 3,
+      "materials": 3,
+      "skins_joint_counts": [
+        65
+      ],
+      "embedded_animations": [],
+      "images": 7,
+      "unskinned_meshes": [],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/weapons/katana.glb",
+      "sha256": "c364470aa005db4efd04b205a0b0fa2c55d8bc8f9318e896611ca5f3792deb1d",
+      "file_bytes": 736356,
+      "triangles_unique_meshes": 9624,
+      "vertices": 6965,
+      "surfaces": 1,
+      "materials": 1,
+      "skins_joint_counts": [],
+      "embedded_animations": [],
+      "images": 3,
+      "unskinned_meshes": [
+        "katana_body"
+      ],
+      "missing_dependencies": []
+    },
+    {
+      "file": "assets/weapons/oath/last_oath_polearm.glb",
+      "sha256": "8fdf071a979ace569641618f423a87a7690a01f6d35d4b825840bd2bfccdb532",
+      "file_bytes": 220328,
+      "triangles_unique_meshes": 3156,
+      "vertices": 6132,
+      "surfaces": 5,
+      "materials": 5,
+      "skins_joint_counts": [],
+      "embedded_animations": [],
+      "images": 0,
+      "unskinned_meshes": [
+        "Forged curved blade"
+      ],
+      "missing_dependencies": []
+    }
+  ]
+}

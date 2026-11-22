@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: five kanji attack categories resist flinch/lock/push/break; deferred posture breaks; 3s guarded boost, damage/dodge timers; normal hit knockback; minimal HUD; Black Wolf absent from registry

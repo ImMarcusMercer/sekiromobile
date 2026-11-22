@@ -19,8 +19,17 @@ const BOSSES := [
 	{"id": "ash_demon", "name": "Ash Demon", "origin": "seasonal"},
 ]
 
+var challenge_modifier := "standard"
+var practice_attack := ""
+var checkpoint_path := "user://offline_checkpoint.dat"
+var checkpoint := {}
+var pending_resume := {}
+var restoring_checkpoint := false
 var controls_tutorial_shown := false
 var mode := "test"
+var base_character_choice := "samurai"
+var dev_boss_test := false
+var dev_art_candidates := false # Editor review only; never persisted or enabled by exports.
 var arena_index := 0
 var boss_id := ""
 var stage_id := 0
@@ -45,12 +54,19 @@ static func current() -> GameSession:
 	return (Engine.get_main_loop() as SceneTree).root.get_node("Session") as GameSession
 
 func _ready() -> void:
+	sync_base_character()
+	GamePreferences.current().changed.connect(sync_base_character)
 	load_memories()
 	# Repair a memory unlock if a previous profile save completed before its unlock save.
 	if save_path == "user://boss_memories.cfg":
 		for id in PlayerProgress.current().data.cleared_stages:
 			var encounter := CampaignCatalog.stage(id)
 			if not str(encounter.get("boss", "")).is_empty(): record_boss_defeat(encounter.boss, "campaign")
+
+func sync_base_character() -> void:
+	base_character_choice = str(GamePreferences.current().data.get("base_character_model", "samurai"))
+	if "--samurai-once" in OS.get_cmdline_user_args(): base_character_choice = "samurai"
+	if "--original-once" in OS.get_cmdline_user_args(): base_character_choice = "original"
 
 func known_boss(id: String) -> bool:
 	for boss in BOSSES:
@@ -85,8 +101,30 @@ func reflection_scene(id: String) -> String:
 func reflection_available(id: String) -> bool:
 	return unlocked_bosses.has(id) and ResourceLoader.exists(reflection_scene(id))
 
+static func dev_mode_available() -> bool:
+	# Normal exports stay closed. A separately named debug-only phone-test
+	# flavor exposes direct boss selection without altering campaign saves.
+	return OS.is_debug_build() and (OS.has_feature("editor") or OS.has_feature("boss_asset_testing"))
+
+func open_dev_boss(id: String) -> Error:
+	if not dev_mode_available(): return ERR_UNAUTHORIZED
+	if not known_boss(id) or not ResourceLoader.exists(reflection_scene(id)): return ERR_UNAVAILABLE
+	dev_boss_test = true
+	mode = "reflection"
+	boss_id = id
+	stage_id = 0
+	practice_attack = ""
+	pending_resume.clear()
+	trial_carry.clear()
+	var encounter := CampaignCatalog.boss(id)
+	if not encounter.is_empty(): arena_index = encounter.arena
+	temporary_allowances.clear()
+	CombatAudio.stop_effects()
+	return get_tree().change_scene_to_file(reflection_scene(id))
+
 func open_reflection(id: String) -> Error:
 	if not reflection_available(id): return ERR_UNAVAILABLE
+	dev_boss_test = false
 	mode = "reflection"
 	boss_id = id
 	stage_id = 0
@@ -97,6 +135,7 @@ func open_reflection(id: String) -> Error:
 	return get_tree().change_scene_to_file(reflection_scene(id))
 
 func start_duel(arena: int, development_test := false) -> Error:
+	practice_attack = ""
 	mode = "test" if development_test else "single_player"
 	arena_index = clampi(arena, 0, 4)
 	boss_id = ""
@@ -106,6 +145,7 @@ func start_duel(arena: int, development_test := false) -> Error:
 	return get_tree().change_scene_to_file(ARENA_SCENE)
 
 func open_menu() -> Error:
+	dev_boss_test = false
 	get_tree().paused = false
 	trial_carry.clear()
 	CombatAudio.stop_effects()
@@ -135,6 +175,17 @@ func start_campaign_stage(id: int) -> Error:
 	return get_tree().change_scene_to_file(ARENA_SCENE)
 
 func prepare_attempt() -> void:
+	if not pending_resume.is_empty():
+		var attempt: Dictionary = pending_resume.attempt
+		attempt_nonce = attempt.nonce
+		match_used = attempt.used.duplicate()
+		temporary_allowances = attempt.temporary.duplicate()
+		confirmed_sequence = attempt.sequence
+		activation_sequence = confirmed_sequence
+		art_slots = attempt.arts.duplicate()
+		item_slots = attempt.items.duplicate()
+		restore_attempt(attempt)
+		return
 	if mode == "gauntlet" and trial_index > 0: return
 	temporary_allowances.clear()
 	match_used.clear()
@@ -177,6 +228,9 @@ func confirm_item(id: String, nonce: String, sequence: int) -> Error:
 	confirmed_sequence = sequence
 	activation_sequence = maxi(activation_sequence, sequence)
 	match_used[id] = int(match_used.get(id, 0)) + 1
+	if not checkpoint.is_empty() and checkpoint.attempt.nonce == attempt_nonce:
+		checkpoint.attempt = attempt_snapshot()
+		if write_checkpoint() != OK: clear_checkpoint()
 	return OK
 
 func start_tutorial() -> Error:
@@ -188,7 +242,7 @@ func start_tutorial() -> Error:
 	return get_tree().change_scene_to_file(ARENA_SCENE)
 
 func start_gauntlet(ids: Array) -> Error:
-	if ids.size() < 2 or ids.size() > 9: return ERR_INVALID_PARAMETER
+	if ids.size() < 2 or ids.size() > 13: return ERR_INVALID_PARAMETER
 	var checked: Array[String] = []
 	for id in ids:
 		if not id is String or checked.has(id) or not reflection_available(id): return ERR_UNAUTHORIZED
@@ -221,9 +275,9 @@ func retry_attempt() -> Error:
 	if mode == "gauntlet": return start_gauntlet(trial_bosses.duplicate())
 	return get_tree().reload_current_scene()
 
-func record_campaign_win() -> Dictionary:
+func record_campaign_win(performance := 0.5) -> Dictionary:
 	if mode != "campaign": return {"error": ERR_UNAUTHORIZED}
-	var result := PlayerProgress.current().complete_stage(stage_id, attempt_skill_reward)
+	var result := PlayerProgress.current().complete_stage(stage_id, attempt_skill_reward, performance)
 	if result.error == OK and not boss_id.is_empty():
 		result["memory_error"] = record_boss_defeat(boss_id, "campaign")
 	return result
@@ -253,3 +307,116 @@ func restore_attempt(snapshot: Dictionary) -> Error:
 	confirmed_sequence = sequence
 	activation_sequence = maxi(activation_sequence, sequence)
 	return OK
+
+func write_checkpoint() -> Error:
+	var file := FileAccess.open(checkpoint_path + ".tmp", FileAccess.WRITE)
+	if file == null: return FileAccess.get_open_error()
+	file.store_var(checkpoint, false)
+	file.flush()
+	var error := file.get_error()
+	file.close()
+	if error != OK: return error
+	return DirAccess.rename_absolute(ProjectSettings.globalize_path(checkpoint_path + ".tmp"), ProjectSettings.globalize_path(checkpoint_path))
+
+func save_checkpoint(scene: Node) -> Error:
+	if get_tree().current_scene != scene: return OK
+	if PlayerProgress.current().save_path != "user://player_profile.json" and checkpoint_path == "user://offline_checkpoint.dat": return OK
+	if restoring_checkpoint or mode not in ["campaign", "gauntlet"]: return OK
+	checkpoint = {"version": 1, "mode": mode, "stage": stage_id, "boss": boss_id, "wave": scene.wave_index,
+		"stats": {"time": scene.fight_seconds, "damage": scene.damage_taken, "counters": scene.successful_counters, "deflects": scene.perfect_deflects},
+		"carry": scene.capture_carry(), "attempt": attempt_snapshot(), "trial": trial_bosses.duplicate(),
+		"trial_index": trial_index, "elapsed": trial_elapsed, "deflects": trial_deflects, "skill_reward": attempt_skill_reward}
+	return write_checkpoint()
+
+func read_checkpoint() -> Dictionary:
+	if not FileAccess.file_exists(checkpoint_path): return {}
+	var file := FileAccess.open(checkpoint_path, FileAccess.READ)
+	if file == null: return {}
+	var value: Variant = file.get_var(false)
+	if not value is Dictionary or value.get("version") != 1 or value.get("mode") not in ["campaign", "gauntlet"]: return {}
+	for key in ["carry", "attempt", "stats"]:
+		if not value.get(key) is Dictionary: return {}
+	for key in ["time", "damage", "counters", "deflects"]:
+		var number: Variant = value.stats.get(key)
+		if not (number is float or number is int) or not is_finite(float(number)) or number < 0: return {}
+	for key in ["hp", "posture", "hearts", "focus", "buff_left", "item_cooldown"]:
+		var number: Variant = value.carry.get(key)
+		if not (number is float or number is int) or not is_finite(float(number)) or number < 0: return {}
+	if value.carry.hearts < 1 or value.carry.hearts > 3: return {}
+	if not value.carry.get("buff_id") is String or not value.carry.get("cooldowns") is Dictionary: return {}
+	for cooldown in value.carry.cooldowns.values():
+		if not (cooldown is float or cooldown is int) or not is_finite(float(cooldown)) or cooldown < 0: return {}
+	for key in ["stage", "wave", "trial_index", "deflects", "skill_reward"]:
+		if not value.get(key) is int or value[key] < 0: return {}
+	if not value.get("trial") is Array or not value.get("elapsed") is float or not value.get("boss") is String: return {}
+	for key in ["used", "temporary"]:
+		if not value.attempt.get(key) is Dictionary: return {}
+		for count in value.attempt[key].values():
+			if not count is int or count < 0: return {}
+	if not value.attempt.get("nonce") is String or not value.attempt.get("sequence") is int or value.attempt.sequence < 0: return {}
+	if value.attempt.get("mode") != value.mode: return {}
+	if not PlayerProgress.current().valid_slots(value.attempt.get("arts"), true, PlayerProgress.current().data.owned_arts): return {}
+	if not PlayerProgress.current().valid_slots(value.attempt.get("items"), false, []): return {}
+	if value.mode == "campaign":
+		if not PlayerProgress.current().stage_unlocked(value.stage): return {}
+		var entry := CampaignCatalog.stage(value.stage)
+		if value.wave >= maxi(1, entry.get("waves", []).size()) or value.boss != entry.boss: return {}
+	elif value.trial_index >= value.trial.size() or value.trial.size() < 2 or value.boss != value.trial[value.trial_index]: return {}
+	else:
+		for id in value.trial:
+			if not id is String or not reflection_available(id): return {}
+	return value
+
+func resume_checkpoint() -> Error:
+	var saved := read_checkpoint()
+	if saved.is_empty(): return ERR_FILE_CORRUPT
+	pending_resume = saved.duplicate(true)
+	checkpoint = saved.duplicate(true)
+	mode = saved.mode
+	stage_id = saved.stage
+	boss_id = saved.boss
+	trial_bosses.assign(saved.trial)
+	trial_index = saved.trial_index
+	trial_elapsed = saved.elapsed
+	trial_deflects = saved.deflects
+	attempt_skill_reward = saved.skill_reward
+	return get_tree().change_scene_to_file(ARENA_SCENE)
+
+func clear_checkpoint() -> void:
+	if not checkpoint.is_empty() and checkpoint.attempt.nonce != attempt_nonce: return
+	if PlayerProgress.current().save_path != "user://player_profile.json" and checkpoint_path == "user://offline_checkpoint.dat": return
+	checkpoint.clear()
+	pending_resume.clear()
+	if FileAccess.file_exists(checkpoint_path): DirAccess.remove_absolute(ProjectSettings.globalize_path(checkpoint_path))
+
+func restore_checkpoint_scene(scene: Node) -> void:
+	if pending_resume.is_empty():
+		if save_checkpoint(scene) != OK: scene._on_item_feedback("Checkpoint could not be saved.")
+		return
+	restoring_checkpoint = true
+	var saved := pending_resume.duplicate(true)
+	pending_resume.clear()
+	for i in range(saved.wave): scene.advance_wave()
+	scene.restore_carry(saved.carry)
+	scene.fight_seconds = saved.stats.time
+	scene.damage_taken = saved.stats.damage
+	scene.successful_counters = int(saved.stats.counters)
+	scene.perfect_deflects = int(saved.stats.deflects)
+	restoring_checkpoint = false
+
+func start_move_practice(kind: String) -> Error:
+	if kind not in ["light", "cross_cut", "double_cut", "overhead_cut", "thrust", "sweep", "grab", "spin"]: return ERR_INVALID_PARAMETER
+	var error := start_duel(2, true)
+	if error == OK: practice_attack = kind
+	return error
+
+func start_optional(id: String) -> Error:
+	if not CampaignCatalog.OPTIONAL.has(id) or not PlayerProgress.current().data.cleared_stages.has(6): return ERR_UNAUTHORIZED
+	mode = "challenge"
+	stage_id = 0
+	boss_id = id
+	practice_attack = ""
+	return get_tree().change_scene_to_file(reflection_scene(id))
+
+func record_key(base: String) -> String:
+	return base if challenge_modifier == "standard" else base + ":" + challenge_modifier

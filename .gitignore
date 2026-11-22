@@ -20,6 +20,19 @@
 # Downloaded originals and duplicate asset staging files.
 /Downloads/
 
+# Local raw/research models; keep only game-used GLBs under assets tracked.
+/samurai.glb
+/samurai.glb.import
+/art_source/**/*.glb
+/art_source/**/*.glb.import
+/labs/**/*.glb
+/labs/**/*.glb.import
+/assets/characters/boss_models/wolf_two/
+/art_source/boss_integration_runtime/wolf_two.blend
+
+# Uncompressed intermediate recordings; retain encoded review videos.
+*.avi
+
 # Archives and reference PDFs.
 *.zip
 *.7z
@@ -49,6 +62,10 @@
 *.blend1
 *.blend2
 
+# Encoded MP4 is retained; intermediate boss-review MovieWriter output is local.
+/docs/boss_integration_runtime/*.avi
+/docs/boss_integration_runtime/*.wav
+
 # Python caches and local environments used by conversion tools.
 __pycache__/
 *.py[cod]
@@ -65,6 +82,8 @@ Thumbs.db
 Desktop.ini
 
 # Local secrets; example configuration files may be committed.
+/docs/ai_evidence/*.avi
+/docs/ai_evidence/*.wav
 .env
 .env.*
 !.env.example

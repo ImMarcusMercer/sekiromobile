@@ -18,7 +18,7 @@ func step(fighter: Fighter, delta: float) -> void:
 	elapsed += delta
 	var next := State.IDLE
 	if fighter.hearts <= 0: next = State.DEAD
-	elif fighter.combat_locked: next = State.LOCKED
+	elif fighter.combat_locked or fighter.phase_transition_left > 0: next = State.LOCKED
 	elif fighter.stagger_left > 0: next = State.STAGGERED
 	elif fighter.healing_left > 0: next = State.USING_ITEM
 	elif fighter.reaction_left > 0 or fighter.special_hit_left > 0: next = State.HIT
@@ -32,4 +32,4 @@ func step(fighter: Fighter, delta: float) -> void:
 		record("state", {"value": State.keys()[state]})
 
 func can_act(fighter: Fighter) -> bool:
-	return fighter.hearts > 0 and not fighter.combat_locked and fighter.stagger_left <= 0 and fighter.special_hit_left <= 0 and fighter.reaction_left <= 0 and fighter.healing_left <= 0 and fighter.dash_left <= 0 and fighter.attack_left <= 0
+	return fighter.hearts > 0 and fighter.phase_transition_left <= 0 and not fighter.combat_locked and fighter.stagger_left <= 0 and fighter.special_hit_left <= 0 and fighter.reaction_left <= 0 and fighter.healing_left <= 0 and fighter.dash_left <= 0 and fighter.attack_left <= 0

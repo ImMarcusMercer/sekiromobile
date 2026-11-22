@@ -1,0 +1,166 @@
+{
+  "animationCount": 0,
+  "categories": [
+    {
+      "uid": "93e6d27da62149c6b963039835f45997",
+      "name": "People",
+      "slug": "people",
+      "uri": "https://api.sketchfab.com/v3/categories/93e6d27da62149c6b963039835f45997",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/63980e30d4668c8fba3671a767c90954-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/93e6d27da62149c6b963039835f45997/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/93e6d27da62149c6b963039835f45997/800x450.png"
+        }
+      ]
+    },
+    {
+      "uid": "3badf36bd9f549bdba295334d75e04d3",
+      "name": "Weapons & Military",
+      "slug": "weapons-military",
+      "uri": "https://api.sketchfab.com/v3/categories/3badf36bd9f549bdba295334d75e04d3",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/6f71af8dadcca706c7404c9a0f82c1a3-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/3badf36bd9f549bdba295334d75e04d3/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/3badf36bd9f549bdba295334d75e04d3/800x450.png"
+        }
+      ]
+    }
+  ],
+  "commentCount": 7,
+  "createdAt": "2018-09-01T07:06:43.590900",
+  "embedUrl": "https://sketchfab.com/models/3876ba2ad649407a9fcdc30f9484c2aa/embed",
+  "faceCount": 63331,
+  "isAgeRestricted": false,
+  "license": {
+    "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+    "label": "CC Attribution",
+    "fullName": "Creative Commons Attribution",
+    "requirements": "Author must be credited. Commercial use is allowed.",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "slug": "by"
+  },
+  "likeCount": 366,
+  "name": "samurai",
+  "publishedAt": "2018-09-01T07:59:53.007023",
+  "soundCount": 0,
+  "staffpickedAt": null,
+  "tags": [
+    {
+      "name": "samurai",
+      "slug": "samurai",
+      "uri": "https://api.sketchfab.com/v3/tags/samurai"
+    }
+  ],
+  "thumbnails": {
+    "images": [
+      {
+        "uid": "b4b6ad49a79d4f5190a979e531b092d8",
+        "width": 1920,
+        "height": 1080,
+        "size": 346001,
+        "url": "https://media.sketchfab.com/models/3876ba2ad649407a9fcdc30f9484c2aa/thumbnails/5198cfcd2ed2421fbfbe643c82471806/d9e8aadc095e4995bc224a180a1b210c.jpeg"
+      },
+      {
+        "uid": "81e380fbef2d4975808ac1c92ed6ed39",
+        "width": 1024,
+        "height": 576,
+        "size": 70372,
+        "url": "https://media.sketchfab.com/models/3876ba2ad649407a9fcdc30f9484c2aa/thumbnails/5198cfcd2ed2421fbfbe643c82471806/81d267036dec441f8f75083e05c737a8.jpeg"
+      },
+      {
+        "uid": "5c7aad033fcc443d804fc1f3fc52d1d6",
+        "width": 720,
+        "height": 405,
+        "size": 35548,
+        "url": "https://media.sketchfab.com/models/3876ba2ad649407a9fcdc30f9484c2aa/thumbnails/5198cfcd2ed2421fbfbe643c82471806/fbf1e0919b8e46ba84008d9b47575aa8.jpeg"
+      },
+      {
+        "uid": "11eef1d6b12f4631b5a4c2a485715e1b",
+        "width": 256,
+        "height": 144,
+        "size": 5789,
+        "url": "https://media.sketchfab.com/models/3876ba2ad649407a9fcdc30f9484c2aa/thumbnails/5198cfcd2ed2421fbfbe643c82471806/8e53b5d5784c4a7db79b317ced7ee1af.jpeg"
+      },
+      {
+        "uid": "9cb0d98e01b84674b09c574c1448bdf8",
+        "width": 64,
+        "height": 36,
+        "size": 1172,
+        "url": "https://media.sketchfab.com/models/3876ba2ad649407a9fcdc30f9484c2aa/thumbnails/5198cfcd2ed2421fbfbe643c82471806/15050ea7eb7e41f5b0a32e4922de7ffa.jpeg"
+      }
+    ]
+  },
+  "uid": "3876ba2ad649407a9fcdc30f9484c2aa",
+  "uri": "https://api.sketchfab.com/v3/models/3876ba2ad649407a9fcdc30f9484c2aa",
+  "user": {
+    "uid": "490ca9d53300460c90f276e762b58593",
+    "username": "Xiaoyuyao",
+    "displayName": "\u5c0f\u7389\u8000",
+    "account": "basic",
+    "profileUrl": "https://sketchfab.com/Xiaoyuyao",
+    "avatar": {
+      "uid": "90de474e16e9487188dde95dadce94fb",
+      "uri": "https://api.sketchfab.com/v3/avatars/90de474e16e9487188dde95dadce94fb",
+      "images": [
+        {
+          "width": 32,
+          "height": 32,
+          "size": 2023,
+          "url": "https://media.sketchfab.com/avatars/90de474e16e9487188dde95dadce94fb/ea0d2ca48d0d43a0983ed12237afa52a.png"
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "size": 3830,
+          "url": "https://media.sketchfab.com/avatars/90de474e16e9487188dde95dadce94fb/e87c64a1c8dd453cb7424da0ed7fea72.png"
+        },
+        {
+          "width": 90,
+          "height": 90,
+          "size": 10440,
+          "url": "https://media.sketchfab.com/avatars/90de474e16e9487188dde95dadce94fb/4e934a0ea98b4107abaaa5ebea305225.png"
+        },
+        {
+          "width": 100,
+          "height": 100,
+          "size": 12284,
+          "url": "https://media.sketchfab.com/avatars/90de474e16e9487188dde95dadce94fb/9e6833d3f5404c58b66f28967b70066f.png"
+        }
+      ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/490ca9d53300460c90f276e762b58593"
+  },
+  "vertexCount": 33451,
+  "viewCount": 22387,
+  "viewerUrl": "https://sketchfab.com/3d-models/samurai-3876ba2ad649407a9fcdc30f9484c2aa",
+  "isDownloadable": true,
+  "isProtected": false,
+  "description": "@Glennosaurus  thx\u3001use your katana.\nLearn and refer to @bookoflor's design.\n\nThank you for everyone.",
+  "price": null,
+  "downloadCount": 6275,
+  "editorUrl": "https://sketchfab.com/models/3876ba2ad649407a9fcdc30f9484c2aa/edit",
+  "status": {
+    "warning": {},
+    "processing": "SUCCEEDED"
+  },
+  "source": "website",
+  "hasCommentsDisabled": false,
+  "updatedAt": "2023-06-14T11:28:25.799095",
+  "pbrType": "metalness",
+  "textureCount": 33,
+  "materialCount": 9
+}

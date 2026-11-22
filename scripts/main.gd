@@ -2,6 +2,8 @@ extends Node3D
 
 @export var encounter_id := ""
 
+var practice_clock := 2.0
+var dialogue: CombatDialogue
 var player: Fighter
 var enemy: Fighter
 var combat_panels: Array[Dictionary] = []
@@ -58,6 +60,9 @@ var buffs_label: Label
 var pause_layer: PauseLayer
 var encounter_mechanics: EncounterMechanics
 var fight_seconds := 0.0
+var damage_taken := 0.0
+var damage_sources := {}
+var successful_counters := 0
 var perfect_deflects := 0
 var record_attempted := false
 var control_guide: Label
@@ -79,14 +84,25 @@ func _ready() -> void:
 	arena_index = session.arena_index
 	if session.mode == "campaign": encounter = CampaignCatalog.stage(session.stage_id)
 	elif not encounter_id.is_empty(): encounter = CampaignCatalog.boss(encounter_id)
-	elif session.mode == "reflection": encounter = CampaignCatalog.boss(session.boss_id)
+	elif session.mode in ["reflection", "gauntlet"]: encounter = CampaignCatalog.boss(session.boss_id)
 	if not encounter.is_empty(): arena_index = encounter.arena
 	ThemeAudio.current().set_context("boss" if not str(encounter.get("boss", "")).is_empty() else "duel")
 	build_arena()
 	build_fighters()
 	configure_encounter()
+	if session.mode in ["reflection", "gauntlet", "challenge"]:
+		if session.challenge_modifier == "fragile":
+			player.max_hp *= 0.65
+			player.hp = player.max_hp
+		elif session.challenge_modifier == "iron":
+			player.hearts = 1
+		if session.challenge_modifier == "no_items":
+			for id in session.temporary_allowances: session.temporary_allowances[id] = 0
 	build_camera()
 	build_ui()
+	dialogue = CombatDialogue.new()
+	add_child(dialogue)
+	if not str(encounter.get("boss", "")).is_empty(): dialogue.cue(enemy.ai_style, "intro", true)
 	update_control_guide()
 	GamePreferences.current().changed.connect(update_control_guide)
 	pause_layer = PauseLayer.new()
@@ -103,9 +119,16 @@ func _ready() -> void:
 		encounter_mechanics.setup(self)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	update_skill_controls()
+	for hud in [arena_label, objective_label]: hud.set_meta("safe_hud", true)
 	apply_control_layout()
 	GamePreferences.current().changed.connect(apply_control_layout)
 	get_viewport().size_changed.connect(apply_control_layout)
+	if session.mode == "test" and not session.practice_attack.is_empty():
+		enemy.ai_style = "training"
+		player.training_invulnerable = true
+		enemy.training_invulnerable = true
+		objective_label.text = "PRACTICE / " + session.practice_attack.replace("_", " ").capitalize()
+	session.restore_checkpoint_scene(self)
 	call_deferred("maybe_show_controls_tutorial")
 
 func maybe_show_controls_tutorial() -> void:
@@ -120,6 +143,7 @@ func build_arena() -> void:
 	arena.name = "EditableArena"
 	add_child(arena)
 	arena.build(arena_index)
+	if not encounter.is_empty(): arena.decorate_chapter(int(encounter.get("chapter", 1)))
 
 func switch_arena() -> void:
 	if GameSession.current().mode in ["campaign", "reflection", "gauntlet", "tutorial"]: return
@@ -151,7 +175,13 @@ func build_fighters() -> void:
 	player.name = "Player"
 	player.is_player = true
 	player.position = Vector3(0, 0.2, 4)
+	if dev_art_review_enabled():
+		player.set_meta("preview_iron_reed_coat", true)
+		player.set_meta("preview_iron_reed_armor", true)
 	add_child(player)
+	var outfit: String = GamePreferences.current().data.outfit
+	if GameSession.current().unlocked_bosses.has(outfit):
+		player.base_character.set_coat_tint(Color({"veil_dancer": "71527c", "twin_beasts": "768044", "father_memory": "354c72", "ash_demon": "9f3828"}.get(outfit, "a46643")))
 	enemy = Fighter.new()
 	enemy.name = "Swordsman"
 	if str(encounter.get("style", "")) in ["shinobi", "illusion"]: enemy.character_variant = "female"
@@ -164,21 +194,38 @@ func build_fighters() -> void:
 	player.struck.connect(_on_struck)
 	enemy.struck.connect(_on_struck)
 	player.item_feedback.connect(_on_item_feedback)
+	enemy.named_move_announced.connect(_on_item_feedback)
 	player.staggered.connect(_on_staggered)
 	enemy.staggered.connect(_on_staggered)
 	player.eliminated.connect(_on_eliminated)
 	enemy.eliminated.connect(_on_eliminated)
 	enemy.attack_started.connect(_on_enemy_attack_started)
+	if OS.is_debug_build():
+		var ai_overlay := preload("res://scripts/ai/debug_overlay.gd").new()
+		ai_overlay.actor = enemy
+		add_child(ai_overlay)
+	if OS.is_debug_build() and OS.has_feature("boss_asset_testing"):
+		var metrics := preload("res://scripts/boss_models/device_metrics.gd").new()
+		add_child(metrics)
+		metrics.setup(self)
+
+func dev_art_review_enabled() -> bool:
+	var session := GameSession.current()
+	return GameSession.dev_mode_available() and session.dev_boss_test and session.dev_art_candidates
 
 func configure_encounter() -> void:
 	if not encounter.is_empty():
 		enemy.name = encounter.enemy
 		enemy.ai_style = encounter.style
+		if encounter.get("boss", "") == "twin_beasts": enemy.set_meta("named_move_style", "twins")
 		var offset := float(int(encounter.id) % 3 - 1)
 		player.position.x = offset * 1.8
 		enemy.position.x = -offset
 		if not str(encounter.boss).is_empty(): enemy.visual.scale = Vector3.ONE * 1.1
+		if not str(encounter.boss).is_empty(): enemy.set_meta("boss_model_role",str(encounter.boss))
 		EnemyAppearance.configure(enemy, enemy.ai_style)
+		if dev_art_review_enabled() and enemy.ai_style == "oath":
+			load("res://scripts/oath_regalia.gd").apply(enemy)
 	var direction := enemy.position - player.position
 	player.visual.rotation.y = atan2(-direction.x, -direction.z)
 	enemy.visual.rotation.y = atan2(direction.x, direction.z)
@@ -210,30 +257,7 @@ func orbit_camera(relative: Vector2) -> void:
 	camera_pitch = clampf(camera_pitch + relative.y * 0.005 * float(GamePreferences.current().data.camera_sensitivity) * (-1 if GamePreferences.current().data.invert_camera_y else 1), -0.15, 1.0)
 
 func update_camera(delta: float) -> void:
-	var forward := enemy.global_position - player.global_position
-	forward.y = 0.0
-	if forward.length_squared() < 0.01: forward = -player.visual.global_basis.z
-	forward = forward.normalized()
-	var right := forward.cross(Vector3.UP).normalized()
-	var creature := enemy.ai_style in ["hound", "rooster"]
-	var execution_cue := enemy.deathblow_available()
-	var shoulder := -3.0 if execution_cue else (1.4 if creature else 0.55)
-	var desired := player.global_position - forward * float(GamePreferences.current().data.camera_distance) + right * shoulder + Vector3.UP * 3.35
-	var focus := player.global_position.lerp(enemy.global_position, 0.65) + Vector3.UP * 1.2 if execution_cue else player.global_position + Vector3.UP * (1.25 if creature else 1.5) + forward * 2.0
-	if not lock_on:
-		focus = player.global_position + Vector3.UP * 1.5
-		var orbit := Vector3(sin(camera_yaw) * cos(camera_pitch), sin(camera_pitch), cos(camera_yaw) * cos(camera_pitch))
-		desired = focus + orbit * float(GamePreferences.current().data.camera_distance)
-	# Pull in at the arena walls rather than looking through their collision.
-	var ray := PhysicsRayQueryParameters3D.create(player.global_position + Vector3.UP * 1.8, desired)
-	ray.exclude = [player.get_rid(), enemy.get_rid()]
-	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
-	if not hit.is_empty(): desired = hit.position + hit.normal * 0.25
-	camera.global_position = desired if delta == 0.0 else camera.global_position.lerp(desired, 1.0 - exp(-8.0 * delta))
-	camera.look_at(focus)
-	var desired_roll := deg_to_rad(-4.5) if lock_on and enemy.deathblow_available() and not GamePreferences.current().data.reduced_motion else 0.0
-	deathblow_roll = desired_roll if delta == 0 else lerpf(deathblow_roll, desired_roll, 1.0 - exp(-8 * delta))
-	camera.rotate_object_local(Vector3.BACK, deathblow_roll)
+	CombatCamera.update(self, delta)
 
 func build_ui() -> void:
 	var layer := CanvasLayer.new()
@@ -265,6 +289,7 @@ func build_ui() -> void:
 	status.add_theme_constant_override("outline_size", 6)
 	arena_label = Label.new()
 	arena_label.text = ["EMBER ROOFTOP", "WINDSWEPT REED FIELD", "CELESTIAL COURT", "RAVINE BRIDGE", "ECHO MONASTERY"][arena_index]
+	arena_label.visible = bool(GamePreferences.current().data.show_hints)
 	arena_label.position = Vector2(24, 20)
 	arena_label.add_theme_font_size_override("font_size", 15)
 	root.add_child(arena_label)
@@ -303,6 +328,7 @@ func build_ui() -> void:
 	if not encounter.is_empty():
 		objective_label.text = ("STAGE %d / " % encounter.id if GameSession.current().mode == "campaign" else "REFLECTION / ") + encounter.title + "\n" + encounter.goal
 	root.add_child(objective_label)
+	objective_label.visible = GameSession.current().mode == "tutorial" or bool(GamePreferences.current().data.show_hints)
 	joystick = DuelJoystick.new()
 	joystick.set_meta("layout_id", "joystick")
 	root.add_child(joystick)
@@ -358,6 +384,7 @@ func build_ui() -> void:
 	peril_indicator.hide()
 
 func _on_enemy_attack_started(_fighter: Fighter, kind: String) -> void:
+	if is_instance_valid(dialogue): dialogue.cue(enemy.ai_style, "effort")
 	if game_over or peril_indicator == null: return
 	if CombatRules.warning_type(kind).is_empty():
 		hide_peril_warning()
@@ -376,7 +403,7 @@ func update_peril_warning(delta: float) -> void:
 	var shock := is_instance_valid(encounter_mechanics) and not encounter_mechanics.hazards.is_empty()
 	if shock: warning = "SHOCK"
 	peril_symbol.text = CombatRules.warning_glyph(warning)
-	if game_over or enemy.hearts <= 0 or enemy.combat_locked or enemy.stagger_left > 0.0 or (not shock and (enemy.attack_done or enemy.attack_left <= 0.0)) or warning.is_empty():
+	if game_over or enemy.hearts <= 0 or enemy.combat_locked or enemy.stagger_left > 0.0 or (not shock and ((enemy.attack_done and not enemy.scripted_effect_active) or enemy.attack_left <= 0.0)) or warning.is_empty():
 		hide_peril_warning()
 		return
 	# Stay hidden when the opponent is behind the camera or outside the viewport.
@@ -400,6 +427,8 @@ func update_peril_warning(delta: float) -> void:
 	peril_indicator.modulate.a = 1.0 if shock else minf(1.0, maxf(0.35, enemy.attack_impact_left / 0.07))
 	peril_indicator.rotation = 0.0 if GamePreferences.current().data.reduced_motion else 0.025 * sin(peril_elapsed * 34.0)
 	threat_label.text = {"THRUST": "THRUST / NEUTRAL DASH TO COUNTER", "SPIN": "SPIN / GUARD OR DEFLECT", "SWEEP": "SWEEP / JUMP, THEN JUMP AGAIN TO COUNTER", "GRAB": "GRAB / DASH AWAY", "SHOCK": "SHOCK / LEAVE THE CIRCLE OR JUMP"}.get(warning, "DANGER")
+	threat_label.visible = bool(GamePreferences.current().data.show_hints)
+	if enemy.ai_style == "oath" and warning == "SHOCK": threat_label.text = "SHOCK / LEAVE THE MARKED LANE"
 	if not shock and enemy.peril_windup_left > 0.0: threat_label.text = "PREPARING / " + threat_label.text
 
 func panel_style(color: Color, border: Color = Color("#645943")) -> StyleBoxFlat:
@@ -413,6 +442,7 @@ func panel_style(color: Color, border: Color = Color("#645943")) -> StyleBoxFlat
 func build_combat_panel(root: Control, fighter: Fighter, title: String, opponent_panel: bool) -> void:
 	var panel := PanelContainer.new()
 	root.add_child(panel)
+	panel.set_meta("safe_hud", true)
 	panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	panel.offset_left = -252
 	panel.offset_right = -20
@@ -444,6 +474,7 @@ func build_combat_panel(root: Control, fighter: Fighter, title: String, opponent
 	if fighter.is_player: focus = make_bar(rows, "FOCUS", 100.0, Color("#67bfc7"), 9)
 	var posture_group := VBoxContainer.new()
 	root.add_child(posture_group)
+	posture_group.set_meta("safe_hud", true)
 	posture_group.set_anchors_preset(Control.PRESET_CENTER_TOP if opponent_panel else Control.PRESET_CENTER_BOTTOM)
 	posture_group.offset_left = -210
 	posture_group.offset_right = 210
@@ -468,6 +499,7 @@ func make_bar(parent: Control, caption: String, maximum: float, tint: Color, hei
 	if not caption.is_empty():
 		var label := Label.new()
 		label.text = caption
+		label.visible = bool(GamePreferences.current().data.show_hints)
 		label.custom_minimum_size.x = 59
 		label.add_theme_font_size_override("font_size", 10)
 		label.add_theme_color_override("font_color", Color("#c8c4b8"))
@@ -502,6 +534,7 @@ func update_combat_panels(delta: float) -> void:
 		posture.modulate = Color("#ff7353") if fighter.posture > fighter.max_posture * 0.75 else Color.WHITE
 		var caption: Label = panel.caption
 		caption.text = panel.title + (" / DEFEATED" if fighter.hearts <= 0 else (" / SEALED" if fighter.seal_protected else (" / STAGGER" if fighter.stagger_left > 0.0 else " / POSTURE")))
+		caption.visible = bool(GamePreferences.current().data.show_hints) or fighter.stagger_left > 0 or fighter.seal_protected
 		var lives: Label = panel.lives
 		lives.text = ""
 		for i in range(CombatRules.STARTING_HEARTS):
@@ -683,7 +716,7 @@ func update_skill_controls() -> void:
 		button.queue_redraw()
 	buffs_label.text = "%s / %.1fs" % [SkillCatalog.ITEMS[player.buff_id].short, player.buff_left] if player.buff_left > 0 else ""
 	if not game_over and enemy.deathblow_available() and player.global_position.distance_to(enemy.global_position) <= 2.8:
-		status.text = "DEATHBLOW / TAP RED MARKER, ATTACK OR F"
+		status.text = "DEATHBLOW"
 		status_left = 0.4
 		light_button.text = "FINISH"
 	else: light_button.text = "ATTACK"
@@ -794,6 +827,11 @@ func restart_attempt() -> void:
 	GameSession.current().retry_attempt()
 
 func _process(delta: float) -> void:
+	if GameSession.current().mode == "test" and not GameSession.current().practice_attack.is_empty() and not game_over:
+		practice_clock -= delta
+		if practice_clock <= 0 and enemy.attack_left <= 0:
+			practice_clock = 3.0
+			enemy.start_attack(GameSession.current().practice_attack)
 	if not lock_on:
 		var pads := Input.get_connected_joypads()
 		if not pads.is_empty():
@@ -806,6 +844,8 @@ func _process(delta: float) -> void:
 			execution_buffer = maxf(0, execution_buffer - delta)
 	if not game_over: fight_seconds += delta
 	control_guide.visible = false
+	arena_label.visible = bool(GamePreferences.current().data.show_hints)
+	objective_label.visible = bool(GamePreferences.current().data.show_hints) or GameSession.current().mode == "tutorial" or enemy.seal_protected or (GameSession.current().mode == "test" and not GameSession.current().practice_attack.is_empty())
 	update_skill_controls()
 	if hold_guard and attack_sources.is_empty() and not game_over: player.begin_guard()
 	player.move_axis = Vector2.ZERO if game_over else world_movement(movement_input())
@@ -825,9 +865,18 @@ func update_control_guide() -> void:
 	control_guide.text = "Move: %s%s%s%s / Jump: %s / Dash: %s\nLMB attack / hold thrust / RMB deflect / Heavy: %s\nArts: %s/%s/%s / Items: %s/%s / Deathblow: %s" % [OS.get_keycode_string(prefs.key("move_forward")), OS.get_keycode_string(prefs.key("move_left")), OS.get_keycode_string(prefs.key("move_back")), OS.get_keycode_string(prefs.key("move_right")), OS.get_keycode_string(prefs.key("jump")), OS.get_keycode_string(prefs.key("dash")), OS.get_keycode_string(prefs.key("heavy")), OS.get_keycode_string(prefs.key("art_1")), OS.get_keycode_string(prefs.key("art_2")), OS.get_keycode_string(prefs.key("art_3")), OS.get_keycode_string(prefs.key("item_1")), OS.get_keycode_string(prefs.key("item_2")), OS.get_keycode_string(prefs.key("deathblow"))]
 
 func show_damage_notice(victim: Fighter, amount: float) -> void:
+	if victim == player:
+		damage_taken += amount
+		var source := enemy.attack_kind if not enemy.attack_kind.is_empty() else "hazard"
+		damage_sources[source] = float(damage_sources.get(source, 0)) + amount
+	if victim == enemy and is_instance_valid(dialogue): dialogue.cue(enemy.ai_style, "hurt")
 	if is_instance_valid(combat_notices): combat_notices.show_notice(victim, "-%d" % roundi(amount), victim == player)
 
 func _on_struck(victim: Fighter, result: String) -> void:
+	if victim == player and GameSession.current().mode == "test" and not GameSession.current().practice_attack.is_empty() and GamePreferences.current().data.practice_feedback:
+		var help: String = {"sweep": "Jump at the white glint; jump again nearby to counter.", "thrust": "Neutral dash near impact for Mikiri, or time a deflect.", "grab": "Dodge out of the grab; blocking cannot stop it."}.get(GameSession.current().practice_attack, "Tap deflect near impact. Holding guard blocks instead.")
+		objective_label.text = ("COUNTER SUCCESS / " + result) if result in ["DEFLECT", "MIKIRI", "DODGE"] else (result + " / " + help)
+	if victim == player and result in ["DEFLECT", "MIKIRI", "DODGE"]: successful_counters += 1
 	if victim == player and result == "DEFLECT": perfect_deflects += 1
 	if game_over or result.is_empty() or result == "HIT": return
 	if result.begins_with("SEALED"):
@@ -844,6 +893,7 @@ func _on_eliminated(victim: Fighter) -> void:
 	hide_peril_warning()
 	status.modulate.a = 1.0
 	if victim == enemy:
+		if is_instance_valid(dialogue): dialogue.cue(enemy.ai_style, "defeat", true)
 		begin_deathblow()
 	else:
 		player.combat_locked = true
@@ -867,7 +917,9 @@ func begin_deathblow() -> void:
 	deathblow_forward.y = 0.0
 	if deathblow_forward.length_squared() < 0.01: deathblow_forward = -player.visual.global_basis.z
 	deathblow_forward = deathblow_forward.normalized()
-	deathblow_target = enemy.global_position - deathblow_forward * 1.15
+	# Scale only the locked execution staging, not normal attack reach.
+	var execution_spacing := 1.15 * maxf(player.visual.scale.x, enemy.visual.scale.x)
+	deathblow_target = enemy.global_position - deathblow_forward * execution_spacing
 	deathblow_target.y = enemy.global_position.y
 	player.lock_for_deathblow(false)
 	enemy.lock_for_deathblow(true)
@@ -1026,14 +1078,21 @@ func build_results_ui(root: Control) -> void:
 	results_panel.hide()
 
 func show_results(won: bool) -> void:
+	call_deferred("append_combat_summary")
 	var session := GameSession.current()
-	if session.mode not in ["campaign", "reflection", "gauntlet", "tutorial"]: return
+	if session.mode not in ["campaign", "reflection", "gauntlet", "tutorial", "challenge"]: return
 	results_panel.show()
 	results_title.text = "VICTORY" if won else "DEFEAT"
 	results_next.hide()
 	results_retry_save.hide()
 	if not won:
+		session.clear_checkpoint()
 		results_detail.text = "The trial restarts from its first boss." if session.mode == "gauntlet" else "Try again when you are ready."
+		return
+	if session.mode == "challenge":
+		var error := session.record_boss_defeat(session.boss_id, "seasonal")
+		results_detail.text = "Reflection and outfit tint unlocked. No owned inventory spent." if error == OK else "Unlock could not be saved. Retry saving by reopening the results."
+		if error != OK: results_retry_save.show()
 		return
 	if session.mode == "tutorial":
 		results_title.text = "TRAINING COMPLETE"
@@ -1044,22 +1103,26 @@ func show_results(won: bool) -> void:
 		results_title.text = "TRIAL COMPLETE" if last else "BOSS %d CLEARED" % (session.trial_index + 1)
 		results_detail.text = "No rewards or actual inventory used. Hearts, vitality, Focus and remaining temporary supplies carry forward."
 		if last:
+			session.clear_checkpoint()
 			if not record_attempted:
 				record_attempted = true
-				OfflineRecords.current().record_clear("trial:" + ",".join(session.trial_bosses), session.trial_elapsed + maxf(0.01, fight_seconds), session.trial_deflects + perfect_deflects)
+				OfflineRecords.current().record_clear(session.record_key("trial:" + ",".join(session.trial_bosses)), session.trial_elapsed + maxf(0.01, fight_seconds), session.trial_deflects + perfect_deflects)
 		else:
 			results_next.text = "Next Boss"
 			results_next.show()
 		return
 	if session.mode == "reflection":
+		if session.dev_boss_test:
+			results_detail.text = "Dev boss test complete. No rewards, unlocks or saved records."
+			return
 		results_detail.text = "Memory complete. Free retries, no rewards. Your inventory is unchanged."
 		if not record_attempted:
 			record_attempted = true
-			var error := OfflineRecords.current().record_clear("reflection:" + session.boss_id, maxf(0.01, fight_seconds), perfect_deflects)
+			var error := OfflineRecords.current().record_clear(session.record_key("reflection:" + session.boss_id), maxf(0.01, fight_seconds), perfect_deflects)
 			if error != OK: results_detail.text += " Personal record could not be saved."
 		results_detail.text += "\nTime %.1fs / Perfect deflects %d" % [fight_seconds, perfect_deflects]
 		return
-	if campaign_result.is_empty() or campaign_result.error != OK: campaign_result = session.record_campaign_win()
+	if campaign_result.is_empty() or campaign_result.error != OK: campaign_result = session.record_campaign_win(performance_score())
 	if campaign_result.error != OK:
 		results_detail.text = "Progress could not be saved. Your rewards have not been granted. Retry saving before continuing."
 		results_retry_save.show()
@@ -1067,6 +1130,7 @@ func show_results(won: bool) -> void:
 	if not session.boss_id.is_empty() and campaign_result.get("memory_error", OK) != OK:
 		campaign_result.memory_error = session.record_boss_defeat(session.boss_id, "campaign")
 	results_detail.text = "Stage complete! +%d credits / +%d skill points" % [campaign_result.credits, campaign_result.skill_points] if campaign_result.first_clear else "Stage complete. First-clear rewards already collected."
+	session.clear_checkpoint()
 	if campaign_result.first_clear:
 		results_detail.text += " / +%d XP" % int(campaign_result.get("xp", 0))
 		if not str(campaign_result.get("art", "")).is_empty(): results_detail.text += "\nArt learned: " + str(SkillCatalog.ARTS[campaign_result.art].name)
@@ -1085,13 +1149,17 @@ func capture_carry() -> Dictionary:
 
 func advance_wave() -> bool:
 	var waves: Array = encounter.get("waves", [])
-	if wave_index + 1 >= waves.size() or not str(encounter.get("boss", "")).is_empty(): return false
+	if wave_index + 1 >= waves.size() or (not str(encounter.get("boss", "")).is_empty() and encounter.get("boss") != "twin_beasts"): return false
 	wave_index += 1
 	var point := enemy.global_position
 	enemy.queue_free()
 	enemy = Fighter.new()
 	enemy.name = "Reinforcement"
 	enemy.ai_style = str(waves[wave_index])
+	if encounter.get("boss", "") == "twin_beasts":
+		enemy.set_meta("named_move_style", "twins")
+		enemy.set_meta("beast_wave", wave_index)
+		enemy.set_meta("boss_model_role","twin_beasts")
 	enemy.position = point
 	add_child(enemy)
 	EnemyAppearance.configure(enemy, enemy.ai_style)
@@ -1119,6 +1187,7 @@ func advance_wave() -> bool:
 	status.text = "REINFORCEMENTS / %d OF %d" % [wave_index + 1, waves.size()]
 	status_left = 2
 	objective_label.text = str(encounter.goal) + "\nOpponent %d of %d" % [wave_index + 1, waves.size()]
+	if GameSession.current().save_checkpoint(self) != OK: _on_item_feedback("Checkpoint could not be saved.")
 	release_combat_inputs()
 	return true
 
@@ -1131,3 +1200,17 @@ func restore_carry(carry: Dictionary) -> void:
 	player.focus = carry.focus
 	player.art_cooldowns = carry.cooldowns.duplicate()
 	player.item_cooldown = carry.item_cooldown
+
+func performance_score() -> float:
+	var survival := 1.0 - clampf(damage_taken / (player.max_hp * 3.0), 0, 1)
+	var technique := clampf(float(successful_counters) / 12.0, 0, 1)
+	return survival * 0.65 + technique * 0.35
+
+func append_combat_summary() -> void:
+	if not results_panel.visible: return
+	var summary := "\nTime %.1fs / Deflects %d / Counters %d / Damage taken %d" % [fight_seconds, perfect_deflects, successful_counters, roundi(damage_taken)]
+	var largest := ""
+	for kind in damage_sources:
+		if largest.is_empty() or float(damage_sources[kind]) > float(damage_sources[largest]): largest = kind
+	if not largest.is_empty(): summary += "\nLargest damage source: " + largest.replace("_", " ").capitalize()
+	if not results_detail.text.contains("Damage taken"): results_detail.text += summary

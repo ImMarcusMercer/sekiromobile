@@ -1,0 +1,118 @@
+{
+  "slug": "japanese-house",
+  "name": {
+    "en": "Japanese House",
+    "de": "Japanisches Haus",
+    "es": "Casa japonesa"
+  },
+  "summary": "Traditional wooden Japanese house with a grey tiled hip and gable roof, white plaster between dark posts, shoji screens, an engawa and a sliding door.",
+  "category": "buildings",
+  "categoryName": "Buildings & Architecture",
+  "tier": "lightweight",
+  "style": "stylized",
+  "kit": {
+    "slug": "cozy-homes-world",
+    "name": "Cozy Homes Around the World Kit",
+    "page": "https://grab3d.com/kits/cozy-homes-world/"
+  },
+  "tags": [
+    "japanese house",
+    "traditional house",
+    "wooden house",
+    "shoji",
+    "engawa",
+    "village",
+    "cozy game",
+    "stylized"
+  ],
+  "license": "CC0-1.0",
+  "origin": {
+    "method": "procedural",
+    "aiContent": false,
+    "aiAssistedCode": true,
+    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
+    "licenseUrl": "https://grab3d.com/dl/japanese-house/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/japanese-house/manifest.json"
+  },
+  "created": "2026-10-19",
+  "specs": {
+    "triangles": 28552,
+    "trianglesLight": 15294,
+    "texturePx": 2048,
+    "texturePxLight": 1024,
+    "maps": [
+      "baseColor",
+      "roughness",
+      "metallic",
+      "normal"
+    ],
+    "dimensionsMeters": [
+      14.364,
+      10.5,
+      5.745
+    ],
+    "movingParts": []
+  },
+  "media": {
+    "thumbnail": "https://grab3d.com/m/japanese-house/japanese-house-3d-model.webp",
+    "thumbnailSmall": "https://grab3d.com/m/japanese-house/thumb-400.webp",
+    "og": "https://grab3d.com/m/japanese-house/og.jpg",
+    "previewGlb": "https://grab3d.com/m/japanese-house/preview.glb",
+    "turntableWebm": "https://grab3d.com/m/japanese-house/turntable.webm",
+    "turntableMp4": "https://grab3d.com/m/japanese-house/turntable.mp4"
+  },
+  "files": [
+    {
+      "format": "glb",
+      "variant": "full",
+      "file": "japanese-house.glb",
+      "bytes": 1855548,
+      "url": "https://grab3d.com/dl/japanese-house/japanese-house.glb"
+    },
+    {
+      "format": "fbx",
+      "variant": "full",
+      "file": "japanese-house.fbx",
+      "bytes": 2587916,
+      "url": "https://grab3d.com/dl/japanese-house/japanese-house.fbx"
+    },
+    {
+      "format": "blend",
+      "variant": "full",
+      "file": "japanese-house.blend",
+      "bytes": 1328316,
+      "url": "https://grab3d.com/dl/japanese-house/japanese-house.blend"
+    },
+    {
+      "format": "usdz",
+      "variant": "full",
+      "file": "japanese-house.usdz",
+      "bytes": 2554824,
+      "url": "https://grab3d.com/dl/japanese-house/japanese-house.usdz"
+    },
+    {
+      "format": "obj-zip",
+      "variant": "full",
+      "file": "japanese-house-obj.zip",
+      "bytes": 1101438,
+      "url": "https://grab3d.com/dl/japanese-house/japanese-house-obj.zip"
+    },
+    {
+      "format": "glb",
+      "variant": "light",
+      "file": "japanese-house-light.glb",
+      "bytes": 1037760,
+      "url": "https://grab3d.com/dl/japanese-house/japanese-house-light.glb"
+    },
+    {
+      "format": "fbx",
+      "variant": "light",
+      "file": "japanese-house-light.fbx",
+      "bytes": 1491772,
+      "url": "https://grab3d.com/dl/japanese-house/japanese-house-light.fbx"
+    }
+  ],
+  "rigged": null,
+  "relatedVariant": null,
+  "page": "https://grab3d.com/models/buildings/japanese-house/"
+}

@@ -1,0 +1,358 @@
+{
+  "source": "docs/isshin/evidence/sample_output.zip",
+  "image_count": 39,
+  "review": "All 39 reviewed in seven contact sheets; static views do not establish motion smoothness.",
+  "images": [
+    {
+      "file": "clip-oath-oath_oathkeepers_exchange_2-1.png",
+      "sha256": "11b954a0aabcc2523f29efb39ffce3eabd9df93ae7be24cbea3d83161a92b9b4",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_oathkeepers_exchange_3-0.png",
+      "sha256": "67fdfaa88ac2ebdffd664d0c8f79336c454162b7235e631743d6d520a72aedd3",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_oathkeepers_exchange_3-1.png",
+      "sha256": "cd6159a730df57e2338b9d876e57074a0935816ff3d9256b53147b40a9432685",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_parry_retort_0-0.png",
+      "sha256": "82d4b873f12c38bd1efeebbe19aa7e1f033c9d7c561d991df244980596401998",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_parry_retort_0-1.png",
+      "sha256": "eefb4d912cf6ab72c2c0e069435ccfbfe9ef1537e637dd1d41b5c8b0323d489b",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_parry_retort_1-0.png",
+      "sha256": "93678e53f9f2d7a67700fb83311966db07b77f40e2ee1180a25a471414b3e82a",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_parry_retort_1-1.png",
+      "sha256": "baeb4e335160e6d54332e3ae020dd093eb28da3a4b569ddd77802f4fcd49cbe3",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_parry_retort_2-0.png",
+      "sha256": "d55bbfdfb59869d2a8be2da7942e2c7cb46ea9a2a95f53e325b6fb29975735b0",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_parry_retort_2-1.png",
+      "sha256": "ee97dc3a9220380e8ab2f3a3eb9a9a5998dab998c21c9b93fa8a955f4f8a9ce9",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_retreating_standard_0-0.png",
+      "sha256": "eb97a1fd8c13e224b85c744e04e5f0207c2e4a362945d61258a6829619ba0d68",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_silent_draw_charged_0-1.png",
+      "sha256": "3d1acbc55c1794c0aef82e3ba4cba5cefc9e8d9978cc3b20f53ca17fce3d9710",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_silent_draw_charged_1-0.png",
+      "sha256": "5a8b0c174abe8ff1e3797f816b058208785d4256049ae05ea784197cd7ce9157",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_silent_draw_charged_1-1.png",
+      "sha256": "f325d0dc47c7c0b4b4561a2f9df515c29ac1ebd50d20f7802ebde0d7158a2eae",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_silent_draw_charged_close_0-0.png",
+      "sha256": "4f90dedb29bf92c6b2b79358950a87e7d144fe029aeb52d0b1c70e2d6d8e5164",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_silent_draw_charged_close_0-1.png",
+      "sha256": "60d230672eaf01ee7d2b8342ef8ed084cb7978efa668d4fe4b5c4a00326f23aa",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_silent_draw_charged_close_1-0.png",
+      "sha256": "2e54192d67079508f82127af39cdb0b92d9930522884bb550eb41d3735ec0f69",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_silent_draw_charged_close_1-1.png",
+      "sha256": "608f2ed82794b198989570ebde64b0bd00baf32157dbf00e0920d2c4e5cffe35",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_standard_of_ruin_0-0.png",
+      "sha256": "f6ad72e78730e5110df61c0b52cdfaef49333cf0a7218ae65fd0dc3da3ca919c",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_standard_of_ruin_0-1.png",
+      "sha256": "1aaff06cba63edb75b5e344e39a76b3fc3479f3385df4512d9047ad15db51214",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_standard_of_ruin_1-0.png",
+      "sha256": "aea0ce85eab95d370319b77b786167ef67d4f594097fb8df7c623516df405aea",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_storm_spear_verdict_storm_0-1.png",
+      "sha256": "50e3823b7623e0c71bf77ca55ce25976b1f46d2363c4a981afa4c64b654080f9",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_vow_piercer_0-0.png",
+      "sha256": "b270762558b6a7d43d82de555fe1ace114a27d64c47c94265a5e55cb987e9953",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_vow_piercer_0-1.png",
+      "sha256": "4be3266052de705a9cee8e180889785036120b3d968877e1f8ffbbcaf587bf5a",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_wind_cleaving_oath_0-0.png",
+      "sha256": "1588000860e37b7ea0db18238452a3bca71c8faa6ddd8ed210dda0045217ac27",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "clip-oath-oath_wind_cleaving_oath_0-1.png",
+      "sha256": "94fecb8bc7e5f01f0ff1dd080fee3b67e580f14be7a2be2d5ade7daf8e12c93a",
+      "size": [
+        1280,
+        900
+      ],
+      "kind": "animation_preview"
+    },
+    {
+      "file": "oath_fivefold_gale-30fps.png",
+      "sha256": "b85ca87249c41af9eb670b4b4589033948f5b3a7838b1130b6e4d6c3baf19a94",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_fivefold_gale-60fps.png",
+      "sha256": "8fc39b2d28579f4b80a09b39e6f960bf9e450c23b5fae5342cbb62481e03c83d",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_last_breath_reprise-30fps.png",
+      "sha256": "7a0ceff94d597e18603cd7520e12ad203c33828d2e937d3e36922a0049c88cbb",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_last_breath_reprise-60fps.png",
+      "sha256": "4d83d669b8d688753266a25eba9042b60c9ac6d518a9eec46828a02c89b6930c",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_oathkeepers_exchange-30fps.png",
+      "sha256": "a9ae26620e689507e82eefdf6b4a9993764a0a5612207fbf0894f8d618b0085d",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_standard_of_ruin-60fps.png",
+      "sha256": "050a793bb485db24b4c88059f17c5416037833830446cb5b5d523a4e3cc7591c",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_storm_spear_verdict_storm-30fps.png",
+      "sha256": "f32f1d7e27acf60fc9ddddc07c6ce85ffb4ad9e18822bd9b78481f24d70c626c",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_storm_spear_verdict_storm-60fps.png",
+      "sha256": "a6390c12933c3ca6839203ad123724ebbe295cf0251c49cc62027f7242708fc3",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_storm_spear_verdict-30fps.png",
+      "sha256": "65dfcf9a88c5666df71f5a09939d0ef99bf2d65c8149c3f9f20565262c137907",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_storm_spear_verdict-60fps.png",
+      "sha256": "bdbdfd0cd0bd9037e73959c1327a30a60c5bb8d10e0b00e180fdbbe303255490",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_vow_piercer-30fps.png",
+      "sha256": "673c71b1170e5cdb2f799ef80b8b11a75cf5c9fb186b02ce113db2634b2bb117",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_vow_piercer-60fps.png",
+      "sha256": "e8e545ee9891cd85d1cd023a8b55c4949a81089ffc47a97a0ba05e24a64c5409",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_wind_cleaving_oath-30fps.png",
+      "sha256": "a06ad2bd26f9c9a26b4f6ee676a153352b86a11604a474ab23a78609816cd538",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    },
+    {
+      "file": "oath_wind_cleaving_oath-60fps.png",
+      "sha256": "f341fa64fb220d8ff77cf7f899bc59122cec065e87ba964d44304f930d3749e9",
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "gameplay"
+    }
+  ]
+}

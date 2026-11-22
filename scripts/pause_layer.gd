@@ -108,7 +108,7 @@ func show_settings() -> void:
 	focus_first()
 
 func controls_content() -> void:
-	var scroll := ScrollContainer.new()
+	var scroll := MenuScroll.new()
 	scroll.custom_minimum_size = Vector2(520, 290)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	rows.add_child(scroll)

@@ -1,0 +1,34 @@
+{
+	"clips": [
+		{
+			"blade_base": "(0.079355, 1.77227, -0.986986)",
+			"blade_length_world": 1.12239944934845,
+			"blade_tip": "(-0.032698, 1.773165, -2.103777)",
+			"clip": "oath/oath_silent_draw_0",
+			"duration": 0.83,
+			"frame_at_60fps": 49,
+			"impact_seconds": 0.82,
+			"weapon": "sword"
+		},
+		{
+			"blade_base": "(0.079356, 1.772269, -0.986986)",
+			"blade_length_world": 1.12239944934845,
+			"blade_tip": "(-0.032697, 1.773163, -2.103778)",
+			"clip": "oath/oath_silent_draw_charged_0",
+			"duration": 2.81,
+			"frame_at_60fps": 168,
+			"impact_seconds": 2.8,
+			"weapon": "sword"
+		}
+	],
+	"scope": "AnimationPreview rendered playback and contact poses; authored markers, not footage measurements",
+	"slow_motion_playback": true,
+	"speeds": [
+		0.25,
+		1.0
+	],
+	"views": [
+		"front",
+		"side"
+	]
+}

@@ -1,0 +1,23 @@
+{
+	"controlled_drill": true,
+	"outcomes": [
+		"BLOCK",
+		"BLOCK",
+		"HIT",
+		"DEFLECT",
+		"BLOCK",
+		"DEFLECT",
+		"HIT",
+		"DEFLECT",
+		"BLOCK",
+		"BLOCK",
+		"HIT",
+		"DEFLECT",
+		"DEFLECT",
+		"DEFLECT",
+		"DEFLECT",
+		"DEFLECT"
+	],
+	"seconds": 22.4,
+	"trials": 16
+}

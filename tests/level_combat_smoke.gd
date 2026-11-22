@@ -5,6 +5,7 @@ func _initialize() -> void:
 	call_deferred("check")
 
 func check() -> void:
+	preload("res://tests/oath_test_fixture.gd").isolate("levels")
 	root.get_node("CombatSound").effects_enabled = false
 	root.size = Vector2i(1280, 720)
 	root.content_scale_size = root.size
@@ -45,7 +46,7 @@ func check() -> void:
 				await process_frame
 				await RenderingServer.frame_post_draw
 				root.get_texture().get_image().save_png(OS.get_environment("TEMP") + "/sekiro-level9-sealed.png")
-			for lantern in scene.encounter_mechanics.lanterns:
+			for lantern in [scene.encounter_mechanics.lanterns[2], scene.encounter_mechanics.lanterns[0], scene.encounter_mechanics.lanterns[1]]:
 				player.global_position = lantern.global_position
 				scene.encounter_mechanics._process(0)
 			if enemy.combat_locked: failures.append("Stage %d remains sealed" % id)
@@ -58,7 +59,9 @@ func check() -> void:
 		await process_frame
 		await physics_frame
 		var start := enemy.position
-		for frame in range(720): enemy._physics_process(1.0 / 60)
+		for frame in range(720):
+			enemy._physics_process(1.0 / 60)
+			if is_instance_valid(enemy.move_sequence.effects): enemy.move_sequence.effects._physics_process(1.0 / 60)
 		if enemy.attack_serial == 0: failures.append("Stage %d no attack, style %s distance %.2f position %s" % [id, enemy.ai_style, enemy.position.distance_to(player.position), enemy.position])
 		if enemy.position.distance_to(start) < 0.2: failures.append("Stage %d no movement" % id)
 		# Test the actual attack geometry at both body sizes and after the objective.

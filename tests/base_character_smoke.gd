@@ -46,10 +46,21 @@ func check() -> void:
 	var previous: Transform3D = player.base_character.pose_driver.last_pose.hand_r
 	for clip in ["walk", "guard_walk", "light", "cross_cut", "rising_cut", "overhead_cut", "double_cut", "heavy", "block", "dash", "thrust", "jump", "heal", "deathblow"]:
 		assert(player.anim_player.has_animation(clip))
+		# Locomotion amplitude follows velocity even in static pose inspection.
+		player.velocity = Vector3(0, 0, -Fighter.MOVE_SPEED) if clip in ["walk", "guard_walk"] else Vector3.ZERO
 		player.anim_player.play(clip)
 		player.anim_player.advance(player.anim_player.get_animation(clip).length * 0.45)
 		player.anim_player.pause()
 		await create_timer(0.15).timeout
+		if DisplayServer.get_name() != "headless":
+			for frame in range(8): await process_frame
+		# Rendered frames can take longer than the pose driver's capped step.
+		# Wait for the guard blend itself instead of assuming a timer supplied
+		# enough skeleton evaluations on every renderer/device.
+		if clip in ["block", "guard_walk"]:
+			for frame in range(30):
+				if player.base_character.pose_driver.guard_blend > 0.8: break
+				await process_frame
 		var pose: Transform3D = player.base_character.pose_driver.last_pose.hand_r
 		assert(pose.origin.is_finite() and pose.basis.is_finite())
 		assert(not pose.is_equal_approx(previous))

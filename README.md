@@ -1,15 +1,26 @@
+# Mortal Blade
+
+Official game name: **Mortal Blade**. The existing Android application IDs and Windows save directory are retained for upgrade/save compatibility. New exports are `MortalBlade.apk` and `MortalBlade-BossTest.apk`.
+
+Button Mapping now supports per-control size and position editing. See [AI implementation/testing](AI_TEST_RESULTS.md) and [in-engine evidence](docs/ai_evidence/index.html) for the advanced AI and prototype weapon pilots.
+
 # Sekiro Mobile / offline combat prototype
 
 Open `project.godot` with Godot 4.3+ and press F5. Startup opens the main menu. Windows validation uses Godot 4.7.2; Android hardware and network play are not verified.
 
 ## Play
 
+- **Experimental boss models:** thirteen assigned appearances are enabled across campaign and boss rematches. Options > Graphics can restore previous models or switch Gate Warden between Orc/Giant. Last Oath's blocked replacement and Memory of the Father's unassigned replacement remain unchanged. See [implementation and limitations](ANIMATION_INTEGRATION.md) and [current engine evidence](docs/boss_integration_runtime/index.html).
+- **Phone testing:** `builds/android/SekiroMobile-BossTest.apk` installs as a separate app with Dev Mode boss selection and FPS/frame/allocation readouts. Normal APK exports keep Dev Mode hidden. Checkpoint before integration: `8fde10f`, tag `pre-boss-model-integration-20261120`.
+
+- **Player character:** Samurai is the default. Choose **Options > Graphics > Player character** to keep the Original model instead; changes apply next match. Existing saves without this setting select Samurai. Credits are under **Options > Asset Credits**.
+
 - **Single Player > Campaign:** 54 saved sequential prototype encounters, 45 normal stages and nine boss prototypes. First clears grant credits, 1-3 skill points and XP; repeat clears grant no duplicate rewards. Stage 6 unlocks chapter two. Existing saves are preserved.
 - **Guided Training:** nine playable lessons teach movement, jump, slash, deflect, Mikiri, sweep counter, Combat Art, healing and posture deathblow. Free temporary supplies, no progression rewards.
 - **Offline Duels:** Ember Rooftop, Windswept Reed Field, Celestial Court, Ravine Bridge and Echo Monastery.
 - **Reflection Of Strength:** permanently unlocked rematches against defeated story bosses. **Trials / Personal Records** lets you chain two or more unlocked bosses, carrying hearts, vitality, Focus, buffs, cooldowns and one shared pool of temporary supplies. Defeat/retry restarts the trial. Neither replay mode spends owned stock or grants rewards.
 - **Options:** separate Sound, Controls, Button Mapping, Camera and Accessibility pages. Controls explains actions and offers keyboard rebinding. Button Mapping lets you drag and save touch controls; status bars stay fixed. Camera holds distance, sensitivity, vertical inversion and reduced-motion settings.
-- **Multiplayer:** menus only; LAN, Classic, Ranked, accounts and server/backend work are deferred.
+- **Multiplayer > Practice PvP:** private LAN host/join lobby, compatibility checks and readiness are implemented. Combat replication is not available yet. Dedicated lobby startup and connection tests: [LAN setup](docs/LAN_SETUP.md). Classic, Ranked, accounts and backend remain deferred.
 
 ## Default controls
 
@@ -198,3 +209,13 @@ Godot Editor Settings must point to the installed Android SDK and Java SDK.
 Build output includes `INSTALL.txt`, a SHA-256 checksum, `build-info.json` and
 validation captures. Keep the same signing key/package for updates. Android
 export setup follows the [Godot Android export documentation](https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_android.html).
+
+## Offline expansion (1.6.0)
+
+Options includes Graphics and Touch Controls. Focused Practice repeats a chosen enemy move. Optional Challenges unlock after Stage 6; wins unlock their Reflections and outfit colors. Replay modifiers include Fragile, Iron and No Items. Twin Beasts is currently sequential.
+
+Campaign and Trial checkpoints can be resumed from Single Player after closing the app. They restore the last wave/boss boundary, not every frame; spent stock is preserved. First-clear credits vary from 80% to 120% of the displayed stage baseline, based on survival and counters. Repeat clears remain rewardless.
+
+Bosses use separate phase attack pools; models have separate wardrobe assets and additive authored skeletal motion. Sky Dragon now has its own procedural dragon visual. Dialogue captions work without voice recordings; Sound includes independent music volume and crossfades. These remain prototype assets rather than finished production art.
+
+See `task2.md` for remaining acceptance work, `movesets.md` for editable boss plans and `docs/offline_balance.md` for balance notes.

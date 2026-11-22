@@ -1,0 +1,10 @@
+﻿Godot: 4.7.2.stable.official.ed1daf0bf
+Command: godot --headless --path . --script tests/boss_move_sequence_smoke.gd
+Exit: 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS oath: 30/60 Hz contact clocks, exclusive charged branches, final-heart gates, once reservation, safe 1.75s visible polearm transition
+PASS oath counterplay: Mikiri, jump sweep avoidance, committed facing, wall-safe lunge and rewardless inventory-isolated practice
+PASS oath parry rhythm: four multi-contact sword/mixed patterns fully deflectable using real guard/reaction commands at 30/60 Hz
+PASS named boss moves: ordered strikes, actual damage/deduplication, recovery, cooldowns, phase gating, interruption/reset and 20% special selection budget
+

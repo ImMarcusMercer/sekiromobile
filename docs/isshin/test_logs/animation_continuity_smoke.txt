@@ -1,0 +1,7 @@
+﻿Godot: 4.7.2.stable.official.ed1daf0bf
+Command: godot --headless --path . --script tests/animation_continuity_smoke.gd
+Exit: 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS animation continuity: queued pose hold/release, unchanged timers, Mikiri step, reaction reset, bounded mantle compression
+

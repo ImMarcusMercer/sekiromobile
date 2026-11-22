@@ -523,3 +523,19 @@ These are proposed audio rules, not implemented behavior in this document.
 - **Mix:** route speech/vocals separately from effects and themes when integrated. Lower music modestly during important dialogue, while preserving readable warning and blade sounds.
 - **Access:** subtitle spoken dialogue and important translated creature speech. Do not rely on a shout alone to communicate a thrust, sweep, grab, or deathblow opportunity.
 - **Initial recording pass:** prioritize the shared combat efforts, each boss's introduction/phase/defeat, posture-break/recovery vocals, regular-enemy detection barks, and creature calls. Add optional ambient exchanges after combat readability is confirmed.
+
+## Integrated offline cue script
+
+The following lines now have gameplay subtitle triggers. Recordings are optional: missing files never pause combat. Put optional OGG recordings at `assets/sounds/voices/<style>_<event>.ogg`. Events are `intro`, `phase`, `hurt`, `effort`, `defeat`. General vocal captions use an eight-second cooldown; introductions, phase changes and defeat take priority.
+
+| Style | Intro | Phase |
+| --- | --- | --- |
+| warden | This gate opens for no coward. | Then face the weight of my oath. |
+| storm | Listen. The wind warns you once. | Keep pace with the storm. |
+| illusion | Which shadow will you trust? | You have only lifted one veil. |
+| colossus | Turn back. This ground is mine. | I will bury your resolve. |
+| mist | Be still. Your blade speaks too soon. | Now find me between the cuts. |
+| father | Show me what you have learned. | No more gentle lessons. |
+| guardian | One bridge. One survivor. | There is nowhere left to retreat. |
+| dragon | The mountain has heard your challenge. | The sky answers. |
+| oath | One promise remains between us. | Let this be our last dawn. |

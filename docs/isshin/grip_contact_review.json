@@ -1,0 +1,21 @@
+{
+	"clips": [
+		{
+			"blade_base": "(0.009336, 1.841283, -2.352349)",
+			"blade_length_world": 1.34113752841949,
+			"blade_tip": "(0.125748, 1.842336, -3.688425)",
+			"clip": "oath/oath_standard_of_ruin_0",
+			"duration": 0.86,
+			"frame_at_60fps": 51,
+			"impact_seconds": 0.85,
+			"weapon": "polearm"
+		}
+	],
+	"scope": "AnimationPreview rendered playback and contact poses; authored markers, not footage measurements",
+	"slow_motion_playback": false,
+	"speeds": [],
+	"views": [
+		"front",
+		"side"
+	]
+}

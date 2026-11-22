@@ -1,0 +1,54 @@
+{
+	"clips": [
+		{
+			"blade_base": "(-0.818785, 3.750114, 0.316251)",
+			"blade_length_world": 1.47525131702423,
+			"blade_tip": "(-1.504064, 5.056544, 0.316251)",
+			"clip": "oath/equip",
+			"duration": 1.75,
+			"frame_at_60fps": 48,
+			"impact_seconds": 0.8,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.1265, 1.49491, -2.404187)",
+			"blade_length_world": 1.47525143623352,
+			"blade_tip": "(0.371593, 0.95639, -3.755591)",
+			"clip": "oath/oath_last_breath_reprise_2",
+			"duration": 1.99,
+			"frame_at_60fps": 67,
+			"impact_seconds": 1.12,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(0.010271, 2.025411, -2.587584)",
+			"blade_length_world": 1.47525131702423,
+			"blade_tip": "(0.138324, 2.026569, -4.057267)",
+			"clip": "oath/oath_standard_of_ruin_0",
+			"duration": 0.86,
+			"frame_at_60fps": 51,
+			"impact_seconds": 0.85,
+			"weapon": "polearm"
+		},
+		{
+			"blade_base": "(-0.040811, 1.577955, -2.426524)",
+			"blade_length_world": 1.47525084018707,
+			"blade_tip": "(0.065625, 1.10765, -3.820744)",
+			"clip": "oath/oath_storm_spear_verdict_storm_0",
+			"duration": 2.75,
+			"frame_at_60fps": 111,
+			"impact_seconds": 1.85,
+			"weapon": "polearm"
+		}
+	],
+	"scope": "AnimationPreview rendered playback and contact poses; authored markers, not footage measurements",
+	"slow_motion_playback": true,
+	"speeds": [
+		0.25,
+		1.0
+	],
+	"views": [
+		"front",
+		"side"
+	]
+}

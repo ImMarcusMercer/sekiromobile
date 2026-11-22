@@ -1,0 +1,29 @@
+{
+	"device": "Intel(R) Iris(R) Xe Graphics",
+	"measurements": [
+		{
+			"candidate": false,
+			"draw_calls_last_frame": 489.0,
+			"fps_cap": 60,
+			"median_frame_ms": 16.642,
+			"p95_frame_ms": 17.479,
+			"primitives_last_frame": 181610.0,
+			"render_scale": 1.0,
+			"samples": 60
+		},
+		{
+			"candidate": true,
+			"draw_calls_last_frame": 461.0,
+			"fps_cap": 60,
+			"median_frame_ms": 16.705,
+			"p95_frame_ms": 19.048,
+			"primitives_last_frame": 175710.0,
+			"render_scale": 1.0,
+			"samples": 60
+		}
+	],
+	"renderer": "gl_compatibility",
+	"scope": "Desktop static Main scene, two frozen fighters; not Android or active combat profiling",
+	"viewport": "1280x720",
+	"vsync": 1
+}

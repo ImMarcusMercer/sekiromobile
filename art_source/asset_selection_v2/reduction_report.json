@@ -1,0 +1,16 @@
+[
+  {
+    "asset": "ninja-rigged",
+    "before_triangles": 300000,
+    "after_triangles": 44999,
+    "vertex_groups": 24,
+    "uv_layers": 1
+  },
+  {
+    "asset": "samurai-rigged",
+    "before_triangles": 295015,
+    "after_triangles": 44251,
+    "vertex_groups": 54,
+    "uv_layers": 1
+  }
+]

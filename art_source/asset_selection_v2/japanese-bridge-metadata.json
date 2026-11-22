@@ -1,0 +1,106 @@
+{
+  "slug": "japanese-bridge",
+  "name": {
+    "en": "Japanese Bridge",
+    "de": "Japanische Bogenbr\u00fccke",
+    "es": "Puente japon\u00e9s"
+  },
+  "summary": "Arched wooden garden bridge with a walkable plank deck on red stringers, red railings with gold capped posts and stone footings at both ends.",
+  "category": "buildings",
+  "categoryName": "Buildings & Architecture",
+  "tier": "lightweight",
+  "style": "stylized",
+  "kit": {
+    "slug": "cozy-japanese-garden",
+    "name": "Cozy Japanese Garden Kit",
+    "page": "https://grab3d.com/kits/cozy-japanese-garden/"
+  },
+  "tags": [
+    "japanese bridge",
+    "arched bridge",
+    "garden bridge",
+    "footbridge",
+    "wooden bridge",
+    "pond",
+    "japanese garden",
+    "japanese style",
+    "cozy",
+    "stylized"
+  ],
+  "license": "CC0-1.0",
+  "origin": {
+    "method": "procedural",
+    "aiContent": false,
+    "aiAssistedCode": true,
+    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
+    "licenseUrl": "https://grab3d.com/dl/japanese-bridge/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/japanese-bridge/manifest.json"
+  },
+  "created": "2026-09-26",
+  "specs": {
+    "triangles": 18264,
+    "trianglesLight": null,
+    "texturePx": 2048,
+    "texturePxLight": null,
+    "maps": [
+      "baseColor",
+      "roughness",
+      "metallic",
+      "normal"
+    ],
+    "dimensionsMeters": [
+      3.6,
+      1.16,
+      1.509
+    ],
+    "movingParts": []
+  },
+  "media": {
+    "thumbnail": "https://grab3d.com/m/japanese-bridge/japanese-bridge-3d-model.webp",
+    "thumbnailSmall": "https://grab3d.com/m/japanese-bridge/thumb-400.webp",
+    "og": "https://grab3d.com/m/japanese-bridge/og.jpg",
+    "previewGlb": "https://grab3d.com/m/japanese-bridge/preview.glb",
+    "turntableWebm": "https://grab3d.com/m/japanese-bridge/turntable.webm",
+    "turntableMp4": "https://grab3d.com/m/japanese-bridge/turntable.mp4"
+  },
+  "files": [
+    {
+      "format": "glb",
+      "variant": "full",
+      "file": "japanese-bridge.glb",
+      "bytes": 1137132,
+      "url": "https://grab3d.com/dl/japanese-bridge/japanese-bridge.glb"
+    },
+    {
+      "format": "fbx",
+      "variant": "full",
+      "file": "japanese-bridge.fbx",
+      "bytes": 2251580,
+      "url": "https://grab3d.com/dl/japanese-bridge/japanese-bridge.fbx"
+    },
+    {
+      "format": "blend",
+      "variant": "full",
+      "file": "japanese-bridge.blend",
+      "bytes": 1034559,
+      "url": "https://grab3d.com/dl/japanese-bridge/japanese-bridge.blend"
+    },
+    {
+      "format": "usdz",
+      "variant": "full",
+      "file": "japanese-bridge.usdz",
+      "bytes": 1921884,
+      "url": "https://grab3d.com/dl/japanese-bridge/japanese-bridge.usdz"
+    },
+    {
+      "format": "obj-zip",
+      "variant": "full",
+      "file": "japanese-bridge-obj.zip",
+      "bytes": 1110501,
+      "url": "https://grab3d.com/dl/japanese-bridge/japanese-bridge-obj.zip"
+    }
+  ],
+  "rigged": null,
+  "relatedVariant": null,
+  "page": "https://grab3d.com/models/buildings/japanese-bridge/"
+}

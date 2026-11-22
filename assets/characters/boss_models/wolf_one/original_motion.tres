@@ -1,0 +1,162 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[sub_resource type="Animation" id="Animation_x74v4"]
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Spine_05")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.00017054657, 0.012165913, 0.0044540907, 0.9999161, 0.24, 1, 0.0025836863, 0.01242305, 0.07434308, 0.99715203, 0.5, 1, -0.0039616567, 0.011587321, -0.11521663, 0.9932649, 0.72, 1, -0.0012095245, 0.011992131, -0.035514247, 0.99929655, 1, 1, 0.00017054657, 0.012165913, 0.0044540907, 0.9999161)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Spine2_07")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 4.8778697e-05, 0.012158985, -0.0136563005, 0.9998328, 0.24, 1, -0.00095088495, 0.012448565, 0.05630565, 0.99833554, 0.5, 1, 0.0017592193, 0.011524942, -0.13324577, 0.9910144, 0.72, 1, 0.0006202221, 0.011966669, -0.053626515, 0.99848914, 1, 1, 4.8778697e-05, 0.012158985, -0.0136563005, 0.9998328)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Neck_08")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.0003616833, -2.9722903e-05, -0.14890349, 0.98885167, 0.24, 1, -0.002236393, -3.682991e-05, -0.07940049, 0.99684036, 0.5, 1, 0.002851134, -1.7220442e-05, -0.2661679, 0.96392244, 0.72, 1, 0.0007109645, -2.5594138e-05, -0.18831375, 0.98210865, 1, 1, -0.0003616833, -2.9722903e-05, -0.14890349, 0.98885167)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Head_010")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.006375175, -0.015149554, 0.05065339, 0.99858105, 0.24, 1, 0.0068963296, -0.014873138, 0.120379925, 0.9925925, 0.5, 1, 0.005410612, -0.015450213, -0.069265164, 0.99746394, 0.72, 1, 0.006063182, -0.015274262, 0.010676291, 0.99980795, 1, 1, 0.006375175, -0.015149554, 0.05065339, 0.99858105)
+
+[sub_resource type="Animation" id="Animation_ggq4t"]
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Spine_05")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.00017054657, 0.012165913, 0.0044540907, 0.9999161, 0.24, 1, -0.001071568, 0.012010377, -0.031518918, 0.9994305, 0.5, 1, -0.0024155746, 0.011824324, -0.070442125, 0.9974429, 0.72, 1, -0.0035500238, 0.011652836, -0.10329584, 0.9945761, 1, 1, -0.004988115, 0.011416254, -0.1449423, 0.9893617)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Spine2_07")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 4.8778697e-05, 0.012158985, -0.0136563005, 0.9998328, 0.24, 1, 0.0005631074, 0.011986767, -0.049632296, 0.9986955, 0.5, 1, 0.0011194524, 0.011782676, -0.088532254, 0.996003, 0.72, 1, 0.0015889099, 0.011595975, -0.121344805, 0.99254143, 1, 1, 0.0021838322, 0.011340122, -0.16291046, 0.9865733)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Neck_08")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.0003616833, -2.9722903e-05, -0.14890349, 0.98885167, 0.24, 1, 0.00060372264, -2.6008966e-05, -0.18438524, 0.9828539, 0.5, 1, 0.001648657, -2.1947637e-05, -0.22255272, 0.97491926, 0.72, 1, 0.0025309378, -1.8484858e-05, -0.25458625, 0.96704674, 1, 1, 0.0036497284, -1.4049023e-05, -0.29495072, 0.9555055)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Head_010")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.006375175, -0.015149554, 0.05065339, 0.99858105, 0.24, 1, 0.0060948264, -0.01526289, 0.014675825, 0.9997573, 0.5, 1, 0.0057822145, -0.015363343, -0.024319869, 0.9995695, 0.72, 1, 0.0055108084, -0.0154301, -0.057289712, 0.9982232, 1, 1, 0.0051567443, -0.015490757, -0.09915641, 0.9949379)
+
+[sub_resource type="Animation" id="Animation_t8sop"]
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Spine_05")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.00017054657, 0.012165913, 0.0044540907, 0.9999161, 0.24, 1, 0.0027660346, 0.012440055, 0.07962432, 0.9967435, 0.5, 1, 0.003957698, 0.012542733, 0.11413806, 0.99337786, 0.72, 1, 0.003091173, 0.012469527, 0.08904113, 0.99594516, 1, 1, 0.00017054657, 0.012165913, 0.0044540907, 0.9999161)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Spine2_07")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 4.8778697e-05, 0.012158985, -0.0136563005, 0.9998328, 0.24, 1, -0.0010264482, 0.012468024, 0.061596014, 0.9980228, 0.5, 1, -0.0015203435, 0.012586743, 0.096182026, 0.995283, 0.72, 1, -0.0011611904, 0.012501871, 0.07103038, 0.99739516, 1, 1, 4.8778697e-05, 0.012158985, -0.0136563005, 0.9998328)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Neck_08")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.0003616833, -2.9722903e-05, -0.14890349, 0.98885167, 0.24, 1, -0.0023780088, -3.7361093e-05, -0.07411781, 0.9972467, 0.5, 1, -0.0033033248, -4.081224e-05, -0.03948795, 0.99921453, 0.72, 1, -0.0026305036, -3.8306247e-05, -0.06468769, 0.99790204, 1, 1, -0.0003616833, -2.9722903e-05, -0.14890349, 0.98885167)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Head_010")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.006375175, -0.015149554, 0.05065339, 0.99858105, 0.24, 1, 0.0069344463, -0.014849222, 0.12563966, 0.99194056, 0.5, 1, 0.007179124, -0.014682377, 0.15998071, 0.9869849, 0.72, 1, 0.007001965, -0.014805519, 0.13501489, 0.9907082, 1, 1, 0.006375175, -0.015149554, 0.05065339, 0.99858105)
+
+[sub_resource type="Animation" id="Animation_vqf11"]
+loop_mode = 1
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Spine_05")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.00017054657, 0.012165913, 0.0044540907, 0.9999161, 0.24, 1, -0.00025994895, 0.01211379, -0.008013606, 0.9998945, 0.5, 1, 0.00017054657, 0.012165913, 0.0044540907, 0.9999161, 0.72, 1, 0.00059422734, 0.012215366, 0.016724497, 0.99978536, 1, 1, 0.00017054657, 0.012165913, 0.0044540907, 0.9999161)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Spine2_07")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 4.8778697e-05, 0.012158985, -0.0136563005, 0.9998328, 0.24, 1, 0.00022705366, 0.012101078, -0.026127692, 0.99958533, 0.5, 1, 4.8778697e-05, 0.012158985, -0.0136563005, 0.9998328, 0.72, 1, -0.00012669232, 0.012214132, -0.0013795048, 0.99992436, 1, 1, 4.8778697e-05, 0.012158985, -0.0136563005, 0.9998328)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Neck_08")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.0003616833, -2.9722903e-05, -0.14890349, 0.98885167, 0.24, 1, -2.712386e-05, -2.844e-05, -0.16122341, 0.9869179, 0.5, 1, -0.0003616833, -2.9722903e-05, -0.14890349, 0.98885167, 0.72, 1, -0.00069091184, -3.098106e-05, -0.13675523, 0.9906046, 1, 1, -0.0003616833, -2.9722903e-05, -0.14890349, 0.98885167)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Head_010")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.006375175, -0.015149554, 0.05065339, 0.99858105, 0.24, 1, 0.0062789405, -0.01519106, 0.038190894, 0.99913526, 0.5, 1, 0.006375175, -0.015149554, 0.05065339, 0.99858105, 0.72, 1, 0.0064689224, -0.0151064005, 0.06291166, 0.9978838, 1, 1, 0.006375175, -0.015149554, 0.05065339, 0.99858105)
+
+[sub_resource type="Animation" id="Animation_sta0h"]
+loop_mode = 1
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Spine_05")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.00017054657, 0.012165913, 0.0044540907, 0.9999161, 0.24, 1, -0.0008625597, 0.012037653, -0.025465852, 0.9996029, 0.5, 1, 0.00017054657, 0.012165913, 0.0044540907, 0.9999161, 0.72, 1, 0.0011872157, 0.012281505, 0.033898417, 0.9993492, 1, 1, 0.00017054657, 0.012165913, 0.0044540907, 0.9999161)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Spine2_07")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 4.8778697e-05, 0.012158985, -0.0136563005, 0.9998328, 0.24, 1, 0.00047657304, 0.012016847, -0.043580372, 0.99897754, 0.5, 1, 4.8778697e-05, 0.012158985, -0.0136563005, 0.9998328, 0.72, 1, -0.00037231372, 0.01228824, 0.01580794, 0.99979943, 1, 1, 4.8778697e-05, 0.012158985, -0.0136563005, 0.9998328)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Neck_08")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.0003616833, -2.9722903e-05, -0.14890349, 0.98885167, 0.24, 1, 0.00044125482, -2.6636553e-05, -0.17842874, 0.98395276, 0.5, 1, -0.0003616833, -2.9722903e-05, -0.14890349, 0.98885167, 0.72, 1, -0.0011516457, -3.2734577e-05, -0.1197134, 0.9928078, 1, 1, -0.0003616833, -2.9722903e-05, -0.14890349, 0.98885167)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sketchfab_model/Wolf_fbx/Object_2/RootNode/SKM_Wolf/Object_5/Skeleton3D:Bip001-Head_010")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.006375175, -0.015149554, 0.05065339, 0.99858105, 0.24, 1, 0.0061425753, -0.015245195, 0.020733848, 0.99965, 0.5, 1, 0.006375175, -0.015149554, 0.05065339, 0.99858105, 0.72, 1, 0.006598528, -0.0150421625, 0.08005688, 0.996655, 1, 1, 0.006375175, -0.015149554, 0.05065339, 0.99858105)
+
+[resource]
+_data = {
+&"attack": SubResource("Animation_x74v4"),
+&"death": SubResource("Animation_ggq4t"),
+&"hit": SubResource("Animation_t8sop"),
+&"idle": SubResource("Animation_vqf11"),
+&"walk": SubResource("Animation_sta0h")
+}

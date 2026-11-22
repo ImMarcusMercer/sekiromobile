@@ -1,0 +1,88 @@
+{
+  "network_implementation": {
+    "command": [
+      "rg",
+      "-n",
+      "ENet|@rpc|multiplayer_peer|WebSocket",
+      "scripts"
+    ],
+    "exit_code": 1,
+    "output": "",
+    "stderr": ""
+  },
+  "android_permissions": {
+    "command": [
+      "rg",
+      "-n",
+      "permissions/(internet|access_network_state)|version/(name|code)",
+      "export_presets.cfg"
+    ],
+    "exit_code": 0,
+    "output": "29:version/code=3\n30:version/name=\"1.6.0\"\n44:permissions/internet=false\n45:permissions/access_network_state=false\n",
+    "stderr": ""
+  },
+  "menu_and_back": {
+    "command": [
+      "rg",
+      "-n",
+      "show_multiplayer|Online play is currently unavailable|Credits|NOTIFICATION_WM_GO_BACK_REQUEST",
+      "scripts/main_menu.gd",
+      "scripts/main.gd",
+      "scripts/pause_layer.gd"
+    ],
+    "exit_code": 0,
+    "output": "scripts/main_menu.gd:386:\tmenu_button(\"Multiplayer\", show_multiplayer, \"Practice PvP, Classic, and Ranked.\")\nscripts/main_menu.gd:530:func show_multiplayer() -> void:\nscripts/main_menu.gd:541:\tparagraph(\"\\nOnline play is currently unavailable.\")\nscripts/main_menu.gd:542:\tmenu_button(\"Back\", show_multiplayer)\nscripts/main_menu.gd:628:\tif page.begins_with(\"online_\"): show_multiplayer()\n",
+    "stderr": ""
+  },
+  "objective_and_results": {
+    "command": [
+      "rg",
+      "-n",
+      "objective_label.text|results_title.text|append_combat_summary|results_next.show",
+      "scripts/main.gd"
+    ],
+    "exit_code": 0,
+    "output": "130:\t\tobjective_label.text = \"PRACTICE / \" + session.practice_attack.replace(\"_\", \" \").capitalize()\n309:\t\tobjective_label.text = (\"STAGE %d / \" % encounter.id if GameSession.current().mode == \"campaign\" else \"REFLECTION / \") + encounter.title + \"\\n\" + encounter.goal\n851:\t\tobjective_label.text = (\"COUNTER SUCCESS / \" + result) if result in [\"DEFLECT\", \"MIKIRI\", \"DODGE\"] else (result + \" / \" + help)\n1054:\tcall_deferred(\"append_combat_summary\")\n1058:\tresults_title.text = \"VICTORY\" if won else \"DEFEAT\"\n1071:\t\tresults_title.text = \"TRAINING COMPLETE\"\n1076:\t\tresults_title.text = \"TRIAL COMPLETE\" if last else \"BOSS %d CLEARED\" % (session.trial_index + 1)\n1085:\t\t\tresults_next.show()\n1113:\tif session.stage_id < CampaignCatalog.STAGES.size(): results_next.show()\n1158:\tobjective_label.text = str(encounter.goal) + \"\\nOpponent %d of %d\" % [wave_index + 1, waves.size()]\n1178:func append_combat_summary() -> void:\n",
+    "stderr": ""
+  },
+  "audio_provenance": {
+    "command": [
+      "rg",
+      "-n",
+      "extracted|Sekiro|local-prototype|release replacements",
+      "assets/sounds/README.md"
+    ],
+    "exit_code": 0,
+    "output": "4:`sfx/` contains 22 PCM WAV effects extracted from the installed Sekiro game's `sound/main.fsb`. That bank was located in `Data1.bdt` and selectively copied into `source_banks/`, alongside its FEV event metadata. Installed game archives and executables were opened read-only and were not patched.\n29:Options includes **Sound > Enable Sound**, default ON, affecting both music and effects. The separate effects mute/volume remain available. The saved setting survives restarts. `music/sources.json` records stream names, durations and SHA-256; `tools/extract_theme_music.py` documents conversion via vgmstream and libsndfile. These extracted game tracks are local-prototype assets; release replacements remain on the checklist.\n38:- https://github.com/jessebro/Sekiro-Audio-Modding/blob/main/Sound%20listing (combat cue indices)\n",
+    "stderr": ""
+  },
+  "tracked_sensitive_extension_paths": {
+    "command": [
+      "git",
+      "ls-files",
+      "*.apk",
+      "*.keystore",
+      "*.jks",
+      ".env",
+      ".env.*"
+    ],
+    "exit_code": 0,
+    "output": "",
+    "stderr": ""
+  },
+  "tracked_commercial_audio": {
+    "command": [
+      "git",
+      "ls-files",
+      "assets/sounds/music/*.ogg",
+      "assets/sounds/sfx/*.wav"
+    ],
+    "exit_code": 0,
+    "output": "assets/sounds/music/battle_theme.ogg\nassets/sounds/music/castle_theme.ogg\nassets/sounds/music/main_theme.ogg\nassets/sounds/sfx/block_01.wav\nassets/sounds/sfx/block_02.wav\nassets/sounds/sfx/block_03.wav\nassets/sounds/sfx/dash.wav\nassets/sounds/sfx/deathblow.wav\nassets/sounds/sfx/deflect_01.wav\nassets/sounds/sfx/deflect_02.wav\nassets/sounds/sfx/deflect_03.wav\nassets/sounds/sfx/deflect_04.wav\nassets/sounds/sfx/hit_01.wav\nassets/sounds/sfx/hit_02.wav\nassets/sounds/sfx/mikiri_01.wav\nassets/sounds/sfx/mikiri_02.wav\nassets/sounds/sfx/perilous_warning.wav\nassets/sounds/sfx/player_death.wav\nassets/sounds/sfx/slash_01.wav\nassets/sounds/sfx/slash_02.wav\nassets/sounds/sfx/slash_03.wav\nassets/sounds/sfx/stagger.wav\nassets/sounds/sfx/thrust_01.wav\nassets/sounds/sfx/thrust_02.wav\nassets/sounds/sfx/thrust_hit.wav\n",
+    "stderr": ""
+  },
+  "required_submission_files": {
+    "docs/GDD.md": false,
+    "docs/CREDITS.md": false
+  }
+}

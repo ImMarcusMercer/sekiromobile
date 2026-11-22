@@ -1,0 +1,51 @@
+{
+	"actual_player_melee": true,
+	"android": "UNTESTED",
+	"deflect_and_block": true,
+	"grip_outliers": [],
+	"guardian_sequences_completed": [
+		"guardian_bridge_lantern_dance",
+		"guardian_railing_spear",
+		"guardian_river_moon_sweep",
+		"guardian_ferrying_reversal",
+		"guardian_shade_of_the_span",
+		"guardian_rotten_current"
+	],
+	"max_palm_proxy_error_m": 0.00000102547710412182,
+	"normal_ai_movement_attack": true,
+	"pose_samples": 185,
+	"presets_same_hurt_volume": true,
+	"scope": "Automated compatibility checks, not visual acceptance or a completed normal encounter",
+	"sequence_durations": [
+		{
+			"actual_simulated_seconds": 3.63333333333333,
+			"catalog_estimate_seconds": 3.60000000178814,
+			"id": "guardian_bridge_lantern_dance"
+		},
+		{
+			"actual_simulated_seconds": 1.75,
+			"catalog_estimate_seconds": 1.74999998807907,
+			"id": "guardian_railing_spear"
+		},
+		{
+			"actual_simulated_seconds": 1.91666666666666,
+			"catalog_estimate_seconds": 1.91999998092651,
+			"id": "guardian_river_moon_sweep"
+		},
+		{
+			"actual_simulated_seconds": 1.76666666666667,
+			"catalog_estimate_seconds": 1.76000002324581,
+			"id": "guardian_ferrying_reversal"
+		},
+		{
+			"actual_simulated_seconds": 2.0,
+			"catalog_estimate_seconds": 2.50000000298023,
+			"id": "guardian_shade_of_the_span"
+		},
+		{
+			"actual_simulated_seconds": 2.33333333333333,
+			"catalog_estimate_seconds": 2.35000002384186,
+			"id": "guardian_rotten_current"
+		}
+	]
+}

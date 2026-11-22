@@ -1,0 +1,15 @@
+{
+  "asset": "Iron Reed shoulder lamellae",
+  "status": "art candidate",
+  "source": "art_source/iron_reed/shoulder_armor.blend",
+  "generator": "tools/build_shoulder_armor.py",
+  "license": "original project artwork; no third-party inputs",
+  "triangles_per_shoulder": 2816,
+  "materials": 4,
+  "coordinates": "normalized outfit rest space, 1.82m, Godot Y-up",
+  "limitations": [
+    "No baked texture maps or LODs yet",
+    "Rigid upper-arm attachment; not cloth simulation",
+    "Android profiling required"
+  ]
+}

@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS imported warden_orc bones=97 finite samples=30
+PASS imported warden_giant bones=105 finite samples=30
+PASS imported storm bones=147 finite samples=30
+PASS imported illusion bones=50 finite samples=30
+PASS imported colossus bones=50 finite samples=30
+PASS imported mist bones=73 finite samples=30
+PASS imported father bones=50 finite samples=30
+PASS imported guardian bones=76 finite samples=30
+PASS imported dragon bones=273 finite samples=30
+PASS imported veil bones=138 finite samples=30
+PASS imported wolf_one bones=154 finite samples=30
+PASS imported demon bones=25 finite samples=30

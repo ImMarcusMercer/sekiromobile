@@ -1,0 +1,20 @@
+{
+  "engine": "Godot 4.7.2 stable",
+  "renderer": "GL Compatibility",
+  "gpu": "Intel Iris Xe",
+  "production_approved": false,
+  "android_devices_connected": [],
+  "apk_rebuilt": false,
+  "source_files_preserved": 22,
+  "current_lab_file_sha256": {
+    "labs/boss_assets/bridge_guardian/bridge_skin.gd": "d780e8729c742efdfcda956e863bb7949ed331e73f07d0d35f0f08a952a5c009",
+    "labs/boss_assets/bridge_guardian/playable.gd": "240b5134ba4c46f30b365ca138a538747d95a97d31ab3f7b05b7299cdf764f5f",
+    "labs/boss_assets/bridge_guardian/bridge_guardian_low.glb": "bb8b74da1d404093623f4365fab13a167b26d76f2793d4a409ce1756377a8719",
+    "tools/record_bridge_combat.gd": "acde049e1b4c02507ee5058a8962493afad3926d68c5f86c725e274b21230b44",
+    "tests/bridge_asset_smoke.gd": "52ab2931d882b004939db1b10b64325f48c00b4f71a4d7f7203032a7f782e46b"
+  },
+  "evidence_video": "evidence/bridge-combat-aligned.mp4",
+  "video_scope": "20s silent normal-speed playback; fixed 60Hz offline MovieWriter; not real-time performance",
+  "known_mist_import_warnings": "9 approximate specular/glossiness conversions",
+  "phase_status": "Bridge functional prototype, visual acceptance partial; dependent propagation held"
+}

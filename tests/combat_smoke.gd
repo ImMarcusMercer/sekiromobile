@@ -13,6 +13,7 @@ func touch(index: int, point: Vector2, down: bool) -> void:
  Input.parse_input_event(event)
 
 func check() -> void:
+ preload("res://tests/oath_test_fixture.gd").isolate("combat")
  root.size = Vector2i(1280, 720)
  root.content_scale_size = Vector2i(1280, 720)
  var scene = load("res://scenes/Main.tscn").instantiate()
@@ -32,7 +33,9 @@ func check() -> void:
  await process_frame
  assert(stick.value.x > 0.6)
  var buttons = scene.find_children("*", "Control", true, false).filter(func(n): return n is CombatButton)
- var guard = buttons.filter(func(n): return n.text == "GUARD")[0]
+ var guard_buttons = buttons.filter(func(n): return n.text == "DEFLECT")
+ assert(guard_buttons.size() == 1)
+ var guard = guard_buttons[0]
  assert(not guard._has_point(Vector2.ZERO))
  touch(1, guard.global_position + guard.size * 0.5, true)
  await process_frame

@@ -1,0 +1,311 @@
+{
+  "animationCount": 0,
+  "categories": [
+    {
+      "uid": "f825c721edb541dbbc8cd210123616c7",
+      "name": "Architecture",
+      "slug": "architecture",
+      "uri": "https://api.sketchfab.com/v3/categories/f825c721edb541dbbc8cd210123616c7",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/0d6c3fa023a12c3d7aa493c542afd1b8-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/f825c721edb541dbbc8cd210123616c7/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/f825c721edb541dbbc8cd210123616c7/800x450.png"
+        }
+      ]
+    },
+    {
+      "uid": "86f23935367b4a1f9647c8a20e03d716",
+      "name": "Cultural Heritage & History",
+      "slug": "cultural-heritage-history",
+      "uri": "https://api.sketchfab.com/v3/categories/86f23935367b4a1f9647c8a20e03d716",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/bb22d75450272105e64c47756c323f1f-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/86f23935367b4a1f9647c8a20e03d716/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/86f23935367b4a1f9647c8a20e03d716/800x450.png"
+        }
+      ]
+    }
+  ],
+  "commentCount": 0,
+  "createdAt": "2025-08-05T19:16:50.880012",
+  "embedUrl": "https://sketchfab.com/models/e157a21ff99f44949ab8a49c65d411e8/embed",
+  "faceCount": 444275,
+  "isAgeRestricted": false,
+  "license": {
+    "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+    "label": "CC Attribution",
+    "fullName": "Creative Commons Attribution",
+    "requirements": "Author must be credited. Commercial use is allowed.",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "slug": "by"
+  },
+  "likeCount": 194,
+  "name": "Feudal Japanese House",
+  "publishedAt": "2025-08-06T22:43:26.497507",
+  "soundCount": 0,
+  "staffpickedAt": null,
+  "tags": [
+    {
+      "name": "ancient",
+      "slug": "ancient",
+      "uri": "https://api.sketchfab.com/v3/tags/ancient"
+    },
+    {
+      "name": "japan",
+      "slug": "japan",
+      "uri": "https://api.sketchfab.com/v3/tags/japan"
+    },
+    {
+      "name": "korea",
+      "slug": "korea",
+      "uri": "https://api.sketchfab.com/v3/tags/korea"
+    },
+    {
+      "name": "buildings",
+      "slug": "buildings",
+      "uri": "https://api.sketchfab.com/v3/tags/buildings"
+    },
+    {
+      "name": "asia",
+      "slug": "asia",
+      "uri": "https://api.sketchfab.com/v3/tags/asia"
+    },
+    {
+      "name": "culture",
+      "slug": "culture",
+      "uri": "https://api.sketchfab.com/v3/tags/culture"
+    },
+    {
+      "name": "canal",
+      "slug": "canal",
+      "uri": "https://api.sketchfab.com/v3/tags/canal"
+    },
+    {
+      "name": "diorama",
+      "slug": "diorama",
+      "uri": "https://api.sketchfab.com/v3/tags/diorama"
+    },
+    {
+      "name": "tokyo",
+      "slug": "tokyo",
+      "uri": "https://api.sketchfab.com/v3/tags/tokyo"
+    },
+    {
+      "name": "chinese",
+      "slug": "chinese",
+      "uri": "https://api.sketchfab.com/v3/tags/chinese"
+    },
+    {
+      "name": "kawaii",
+      "slug": "kawaii",
+      "uri": "https://api.sketchfab.com/v3/tags/kawaii"
+    },
+    {
+      "name": "npr",
+      "slug": "npr",
+      "uri": "https://api.sketchfab.com/v3/tags/npr"
+    },
+    {
+      "name": "historical-archaeology",
+      "slug": "historical-archaeology",
+      "uri": "https://api.sketchfab.com/v3/tags/historical-archaeology"
+    },
+    {
+      "name": "temples",
+      "slug": "temples",
+      "uri": "https://api.sketchfab.com/v3/tags/temples"
+    },
+    {
+      "name": "japanese-culture",
+      "slug": "japanese-culture",
+      "uri": "https://api.sketchfab.com/v3/tags/japanese-culture"
+    },
+    {
+      "name": "jet-set-radio",
+      "slug": "jet-set-radio",
+      "uri": "https://api.sketchfab.com/v3/tags/jet-set-radio"
+    },
+    {
+      "name": "buildings-architecture-historic",
+      "slug": "buildings-architecture-historic",
+      "uri": "https://api.sketchfab.com/v3/tags/buildings-architecture-historic"
+    },
+    {
+      "name": "handpainted",
+      "slug": "handpainted",
+      "uri": "https://api.sketchfab.com/v3/tags/handpainted"
+    },
+    {
+      "name": "blender",
+      "slug": "blender",
+      "uri": "https://api.sketchfab.com/v3/tags/blender"
+    },
+    {
+      "name": "lowpoly",
+      "slug": "lowpoly",
+      "uri": "https://api.sketchfab.com/v3/tags/lowpoly"
+    },
+    {
+      "name": "blender3d",
+      "slug": "blender3d",
+      "uri": "https://api.sketchfab.com/v3/tags/blender3d"
+    },
+    {
+      "name": "hand-painted",
+      "slug": "hand-painted",
+      "uri": "https://api.sketchfab.com/v3/tags/hand-painted"
+    },
+    {
+      "name": "city",
+      "slug": "city",
+      "uri": "https://api.sketchfab.com/v3/tags/city"
+    },
+    {
+      "name": "dragon",
+      "slug": "dragon",
+      "uri": "https://api.sketchfab.com/v3/tags/dragon"
+    },
+    {
+      "name": "pixel",
+      "slug": "pixel",
+      "uri": "https://api.sketchfab.com/v3/tags/pixel"
+    },
+    {
+      "name": "handpainted-lowpoly",
+      "slug": "handpainted-lowpoly",
+      "uri": "https://api.sketchfab.com/v3/tags/handpainted-lowpoly"
+    },
+    {
+      "name": "pixelart",
+      "slug": "pixelart",
+      "uri": "https://api.sketchfab.com/v3/tags/pixelart"
+    },
+    {
+      "name": "environment",
+      "slug": "environment",
+      "uri": "https://api.sketchfab.com/v3/tags/environment"
+    },
+    {
+      "name": "temple",
+      "slug": "temple",
+      "uri": "https://api.sketchfab.com/v3/tags/temple"
+    },
+    {
+      "name": "gamelevelchallenge",
+      "slug": "gamelevelchallenge",
+      "uri": "https://api.sketchfab.com/v3/tags/gamelevelchallenge"
+    }
+  ],
+  "thumbnails": {
+    "images": [
+      {
+        "uid": "d5732f607cbb410baee96d8521b094ba",
+        "width": 1920,
+        "height": 1080,
+        "size": 257701,
+        "url": "https://media.sketchfab.com/models/e157a21ff99f44949ab8a49c65d411e8/thumbnails/0714cf6bf2da45ee87e8a94e9d6fb52a/117fd528bcd24aa2a37ab63c76eb4540.jpeg"
+      },
+      {
+        "uid": "b63dcbdfae084682ac1ab00c3cff383f",
+        "width": 1024,
+        "height": 576,
+        "size": 75690,
+        "url": "https://media.sketchfab.com/models/e157a21ff99f44949ab8a49c65d411e8/thumbnails/0714cf6bf2da45ee87e8a94e9d6fb52a/2d96b002a925442c8a94555ea61261cf.jpeg"
+      },
+      {
+        "uid": "303c8d0b49a14dc08fd6dd9af84b190f",
+        "width": 720,
+        "height": 405,
+        "size": 42746,
+        "url": "https://media.sketchfab.com/models/e157a21ff99f44949ab8a49c65d411e8/thumbnails/0714cf6bf2da45ee87e8a94e9d6fb52a/2f82e7f21e7c4f728b69ceb8ffd2f809.jpeg"
+      },
+      {
+        "uid": "9179f7156e4246d3acccfacb695689bc",
+        "width": 256,
+        "height": 144,
+        "size": 8013,
+        "url": "https://media.sketchfab.com/models/e157a21ff99f44949ab8a49c65d411e8/thumbnails/0714cf6bf2da45ee87e8a94e9d6fb52a/6fbab9f97d9c4926b4e2d37518310c08.jpeg"
+      },
+      {
+        "uid": "32bad262534d43f1a0bd9b5be4f2fb96",
+        "width": 64,
+        "height": 36,
+        "size": 1453,
+        "url": "https://media.sketchfab.com/models/e157a21ff99f44949ab8a49c65d411e8/thumbnails/0714cf6bf2da45ee87e8a94e9d6fb52a/c174b41a5c054c0792fb09f20a0c3b2b.jpeg"
+      }
+    ]
+  },
+  "uid": "e157a21ff99f44949ab8a49c65d411e8",
+  "uri": "https://api.sketchfab.com/v3/models/e157a21ff99f44949ab8a49c65d411e8",
+  "user": {
+    "uid": "0b8bb95feac145d09104bc19bc804c05",
+    "username": "local.yany",
+    "displayName": "local.yany",
+    "account": "basic",
+    "profileUrl": "https://sketchfab.com/local.yany",
+    "avatar": {
+      "uid": "02b00f07444b408591c84220a3656593",
+      "uri": "https://api.sketchfab.com/v3/avatars/02b00f07444b408591c84220a3656593",
+      "images": [
+        {
+          "width": 32,
+          "height": 32,
+          "size": 878,
+          "url": "https://media.sketchfab.com/avatars/02b00f07444b408591c84220a3656593/ebaa8e0815b447069a4cac1e19f9d1c5.jpeg"
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "size": 1077,
+          "url": "https://media.sketchfab.com/avatars/02b00f07444b408591c84220a3656593/9fa07956036e42c6b612280e244e60b3.jpeg"
+        },
+        {
+          "width": 90,
+          "height": 90,
+          "size": 2001,
+          "url": "https://media.sketchfab.com/avatars/02b00f07444b408591c84220a3656593/5ae919e59ef04a5fa871f18ae58178aa.jpeg"
+        },
+        {
+          "width": 100,
+          "height": 100,
+          "size": 2248,
+          "url": "https://media.sketchfab.com/avatars/02b00f07444b408591c84220a3656593/8f82def3ad7547b58e67d48009eeb636.jpeg"
+        }
+      ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/0b8bb95feac145d09104bc19bc804c05"
+  },
+  "vertexCount": 233460,
+  "viewCount": 3293,
+  "viewerUrl": "https://sketchfab.com/3d-models/feudal-japanese-house-e157a21ff99f44949ab8a49c65d411e8",
+  "isDownloadable": true,
+  "isProtected": false,
+  "description": "You can buy this model by writing to the mail:\nlocal.yany@gmail.com\n\nor\n\ntg: @localyany\n\nPrice : 0$ / free\n\nSupport the author.\nPayPal:\nlocal.yany@gmail.com",
+  "price": null,
+  "downloadCount": 1106,
+  "editorUrl": "https://sketchfab.com/models/e157a21ff99f44949ab8a49c65d411e8/edit",
+  "status": {
+    "warning": {},
+    "processing": "SUCCEEDED"
+  },
+  "source": "website",
+  "hasCommentsDisabled": true,
+  "updatedAt": "2025-08-06T22:43:26.919293",
+  "pbrType": null,
+  "textureCount": 6,
+  "materialCount": 7
+}

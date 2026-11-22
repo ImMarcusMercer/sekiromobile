@@ -1,0 +1,3683 @@
+{
+	"boss_events": [
+		{
+			"action": "seed",
+			"data": {
+				"seed": -2471423814479769953
+			},
+			"seq": 1,
+			"tick": 0,
+			"time": 0.0
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "AIRBORNE"
+			},
+			"seq": 2,
+			"tick": 1,
+			"time": 0.016667
+		},
+		{
+			"action": "ai_choice",
+			"data": {
+				"attack": "heavy",
+				"phase": 1
+			},
+			"seq": 3,
+			"tick": 1,
+			"time": 0.016667
+		},
+		{
+			"action": "defensive_beat",
+			"data": {
+				"duration": 2.15111113952266,
+				"next": "heavy"
+			},
+			"seq": 4,
+			"tick": 1,
+			"time": 0.016667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 5,
+			"tick": 7,
+			"time": 0.116667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "GUARDING"
+			},
+			"seq": 6,
+			"tick": 29,
+			"time": 0.483333
+		},
+		{
+			"action": "move_started",
+			"data": {
+				"move": "guardian_ferrying_reversal",
+				"phase": 1
+			},
+			"seq": 7,
+			"tick": 162,
+			"time": 2.7
+		},
+		{
+			"action": "attack",
+			"data": {
+				"kind": "retreat",
+				"serial": 1
+			},
+			"seq": 8,
+			"tick": 162,
+			"time": 2.7
+		},
+		{
+			"action": "move_step",
+			"data": {
+				"attack": "retreat",
+				"index": 0,
+				"move": "guardian_ferrying_reversal",
+				"serial": 1
+			},
+			"seq": 9,
+			"tick": 162,
+			"time": 2.7
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "ATTACKING"
+			},
+			"seq": 10,
+			"tick": 163,
+			"time": 2.716667
+		},
+		{
+			"action": "hit_attempt",
+			"data": {
+				"damage": {
+					"hp": 19.6849632263184,
+					"posture": 30.9132843017578
+				},
+				"kind": "retreat"
+			},
+			"seq": 11,
+			"tick": 174,
+			"time": 2.9
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 12,
+			"tick": 185,
+			"time": 3.083333
+		},
+		{
+			"action": "attack",
+			"data": {
+				"kind": "rising_cut",
+				"serial": 2
+			},
+			"seq": 13,
+			"tick": 196,
+			"time": 3.266667
+		},
+		{
+			"action": "move_step",
+			"data": {
+				"attack": "rising_cut",
+				"index": 1,
+				"move": "guardian_ferrying_reversal",
+				"serial": 2
+			},
+			"seq": 14,
+			"tick": 196,
+			"time": 3.266667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "ATTACKING"
+			},
+			"seq": 15,
+			"tick": 197,
+			"time": 3.283333
+		},
+		{
+			"action": "incoming",
+			"data": {
+				"damage": {
+					"hp": 16.433092713356,
+					"posture": 26.5774569511414
+				},
+				"kind": "light"
+			},
+			"seq": 16,
+			"tick": 203,
+			"time": 3.383333
+		},
+		{
+			"action": "move_finished",
+			"data": {
+				"move": "guardian_ferrying_reversal",
+				"reason": "interrupted"
+			},
+			"seq": 17,
+			"tick": 203,
+			"time": 3.383333
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "HIT"
+			},
+			"seq": 18,
+			"tick": 204,
+			"time": 3.4
+		},
+		{
+			"action": "ai_choice",
+			"data": {
+				"attack": "cross_cut",
+				"phase": 1
+			},
+			"seq": 19,
+			"tick": 222,
+			"time": 3.7
+		},
+		{
+			"action": "defensive_beat",
+			"data": {
+				"duration": 4.4000000021855,
+				"next": "cross_cut"
+			},
+			"seq": 20,
+			"tick": 222,
+			"time": 3.7
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 21,
+			"tick": 223,
+			"time": 3.716667
+		},
+		{
+			"action": "incoming",
+			"data": {
+				"damage": {
+					"hp": 20.3279763460159,
+					"posture": 31.7706351280212
+				},
+				"kind": "light_reverse"
+			},
+			"seq": 22,
+			"tick": 243,
+			"time": 4.05
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "HIT"
+			},
+			"seq": 23,
+			"tick": 244,
+			"time": 4.066667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 24,
+			"tick": 263,
+			"time": 4.383333
+		},
+		{
+			"action": "incoming",
+			"data": {
+				"damage": {
+					"hp": 17.8445646166801,
+					"posture": 28.4594194889069
+				},
+				"kind": "light"
+			},
+			"seq": 25,
+			"tick": 283,
+			"time": 4.716667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "HIT"
+			},
+			"seq": 26,
+			"tick": 284,
+			"time": 4.733333
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 27,
+			"tick": 303,
+			"time": 5.05
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "GUARDING"
+			},
+			"seq": 28,
+			"tick": 313,
+			"time": 5.216667
+		},
+		{
+			"action": "attack",
+			"data": {
+				"kind": "cross_cut",
+				"serial": 3
+			},
+			"seq": 29,
+			"tick": 577,
+			"time": 9.616667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "ATTACKING"
+			},
+			"seq": 30,
+			"tick": 578,
+			"time": 9.633333
+		},
+		{
+			"action": "hit_attempt",
+			"data": {
+				"damage": {
+					"hp": 23.6553138792515,
+					"posture": 27.8917872905731
+				},
+				"kind": "cross_cut"
+			},
+			"seq": 31,
+			"tick": 592,
+			"time": 9.866667
+		},
+		{
+			"action": "ai_choice",
+			"data": {
+				"attack": "rising_cut",
+				"phase": 1
+			},
+			"seq": 32,
+			"tick": 606,
+			"time": 10.1
+		},
+		{
+			"action": "defensive_beat",
+			"data": {
+				"duration": 4.4000000021855,
+				"next": "rising_cut"
+			},
+			"seq": 33,
+			"tick": 606,
+			"time": 10.1
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 34,
+			"tick": 607,
+			"time": 10.116667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "GUARDING"
+			},
+			"seq": 35,
+			"tick": 661,
+			"time": 11.016667
+		},
+		{
+			"action": "move_started",
+			"data": {
+				"move": "guardian_bridge_lantern_dance",
+				"phase": 1
+			},
+			"seq": 36,
+			"tick": 925,
+			"time": 15.416667
+		},
+		{
+			"action": "attack",
+			"data": {
+				"kind": "cross_cut",
+				"serial": 4
+			},
+			"seq": 37,
+			"tick": 925,
+			"time": 15.416667
+		},
+		{
+			"action": "move_step",
+			"data": {
+				"attack": "cross_cut",
+				"index": 0,
+				"move": "guardian_bridge_lantern_dance",
+				"serial": 4
+			},
+			"seq": 38,
+			"tick": 925,
+			"time": 15.416667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "ATTACKING"
+			},
+			"seq": 39,
+			"tick": 926,
+			"time": 15.433333
+		},
+		{
+			"action": "hit_attempt",
+			"data": {
+				"damage": {
+					"hp": 22.2614484280348,
+					"posture": 26.2987982034683
+				},
+				"kind": "cross_cut"
+			},
+			"seq": 40,
+			"tick": 963,
+			"time": 16.05
+		},
+		{
+			"action": "attack",
+			"data": {
+				"kind": "light_reverse",
+				"serial": 5
+			},
+			"seq": 41,
+			"tick": 977,
+			"time": 16.283333
+		},
+		{
+			"action": "move_step",
+			"data": {
+				"attack": "light_reverse",
+				"index": 1,
+				"move": "guardian_bridge_lantern_dance",
+				"serial": 5
+			},
+			"seq": 42,
+			"tick": 977,
+			"time": 16.283333
+		},
+		{
+			"action": "hit_attempt",
+			"data": {
+				"damage": {
+					"hp": 16.1652152352035,
+					"posture": 26.2202869802713
+				},
+				"kind": "light_reverse"
+			},
+			"seq": 43,
+			"tick": 988,
+			"time": 16.466667
+		},
+		{
+			"action": "attack",
+			"data": {
+				"kind": "cross_cut",
+				"serial": 6
+			},
+			"seq": 44,
+			"tick": 998,
+			"time": 16.633333
+		},
+		{
+			"action": "move_step",
+			"data": {
+				"attack": "cross_cut",
+				"index": 2,
+				"move": "guardian_bridge_lantern_dance",
+				"serial": 6
+			},
+			"seq": 45,
+			"tick": 998,
+			"time": 16.633333
+		},
+		{
+			"action": "hit_attempt",
+			"data": {
+				"damage": {
+					"hp": 22.1031598523259,
+					"posture": 26.1178969740868
+				},
+				"kind": "cross_cut"
+			},
+			"seq": 46,
+			"tick": 1013,
+			"time": 16.883333
+		},
+		{
+			"action": "attack",
+			"data": {
+				"kind": "rising_cut",
+				"serial": 7
+			},
+			"seq": 47,
+			"tick": 1027,
+			"time": 17.116667
+		},
+		{
+			"action": "move_step",
+			"data": {
+				"attack": "rising_cut",
+				"index": 3,
+				"move": "guardian_bridge_lantern_dance",
+				"serial": 7
+			},
+			"seq": 48,
+			"tick": 1027,
+			"time": 17.116667
+		},
+		{
+			"action": "hit_attempt",
+			"data": {
+				"damage": {
+					"hp": 26.3610975146294,
+					"posture": 37.3729964494705
+				},
+				"kind": "rising_cut"
+			},
+			"seq": 49,
+			"tick": 1044,
+			"time": 17.4
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 50,
+			"tick": 1059,
+			"time": 17.65
+		},
+		{
+			"action": "attack",
+			"data": {
+				"kind": "overhead_cut",
+				"serial": 8
+			},
+			"seq": 51,
+			"tick": 1074,
+			"time": 17.9
+		},
+		{
+			"action": "move_step",
+			"data": {
+				"attack": "overhead_cut",
+				"index": 4,
+				"move": "guardian_bridge_lantern_dance",
+				"serial": 8
+			},
+			"seq": 52,
+			"tick": 1074,
+			"time": 17.9
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "ATTACKING"
+			},
+			"seq": 53,
+			"tick": 1075,
+			"time": 17.916667
+		},
+		{
+			"action": "hit_attempt",
+			"data": {
+				"damage": {
+					"hp": 37.6936538219452,
+					"posture": 50.8323845863342
+				},
+				"kind": "overhead_cut"
+			},
+			"seq": 54,
+			"tick": 1105,
+			"time": 18.416667
+		},
+		{
+			"action": "move_recovery",
+			"data": {
+				"extra": 0.390000009536743,
+				"move": "guardian_bridge_lantern_dance"
+			},
+			"seq": 55,
+			"tick": 1120,
+			"time": 18.666667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 56,
+			"tick": 1121,
+			"time": 18.683333
+		},
+		{
+			"action": "move_finished",
+			"data": {
+				"move": "guardian_bridge_lantern_dance",
+				"reason": "finished"
+			},
+			"seq": 57,
+			"tick": 1143,
+			"time": 19.05
+		},
+		{
+			"action": "ai_choice",
+			"data": {
+				"attack": "light_reverse",
+				"phase": 1
+			},
+			"seq": 58,
+			"tick": 1144,
+			"time": 19.066667
+		},
+		{
+			"action": "defensive_beat",
+			"data": {
+				"duration": 2.15111113952266,
+				"next": "light_reverse"
+			},
+			"seq": 59,
+			"tick": 1144,
+			"time": 19.066667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "GUARDING"
+			},
+			"seq": 60,
+			"tick": 1172,
+			"time": 19.533333
+		}
+	],
+	"boss_hearts": 3,
+	"clips_observed": [
+		"idle",
+		"walk",
+		"guard_walk",
+		"retreat",
+		"named_rising_cut",
+		"hit",
+		"cross_cut",
+		"block",
+		"named_cross_cut",
+		"named_light_reverse",
+		"named_overhead_cut"
+	],
+	"completed": false,
+	"heart_history": [
+		"(3, 3)"
+	],
+	"max_palm_proxy_error_m": 0.00000119358207939513,
+	"player_events": [
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 866,
+				"payload": {},
+				"sequence": 844
+			},
+			"seq": 871,
+			"tick": 866,
+			"time": 14.433333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 867,
+				"payload": {},
+				"sequence": 845
+			},
+			"seq": 872,
+			"tick": 867,
+			"time": 14.45
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 868,
+				"payload": {},
+				"sequence": 846
+			},
+			"seq": 873,
+			"tick": 868,
+			"time": 14.466667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 869,
+				"payload": {},
+				"sequence": 847
+			},
+			"seq": 874,
+			"tick": 869,
+			"time": 14.483333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 870,
+				"payload": {},
+				"sequence": 848
+			},
+			"seq": 875,
+			"tick": 870,
+			"time": 14.5
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 871,
+				"payload": {},
+				"sequence": 849
+			},
+			"seq": 876,
+			"tick": 871,
+			"time": 14.516667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 872,
+				"payload": {},
+				"sequence": 850
+			},
+			"seq": 877,
+			"tick": 872,
+			"time": 14.533333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 873,
+				"payload": {},
+				"sequence": 851
+			},
+			"seq": 878,
+			"tick": 873,
+			"time": 14.55
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 874,
+				"payload": {},
+				"sequence": 852
+			},
+			"seq": 879,
+			"tick": 874,
+			"time": 14.566667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 875,
+				"payload": {},
+				"sequence": 853
+			},
+			"seq": 880,
+			"tick": 875,
+			"time": 14.583333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 876,
+				"payload": {},
+				"sequence": 854
+			},
+			"seq": 881,
+			"tick": 876,
+			"time": 14.6
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 877,
+				"payload": {},
+				"sequence": 855
+			},
+			"seq": 882,
+			"tick": 877,
+			"time": 14.616667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 878,
+				"payload": {},
+				"sequence": 856
+			},
+			"seq": 883,
+			"tick": 878,
+			"time": 14.633333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 879,
+				"payload": {},
+				"sequence": 857
+			},
+			"seq": 884,
+			"tick": 879,
+			"time": 14.65
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 880,
+				"payload": {},
+				"sequence": 858
+			},
+			"seq": 885,
+			"tick": 880,
+			"time": 14.666667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 881,
+				"payload": {},
+				"sequence": 859
+			},
+			"seq": 886,
+			"tick": 881,
+			"time": 14.683333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 882,
+				"payload": {},
+				"sequence": 860
+			},
+			"seq": 887,
+			"tick": 882,
+			"time": 14.7
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 883,
+				"payload": {},
+				"sequence": 861
+			},
+			"seq": 888,
+			"tick": 883,
+			"time": 14.716667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 884,
+				"payload": {},
+				"sequence": 862
+			},
+			"seq": 889,
+			"tick": 884,
+			"time": 14.733333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 885,
+				"payload": {},
+				"sequence": 863
+			},
+			"seq": 890,
+			"tick": 885,
+			"time": 14.75
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 886,
+				"payload": {},
+				"sequence": 864
+			},
+			"seq": 891,
+			"tick": 886,
+			"time": 14.766667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 887,
+				"payload": {},
+				"sequence": 865
+			},
+			"seq": 892,
+			"tick": 887,
+			"time": 14.783333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 888,
+				"payload": {},
+				"sequence": 866
+			},
+			"seq": 893,
+			"tick": 888,
+			"time": 14.8
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 889,
+				"payload": {},
+				"sequence": 867
+			},
+			"seq": 894,
+			"tick": 889,
+			"time": 14.816667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 890,
+				"payload": {},
+				"sequence": 868
+			},
+			"seq": 895,
+			"tick": 890,
+			"time": 14.833333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 891,
+				"payload": {},
+				"sequence": 869
+			},
+			"seq": 896,
+			"tick": 891,
+			"time": 14.85
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 892,
+				"payload": {},
+				"sequence": 870
+			},
+			"seq": 897,
+			"tick": 892,
+			"time": 14.866667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 893,
+				"payload": {},
+				"sequence": 871
+			},
+			"seq": 898,
+			"tick": 893,
+			"time": 14.883333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 894,
+				"payload": {},
+				"sequence": 872
+			},
+			"seq": 899,
+			"tick": 894,
+			"time": 14.9
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 895,
+				"payload": {},
+				"sequence": 873
+			},
+			"seq": 900,
+			"tick": 895,
+			"time": 14.916667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 896,
+				"payload": {},
+				"sequence": 874
+			},
+			"seq": 901,
+			"tick": 896,
+			"time": 14.933333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 897,
+				"payload": {},
+				"sequence": 875
+			},
+			"seq": 902,
+			"tick": 897,
+			"time": 14.95
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 898,
+				"payload": {},
+				"sequence": 876
+			},
+			"seq": 903,
+			"tick": 898,
+			"time": 14.966667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 899,
+				"payload": {},
+				"sequence": 877
+			},
+			"seq": 904,
+			"tick": 899,
+			"time": 14.983333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 900,
+				"payload": {},
+				"sequence": 878
+			},
+			"seq": 905,
+			"tick": 900,
+			"time": 15.0
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 901,
+				"payload": {},
+				"sequence": 879
+			},
+			"seq": 906,
+			"tick": 901,
+			"time": 15.016667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 902,
+				"payload": {},
+				"sequence": 880
+			},
+			"seq": 907,
+			"tick": 902,
+			"time": 15.033333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 903,
+				"payload": {},
+				"sequence": 881
+			},
+			"seq": 908,
+			"tick": 903,
+			"time": 15.05
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 904,
+				"payload": {},
+				"sequence": 882
+			},
+			"seq": 909,
+			"tick": 904,
+			"time": 15.066667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 905,
+				"payload": {},
+				"sequence": 883
+			},
+			"seq": 910,
+			"tick": 905,
+			"time": 15.083333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 906,
+				"payload": {},
+				"sequence": 884
+			},
+			"seq": 911,
+			"tick": 906,
+			"time": 15.1
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 907,
+				"payload": {},
+				"sequence": 885
+			},
+			"seq": 912,
+			"tick": 907,
+			"time": 15.116667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 908,
+				"payload": {},
+				"sequence": 886
+			},
+			"seq": 913,
+			"tick": 908,
+			"time": 15.133333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 909,
+				"payload": {},
+				"sequence": 887
+			},
+			"seq": 914,
+			"tick": 909,
+			"time": 15.15
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 910,
+				"payload": {},
+				"sequence": 888
+			},
+			"seq": 915,
+			"tick": 910,
+			"time": 15.166667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 911,
+				"payload": {},
+				"sequence": 889
+			},
+			"seq": 916,
+			"tick": 911,
+			"time": 15.183333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 912,
+				"payload": {},
+				"sequence": 890
+			},
+			"seq": 917,
+			"tick": 912,
+			"time": 15.2
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 913,
+				"payload": {},
+				"sequence": 891
+			},
+			"seq": 918,
+			"tick": 913,
+			"time": 15.216667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 914,
+				"payload": {},
+				"sequence": 892
+			},
+			"seq": 919,
+			"tick": 914,
+			"time": 15.233333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 915,
+				"payload": {},
+				"sequence": 893
+			},
+			"seq": 920,
+			"tick": 915,
+			"time": 15.25
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 916,
+				"payload": {},
+				"sequence": 894
+			},
+			"seq": 921,
+			"tick": 916,
+			"time": 15.266667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 917,
+				"payload": {},
+				"sequence": 895
+			},
+			"seq": 922,
+			"tick": 917,
+			"time": 15.283333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 918,
+				"payload": {},
+				"sequence": 896
+			},
+			"seq": 923,
+			"tick": 918,
+			"time": 15.3
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 919,
+				"payload": {},
+				"sequence": 897
+			},
+			"seq": 924,
+			"tick": 919,
+			"time": 15.316667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 920,
+				"payload": {},
+				"sequence": 898
+			},
+			"seq": 925,
+			"tick": 920,
+			"time": 15.333333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 921,
+				"payload": {},
+				"sequence": 899
+			},
+			"seq": 926,
+			"tick": 921,
+			"time": 15.35
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 922,
+				"payload": {},
+				"sequence": 900
+			},
+			"seq": 927,
+			"tick": 922,
+			"time": 15.366667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 923,
+				"payload": {},
+				"sequence": 901
+			},
+			"seq": 928,
+			"tick": 923,
+			"time": 15.383333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 924,
+				"payload": {},
+				"sequence": 902
+			},
+			"seq": 929,
+			"tick": 924,
+			"time": 15.4
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 955,
+				"payload": {},
+				"sequence": 903
+			},
+			"seq": 930,
+			"tick": 955,
+			"time": 15.916667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "GUARDING"
+			},
+			"seq": 931,
+			"tick": 956,
+			"time": 15.933333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 956,
+				"payload": {},
+				"sequence": 904
+			},
+			"seq": 932,
+			"tick": 956,
+			"time": 15.933333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 957,
+				"payload": {},
+				"sequence": 905
+			},
+			"seq": 933,
+			"tick": 957,
+			"time": 15.95
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 958,
+				"payload": {},
+				"sequence": 906
+			},
+			"seq": 934,
+			"tick": 958,
+			"time": 15.966667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 959,
+				"payload": {},
+				"sequence": 907
+			},
+			"seq": 935,
+			"tick": 959,
+			"time": 15.983333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 960,
+				"payload": {},
+				"sequence": 908
+			},
+			"seq": 936,
+			"tick": 960,
+			"time": 16.0
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 961,
+				"payload": {},
+				"sequence": 909
+			},
+			"seq": 937,
+			"tick": 961,
+			"time": 16.016667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 962,
+				"payload": {},
+				"sequence": 910
+			},
+			"seq": 938,
+			"tick": 962,
+			"time": 16.033333
+		},
+		{
+			"action": "incoming",
+			"data": {
+				"damage": {
+					"hp": 22.2614484280348,
+					"posture": 26.2987982034683
+				},
+				"kind": "cross_cut"
+			},
+			"seq": 939,
+			"tick": 963,
+			"time": 16.05
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "HIT"
+			},
+			"seq": 940,
+			"tick": 964,
+			"time": 16.066667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 968,
+				"payload": {},
+				"sequence": 911
+			},
+			"seq": 941,
+			"tick": 968,
+			"time": 16.133333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 969,
+				"payload": {},
+				"sequence": 912
+			},
+			"seq": 942,
+			"tick": 969,
+			"time": 16.15
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 970,
+				"payload": {},
+				"sequence": 913
+			},
+			"seq": 943,
+			"tick": 970,
+			"time": 16.166667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 971,
+				"payload": {},
+				"sequence": 914
+			},
+			"seq": 944,
+			"tick": 971,
+			"time": 16.183333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 972,
+				"payload": {},
+				"sequence": 915
+			},
+			"seq": 945,
+			"tick": 972,
+			"time": 16.2
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 973,
+				"payload": {},
+				"sequence": 916
+			},
+			"seq": 946,
+			"tick": 973,
+			"time": 16.216667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 974,
+				"payload": {},
+				"sequence": 917
+			},
+			"seq": 947,
+			"tick": 974,
+			"time": 16.233333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 975,
+				"payload": {},
+				"sequence": 918
+			},
+			"seq": 948,
+			"tick": 975,
+			"time": 16.25
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 976,
+				"payload": {},
+				"sequence": 919
+			},
+			"seq": 949,
+			"tick": 976,
+			"time": 16.266667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 950,
+			"tick": 980,
+			"time": 16.333333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 981,
+				"payload": {},
+				"sequence": 920
+			},
+			"seq": 951,
+			"tick": 981,
+			"time": 16.35
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "GUARDING"
+			},
+			"seq": 952,
+			"tick": 982,
+			"time": 16.366667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 982,
+				"payload": {},
+				"sequence": 921
+			},
+			"seq": 953,
+			"tick": 982,
+			"time": 16.366667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 983,
+				"payload": {},
+				"sequence": 922
+			},
+			"seq": 954,
+			"tick": 983,
+			"time": 16.383333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 984,
+				"payload": {},
+				"sequence": 923
+			},
+			"seq": 955,
+			"tick": 984,
+			"time": 16.4
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 985,
+				"payload": {},
+				"sequence": 924
+			},
+			"seq": 956,
+			"tick": 985,
+			"time": 16.416667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 986,
+				"payload": {},
+				"sequence": 925
+			},
+			"seq": 957,
+			"tick": 986,
+			"time": 16.433333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 987,
+				"payload": {},
+				"sequence": 926
+			},
+			"seq": 958,
+			"tick": 987,
+			"time": 16.45
+		},
+		{
+			"action": "incoming",
+			"data": {
+				"damage": {
+					"hp": 16.1652152352035,
+					"posture": 26.2202869802713
+				},
+				"kind": "light_reverse"
+			},
+			"seq": 959,
+			"tick": 988,
+			"time": 16.466667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "HIT"
+			},
+			"seq": 960,
+			"tick": 989,
+			"time": 16.483333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 993,
+				"payload": {},
+				"sequence": 927
+			},
+			"seq": 961,
+			"tick": 993,
+			"time": 16.55
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 994,
+				"payload": {},
+				"sequence": 928
+			},
+			"seq": 962,
+			"tick": 994,
+			"time": 16.566667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 995,
+				"payload": {},
+				"sequence": 929
+			},
+			"seq": 963,
+			"tick": 995,
+			"time": 16.583333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 996,
+				"payload": {},
+				"sequence": 930
+			},
+			"seq": 964,
+			"tick": 996,
+			"time": 16.6
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 997,
+				"payload": {},
+				"sequence": 931
+			},
+			"seq": 965,
+			"tick": 997,
+			"time": 16.616667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 966,
+			"tick": 1005,
+			"time": 16.75
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1005,
+				"payload": {},
+				"sequence": 932
+			},
+			"seq": 967,
+			"tick": 1005,
+			"time": 16.75
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "GUARDING"
+			},
+			"seq": 968,
+			"tick": 1006,
+			"time": 16.766667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1006,
+				"payload": {},
+				"sequence": 933
+			},
+			"seq": 969,
+			"tick": 1006,
+			"time": 16.766667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1007,
+				"payload": {},
+				"sequence": 934
+			},
+			"seq": 970,
+			"tick": 1007,
+			"time": 16.783333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1008,
+				"payload": {},
+				"sequence": 935
+			},
+			"seq": 971,
+			"tick": 1008,
+			"time": 16.8
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1009,
+				"payload": {},
+				"sequence": 936
+			},
+			"seq": 972,
+			"tick": 1009,
+			"time": 16.816667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1010,
+				"payload": {},
+				"sequence": 937
+			},
+			"seq": 973,
+			"tick": 1010,
+			"time": 16.833333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1011,
+				"payload": {},
+				"sequence": 938
+			},
+			"seq": 974,
+			"tick": 1011,
+			"time": 16.85
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1012,
+				"payload": {},
+				"sequence": 939
+			},
+			"seq": 975,
+			"tick": 1012,
+			"time": 16.866667
+		},
+		{
+			"action": "incoming",
+			"data": {
+				"damage": {
+					"hp": 22.1031598523259,
+					"posture": 26.1178969740868
+				},
+				"kind": "cross_cut"
+			},
+			"seq": 976,
+			"tick": 1013,
+			"time": 16.883333
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "HIT"
+			},
+			"seq": 977,
+			"tick": 1014,
+			"time": 16.9
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1018,
+				"payload": {},
+				"sequence": 940
+			},
+			"seq": 978,
+			"tick": 1018,
+			"time": 16.966667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1019,
+				"payload": {},
+				"sequence": 941
+			},
+			"seq": 979,
+			"tick": 1019,
+			"time": 16.983333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1020,
+				"payload": {},
+				"sequence": 942
+			},
+			"seq": 980,
+			"tick": 1020,
+			"time": 17.0
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1021,
+				"payload": {},
+				"sequence": 943
+			},
+			"seq": 981,
+			"tick": 1021,
+			"time": 17.016667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1022,
+				"payload": {},
+				"sequence": 944
+			},
+			"seq": 982,
+			"tick": 1022,
+			"time": 17.033333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1023,
+				"payload": {},
+				"sequence": 945
+			},
+			"seq": 983,
+			"tick": 1023,
+			"time": 17.05
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1024,
+				"payload": {},
+				"sequence": 946
+			},
+			"seq": 984,
+			"tick": 1024,
+			"time": 17.066667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1025,
+				"payload": {},
+				"sequence": 947
+			},
+			"seq": 985,
+			"tick": 1025,
+			"time": 17.083333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1026,
+				"payload": {},
+				"sequence": 948
+			},
+			"seq": 986,
+			"tick": 1026,
+			"time": 17.1
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 987,
+			"tick": 1030,
+			"time": 17.166667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1037,
+				"payload": {},
+				"sequence": 949
+			},
+			"seq": 988,
+			"tick": 1037,
+			"time": 17.283333
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "GUARDING"
+			},
+			"seq": 989,
+			"tick": 1038,
+			"time": 17.3
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1038,
+				"payload": {},
+				"sequence": 950
+			},
+			"seq": 990,
+			"tick": 1038,
+			"time": 17.3
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1039,
+				"payload": {},
+				"sequence": 951
+			},
+			"seq": 991,
+			"tick": 1039,
+			"time": 17.316667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1040,
+				"payload": {},
+				"sequence": 952
+			},
+			"seq": 992,
+			"tick": 1040,
+			"time": 17.333333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1041,
+				"payload": {},
+				"sequence": 953
+			},
+			"seq": 993,
+			"tick": 1041,
+			"time": 17.35
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1042,
+				"payload": {},
+				"sequence": 954
+			},
+			"seq": 994,
+			"tick": 1042,
+			"time": 17.366667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1043,
+				"payload": {},
+				"sequence": 955
+			},
+			"seq": 995,
+			"tick": 1043,
+			"time": 17.383333
+		},
+		{
+			"action": "incoming",
+			"data": {
+				"damage": {
+					"hp": 26.3610975146294,
+					"posture": 37.3729964494705
+				},
+				"kind": "rising_cut"
+			},
+			"seq": 996,
+			"tick": 1044,
+			"time": 17.4
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "HIT"
+			},
+			"seq": 997,
+			"tick": 1045,
+			"time": 17.416667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1049,
+				"payload": {},
+				"sequence": 956
+			},
+			"seq": 998,
+			"tick": 1049,
+			"time": 17.483333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1050,
+				"payload": {},
+				"sequence": 957
+			},
+			"seq": 999,
+			"tick": 1050,
+			"time": 17.5
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1051,
+				"payload": {},
+				"sequence": 958
+			},
+			"seq": 1000,
+			"tick": 1051,
+			"time": 17.516667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1052,
+				"payload": {},
+				"sequence": 959
+			},
+			"seq": 1001,
+			"tick": 1052,
+			"time": 17.533333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1053,
+				"payload": {},
+				"sequence": 960
+			},
+			"seq": 1002,
+			"tick": 1053,
+			"time": 17.55
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1054,
+				"payload": {},
+				"sequence": 961
+			},
+			"seq": 1003,
+			"tick": 1054,
+			"time": 17.566667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1055,
+				"payload": {},
+				"sequence": 962
+			},
+			"seq": 1004,
+			"tick": 1055,
+			"time": 17.583333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1056,
+				"payload": {},
+				"sequence": 963
+			},
+			"seq": 1005,
+			"tick": 1056,
+			"time": 17.6
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1057,
+				"payload": {},
+				"sequence": 964
+			},
+			"seq": 1006,
+			"tick": 1057,
+			"time": 17.616667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1058,
+				"payload": {},
+				"sequence": 965
+			},
+			"seq": 1007,
+			"tick": 1058,
+			"time": 17.633333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1059,
+				"payload": {},
+				"sequence": 966
+			},
+			"seq": 1008,
+			"tick": 1059,
+			"time": 17.65
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1060,
+				"payload": {},
+				"sequence": 967
+			},
+			"seq": 1009,
+			"tick": 1060,
+			"time": 17.666667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 1010,
+			"tick": 1061,
+			"time": 17.683333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1061,
+				"payload": {},
+				"sequence": 968
+			},
+			"seq": 1011,
+			"tick": 1061,
+			"time": 17.683333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1062,
+				"payload": {},
+				"sequence": 969
+			},
+			"seq": 1012,
+			"tick": 1062,
+			"time": 17.7
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1063,
+				"payload": {},
+				"sequence": 970
+			},
+			"seq": 1013,
+			"tick": 1063,
+			"time": 17.716667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1064,
+				"payload": {},
+				"sequence": 971
+			},
+			"seq": 1014,
+			"tick": 1064,
+			"time": 17.733333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1065,
+				"payload": {},
+				"sequence": 972
+			},
+			"seq": 1015,
+			"tick": 1065,
+			"time": 17.75
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1066,
+				"payload": {},
+				"sequence": 973
+			},
+			"seq": 1016,
+			"tick": 1066,
+			"time": 17.766667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1067,
+				"payload": {},
+				"sequence": 974
+			},
+			"seq": 1017,
+			"tick": 1067,
+			"time": 17.783333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1068,
+				"payload": {},
+				"sequence": 975
+			},
+			"seq": 1018,
+			"tick": 1068,
+			"time": 17.8
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1069,
+				"payload": {},
+				"sequence": 976
+			},
+			"seq": 1019,
+			"tick": 1069,
+			"time": 17.816667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1070,
+				"payload": {},
+				"sequence": 977
+			},
+			"seq": 1020,
+			"tick": 1070,
+			"time": 17.833333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1071,
+				"payload": {},
+				"sequence": 978
+			},
+			"seq": 1021,
+			"tick": 1071,
+			"time": 17.85
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1072,
+				"payload": {},
+				"sequence": 979
+			},
+			"seq": 1022,
+			"tick": 1072,
+			"time": 17.866667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1073,
+				"payload": {},
+				"sequence": 980
+			},
+			"seq": 1023,
+			"tick": 1073,
+			"time": 17.883333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1097,
+				"payload": {},
+				"sequence": 981
+			},
+			"seq": 1024,
+			"tick": 1097,
+			"time": 18.283333
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "GUARDING"
+			},
+			"seq": 1025,
+			"tick": 1098,
+			"time": 18.3
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1098,
+				"payload": {},
+				"sequence": 982
+			},
+			"seq": 1026,
+			"tick": 1098,
+			"time": 18.3
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1099,
+				"payload": {},
+				"sequence": 983
+			},
+			"seq": 1027,
+			"tick": 1099,
+			"time": 18.316667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1100,
+				"payload": {},
+				"sequence": 984
+			},
+			"seq": 1028,
+			"tick": 1100,
+			"time": 18.333333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1101,
+				"payload": {},
+				"sequence": 985
+			},
+			"seq": 1029,
+			"tick": 1101,
+			"time": 18.35
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1102,
+				"payload": {},
+				"sequence": 986
+			},
+			"seq": 1030,
+			"tick": 1102,
+			"time": 18.366667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1103,
+				"payload": {},
+				"sequence": 987
+			},
+			"seq": 1031,
+			"tick": 1103,
+			"time": 18.383333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_down",
+				"input_tick": 1104,
+				"payload": {},
+				"sequence": 988
+			},
+			"seq": 1032,
+			"tick": 1104,
+			"time": 18.4
+		},
+		{
+			"action": "incoming",
+			"data": {
+				"damage": {
+					"hp": 37.6936538219452,
+					"posture": 50.8323845863342
+				},
+				"kind": "overhead_cut"
+			},
+			"seq": 1033,
+			"tick": 1105,
+			"time": 18.416667
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "HIT"
+			},
+			"seq": 1034,
+			"tick": 1106,
+			"time": 18.433333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1109,
+				"payload": {},
+				"sequence": 989
+			},
+			"seq": 1035,
+			"tick": 1109,
+			"time": 18.483333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1110,
+				"payload": {},
+				"sequence": 990
+			},
+			"seq": 1036,
+			"tick": 1110,
+			"time": 18.5
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1111,
+				"payload": {},
+				"sequence": 991
+			},
+			"seq": 1037,
+			"tick": 1111,
+			"time": 18.516667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1112,
+				"payload": {},
+				"sequence": 992
+			},
+			"seq": 1038,
+			"tick": 1112,
+			"time": 18.533333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1113,
+				"payload": {},
+				"sequence": 993
+			},
+			"seq": 1039,
+			"tick": 1113,
+			"time": 18.55
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1114,
+				"payload": {},
+				"sequence": 994
+			},
+			"seq": 1040,
+			"tick": 1114,
+			"time": 18.566667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1115,
+				"payload": {},
+				"sequence": 995
+			},
+			"seq": 1041,
+			"tick": 1115,
+			"time": 18.583333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1116,
+				"payload": {},
+				"sequence": 996
+			},
+			"seq": 1042,
+			"tick": 1116,
+			"time": 18.6
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1117,
+				"payload": {},
+				"sequence": 997
+			},
+			"seq": 1043,
+			"tick": 1117,
+			"time": 18.616667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1118,
+				"payload": {},
+				"sequence": 998
+			},
+			"seq": 1044,
+			"tick": 1118,
+			"time": 18.633333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1119,
+				"payload": {},
+				"sequence": 999
+			},
+			"seq": 1045,
+			"tick": 1119,
+			"time": 18.65
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1120,
+				"payload": {},
+				"sequence": 1000
+			},
+			"seq": 1046,
+			"tick": 1120,
+			"time": 18.666667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1121,
+				"payload": {},
+				"sequence": 1001
+			},
+			"seq": 1047,
+			"tick": 1121,
+			"time": 18.683333
+		},
+		{
+			"action": "state",
+			"data": {
+				"value": "IDLE"
+			},
+			"seq": 1048,
+			"tick": 1122,
+			"time": 18.7
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1122,
+				"payload": {},
+				"sequence": 1002
+			},
+			"seq": 1049,
+			"tick": 1122,
+			"time": 18.7
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1123,
+				"payload": {},
+				"sequence": 1003
+			},
+			"seq": 1050,
+			"tick": 1123,
+			"time": 18.716667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1124,
+				"payload": {},
+				"sequence": 1004
+			},
+			"seq": 1051,
+			"tick": 1124,
+			"time": 18.733333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1125,
+				"payload": {},
+				"sequence": 1005
+			},
+			"seq": 1052,
+			"tick": 1125,
+			"time": 18.75
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1126,
+				"payload": {},
+				"sequence": 1006
+			},
+			"seq": 1053,
+			"tick": 1126,
+			"time": 18.766667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1127,
+				"payload": {},
+				"sequence": 1007
+			},
+			"seq": 1054,
+			"tick": 1127,
+			"time": 18.783333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1128,
+				"payload": {},
+				"sequence": 1008
+			},
+			"seq": 1055,
+			"tick": 1128,
+			"time": 18.8
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1129,
+				"payload": {},
+				"sequence": 1009
+			},
+			"seq": 1056,
+			"tick": 1129,
+			"time": 18.816667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1130,
+				"payload": {},
+				"sequence": 1010
+			},
+			"seq": 1057,
+			"tick": 1130,
+			"time": 18.833333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1131,
+				"payload": {},
+				"sequence": 1011
+			},
+			"seq": 1058,
+			"tick": 1131,
+			"time": 18.85
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1132,
+				"payload": {},
+				"sequence": 1012
+			},
+			"seq": 1059,
+			"tick": 1132,
+			"time": 18.866667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1133,
+				"payload": {},
+				"sequence": 1013
+			},
+			"seq": 1060,
+			"tick": 1133,
+			"time": 18.883333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1134,
+				"payload": {},
+				"sequence": 1014
+			},
+			"seq": 1061,
+			"tick": 1134,
+			"time": 18.9
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1135,
+				"payload": {},
+				"sequence": 1015
+			},
+			"seq": 1062,
+			"tick": 1135,
+			"time": 18.916667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1136,
+				"payload": {},
+				"sequence": 1016
+			},
+			"seq": 1063,
+			"tick": 1136,
+			"time": 18.933333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1137,
+				"payload": {},
+				"sequence": 1017
+			},
+			"seq": 1064,
+			"tick": 1137,
+			"time": 18.95
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1138,
+				"payload": {},
+				"sequence": 1018
+			},
+			"seq": 1065,
+			"tick": 1138,
+			"time": 18.966667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1139,
+				"payload": {},
+				"sequence": 1019
+			},
+			"seq": 1066,
+			"tick": 1139,
+			"time": 18.983333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1140,
+				"payload": {},
+				"sequence": 1020
+			},
+			"seq": 1067,
+			"tick": 1140,
+			"time": 19.0
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1141,
+				"payload": {},
+				"sequence": 1021
+			},
+			"seq": 1068,
+			"tick": 1141,
+			"time": 19.016667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1142,
+				"payload": {},
+				"sequence": 1022
+			},
+			"seq": 1069,
+			"tick": 1142,
+			"time": 19.033333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1143,
+				"payload": {},
+				"sequence": 1023
+			},
+			"seq": 1070,
+			"tick": 1143,
+			"time": 19.05
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1144,
+				"payload": {},
+				"sequence": 1024
+			},
+			"seq": 1071,
+			"tick": 1144,
+			"time": 19.066667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1145,
+				"payload": {},
+				"sequence": 1025
+			},
+			"seq": 1072,
+			"tick": 1145,
+			"time": 19.083333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1146,
+				"payload": {},
+				"sequence": 1026
+			},
+			"seq": 1073,
+			"tick": 1146,
+			"time": 19.1
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1147,
+				"payload": {},
+				"sequence": 1027
+			},
+			"seq": 1074,
+			"tick": 1147,
+			"time": 19.116667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1148,
+				"payload": {},
+				"sequence": 1028
+			},
+			"seq": 1075,
+			"tick": 1148,
+			"time": 19.133333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1149,
+				"payload": {},
+				"sequence": 1029
+			},
+			"seq": 1076,
+			"tick": 1149,
+			"time": 19.15
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1150,
+				"payload": {},
+				"sequence": 1030
+			},
+			"seq": 1077,
+			"tick": 1150,
+			"time": 19.166667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1151,
+				"payload": {},
+				"sequence": 1031
+			},
+			"seq": 1078,
+			"tick": 1151,
+			"time": 19.183333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1152,
+				"payload": {},
+				"sequence": 1032
+			},
+			"seq": 1079,
+			"tick": 1152,
+			"time": 19.2
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1153,
+				"payload": {},
+				"sequence": 1033
+			},
+			"seq": 1080,
+			"tick": 1153,
+			"time": 19.216667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1154,
+				"payload": {},
+				"sequence": 1034
+			},
+			"seq": 1081,
+			"tick": 1154,
+			"time": 19.233333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1155,
+				"payload": {},
+				"sequence": 1035
+			},
+			"seq": 1082,
+			"tick": 1155,
+			"time": 19.25
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1156,
+				"payload": {},
+				"sequence": 1036
+			},
+			"seq": 1083,
+			"tick": 1156,
+			"time": 19.266667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1157,
+				"payload": {},
+				"sequence": 1037
+			},
+			"seq": 1084,
+			"tick": 1157,
+			"time": 19.283333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1158,
+				"payload": {},
+				"sequence": 1038
+			},
+			"seq": 1085,
+			"tick": 1158,
+			"time": 19.3
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1159,
+				"payload": {},
+				"sequence": 1039
+			},
+			"seq": 1086,
+			"tick": 1159,
+			"time": 19.316667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1160,
+				"payload": {},
+				"sequence": 1040
+			},
+			"seq": 1087,
+			"tick": 1160,
+			"time": 19.333333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1161,
+				"payload": {},
+				"sequence": 1041
+			},
+			"seq": 1088,
+			"tick": 1161,
+			"time": 19.35
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1162,
+				"payload": {},
+				"sequence": 1042
+			},
+			"seq": 1089,
+			"tick": 1162,
+			"time": 19.366667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1163,
+				"payload": {},
+				"sequence": 1043
+			},
+			"seq": 1090,
+			"tick": 1163,
+			"time": 19.383333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1164,
+				"payload": {},
+				"sequence": 1044
+			},
+			"seq": 1091,
+			"tick": 1164,
+			"time": 19.4
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1165,
+				"payload": {},
+				"sequence": 1045
+			},
+			"seq": 1092,
+			"tick": 1165,
+			"time": 19.416667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1166,
+				"payload": {},
+				"sequence": 1046
+			},
+			"seq": 1093,
+			"tick": 1166,
+			"time": 19.433333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1167,
+				"payload": {},
+				"sequence": 1047
+			},
+			"seq": 1094,
+			"tick": 1167,
+			"time": 19.45
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1168,
+				"payload": {},
+				"sequence": 1048
+			},
+			"seq": 1095,
+			"tick": 1168,
+			"time": 19.466667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1169,
+				"payload": {},
+				"sequence": 1049
+			},
+			"seq": 1096,
+			"tick": 1169,
+			"time": 19.483333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1170,
+				"payload": {},
+				"sequence": 1050
+			},
+			"seq": 1097,
+			"tick": 1170,
+			"time": 19.5
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1171,
+				"payload": {},
+				"sequence": 1051
+			},
+			"seq": 1098,
+			"tick": 1171,
+			"time": 19.516667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1172,
+				"payload": {},
+				"sequence": 1052
+			},
+			"seq": 1099,
+			"tick": 1172,
+			"time": 19.533333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1173,
+				"payload": {},
+				"sequence": 1053
+			},
+			"seq": 1100,
+			"tick": 1173,
+			"time": 19.55
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1174,
+				"payload": {},
+				"sequence": 1054
+			},
+			"seq": 1101,
+			"tick": 1174,
+			"time": 19.566667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1175,
+				"payload": {},
+				"sequence": 1055
+			},
+			"seq": 1102,
+			"tick": 1175,
+			"time": 19.583333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1176,
+				"payload": {},
+				"sequence": 1056
+			},
+			"seq": 1103,
+			"tick": 1176,
+			"time": 19.6
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1177,
+				"payload": {},
+				"sequence": 1057
+			},
+			"seq": 1104,
+			"tick": 1177,
+			"time": 19.616667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1178,
+				"payload": {},
+				"sequence": 1058
+			},
+			"seq": 1105,
+			"tick": 1178,
+			"time": 19.633333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1179,
+				"payload": {},
+				"sequence": 1059
+			},
+			"seq": 1106,
+			"tick": 1179,
+			"time": 19.65
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1180,
+				"payload": {},
+				"sequence": 1060
+			},
+			"seq": 1107,
+			"tick": 1180,
+			"time": 19.666667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1181,
+				"payload": {},
+				"sequence": 1061
+			},
+			"seq": 1108,
+			"tick": 1181,
+			"time": 19.683333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1182,
+				"payload": {},
+				"sequence": 1062
+			},
+			"seq": 1109,
+			"tick": 1182,
+			"time": 19.7
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1183,
+				"payload": {},
+				"sequence": 1063
+			},
+			"seq": 1110,
+			"tick": 1183,
+			"time": 19.716667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1184,
+				"payload": {},
+				"sequence": 1064
+			},
+			"seq": 1111,
+			"tick": 1184,
+			"time": 19.733333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1185,
+				"payload": {},
+				"sequence": 1065
+			},
+			"seq": 1112,
+			"tick": 1185,
+			"time": 19.75
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1186,
+				"payload": {},
+				"sequence": 1066
+			},
+			"seq": 1113,
+			"tick": 1186,
+			"time": 19.766667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1187,
+				"payload": {},
+				"sequence": 1067
+			},
+			"seq": 1114,
+			"tick": 1187,
+			"time": 19.783333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1188,
+				"payload": {},
+				"sequence": 1068
+			},
+			"seq": 1115,
+			"tick": 1188,
+			"time": 19.8
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1189,
+				"payload": {},
+				"sequence": 1069
+			},
+			"seq": 1116,
+			"tick": 1189,
+			"time": 19.816667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1190,
+				"payload": {},
+				"sequence": 1070
+			},
+			"seq": 1117,
+			"tick": 1190,
+			"time": 19.833333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1191,
+				"payload": {},
+				"sequence": 1071
+			},
+			"seq": 1118,
+			"tick": 1191,
+			"time": 19.85
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1192,
+				"payload": {},
+				"sequence": 1072
+			},
+			"seq": 1119,
+			"tick": 1192,
+			"time": 19.866667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1193,
+				"payload": {},
+				"sequence": 1073
+			},
+			"seq": 1120,
+			"tick": 1193,
+			"time": 19.883333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1194,
+				"payload": {},
+				"sequence": 1074
+			},
+			"seq": 1121,
+			"tick": 1194,
+			"time": 19.9
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1195,
+				"payload": {},
+				"sequence": 1075
+			},
+			"seq": 1122,
+			"tick": 1195,
+			"time": 19.916667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1196,
+				"payload": {},
+				"sequence": 1076
+			},
+			"seq": 1123,
+			"tick": 1196,
+			"time": 19.933333
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1197,
+				"payload": {},
+				"sequence": 1077
+			},
+			"seq": 1124,
+			"tick": 1197,
+			"time": 19.95
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1198,
+				"payload": {},
+				"sequence": 1078
+			},
+			"seq": 1125,
+			"tick": 1198,
+			"time": 19.966667
+		},
+		{
+			"action": "input",
+			"data": {
+				"action": "guard_up",
+				"input_tick": 1199,
+				"payload": {},
+				"sequence": 1079
+			},
+			"seq": 1126,
+			"tick": 1199,
+			"time": 19.983333
+		}
+	],
+	"player_hearts": 3,
+	"profile_unchanged": true,
+	"scope": "20s actual encounter, scripted public player inputs vs unchanged boss AI, fixed 60Hz MovieWriter; not real-time FPS measurement",
+	"successful_deflect": true
+}

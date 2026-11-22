@@ -1,0 +1,201 @@
+{
+  "animationCount": 0,
+  "categories": [
+    {
+      "uid": "ed9e048550b2478eb1ab2faaba192832",
+      "name": "Animals & Pets",
+      "slug": "animals-pets",
+      "uri": "https://api.sketchfab.com/v3/categories/ed9e048550b2478eb1ab2faaba192832",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/926733e187aa5a479aedd2581bffb3ea-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/ed9e048550b2478eb1ab2faaba192832/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/ed9e048550b2478eb1ab2faaba192832/800x450.png"
+        }
+      ]
+    },
+    {
+      "uid": "2d643ff5ed03405b9c34ecdffff9d8d8",
+      "name": "Characters & Creatures",
+      "slug": "characters-creatures",
+      "uri": "https://api.sketchfab.com/v3/categories/2d643ff5ed03405b9c34ecdffff9d8d8",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/f778c3dbe6efa00a06c257762c0e27ef-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/2d643ff5ed03405b9c34ecdffff9d8d8/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/2d643ff5ed03405b9c34ecdffff9d8d8/800x450.png"
+        }
+      ]
+    }
+  ],
+  "commentCount": 3,
+  "createdAt": "2019-05-11T11:01:47.836886",
+  "embedUrl": "https://sketchfab.com/models/0ac619b7b276445cb69c1887dd21ede9/embed",
+  "faceCount": 262320,
+  "isAgeRestricted": false,
+  "license": {
+    "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+    "label": "CC Attribution",
+    "fullName": "Creative Commons Attribution",
+    "requirements": "Author must be credited. Commercial use is allowed.",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "slug": "by"
+  },
+  "likeCount": 422,
+  "name": "Samurai",
+  "publishedAt": "2019-05-11T11:18:31.531679",
+  "soundCount": 0,
+  "staffpickedAt": null,
+  "tags": [
+    {
+      "name": "samurai",
+      "slug": "samurai",
+      "uri": "https://api.sketchfab.com/v3/tags/samurai"
+    },
+    {
+      "name": "movies",
+      "slug": "movies",
+      "uri": "https://api.sketchfab.com/v3/tags/movies"
+    },
+    {
+      "name": "maya2016",
+      "slug": "maya2016",
+      "uri": "https://api.sketchfab.com/v3/tags/maya2016"
+    },
+    {
+      "name": "samurai-armor",
+      "slug": "samurai-armor",
+      "uri": "https://api.sketchfab.com/v3/tags/samurai-armor"
+    },
+    {
+      "name": "maya",
+      "slug": "maya",
+      "uri": "https://api.sketchfab.com/v3/tags/maya"
+    },
+    {
+      "name": "game",
+      "slug": "game",
+      "uri": "https://api.sketchfab.com/v3/tags/game"
+    },
+    {
+      "name": "model",
+      "slug": "model",
+      "uri": "https://api.sketchfab.com/v3/tags/model"
+    },
+    {
+      "name": "model3d",
+      "slug": "model3d",
+      "uri": "https://api.sketchfab.com/v3/tags/model3d"
+    }
+  ],
+  "thumbnails": {
+    "images": [
+      {
+        "uid": "646492f760aa40168f21442c337d9e0b",
+        "width": 1920,
+        "height": 1080,
+        "size": 299491,
+        "url": "https://media.sketchfab.com/models/0ac619b7b276445cb69c1887dd21ede9/thumbnails/6586618816984db58d429bf03ae44ae4/61f2baa9234140498cf0c24f05ec79ae.jpeg"
+      },
+      {
+        "uid": "5cdbb5921f354d5ca9e1b3469b9d9795",
+        "width": 1024,
+        "height": 576,
+        "size": 65740,
+        "url": "https://media.sketchfab.com/models/0ac619b7b276445cb69c1887dd21ede9/thumbnails/6586618816984db58d429bf03ae44ae4/35ae00a4b8974cb5936b7731474ed8b3.jpeg"
+      },
+      {
+        "uid": "e56da80a8ebc4d2d8f1dd8bf11c10ed7",
+        "width": 720,
+        "height": 405,
+        "size": 29762,
+        "url": "https://media.sketchfab.com/models/0ac619b7b276445cb69c1887dd21ede9/thumbnails/6586618816984db58d429bf03ae44ae4/b50e93c80cc9457897c548bb190d979a.jpeg"
+      },
+      {
+        "uid": "19918e7a8cd841c4a2a069653c475a76",
+        "width": 256,
+        "height": 144,
+        "size": 3938,
+        "url": "https://media.sketchfab.com/models/0ac619b7b276445cb69c1887dd21ede9/thumbnails/6586618816984db58d429bf03ae44ae4/d5ab7ff7040247fea1d3e7f4422d52f2.jpeg"
+      },
+      {
+        "uid": "7993b9958bc4469db2fc5c52fbb09ff7",
+        "width": 64,
+        "height": 36,
+        "size": 703,
+        "url": "https://media.sketchfab.com/models/0ac619b7b276445cb69c1887dd21ede9/thumbnails/6586618816984db58d429bf03ae44ae4/44a716064355430a99d04d0a5195b4ae.jpeg"
+      }
+    ]
+  },
+  "uid": "0ac619b7b276445cb69c1887dd21ede9",
+  "uri": "https://api.sketchfab.com/v3/models/0ac619b7b276445cb69c1887dd21ede9",
+  "user": {
+    "uid": "064f5a963243468fb167dc42624912fd",
+    "username": "Sirapop.Satemrn",
+    "displayName": "MR.Sirapop",
+    "account": "basic",
+    "profileUrl": "https://sketchfab.com/Sirapop.Satemrn",
+    "avatar": {
+      "uid": "4285deb8d4754f42a47da73d8c03c06f",
+      "uri": "https://api.sketchfab.com/v3/avatars/4285deb8d4754f42a47da73d8c03c06f",
+      "images": [
+        {
+          "width": 32,
+          "height": 32,
+          "size": 516,
+          "url": "https://media.sketchfab.com/avatars/4285deb8d4754f42a47da73d8c03c06f/fcf23a7e6b55432298c99549609751af.jpeg"
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "size": 651,
+          "url": "https://media.sketchfab.com/avatars/4285deb8d4754f42a47da73d8c03c06f/a13680c6f7a14d3a8af679d320f7aa25.jpeg"
+        },
+        {
+          "width": 90,
+          "height": 90,
+          "size": 1432,
+          "url": "https://media.sketchfab.com/avatars/4285deb8d4754f42a47da73d8c03c06f/e7aa7399af7043fd804b1db9faf035c9.jpeg"
+        },
+        {
+          "width": 100,
+          "height": 100,
+          "size": 1630,
+          "url": "https://media.sketchfab.com/avatars/4285deb8d4754f42a47da73d8c03c06f/955c149896b1422299304adcd6d94f27.jpeg"
+        }
+      ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/064f5a963243468fb167dc42624912fd"
+  },
+  "vertexCount": 131408,
+  "viewCount": 33078,
+  "viewerUrl": "https://sketchfab.com/3d-models/samurai-0ac619b7b276445cb69c1887dd21ede9",
+  "isDownloadable": true,
+  "isProtected": false,
+  "description": "follow (\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21)\n\nFanpage : @ibaacreation (\u0e44\u0e2d\u0e1a\u0e49\u0e32 \u0e04\u0e23\u0e35\u0e40\u0e2d\u0e0a\u0e31\u0e48\u0e19)\n\nhttps://www.facebook.com/ibaacreation/\n\nYoutube : Ibaa Creation\n\nhttps://youtu.be/wb28udEwJ7U",
+  "price": null,
+  "downloadCount": 8202,
+  "editorUrl": "https://sketchfab.com/models/0ac619b7b276445cb69c1887dd21ede9/edit",
+  "status": {
+    "warning": {},
+    "processing": "SUCCEEDED"
+  },
+  "source": "website",
+  "hasCommentsDisabled": false,
+  "updatedAt": "2022-07-21T02:32:15.151011",
+  "pbrType": "metalness",
+  "textureCount": 9,
+  "materialCount": 3
+}

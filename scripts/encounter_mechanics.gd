@@ -6,6 +6,8 @@ var lanterns: Array[MeshInstance3D] = []
 var lantern_index := 0
 var projectiles: Array[Dictionary] = []
 var hazards: Array[Dictionary] = []
+var bell: MeshInstance3D
+var bell_hint: Label3D
 var clock := 2.0
 var second_phase := false
 var seal_aura: MeshInstance3D
@@ -13,6 +15,24 @@ var lantern_hint: Label3D
 
 func setup(scene: Node3D) -> void:
 	match_scene = scene
+	if scene.encounter.get("bell", false):
+		bell = MeshInstance3D.new()
+		var mesh := CylinderMesh.new()
+		mesh.top_radius = 0.3
+		mesh.bottom_radius = 0.55
+		mesh.height = 0.8
+		bell.mesh = mesh
+		var material := StandardMaterial3D.new()
+		material.albedo_color = Color("#bc8a45")
+		material.metallic = 0.7
+		bell.material_override = material
+		add_child(bell)
+		bell.position = Vector3(2.5, 1.1, 1)
+		bell_hint = Label3D.new()
+		bell_hint.text = "TOUCH BELL / POSTURE SHOCK"
+		bell_hint.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		bell_hint.position = Vector3(2.5, 2.0, 1)
+		add_child(bell_hint)
 	if scene.encounter.get("objective", "duel") == "lanterns":
 		scene.enemy.combat_locked = true
 		scene.enemy.seal_protected = true
@@ -57,15 +77,24 @@ func _process(delta: float) -> void:
 	if match_scene.game_over: return
 	var player: Fighter = match_scene.player
 	var enemy: Fighter = match_scene.enemy
+	if is_instance_valid(bell) and bell.visible and player.global_position.distance_to(bell.global_position) < 1.65:
+		bell.hide()
+		bell_hint.hide()
+		enemy.posture = minf(enemy.max_posture, enemy.posture + enemy.max_posture * 0.3)
+		if enemy.posture >= enemy.max_posture: enemy.begin_stagger()
+		CombatAudio.play("deflect")
+		match_scene._on_item_feedback("BELL RUNG / POSTURE SHOCK")
 	if lantern_index < lanterns.size():
-		lantern_hint.global_position = lanterns[lantern_index].global_position + Vector3.UP * 0.8
-		lantern_hint.text = "%d / TOUCH" % (lantern_index + 1)
-		for i in range(lanterns.size()): lanterns[i].scale = Vector3.ONE * (1.25 if i == lantern_index else 0.65)
-		match_scene.objective_label.text = "KEEPER SEALED / %d of 3\nTouch the numbered gold lanterns to release the keeper. Attacks cannot break the seal." % lantern_index
-		var offset := player.global_position - lanterns[lantern_index].global_position
-		offset.y = 0
-		if offset.length() < 1.25:
-			lanterns[lantern_index].hide()
+		match_scene.objective_label.text = "KEEPER SEALED / %d of 3\nTouch the glowing lanterns in any order. Attacks cannot break the seal." % lantern_index
+		for lantern in lanterns:
+			if not lantern.visible: continue
+			lantern_hint.global_position = lantern.global_position + Vector3.UP * 0.8
+			lantern_hint.text = "TOUCH / SEAL"
+			lantern.scale = Vector3.ONE * (1.0 + sin(Time.get_ticks_msec() * 0.00314) * 0.15)
+			var offset := player.global_position - lantern.global_position
+			offset.y = 0
+			if offset.length() >= 1.25: continue
+			lantern.hide()
 			lantern_index += 1
 			CombatAudio.play("deflect", -6)
 			if lantern_index == lanterns.size():
@@ -77,16 +106,24 @@ func _process(delta: float) -> void:
 				enemy.ai_clock = 1.0
 				match_scene.objective_label.text = "SEAL BROKEN / Defeat the keeper."
 		return
-	if not match_scene.encounter.get("boss", "").is_empty() and enemy.hearts <= 1 and not second_phase:
+	if not match_scene.encounter.get("boss", "").is_empty() and enemy.hearts == 1 and not enemy.combat_locked and not match_scene.deathblow_active and not second_phase:
 		second_phase = true
+		enemy.clear_actions()
+		enemy.phase_transition_left = float({"colossus":1.7,"storm":1.4,"memory":1.4,"demon":1.5,"oath":1.75}.get(enemy.ai_style,1.2))
+		enemy.anim_player.play("charge", 0.15)
+		if enemy.ai_style == "oath":
+			preload("res://scripts/oath_equipment.gd").ensure(enemy).start_transition()
+		if is_instance_valid(match_scene.dialogue): match_scene.dialogue.cue(enemy.ai_style, "phase", true)
 		enemy.ai_pressure = 0.72
+		enemy.ai_clock = maxf(enemy.ai_clock, 1.2)
+		enemy.ai_defense_left = -1
+		enemy.journal.record("boss_phase", {"phase": 2})
 		match_scene._on_item_feedback("PHASE II / " + enemy.name.to_upper())
 	clock -= delta
 	if clock <= 0:
 		clock = 3.0 if second_phase else 4.5
-		if enemy.ai_style == "storm": launch_projectile()
-		elif enemy.ai_style == "dragon": mark_lightning()
-		elif enemy.ai_style == "father" and player.healing_left > 0: enemy.ai_clock = 0
+		# Named moves now own storm/dragon hazard timing and cleanup.
+		if enemy.ai_style == "father" and player.healing_left > 0: enemy.ai_clock = 0
 	for i in range(projectiles.size() - 1, -1, -1):
 		var projectile: Dictionary = projectiles[i]
 		var old: Vector3 = projectile.mesh.global_position

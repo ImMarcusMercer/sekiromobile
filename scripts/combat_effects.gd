@@ -26,7 +26,7 @@ static func burst(parent: Node, point: Vector3, kind: String) -> void:
 	particles.name = "ClashParticles" if kind in ["DEFLECT", "BLOCK", "MIKIRI"] else "CombatParticles"
 	particles.one_shot = true
 	particles.emitting = false
-	particles.amount = 58 if kind == "DEFLECT" or kind == "MIKIRI" else 32
+	particles.amount = GraphicsQuality.particle_count(58 if kind == "DEFLECT" or kind == "MIKIRI" else 32)
 	particles.lifetime = 0.48
 	particles.explosiveness = 1.0
 	particles.direction = Vector3.UP
@@ -62,7 +62,7 @@ static func burst(parent: Node, point: Vector3, kind: String) -> void:
 		embers.name = "ClashEmbers"
 		embers.one_shot = true
 		embers.emitting = false
-		embers.amount = 18
+		embers.amount = GraphicsQuality.particle_count(18)
 		embers.lifetime = 0.60
 		embers.explosiveness = 1.0
 		embers.direction = Vector3.UP
@@ -87,7 +87,7 @@ static func blood(parent: Node, point: Vector3, finisher := false) -> void:
 	spray.name = "BloodSpray"
 	spray.one_shot = true
 	spray.emitting = false
-	spray.amount = 72 if finisher else 42
+	spray.amount = GraphicsQuality.particle_count(72 if finisher else 42)
 	spray.lifetime = 0.65
 	spray.explosiveness = 1.0
 	spray.direction = Vector3.UP

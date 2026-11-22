@@ -1,0 +1,28 @@
+{
+  "method": "Experimental four-capsule smooth weights, full geometry",
+  "bones": [
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "tail_0",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "front_upper_l",
+    "front_lower_l",
+    "front_paw_l",
+    "hind_upper_l",
+    "hind_lower_l",
+    "hind_paw_l",
+    "front_upper_r",
+    "front_lower_r",
+    "front_paw_r",
+    "hind_upper_r",
+    "hind_lower_r",
+    "hind_paw_r"
+  ],
+  "vertices": 1358677,
+  "manual_weight_refinement": false
+}

@@ -41,7 +41,7 @@ func toggle(key: String, caption: String) -> void:
 	)
 
 func slider(key: String, caption: String, minimum: float, maximum: float, step: float) -> void:
-	var title := label(caption)
+	var title := label("%s: %.2f" % [caption, float(GamePreferences.current().data[key])])
 	var control := HSlider.new()
 	control.custom_minimum_size = Vector2(390, 28)
 	control.min_value = minimum
@@ -51,6 +51,9 @@ func slider(key: String, caption: String, minimum: float, maximum: float, step: 
 	list.add_child(control)
 	control.value_changed.connect(func(value):
 		if GamePreferences.current().set_option(key, value) != OK: title.text = "Could not save this setting."
+		else:
+			title.text = "%s: %.2f" % [caption, value]
+			update_preset_title()
 	)
 
 func open_section(id: String) -> void:
@@ -67,7 +70,7 @@ func open_mapping() -> void:
 
 func build() -> void:
 	for child in get_children(): remove_child(child); child.queue_free()
-	var scroll := ScrollContainer.new()
+	var scroll := MenuScroll.new()
 	scroll.custom_minimum_size = Vector2(420, 224 if section.is_empty() else 200)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.follow_focus = true
@@ -77,15 +80,58 @@ func build() -> void:
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
 	if section.is_empty():
-		for data in [["Sound", "sound"], ["Controls", "controls"], ["Button Mapping", "mapping"], ["Camera", "camera"], ["Accessibility", "accessibility"]]:
+		for data in [["Touch Controls", "touch"], ["Graphics", "graphics"], ["Sound", "sound"], ["Controls", "controls"], ["Button Mapping", "mapping"], ["Camera", "camera"], ["Accessibility", "accessibility"], ["Asset Credits", "credits"]]:
 			if data[1] == "mapping": button(data[0], open_mapping, data[1])
 			else: button(data[0], func(): open_section(data[1]), data[1])
 		return
 	label(section.replace("_", " ").to_upper())
 	match section:
+		"credits":
+			label("Samurai player: samurai by 小玉耀 (Xiaoyuyao), CC BY 4.0.")
+			label("Katana included in Samurai: original model credits Glennosaurus. Adapted for this game: ground and duplicate sword removed, katana remounted, textures resized, and a compatibility pose adapter added. No creator endorsement implied.")
+			var source_link := LinkButton.new()
+			source_link.text = "Samurai model — original source"
+			source_link.uri = "https://sketchfab.com/3d-models/samurai-3876ba2ad649407a9fcdc30f9484c2aa"
+			list.add_child(source_link)
+			var license_link := LinkButton.new()
+			license_link.text = "Creative Commons Attribution 4.0"
+			license_link.uri = "https://creativecommons.org/licenses/by/4.0/"
+			list.add_child(license_link)
+			var credits: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/boss_models/credits.json"))
+			for entry in credits:
+				label(str(entry.role).replace("_"," ").capitalize()+": "+str(entry.get("title",""))+" by "+str(entry.get("author","")))
+				label(str(entry.get("license",""))+". "+str(entry.get("modifications","")))
+				var link := LinkButton.new()
+				link.text = "Original model source"
+				link.uri = str(entry.get("source",""))
+				list.add_child(link)
+				if bool(entry.get("animation_hold",false)): label("Supplied wolf animation tracks removed; prototype mesh provenance review remains open.")
+		"touch":
+			slider("touch_scale", "Button and joystick size", 0.75, 1.4, 0.05)
+			slider("touch_opacity", "Control opacity", 0.3, 1, 0.05)
+			slider("joystick_deadzone", "Joystick dead zone", 0, 0.4, 0.02)
+			slider("safe_margin", "Phone edge padding", 0, 48, 2)
+			label("Notch protection is automatic on Android. Use Button Mapping to separate controls after enlarging them.")
+			button("Button Mapping", open_mapping, "mapping")
+		"graphics":
+			choice("base_character_model", "Player character (applies next match)", ["Samurai", "Original"], ["samurai", "original"])
+			toggle("downloaded_boss_models", "Downloaded boss models (next match)")
+			choice("warden_model", "Gate Warden appearance (next match)", ["Orc", "Giant Warrior"], ["orc", "giant"])
+			label("Preset: " + str(GamePreferences.current().data.graphics_preset).capitalize()).set_meta("preset_title", true)
+			for preset in ["low", "medium", "high"]:
+				button(preset.capitalize(), func():
+					if GraphicsQuality.set_preset(preset) == OK: build()
+				)
+			slider("render_scale", "3D render scale (UI stays sharp)", 0.5, 1.0, 0.05)
+			choice("shadow_quality", "Shadows", ["Off", "Low", "High"], [0, 1, 2])
+			slider("particle_density", "Particle density", 0.25, 1.0, 0.05)
+			choice("fps_limit", "Frame-rate limit", ["30 FPS", "60 FPS"], [30, 60])
+			label("Lower settings can reduce heat and battery use. Frame rate depends on your device.")
 		"sound":
 			toggle("enable_sound", "Enable Sound")
 			toggle("muted", "Mute combat effects only")
+			slider("music_volume", "Music volume", 0, 1, 0.05)
+			toggle("subtitles", "Dialogue subtitles / closed captions")
 			slider("sfx_volume", "Effects volume", 0, 1, 0.05)
 		"camera":
 			slider("camera_distance", "Camera distance", 3.5, 8, 0.1)
@@ -93,6 +139,7 @@ func build() -> void:
 			toggle("invert_camera_y", "Invert vertical camera movement")
 			toggle("reduced_motion", "Reduce camera shake and warning motion")
 		"controls":
+			button("Resize / move touch buttons", open_mapping, "mapping")
 			list.add_child(ControlsReference.new())
 			button("Keyboard bindings", func(): open_section("bindings"), "controls")
 			button("Show controls tutorial next time", func():
@@ -104,7 +151,10 @@ func build() -> void:
 				var control := button("%s: %s" % [str(action).replace("_", " ").capitalize(), OS.get_keycode_string(GamePreferences.current().key(action))], func(): GamePreferences.current().capture_action = action, "controls")
 				control.pressed.connect(func(): control.text = "Press a key / Esc cancels")
 		"accessibility":
+			toggle("show_hints", "Show extra combat help text")
+			if OS.is_debug_build(): toggle("ai_debug", "Show AI testing overlay")
 			toggle("high_contrast", "High contrast combat bars")
+			toggle("practice_feedback", "Practice counter feedback")
 			toggle("pause_unfocused", "Pause when window loses focus")
 			button("Restore default settings", func():
 				if GamePreferences.current().commit(GamePreferences.current().defaults()) == OK: build()
@@ -112,3 +162,21 @@ func build() -> void:
 	var back := button("Back to settings", func(): open_section(""), "back")
 	list.remove_child(back)
 	add_child(back)
+
+func choice(key: String, caption: String, titles: Array, values: Array) -> void:
+	var title := label(caption)
+	var control := OptionButton.new()
+	for text in titles: control.add_item(text)
+	control.select(values.find(GamePreferences.current().data[key]))
+	list.add_child(control)
+	control.item_selected.connect(func(index):
+		if GamePreferences.current().set_option(key, values[index]) != OK:
+			title.text = "Could not save this setting."
+			control.select(values.find(GamePreferences.current().data[key]))
+		update_preset_title()
+	)
+
+func update_preset_title() -> void:
+	for child in list.get_children():
+		if child.has_meta("preset_title"):
+			child.text = "Preset: " + str(GamePreferences.current().data.graphics_preset).capitalize()

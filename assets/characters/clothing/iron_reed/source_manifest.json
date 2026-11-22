@@ -1,0 +1,38 @@
+{
+  "status": "garment candidate; visual review required",
+  "artwork": "original project garment geometry and woven textile maps",
+  "reference": "CC0 Quaternius Universal Base Characters; assets/characters/universal_base/License_Standard.txt",
+  "sources": "art_source/iron_reed/travel_coat_{male,female}.blend",
+  "builder": "tools/build_player_coat.py",
+  "variants": [
+    {
+      "variant": "male",
+      "triangles": 11436,
+      "editable_pieces": 24,
+      "runtime_surfaces": 7,
+      "modules": [
+        "IronReedTravelCoat",
+        "IronReedTrousers",
+        "IronReedFootwear"
+      ],
+      "joints": 65
+    },
+    {
+      "variant": "female",
+      "triangles": 11436,
+      "editable_pieces": 24,
+      "runtime_surfaces": 7,
+      "modules": [
+        "IronReedTravelCoat",
+        "IronReedTrousers",
+        "IronReedFootwear"
+      ],
+      "joints": 65
+    }
+  ],
+  "limitations": [
+    "Not a completed character overhaul",
+    "No Android performance approval",
+    "No LODs yet"
+  ]
+}

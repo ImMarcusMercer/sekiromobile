@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AICombatProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/combat_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+reaction_delay = 0.24
+recognition = 0.55
+combo_continuation = 0.25
+counter_frequency = 0.28
+discipline = 0.67
+aggression = 0.38
+prediction = 0.12
+deflect_accuracy = 0.3
+evasion = 0.18
+pressure_interval = 2.6
+max_combo = 2

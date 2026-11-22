@@ -1,0 +1,43 @@
+{
+  "apk": "builds/android/SekiroMobile-BossTest.apk",
+  "bytes": 430970381,
+  "sha256": "29a4abf042e9688642afdff27884a8ce15760b4a605e047d8ff1945d44a85cbf",
+  "package": "org.sekiromobile.bosstest",
+  "debug_features": [
+    "boss_asset_testing"
+  ],
+  "architectures": [
+    "armeabi-v7a",
+    "arm64-v8a"
+  ],
+  "runtime_model_roles": [
+    "warden_orc",
+    "warden_giant",
+    "storm",
+    "illusion",
+    "colossus",
+    "mist",
+    "father",
+    "guardian",
+    "dragon",
+    "veil",
+    "wolf_one",
+    "wolf_two",
+    "demon"
+  ],
+  "archive_crc": "PASS",
+  "runtime_json_exact": "PASS",
+  "all_model_import_remaps_present": "PASS",
+  "blocked_source_files_absent": "PASS",
+  "hardware_test": "UNTESTED",
+  "checks": {
+    "assigned_appearances": 13,
+    "finite_pose_samples": 390,
+    "actual_melee_and_normal_ai": "PASS",
+    "samurai_samples": 111,
+    "seven_existing_regression_suites": "PASS",
+    "menu": "PASS",
+    "metrics_ui": "PASS",
+    "device_connected": false
+  }
+}

@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: player/enemy thrust/charged/gale knockback and +15% landed posture, preserved deflect/Mikiri/dodge, exact 0.2s sweep lock, wall collision, cleanup and posture-only breaks

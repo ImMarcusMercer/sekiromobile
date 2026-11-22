@@ -1,0 +1,109 @@
+ M README.md
+ M assets/characters/clothing/shinobi/female_outfit.res
+ M assets/characters/clothing/shinobi/male_outfit.res
+ M docs/voicelines/voicelines.md
+ M export_presets.cfg
+ M progression.md
+ M project.godot
+ M scripts/arena_builder.gd
+ M scripts/base_character_pose.gd
+ M scripts/base_character_visual.gd
+ M scripts/button_mapping_editor.gd
+ M scripts/campaign_catalog.gd
+ M scripts/combat_effects.gd
+ M scripts/combat_journal.gd
+ M scripts/control_layout.gd
+ M scripts/encounter_mechanics.gd
+ M scripts/enemy_appearance.gd
+ M scripts/enemy_brain.gd
+ M scripts/fighter.gd
+ M scripts/game_preferences.gd
+ M scripts/game_session.gd
+ M scripts/layout_drag_handle.gd
+ M scripts/main.gd
+ M scripts/main_menu.gd
+ M scripts/player_progress.gd
+ M scripts/settings_panel.gd
+ M scripts/theme_audio.gd
+ M scripts/virtual_joystick.gd
+ D task.mb
+ M tests/base_character_smoke.gd
+ M tests/campaign_smoke.gd
+ M tests/level_combat_smoke.gd
+ M tools/build_shinobi_outfit.gd
+?? assets/characters/animations/
+?? assets/characters/clothing/bosses/
+?? assets/characters/clothing/secondary_cloth.gdshader
+?? assets/characters/clothing/secondary_cloth.gdshader.uid
+?? docs/new_moveset_inventory.md
+?? docs/offline_balance.md
+?? docs/runtime_movesets.md
+?? initialprompts.md
+?? "lab requirements/"
+?? movesets.md
+?? projectstate.md
+?? scenes/bosses/ash_demon.tscn
+?? scenes/bosses/father_memory.tscn
+?? scenes/bosses/twin_beasts.tscn
+?? scenes/bosses/veil_dancer.tscn
+?? scripts/boss_move_catalog.gd
+?? scripts/boss_move_catalog.gd.uid
+?? scripts/boss_move_effects.gd
+?? scripts/boss_move_effects.gd.uid
+?? scripts/boss_move_sequence.gd
+?? scripts/boss_move_sequence.gd.uid
+?? scripts/boss_movesets.gd
+?? scripts/boss_movesets.gd.uid
+?? scripts/boss_wardrobe.gd
+?? scripts/boss_wardrobe.gd.uid
+?? scripts/combat_camera.gd
+?? scripts/combat_camera.gd.uid
+?? scripts/combat_dialogue.gd
+?? scripts/combat_dialogue.gd.uid
+?? scripts/creature_motion.gd
+?? scripts/creature_motion.gd.uid
+?? scripts/dragon_visual.gd
+?? scripts/dragon_visual.gd.uid
+?? scripts/fighter_animations.gd
+?? scripts/fighter_animations.gd.uid
+?? scripts/graphics_quality.gd
+?? scripts/graphics_quality.gd.uid
+?? scripts/secondary_motion.gd
+?? scripts/secondary_motion.gd.uid
+?? task2.md
+?? task3.md
+?? task4.md
+?? task5.md
+?? tests/animation_continuity_smoke.gd
+?? tests/animation_continuity_smoke.gd.uid
+?? tests/animation_preview_smoke.gd
+?? tests/animation_preview_smoke.gd.uid
+?? tests/boss_move_catalog_smoke.gd
+?? tests/boss_move_effects_smoke.gd
+?? tests/boss_move_sequence_smoke.gd
+?? tests/boss_move_sequence_smoke.gd.uid
+?? tests/boss_outfit_smoke.gd
+?? tests/boss_outfit_smoke.gd.uid
+?? tests/checkpoint_process_smoke.gd
+?? tests/checkpoint_process_smoke.gd.uid
+?? tests/creature_motion_smoke.gd
+?? tests/creature_motion_smoke.gd.uid
+?? tests/graphics_settings_smoke.gd
+?? tests/graphics_settings_smoke.gd.uid
+?? tests/task2_gameplay_smoke.gd
+?? tests/task2_gameplay_smoke.gd.uid
+?? tests/task3_animation_review.gd
+?? tests/task3_animation_review.gd.uid
+?? tests/touch_settings_smoke.gd
+?? tests/touch_settings_smoke.gd.uid
+?? tools/AnimationPreview.tscn
+?? tools/animation_preview.gd
+?? tools/animation_preview.gd.uid
+?? tools/build_authored_motion.gd
+?? tools/build_authored_motion.gd.uid
+?? tools/build_boss_outfits.gd
+?? tools/build_boss_outfits.gd.uid
+?? tools/build_full_body_library.gd
+?? tools/build_full_body_library.gd.uid
+?? tools/expand_authored_motion.gd
+?? tools/expand_authored_motion.gd.uid

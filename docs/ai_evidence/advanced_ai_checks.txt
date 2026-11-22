@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AI cadence 30/60/120Hz attacks in 8s: [5, 4, 4]
+PASS: proactive guard pressure, delayed healing detection, recovery/stagger locks, actual guard + deflect contacts, bounded memory and independent boss profiles; defenses=["BLOCK", "BLOCK", "HIT", "BLOCK", "HIT", "DEFLECT", "BLOCK", "BLOCK", "DEFLECT", "HIT", "HIT", "BLOCK", "DEFLECT", "DEFLECT", "HIT", "BLOCK", "BLOCK", "BLOCK", "BLOCK"]

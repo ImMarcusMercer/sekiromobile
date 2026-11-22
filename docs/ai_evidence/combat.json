@@ -1,0 +1,4932 @@
+[
+	{
+		"boss": "gate_warden",
+		"decisions": 21,
+		"enemy_hp": 1000.0,
+		"events": [
+			{
+				"action": "seed",
+				"data": {
+					"seed": 3299811505359993092
+				},
+				"seq": 1,
+				"tick": 0,
+				"time": 0.0
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "AIRBORNE"
+				},
+				"seq": 2,
+				"tick": 1,
+				"time": 0.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 3,
+				"tick": 7,
+				"time": 0.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "PRESSURE"
+				},
+				"seq": 4,
+				"tick": 18,
+				"time": 0.3
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "double_cut",
+					"phase": 1
+				},
+				"seq": 5,
+				"tick": 18,
+				"time": 0.3
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "warden_iron_circuit",
+					"phase": 1
+				},
+				"seq": 6,
+				"tick": 18,
+				"time": 0.3
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 1
+				},
+				"seq": 7,
+				"tick": 18,
+				"time": 0.3
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "cross_cut",
+					"index": 0,
+					"move": "warden_iron_circuit",
+					"serial": 1
+				},
+				"seq": 8,
+				"tick": 18,
+				"time": 0.3
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "ATTACK"
+				},
+				"seq": 9,
+				"tick": 18,
+				"time": 0.3
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 10,
+				"tick": 19,
+				"time": 0.316667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 24.7895441949368,
+						"posture": 29.1880505084991
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 11,
+				"tick": 33,
+				"time": 0.55
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 12,
+				"tick": 33,
+				"time": 0.55
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 13,
+				"tick": 48,
+				"time": 0.8
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "rising_cut",
+					"serial": 2
+				},
+				"seq": 14,
+				"tick": 51,
+				"time": 0.85
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "rising_cut",
+					"index": 1,
+					"move": "warden_iron_circuit",
+					"serial": 2
+				},
+				"seq": 15,
+				"tick": 51,
+				"time": 0.85
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "interrupted recovery",
+					"state": "ATTACK"
+				},
+				"seq": 16,
+				"tick": 51,
+				"time": 0.85
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 17,
+				"tick": 52,
+				"time": 0.866667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 30.7154436707497,
+						"posture": 43.5934909582138
+					},
+					"kind": "rising_cut"
+				},
+				"seq": 18,
+				"tick": 68,
+				"time": 1.133333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 19,
+				"tick": 68,
+				"time": 1.133333
+			},
+			{
+				"action": "move_recovery",
+				"data": {
+					"extra": 0.280000001192093,
+					"move": "warden_iron_circuit"
+				},
+				"seq": 20,
+				"tick": 82,
+				"time": 1.366667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 21,
+				"tick": 83,
+				"time": 1.383333
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "warden_iron_circuit",
+					"reason": "finished"
+				},
+				"seq": 22,
+				"tick": 98,
+				"time": 1.633333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "CIRCLE"
+				},
+				"seq": 23,
+				"tick": 99,
+				"time": 1.65
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 24,
+				"tick": 100,
+				"time": 1.666667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "PRESSURE"
+				},
+				"seq": 25,
+				"tick": 132,
+				"time": 2.2
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "cross_cut",
+					"phase": 1
+				},
+				"seq": 26,
+				"tick": 132,
+				"time": 2.2
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 27,
+				"tick": 133,
+				"time": 2.216667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "CIRCLE"
+				},
+				"seq": 28,
+				"tick": 143,
+				"time": 2.383333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 29,
+				"tick": 144,
+				"time": 2.4
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "PRESSURE"
+				},
+				"seq": 30,
+				"tick": 187,
+				"time": 3.116667
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "warden_gatebreaker",
+					"phase": 1
+				},
+				"seq": 31,
+				"tick": 187,
+				"time": 3.116667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "overhead_cut",
+					"serial": 3
+				},
+				"seq": 32,
+				"tick": 187,
+				"time": 3.116667
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "overhead_cut",
+					"index": 0,
+					"move": "warden_gatebreaker",
+					"serial": 3
+				},
+				"seq": 33,
+				"tick": 187,
+				"time": 3.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "ATTACK"
+				},
+				"seq": 34,
+				"tick": 187,
+				"time": 3.116667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 35,
+				"tick": 188,
+				"time": 3.133333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 33.4970795810223,
+						"posture": 45.7964954972267
+					},
+					"kind": "overhead_cut"
+				},
+				"seq": 36,
+				"tick": 213,
+				"time": 3.55
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 37,
+				"tick": 213,
+				"time": 3.55
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 4
+				},
+				"seq": 38,
+				"tick": 228,
+				"time": 3.8
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "cross_cut",
+					"index": 1,
+					"move": "warden_gatebreaker",
+					"serial": 4
+				},
+				"seq": 39,
+				"tick": 228,
+				"time": 3.8
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "ATTACK"
+				},
+				"seq": 40,
+				"tick": 228,
+				"time": 3.8
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 24.4370350837708,
+						"posture": 28.7851829528809
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 41,
+				"tick": 243,
+				"time": 4.05
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 42,
+				"tick": 243,
+				"time": 4.05
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 43,
+				"tick": 258,
+				"time": 4.3
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "heavy",
+					"serial": 5
+				},
+				"seq": 44,
+				"tick": 270,
+				"time": 4.5
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "heavy",
+					"index": 2,
+					"move": "warden_gatebreaker",
+					"serial": 5
+				},
+				"seq": 45,
+				"tick": 270,
+				"time": 4.5
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 46,
+				"tick": 270,
+				"time": 4.5
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 47,
+				"tick": 271,
+				"time": 4.516667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 52.3806219100952,
+						"posture": 69.475777387619
+					},
+					"kind": "heavy"
+				},
+				"seq": 48,
+				"tick": 307,
+				"time": 5.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 49,
+				"tick": 307,
+				"time": 5.116667
+			},
+			{
+				"action": "move_recovery",
+				"data": {
+					"extra": 0.546296298503876,
+					"move": "warden_gatebreaker"
+				},
+				"seq": 50,
+				"tick": 319,
+				"time": 5.316667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 51,
+				"tick": 320,
+				"time": 5.333333
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "warden_gatebreaker",
+					"reason": "finished"
+				},
+				"seq": 52,
+				"tick": 351,
+				"time": 5.85
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 53,
+				"tick": 352,
+				"time": 5.866667
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "overhead_cut",
+					"phase": 1
+				},
+				"seq": 54,
+				"tick": 352,
+				"time": 5.866667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "overhead_cut",
+					"serial": 6
+				},
+				"seq": 55,
+				"tick": 352,
+				"time": 5.866667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 56,
+				"tick": 352,
+				"time": 5.866667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 57,
+				"tick": 353,
+				"time": 5.883333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 34.6329663395882,
+						"posture": 47.1595596075058
+					},
+					"kind": "overhead_cut"
+				},
+				"seq": 58,
+				"tick": 378,
+				"time": 6.3
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 59,
+				"tick": 378,
+				"time": 6.3
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "CIRCLE"
+				},
+				"seq": 60,
+				"tick": 393,
+				"time": 6.55
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 61,
+				"tick": 394,
+				"time": 6.566667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "interrupted recovery",
+					"state": "PUNISH"
+				},
+				"seq": 62,
+				"tick": 404,
+				"time": 6.733333
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "rising_cut",
+					"phase": 1
+				},
+				"seq": 63,
+				"tick": 404,
+				"time": 6.733333
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "warden_iron_circuit",
+					"phase": 1
+				},
+				"seq": 64,
+				"tick": 404,
+				"time": 6.733333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 7
+				},
+				"seq": 65,
+				"tick": 404,
+				"time": 6.733333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "cross_cut",
+					"index": 0,
+					"move": "warden_iron_circuit",
+					"serial": 7
+				},
+				"seq": 66,
+				"tick": 404,
+				"time": 6.733333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "interrupted recovery",
+					"state": "ATTACK"
+				},
+				"seq": 67,
+				"tick": 404,
+				"time": 6.733333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 68,
+				"tick": 405,
+				"time": 6.75
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 22.6196573004127,
+						"posture": 26.7081797719002
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 69,
+				"tick": 419,
+				"time": 6.983333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 70,
+				"tick": 419,
+				"time": 6.983333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 71,
+				"tick": 434,
+				"time": 7.233333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "rising_cut",
+					"serial": 8
+				},
+				"seq": 72,
+				"tick": 437,
+				"time": 7.283333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "rising_cut",
+					"index": 1,
+					"move": "warden_iron_circuit",
+					"serial": 8
+				},
+				"seq": 73,
+				"tick": 437,
+				"time": 7.283333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 74,
+				"tick": 437,
+				"time": 7.283333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 75,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 29.1140631437302,
+						"posture": 41.3058044910431
+					},
+					"kind": "rising_cut"
+				},
+				"seq": 76,
+				"tick": 454,
+				"time": 7.566667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 77,
+				"tick": 454,
+				"time": 7.566667
+			},
+			{
+				"action": "move_recovery",
+				"data": {
+					"extra": 0.280000001192093,
+					"move": "warden_iron_circuit"
+				},
+				"seq": 78,
+				"tick": 468,
+				"time": 7.8
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 79,
+				"tick": 469,
+				"time": 7.816667
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "warden_iron_circuit",
+					"reason": "finished"
+				},
+				"seq": 80,
+				"tick": 484,
+				"time": 8.066667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 81,
+				"tick": 485,
+				"time": 8.083333
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "warden_low_barricade",
+					"phase": 1
+				},
+				"seq": 82,
+				"tick": 485,
+				"time": 8.083333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "sweep",
+					"serial": 9
+				},
+				"seq": 83,
+				"tick": 485,
+				"time": 8.083333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "sweep",
+					"index": 0,
+					"move": "warden_low_barricade",
+					"serial": 9
+				},
+				"seq": 84,
+				"tick": 485,
+				"time": 8.083333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 85,
+				"tick": 485,
+				"time": 8.083333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 86,
+				"tick": 486,
+				"time": 8.1
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 59.496254324913,
+						"posture": 84.328339099884
+					},
+					"kind": "sweep"
+				},
+				"seq": 87,
+				"tick": 562,
+				"time": 9.366667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 88,
+				"tick": 562,
+				"time": 9.366667
+			},
+			{
+				"action": "move_recovery",
+				"data": {
+					"extra": 0.249999994039536,
+					"move": "warden_low_barricade"
+				},
+				"seq": 89,
+				"tick": 586,
+				"time": 9.766667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 90,
+				"tick": 587,
+				"time": 9.783333
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "warden_low_barricade",
+					"reason": "finished"
+				},
+				"seq": 91,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 92,
+				"tick": 601,
+				"time": 10.016667
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "light_reverse",
+					"phase": 1
+				},
+				"seq": 93,
+				"tick": 601,
+				"time": 10.016667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 10
+				},
+				"seq": 94,
+				"tick": 601,
+				"time": 10.016667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 95,
+				"tick": 601,
+				"time": 10.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 96,
+				"tick": 602,
+				"time": 10.033333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 17.0132322609425,
+						"posture": 27.3509763479233
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 97,
+				"tick": 612,
+				"time": 10.2
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 98,
+				"tick": 612,
+				"time": 10.2
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "CIRCLE"
+				},
+				"seq": 99,
+				"tick": 622,
+				"time": 10.366667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 100,
+				"tick": 623,
+				"time": 10.383333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 101,
+				"tick": 644,
+				"time": 10.733333
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "heavy",
+					"phase": 1
+				},
+				"seq": 102,
+				"tick": 644,
+				"time": 10.733333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "heavy",
+					"serial": 11
+				},
+				"seq": 103,
+				"tick": 644,
+				"time": 10.733333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 104,
+				"tick": 644,
+				"time": 10.733333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 105,
+				"tick": 645,
+				"time": 10.75
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 41.5239841938019,
+						"posture": 55.9049802422524
+					},
+					"kind": "heavy"
+				},
+				"seq": 106,
+				"tick": 681,
+				"time": 11.35
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 107,
+				"tick": 681,
+				"time": 11.35
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "CIRCLE"
+				},
+				"seq": 108,
+				"tick": 693,
+				"time": 11.55
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 109,
+				"tick": 694,
+				"time": 11.566667
+			}
+		],
+		"player_hp": 772.936385460198,
+		"seconds": 12
+	},
+	{
+		"boss": "marsh_colossus",
+		"decisions": 16,
+		"enemy_hp": 957.55038523674,
+		"events": [
+			{
+				"action": "seed",
+				"data": {
+					"seed": -721468185242012153
+				},
+				"seq": 1,
+				"tick": 0,
+				"time": 0.0
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "AIRBORNE"
+				},
+				"seq": 2,
+				"tick": 1,
+				"time": 0.016667
+			},
+			{
+				"action": "weapon_equipped",
+				"data": {
+					"weapon": "hammer"
+				},
+				"seq": 3,
+				"tick": 1,
+				"time": 0.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 4,
+				"tick": 8,
+				"time": 0.133333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "PRESSURE"
+				},
+				"seq": 5,
+				"tick": 18,
+				"time": 0.3
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "double_cut",
+					"phase": 1
+				},
+				"seq": 6,
+				"tick": 18,
+				"time": 0.3
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "heavy",
+					"serial": 1
+				},
+				"seq": 7,
+				"tick": 18,
+				"time": 0.3
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "hammer_slam",
+					"recovery": 0.85,
+					"serial": 1,
+					"startup": 0.95
+				},
+				"seq": 8,
+				"tick": 18,
+				"time": 0.3
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "ATTACK"
+				},
+				"seq": 9,
+				"tick": 18,
+				"time": 0.3
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 10,
+				"tick": 19,
+				"time": 0.316667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 46.2715845108032,
+						"posture": 61.839480638504
+					},
+					"kind": "heavy"
+				},
+				"seq": 11,
+				"tick": 75,
+				"time": 1.25
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 12,
+				"tick": 75,
+				"time": 1.25
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 13,
+				"tick": 128,
+				"time": 2.133333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "CIRCLE"
+				},
+				"seq": 14,
+				"tick": 128,
+				"time": 2.133333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 15,
+				"tick": 129,
+				"time": 2.15
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 16,
+				"tick": 205,
+				"time": 3.416667
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "light_reverse",
+					"phase": 1
+				},
+				"seq": 17,
+				"tick": 205,
+				"time": 3.416667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 2
+				},
+				"seq": 18,
+				"tick": 205,
+				"time": 3.416667
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "hammer_swing",
+					"recovery": 0.8,
+					"serial": 2,
+					"startup": 0.8
+				},
+				"seq": 19,
+				"tick": 205,
+				"time": 3.416667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 20,
+				"tick": 205,
+				"time": 3.416667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 21,
+				"tick": 206,
+				"time": 3.433333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 42.4496147632599,
+						"posture": 57.0620184540749
+					},
+					"kind": "heavy"
+				},
+				"seq": 22,
+				"tick": 226,
+				"time": 3.766667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 23,
+				"tick": 227,
+				"time": 3.783333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 24,
+				"tick": 227,
+				"time": 3.783333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "GUARD"
+				},
+				"seq": 25,
+				"tick": 245,
+				"time": 4.083333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 26,
+				"tick": 246,
+				"time": 4.1
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "PRESSURE"
+				},
+				"seq": 27,
+				"tick": 256,
+				"time": 4.266667
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "rising_cut",
+					"phase": 1
+				},
+				"seq": 28,
+				"tick": 256,
+				"time": 4.266667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "heavy",
+					"serial": 3
+				},
+				"seq": 29,
+				"tick": 256,
+				"time": 4.266667
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "hammer_double",
+					"recovery": 0.65,
+					"serial": 3,
+					"startup": 0.9
+				},
+				"seq": 30,
+				"tick": 256,
+				"time": 4.266667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "ATTACK"
+				},
+				"seq": 31,
+				"tick": 256,
+				"time": 4.266667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 32,
+				"tick": 257,
+				"time": 4.283333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 43.4924399852753,
+						"posture": 58.3655499815941
+					},
+					"kind": "heavy"
+				},
+				"seq": 33,
+				"tick": 310,
+				"time": 5.166667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 34,
+				"tick": 310,
+				"time": 5.166667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 35,
+				"tick": 351,
+				"time": 5.85
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "heavy",
+					"serial": 4
+				},
+				"seq": 36,
+				"tick": 351,
+				"time": 5.85
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "hammer_slam",
+					"recovery": 0.85,
+					"serial": 4,
+					"startup": 0.95
+				},
+				"seq": 37,
+				"tick": 351,
+				"time": 5.85
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 38,
+				"tick": 351,
+				"time": 5.85
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 39,
+				"tick": 352,
+				"time": 5.866667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 54.6911392211914,
+						"posture": 72.3639240264893
+					},
+					"kind": "heavy"
+				},
+				"seq": 40,
+				"tick": 407,
+				"time": 6.783333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 41,
+				"tick": 407,
+				"time": 6.783333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 42,
+				"tick": 460,
+				"time": 7.666667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "PRESSURE"
+				},
+				"seq": 43,
+				"tick": 460,
+				"time": 7.666667
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "overhead_cut",
+					"phase": 1
+				},
+				"seq": 44,
+				"tick": 460,
+				"time": 7.666667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 5
+				},
+				"seq": 45,
+				"tick": 460,
+				"time": 7.666667
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "hammer_swing",
+					"recovery": 0.8,
+					"serial": 5,
+					"startup": 0.8
+				},
+				"seq": 46,
+				"tick": 460,
+				"time": 7.666667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "ATTACK"
+				},
+				"seq": 47,
+				"tick": 460,
+				"time": 7.666667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 48,
+				"tick": 461,
+				"time": 7.683333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 49,
+				"tick": 508,
+				"time": 8.466667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 50,
+				"tick": 558,
+				"time": 9.3
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "PRESSURE"
+				},
+				"seq": 51,
+				"tick": 558,
+				"time": 9.3
+			},
+			{
+				"action": "weapon_equipped",
+				"data": {
+					"weapon": "sword"
+				},
+				"seq": 52,
+				"tick": 569,
+				"time": 9.483333
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "colossus_reed_cage_grasp",
+					"phase": 1
+				},
+				"seq": 53,
+				"tick": 569,
+				"time": 9.483333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "grab",
+					"serial": 6
+				},
+				"seq": 54,
+				"tick": 569,
+				"time": 9.483333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "grab",
+					"index": 0,
+					"move": "colossus_reed_cage_grasp",
+					"serial": 6
+				},
+				"seq": 55,
+				"tick": 569,
+				"time": 9.483333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "ATTACK"
+				},
+				"seq": 56,
+				"tick": 569,
+				"time": 9.483333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 57,
+				"tick": 570,
+				"time": 9.5
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 102.655674144626,
+						"posture": 41.3278370723128
+					},
+					"kind": "grab"
+				},
+				"seq": 58,
+				"tick": 638,
+				"time": 10.633333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 59,
+				"tick": 638,
+				"time": 10.633333
+			},
+			{
+				"action": "move_recovery",
+				"data": {
+					"extra": 0.450000023841858,
+					"move": "colossus_reed_cage_grasp"
+				},
+				"seq": 60,
+				"tick": 678,
+				"time": 11.3
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 61,
+				"tick": 679,
+				"time": 11.316667
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "colossus_reed_cage_grasp",
+					"reason": "finished"
+				},
+				"seq": 62,
+				"tick": 705,
+				"time": 11.75
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "CIRCLE"
+				},
+				"seq": 63,
+				"tick": 706,
+				"time": 11.766667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 64,
+				"tick": 707,
+				"time": 11.783333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "PRESSURE"
+				},
+				"seq": 65,
+				"tick": 717,
+				"time": 11.95
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "cross_cut",
+					"phase": 1
+				},
+				"seq": 66,
+				"tick": 717,
+				"time": 11.95
+			},
+			{
+				"action": "weapon_switch",
+				"data": {
+					"duration": 0.4,
+					"from": "sword",
+					"to": "hammer"
+				},
+				"seq": 67,
+				"tick": 717,
+				"time": 11.95
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "ATTACK"
+				},
+				"seq": 68,
+				"tick": 717,
+				"time": 11.95
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 69,
+				"tick": 718,
+				"time": 11.966667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 70,
+				"tick": 718,
+				"time": 11.966667
+			}
+		],
+		"player_hp": 799.160746648908,
+		"seconds": 12
+	},
+	{
+		"boss": "storm_heir",
+		"decisions": 10,
+		"enemy_hp": 1000.0,
+		"events": [
+			{
+				"action": "seed",
+				"data": {
+					"seed": -5285998991902738497
+				},
+				"seq": 1,
+				"tick": 0,
+				"time": 0.0
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "AIRBORNE"
+				},
+				"seq": 2,
+				"tick": 1,
+				"time": 0.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 3,
+				"tick": 7,
+				"time": 0.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "PRESSURE"
+				},
+				"seq": 4,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "advancing",
+					"phase": 1
+				},
+				"seq": 5,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "weapon_switch",
+				"data": {
+					"duration": 0.4,
+					"from": "sword",
+					"to": "bow"
+				},
+				"seq": 6,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "ATTACK"
+				},
+				"seq": 7,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 8,
+				"tick": 13,
+				"time": 0.216667
+			},
+			{
+				"action": "weapon_equipped",
+				"data": {
+					"weapon": "bow"
+				},
+				"seq": 9,
+				"tick": 25,
+				"time": 0.416667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "heavy",
+					"serial": 1
+				},
+				"seq": 10,
+				"tick": 37,
+				"time": 0.616667
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "bow_charged",
+					"recovery": 0.7,
+					"serial": 1,
+					"startup": 1.35
+				},
+				"seq": 11,
+				"tick": 37,
+				"time": 0.616667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "ATTACK"
+				},
+				"seq": 12,
+				"tick": 37,
+				"time": 0.616667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 13,
+				"tick": 38,
+				"time": 0.633333
+			},
+			{
+				"action": "arrow_launch",
+				"data": {
+					"id": "bow_charged",
+					"serial": 1
+				},
+				"seq": 14,
+				"tick": 117,
+				"time": 1.95
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 15,
+				"tick": 117,
+				"time": 1.95
+			},
+			{
+				"action": "arrow_impact",
+				"data": {
+					"result": "BLOCK",
+					"serial": 1
+				},
+				"seq": 16,
+				"tick": 132,
+				"time": 2.2
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 17,
+				"tick": 161,
+				"time": 2.683333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "PRESSURE"
+				},
+				"seq": 18,
+				"tick": 161,
+				"time": 2.683333
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "light_reverse",
+					"phase": 1
+				},
+				"seq": 19,
+				"tick": 161,
+				"time": 2.683333
+			},
+			{
+				"action": "weapon_switch",
+				"data": {
+					"duration": 0.4,
+					"from": "bow",
+					"to": "sword"
+				},
+				"seq": 20,
+				"tick": 161,
+				"time": 2.683333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "ATTACK"
+				},
+				"seq": 21,
+				"tick": 161,
+				"time": 2.683333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 22,
+				"tick": 162,
+				"time": 2.7
+			},
+			{
+				"action": "weapon_equipped",
+				"data": {
+					"weapon": "sword"
+				},
+				"seq": 23,
+				"tick": 174,
+				"time": 2.9
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "APPROACH"
+				},
+				"seq": 24,
+				"tick": 186,
+				"time": 3.1
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 25,
+				"tick": 187,
+				"time": 3.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 26,
+				"tick": 197,
+				"time": 3.283333
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "rising_cut",
+					"phase": 1
+				},
+				"seq": 27,
+				"tick": 197,
+				"time": 3.283333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 28,
+				"tick": 198,
+				"time": 3.3
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "GUARD"
+				},
+				"seq": 29,
+				"tick": 204,
+				"time": 3.4
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 30,
+				"tick": 205,
+				"time": 3.416667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "DEFLECT"
+				},
+				"seq": 31,
+				"tick": 219,
+				"time": 3.65
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "GUARD"
+				},
+				"seq": 32,
+				"tick": 226,
+				"time": 3.766667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 47.3918972015381,
+						"posture": 63.2398715019226
+					},
+					"kind": "heavy"
+				},
+				"seq": 33,
+				"tick": 226,
+				"time": 3.766667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 34,
+				"tick": 227,
+				"time": 3.783333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 35,
+				"tick": 227,
+				"time": 3.783333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 36,
+				"tick": 242,
+				"time": 4.033333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 37,
+				"tick": 243,
+				"time": 4.05
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "COUNTERATTACK"
+				},
+				"seq": 38,
+				"tick": 253,
+				"time": 4.216667
+			},
+			{
+				"action": "weapon_equipped",
+				"data": {
+					"weapon": "sword"
+				},
+				"seq": 39,
+				"tick": 253,
+				"time": 4.216667
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "storm_heirs_seven_beats",
+					"phase": 1
+				},
+				"seq": 40,
+				"tick": 253,
+				"time": 4.216667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "double_cut",
+					"serial": 2
+				},
+				"seq": 41,
+				"tick": 253,
+				"time": 4.216667
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "double_cut",
+					"index": 0,
+					"move": "storm_heirs_seven_beats",
+					"serial": 2
+				},
+				"seq": 42,
+				"tick": 253,
+				"time": 4.216667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 43,
+				"tick": 253,
+				"time": 4.216667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 44,
+				"tick": 254,
+				"time": 4.233333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 15.8689443469048,
+						"posture": 24.4165220856667
+					},
+					"kind": "double_cut"
+				},
+				"seq": 45,
+				"tick": 266,
+				"time": 4.433333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 46,
+				"tick": 266,
+				"time": 4.433333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 13.0913874953985,
+						"posture": 20.5279424935579
+					},
+					"kind": "double_cut"
+				},
+				"seq": 47,
+				"tick": 282,
+				"time": 4.7
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 3
+				},
+				"seq": 48,
+				"tick": 294,
+				"time": 4.9
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "cross_cut",
+					"index": 1,
+					"move": "storm_heirs_seven_beats",
+					"serial": 3
+				},
+				"seq": 49,
+				"tick": 294,
+				"time": 4.9
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 50,
+				"tick": 294,
+				"time": 4.9
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 28.4273734092712,
+						"posture": 33.3455696105957
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 51,
+				"tick": 309,
+				"time": 5.15
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 52,
+				"tick": 309,
+				"time": 5.15
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "rising_cut",
+					"serial": 4
+				},
+				"seq": 53,
+				"tick": 323,
+				"time": 5.383333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "rising_cut",
+					"index": 2,
+					"move": "storm_heirs_seven_beats",
+					"serial": 4
+				},
+				"seq": 54,
+				"tick": 323,
+				"time": 5.383333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "interrupted recovery",
+					"state": "ATTACK"
+				},
+				"seq": 55,
+				"tick": 323,
+				"time": 5.383333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 24.1873339042068,
+						"posture": 34.2676198631525
+					},
+					"kind": "rising_cut"
+				},
+				"seq": 56,
+				"tick": 340,
+				"time": 5.666667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 57,
+				"tick": 340,
+				"time": 5.666667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 5
+				},
+				"seq": 58,
+				"tick": 354,
+				"time": 5.9
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "light",
+					"index": 3,
+					"move": "storm_heirs_seven_beats",
+					"serial": 5
+				},
+				"seq": 59,
+				"tick": 354,
+				"time": 5.9
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "interrupted recovery",
+					"state": "ATTACK"
+				},
+				"seq": 60,
+				"tick": 354,
+				"time": 5.9
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 21.5441052913666,
+						"posture": 33.3921403884888
+					},
+					"kind": "light"
+				},
+				"seq": 61,
+				"tick": 365,
+				"time": 6.083333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 62,
+				"tick": 365,
+				"time": 6.083333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 63,
+				"tick": 376,
+				"time": 6.266667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 6
+				},
+				"seq": 64,
+				"tick": 393,
+				"time": 6.55
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "light_reverse",
+					"index": 4,
+					"move": "storm_heirs_seven_beats",
+					"serial": 6
+				},
+				"seq": 65,
+				"tick": 393,
+				"time": 6.55
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 66,
+				"tick": 393,
+				"time": 6.55
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 67,
+				"tick": 394,
+				"time": 6.566667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 18.6842474937439,
+						"posture": 29.5789966583252
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 68,
+				"tick": 404,
+				"time": 6.733333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 69,
+				"tick": 404,
+				"time": 6.733333
+			},
+			{
+				"action": "move_recovery",
+				"data": {
+					"extra": 0.390000003576279,
+					"move": "storm_heirs_seven_beats"
+				},
+				"seq": 70,
+				"tick": 414,
+				"time": 6.9
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 71,
+				"tick": 415,
+				"time": 6.916667
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "storm_heirs_seven_beats",
+					"reason": "finished"
+				},
+				"seq": 72,
+				"tick": 437,
+				"time": 7.283333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 73,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "cross_cut",
+					"phase": 1
+				},
+				"seq": 74,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "weapon_equipped",
+				"data": {
+					"weapon": "sword"
+				},
+				"seq": 75,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "storm_gale_thread",
+					"phase": 1
+				},
+				"seq": 76,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "retreat",
+					"serial": 7
+				},
+				"seq": 77,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "retreat",
+					"index": 0,
+					"move": "storm_gale_thread",
+					"serial": 7
+				},
+				"seq": 78,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 79,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 80,
+				"tick": 439,
+				"time": 7.316667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 19.7039350271225,
+						"posture": 30.9385800361633
+					},
+					"kind": "retreat"
+				},
+				"seq": 81,
+				"tick": 450,
+				"time": 7.5
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 82,
+				"tick": 450,
+				"time": 7.5
+			},
+			{
+				"action": "attack",
+				"data": {
+					"effect": true,
+					"kind": "projectiles",
+					"serial": 8
+				},
+				"seq": 83,
+				"tick": 460,
+				"time": 7.666667
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "projectiles",
+					"index": 1,
+					"move": "storm_gale_thread",
+					"serial": 8
+				},
+				"seq": 84,
+				"tick": 460,
+				"time": 7.666667
+			},
+			{
+				"action": "projectile_spawn",
+				"data": {
+					"at": 0.65,
+					"scheduled": 0.65,
+					"sequence": 8,
+					"shot": 0
+				},
+				"seq": 85,
+				"tick": 499,
+				"time": 8.316667
+			},
+			{
+				"action": "move_effect_hit",
+				"data": {
+					"kind": "projectiles",
+					"result": "HIT",
+					"sequence": 8,
+					"shot": 0
+				},
+				"seq": 86,
+				"tick": 513,
+				"time": 8.55
+			},
+			{
+				"action": "projectile_spawn",
+				"data": {
+					"at": 0.900000000000001,
+					"scheduled": 0.9,
+					"sequence": 8,
+					"shot": 1
+				},
+				"seq": 87,
+				"tick": 514,
+				"time": 8.566667
+			},
+			{
+				"action": "move_effect_hit",
+				"data": {
+					"kind": "projectiles",
+					"result": "HIT",
+					"sequence": 8,
+					"shot": 1
+				},
+				"seq": 88,
+				"tick": 528,
+				"time": 8.8
+			},
+			{
+				"action": "move_recovery",
+				"data": {
+					"extra": 0.7,
+					"move": "storm_gale_thread"
+				},
+				"seq": 89,
+				"tick": 623,
+				"time": 10.383333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 90,
+				"tick": 624,
+				"time": 10.4
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "storm_gale_thread",
+					"reason": "finished"
+				},
+				"seq": 91,
+				"tick": 664,
+				"time": 11.066667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 92,
+				"tick": 665,
+				"time": 11.083333
+			},
+			{
+				"action": "weapon_equipped",
+				"data": {
+					"weapon": "sword"
+				},
+				"seq": 93,
+				"tick": 665,
+				"time": 11.083333
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "storm_falling_crest",
+					"phase": 1
+				},
+				"seq": 94,
+				"tick": 665,
+				"time": 11.083333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "aerial",
+					"serial": 9
+				},
+				"seq": 95,
+				"tick": 665,
+				"time": 11.083333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"attack": "aerial",
+					"index": 0,
+					"move": "storm_falling_crest",
+					"serial": 9
+				},
+				"seq": 96,
+				"tick": 665,
+				"time": 11.083333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 97,
+				"tick": 665,
+				"time": 11.083333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 98,
+				"tick": 666,
+				"time": 11.1
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 27.828489780426,
+						"posture": 31.828489780426
+					},
+					"kind": "aerial"
+				},
+				"seq": 99,
+				"tick": 700,
+				"time": 11.666667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 100,
+				"tick": 700,
+				"time": 11.666667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 101,
+				"tick": 714,
+				"time": 11.9
+			}
+		],
+		"player_hp": 788.492673031986,
+		"seconds": 12
+	},
+	{
+		"boss": "bridge_guardian",
+		"decisions": 21,
+		"enemy_hp": 859.203290462494,
+		"events": [
+			{
+				"action": "seed",
+				"data": {
+					"seed": 6530753813425111023
+				},
+				"seq": 1,
+				"tick": 0,
+				"time": 0.0
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "AIRBORNE"
+				},
+				"seq": 2,
+				"tick": 1,
+				"time": 0.016667
+			},
+			{
+				"action": "weapon_equipped",
+				"data": {
+					"weapon": "spear"
+				},
+				"seq": 3,
+				"tick": 1,
+				"time": 0.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 4,
+				"tick": 7,
+				"time": 0.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "PRESSURE"
+				},
+				"seq": 5,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "cross_cut",
+					"phase": 1
+				},
+				"seq": 6,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 1
+				},
+				"seq": 7,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "spear_combo",
+					"recovery": 0.35,
+					"serial": 1,
+					"startup": 0.65
+				},
+				"seq": 8,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "ATTACK"
+				},
+				"seq": 9,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 10,
+				"tick": 13,
+				"time": 0.216667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 11,
+				"tick": 51,
+				"time": 0.85
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 12,
+				"tick": 73,
+				"time": 1.216667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 2
+				},
+				"seq": 13,
+				"tick": 73,
+				"time": 1.216667
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "spear_straight",
+					"recovery": 0.45,
+					"serial": 2,
+					"startup": 0.5
+				},
+				"seq": 14,
+				"tick": 73,
+				"time": 1.216667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "ATTACK"
+				},
+				"seq": 15,
+				"tick": 73,
+				"time": 1.216667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 16,
+				"tick": 74,
+				"time": 1.233333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 17,
+				"tick": 103,
+				"time": 1.716667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 18,
+				"tick": 130,
+				"time": 2.166667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 3
+				},
+				"seq": 19,
+				"tick": 130,
+				"time": 2.166667
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "spear_retreat",
+					"recovery": 0.6,
+					"serial": 3,
+					"startup": 0.6
+				},
+				"seq": 20,
+				"tick": 130,
+				"time": 2.166667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "ATTACK"
+				},
+				"seq": 21,
+				"tick": 130,
+				"time": 2.166667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 22,
+				"tick": 131,
+				"time": 2.183333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 23,
+				"tick": 165,
+				"time": 2.75
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 24,
+				"tick": 202,
+				"time": 3.366667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 25,
+				"tick": 202,
+				"time": 3.366667
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "light_reverse",
+					"phase": 1
+				},
+				"seq": 26,
+				"tick": 202,
+				"time": 3.366667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 4
+				},
+				"seq": 27,
+				"tick": 202,
+				"time": 3.366667
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "spear_combo",
+					"recovery": 0.35,
+					"serial": 4,
+					"startup": 0.65
+				},
+				"seq": 28,
+				"tick": 202,
+				"time": 3.366667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 29,
+				"tick": 202,
+				"time": 3.366667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 30,
+				"tick": 203,
+				"time": 3.383333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 54.5206823348999,
+						"posture": 72.1508529186249
+					},
+					"kind": "heavy"
+				},
+				"seq": 31,
+				"tick": 226,
+				"time": 3.766667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 32,
+				"tick": 227,
+				"time": 3.783333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 33,
+				"tick": 227,
+				"time": 3.783333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 34,
+				"tick": 245,
+				"time": 4.083333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 35,
+				"tick": 246,
+				"time": 4.1
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 36,
+				"tick": 278,
+				"time": 4.633333
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "rising_cut",
+					"phase": 1
+				},
+				"seq": 37,
+				"tick": 278,
+				"time": 4.633333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 5
+				},
+				"seq": 38,
+				"tick": 278,
+				"time": 4.633333
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "spear_straight",
+					"recovery": 0.45,
+					"serial": 5,
+					"startup": 0.5
+				},
+				"seq": 39,
+				"tick": 278,
+				"time": 4.633333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 40,
+				"tick": 278,
+				"time": 4.633333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 41,
+				"tick": 279,
+				"time": 4.65
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 42,
+				"tick": 309,
+				"time": 5.15
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 43.4737846851349,
+						"posture": 58.3422308564186
+					},
+					"kind": "heavy"
+				},
+				"seq": 43,
+				"tick": 326,
+				"time": 5.433333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 44,
+				"tick": 327,
+				"time": 5.45
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 45,
+				"tick": 345,
+				"time": 5.75
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 46,
+				"tick": 346,
+				"time": 5.766667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "GUARD"
+				},
+				"seq": 47,
+				"tick": 404,
+				"time": 6.733333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "PRESSURE"
+				},
+				"seq": 48,
+				"tick": 411,
+				"time": 6.85
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "overhead_cut",
+					"phase": 1
+				},
+				"seq": 49,
+				"tick": 411,
+				"time": 6.85
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 6
+				},
+				"seq": 50,
+				"tick": 411,
+				"time": 6.85
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "spear_retreat",
+					"recovery": 0.6,
+					"serial": 6,
+					"startup": 0.6
+				},
+				"seq": 51,
+				"tick": 411,
+				"time": 6.85
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "ATTACK"
+				},
+				"seq": 52,
+				"tick": 411,
+				"time": 6.85
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 53,
+				"tick": 412,
+				"time": 6.866667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 42.8022425174713,
+						"posture": 57.5028031468391
+					},
+					"kind": "heavy"
+				},
+				"seq": 54,
+				"tick": 426,
+				"time": 7.1
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 55,
+				"tick": 427,
+				"time": 7.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 56,
+				"tick": 427,
+				"time": 7.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 57,
+				"tick": 445,
+				"time": 7.416667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 58,
+				"tick": 446,
+				"time": 7.433333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "PRESSURE"
+				},
+				"seq": 59,
+				"tick": 478,
+				"time": 7.966667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "sweep",
+					"serial": 7
+				},
+				"seq": 60,
+				"tick": 478,
+				"time": 7.966667
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "spear_sweep",
+					"recovery": 0.65,
+					"serial": 7,
+					"startup": 1.1
+				},
+				"seq": 61,
+				"tick": 478,
+				"time": 7.966667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "ATTACK"
+				},
+				"seq": 62,
+				"tick": 478,
+				"time": 7.966667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 63,
+				"tick": 479,
+				"time": 7.983333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 59.8147121071815,
+						"posture": 84.7529494762421
+					},
+					"kind": "sweep"
+				},
+				"seq": 64,
+				"tick": 544,
+				"time": 9.066667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 65,
+				"tick": 544,
+				"time": 9.066667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 66,
+				"tick": 585,
+				"time": 9.75
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "CIRCLE"
+				},
+				"seq": 67,
+				"tick": 585,
+				"time": 9.75
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 68,
+				"tick": 586,
+				"time": 9.766667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "PRESSURE"
+				},
+				"seq": 69,
+				"tick": 618,
+				"time": 10.3
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "heavy",
+					"phase": 1
+				},
+				"seq": 70,
+				"tick": 618,
+				"time": 10.3
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 8
+				},
+				"seq": 71,
+				"tick": 618,
+				"time": 10.3
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "spear_double",
+					"recovery": 0.3,
+					"serial": 8,
+					"startup": 0.6
+				},
+				"seq": 72,
+				"tick": 618,
+				"time": 10.3
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "ATTACK"
+				},
+				"seq": 73,
+				"tick": 618,
+				"time": 10.3
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 74,
+				"tick": 619,
+				"time": 10.316667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 75,
+				"tick": 654,
+				"time": 10.9
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 76,
+				"tick": 673,
+				"time": 11.216667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 9
+				},
+				"seq": 77,
+				"tick": 673,
+				"time": 11.216667
+			},
+			{
+				"action": "weapon_attack",
+				"data": {
+					"id": "spear_straight",
+					"recovery": 0.45,
+					"serial": 9,
+					"startup": 0.5
+				},
+				"seq": 78,
+				"tick": 673,
+				"time": 11.216667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "ATTACK"
+				},
+				"seq": 79,
+				"tick": 673,
+				"time": 11.216667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 80,
+				"tick": 674,
+				"time": 11.233333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 81,
+				"tick": 703,
+				"time": 11.716667
+			}
+		],
+		"player_hp": 940.185287892818,
+		"seconds": 12
+	},
+	{
+		"boss": "last_oath",
+		"decisions": 21,
+		"enemy_hp": 953.331148147583,
+		"events": [
+			{
+				"action": "seed",
+				"data": {
+					"seed": 2006697855356871631
+				},
+				"seq": 1,
+				"tick": 0,
+				"time": 0.0
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "AIRBORNE"
+				},
+				"seq": 2,
+				"tick": 1,
+				"time": 0.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 3,
+				"tick": 7,
+				"time": 0.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "PRESSURE"
+				},
+				"seq": 4,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "double_cut",
+					"phase": 1
+				},
+				"seq": 5,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "oath_silent_draw",
+					"phase": 1
+				},
+				"seq": 6,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 1
+				},
+				"seq": 7,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.0,
+					"attack": "cross_cut",
+					"impact": 0.82,
+					"index": 0,
+					"move": "oath_silent_draw",
+					"serial": 1,
+					"weapon": "sword"
+				},
+				"seq": 8,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "ATTACK"
+				},
+				"seq": 9,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 10,
+				"tick": 13,
+				"time": 0.216667
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "cross_cut",
+					"move": "oath_silent_draw",
+					"serial": 1
+				},
+				"seq": 11,
+				"tick": 62,
+				"time": 1.033333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 24.7895441949368,
+						"posture": 29.1880505084991
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 12,
+				"tick": 62,
+				"time": 1.033333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 2
+				},
+				"seq": 13,
+				"tick": 62,
+				"time": 1.033333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.833333333333334,
+					"attack": "light_reverse",
+					"impact": 1.16,
+					"index": 1,
+					"move": "oath_silent_draw",
+					"serial": 2,
+					"weapon": "sword"
+				},
+				"seq": 14,
+				"tick": 62,
+				"time": 1.033333
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 2
+				},
+				"seq": 15,
+				"tick": 62,
+				"time": 1.033333
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "light_reverse",
+					"move": "oath_silent_draw",
+					"serial": 2
+				},
+				"seq": 16,
+				"tick": 82,
+				"time": 1.366667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 21.7560945749283,
+						"posture": 33.674792766571
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 17,
+				"tick": 82,
+				"time": 1.366667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 18,
+				"tick": 82,
+				"time": 1.366667
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 2
+				},
+				"seq": 19,
+				"tick": 82,
+				"time": 1.366667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 20,
+				"tick": 109,
+				"time": 1.816667
+			},
+			{
+				"action": "move_recovery",
+				"data": {
+					"duration": 1.6,
+					"move": "oath_silent_draw"
+				},
+				"seq": 21,
+				"tick": 109,
+				"time": 1.816667
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "oath_silent_draw",
+					"reason": "finished"
+				},
+				"seq": 22,
+				"tick": 109,
+				"time": 1.816667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "CIRCLE"
+				},
+				"seq": 23,
+				"tick": 110,
+				"time": 1.833333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 24,
+				"tick": 111,
+				"time": 1.85
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "PRESSURE"
+				},
+				"seq": 25,
+				"tick": 143,
+				"time": 2.383333
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "rising_cut",
+					"phase": 1
+				},
+				"seq": 26,
+				"tick": 143,
+				"time": 2.383333
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "oath_oathkeepers_exchange",
+					"phase": 1
+				},
+				"seq": 27,
+				"tick": 143,
+				"time": 2.383333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 3
+				},
+				"seq": 28,
+				"tick": 143,
+				"time": 2.383333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.0,
+					"attack": "cross_cut",
+					"impact": 0.54,
+					"index": 0,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 3,
+					"weapon": "sword"
+				},
+				"seq": 29,
+				"tick": 143,
+				"time": 2.383333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "ATTACK"
+				},
+				"seq": 30,
+				"tick": 143,
+				"time": 2.383333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 31,
+				"tick": 144,
+				"time": 2.4
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "cross_cut",
+					"move": "oath_oathkeepers_exchange",
+					"serial": 3
+				},
+				"seq": 32,
+				"tick": 176,
+				"time": 2.933333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 25.752417743206,
+						"posture": 30.2884774208069
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 33,
+				"tick": 176,
+				"time": 2.933333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 4
+				},
+				"seq": 34,
+				"tick": 176,
+				"time": 2.933333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.55,
+					"attack": "light_reverse",
+					"impact": 0.88,
+					"index": 1,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 4,
+					"weapon": "sword"
+				},
+				"seq": 35,
+				"tick": 176,
+				"time": 2.933333
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 4
+				},
+				"seq": 36,
+				"tick": 178,
+				"time": 2.966667
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "light_reverse",
+					"move": "oath_oathkeepers_exchange",
+					"serial": 4
+				},
+				"seq": 37,
+				"tick": 196,
+				"time": 3.266667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 17.6868841648102,
+						"posture": 28.2491788864136
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 38,
+				"tick": 196,
+				"time": 3.266667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 39,
+				"tick": 196,
+				"time": 3.266667
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 4
+				},
+				"seq": 40,
+				"tick": 196,
+				"time": 3.266667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 5
+				},
+				"seq": 41,
+				"tick": 197,
+				"time": 3.283333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.900000000000001,
+					"attack": "cross_cut",
+					"impact": 1.22,
+					"index": 2,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 5,
+					"weapon": "sword"
+				},
+				"seq": 42,
+				"tick": 197,
+				"time": 3.283333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 43,
+				"tick": 197,
+				"time": 3.283333
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "cross_cut",
+					"move": "oath_oathkeepers_exchange",
+					"serial": 5
+				},
+				"seq": 44,
+				"tick": 217,
+				"time": 3.616667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 28.5827149152756,
+						"posture": 33.5231027603149
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 45,
+				"tick": 217,
+				"time": 3.616667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "heavy",
+					"serial": 6
+				},
+				"seq": 46,
+				"tick": 217,
+				"time": 3.616667
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 1.23333333333333,
+					"attack": "heavy",
+					"impact": 1.82,
+					"index": 3,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 6,
+					"weapon": "sword"
+				},
+				"seq": 47,
+				"tick": 217,
+				"time": 3.616667
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 6
+				},
+				"seq": 48,
+				"tick": 218,
+				"time": 3.633333
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "heavy",
+					"move": "oath_oathkeepers_exchange",
+					"serial": 6
+				},
+				"seq": 49,
+				"tick": 253,
+				"time": 4.216667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 49.8002548217773,
+						"posture": 66.2503185272217
+					},
+					"kind": "heavy"
+				},
+				"seq": 50,
+				"tick": 253,
+				"time": 4.216667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 51,
+				"tick": 253,
+				"time": 4.216667
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 6
+				},
+				"seq": 52,
+				"tick": 254,
+				"time": 4.233333
+			},
+			{
+				"action": "move_recovery",
+				"data": {
+					"duration": 2.47,
+					"move": "oath_oathkeepers_exchange"
+				},
+				"seq": 53,
+				"tick": 292,
+				"time": 4.866667
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "oath_oathkeepers_exchange",
+					"reason": "finished"
+				},
+				"seq": 54,
+				"tick": 292,
+				"time": 4.866667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 55,
+				"tick": 293,
+				"time": 4.883333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 56,
+				"tick": 293,
+				"time": 4.883333
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "cross_cut",
+					"phase": 1
+				},
+				"seq": 57,
+				"tick": 293,
+				"time": 4.883333
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "oath_wind_cleaving_oath",
+					"phase": 1
+				},
+				"seq": 58,
+				"tick": 293,
+				"time": 4.883333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"effect": true,
+					"kind": "projectiles",
+					"serial": 7
+				},
+				"seq": 59,
+				"tick": 293,
+				"time": 4.883333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.0,
+					"attack": "projectiles",
+					"impact": 1.25,
+					"index": 0,
+					"move": "oath_wind_cleaving_oath",
+					"serial": 7,
+					"weapon": "sword"
+				},
+				"seq": 60,
+				"tick": 293,
+				"time": 4.883333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 61,
+				"tick": 293,
+				"time": 4.883333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 62,
+				"tick": 294,
+				"time": 4.9
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 63,
+				"tick": 294,
+				"time": 4.9
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 46.668851852417,
+						"posture": 62.3360648155212
+					},
+					"kind": "heavy"
+				},
+				"seq": 64,
+				"tick": 326,
+				"time": 5.433333
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "oath_wind_cleaving_oath",
+					"reason": "interrupted"
+				},
+				"seq": 65,
+				"tick": 326,
+				"time": 5.433333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 66,
+				"tick": 327,
+				"time": 5.45
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "PRESSURE"
+				},
+				"seq": 67,
+				"tick": 345,
+				"time": 5.75
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "overhead_cut",
+					"phase": 1
+				},
+				"seq": 68,
+				"tick": 345,
+				"time": 5.75
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 69,
+				"tick": 346,
+				"time": 5.766667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "CIRCLE"
+				},
+				"seq": 70,
+				"tick": 389,
+				"time": 6.483333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 71,
+				"tick": 390,
+				"time": 6.5
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 72,
+				"tick": 400,
+				"time": 6.666667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "GUARD"
+				},
+				"seq": 73,
+				"tick": 407,
+				"time": 6.783333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "DEFLECT"
+				},
+				"seq": 74,
+				"tick": 419,
+				"time": 6.983333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "GUARD"
+				},
+				"seq": 75,
+				"tick": 426,
+				"time": 7.1
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 44.1999917030334,
+						"posture": 59.2499896287918
+					},
+					"kind": "heavy"
+				},
+				"seq": 76,
+				"tick": 426,
+				"time": 7.1
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 77,
+				"tick": 427,
+				"time": 7.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 78,
+				"tick": 427,
+				"time": 7.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "PRESSURE"
+				},
+				"seq": 79,
+				"tick": 442,
+				"time": 7.366667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 80,
+				"tick": 443,
+				"time": 7.383333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "COUNTERATTACK"
+				},
+				"seq": 81,
+				"tick": 475,
+				"time": 7.916667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 82,
+				"tick": 486,
+				"time": 8.1
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "oath_silent_draw",
+					"phase": 1
+				},
+				"seq": 83,
+				"tick": 497,
+				"time": 8.283333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 8
+				},
+				"seq": 84,
+				"tick": 497,
+				"time": 8.283333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.0,
+					"attack": "cross_cut",
+					"impact": 0.82,
+					"index": 0,
+					"move": "oath_silent_draw",
+					"serial": 8,
+					"weapon": "sword"
+				},
+				"seq": 85,
+				"tick": 497,
+				"time": 8.283333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 86,
+				"tick": 497,
+				"time": 8.283333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 87,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "cross_cut",
+					"move": "oath_silent_draw",
+					"serial": 8
+				},
+				"seq": 88,
+				"tick": 547,
+				"time": 9.116667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 28.714025080204,
+						"posture": 33.6731715202332
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 89,
+				"tick": 547,
+				"time": 9.116667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 9
+				},
+				"seq": 90,
+				"tick": 547,
+				"time": 9.116667
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.833333333333334,
+					"attack": "light_reverse",
+					"impact": 1.16,
+					"index": 1,
+					"move": "oath_silent_draw",
+					"serial": 9,
+					"weapon": "sword"
+				},
+				"seq": 91,
+				"tick": 547,
+				"time": 9.116667
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 9
+				},
+				"seq": 92,
+				"tick": 548,
+				"time": 9.133333
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "light_reverse",
+					"move": "oath_silent_draw",
+					"serial": 9
+				},
+				"seq": 93,
+				"tick": 567,
+				"time": 9.45
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 19.9347394704819,
+						"posture": 31.2463192939758
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 94,
+				"tick": 567,
+				"time": 9.45
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "interrupted recovery",
+					"state": "RECOVER"
+				},
+				"seq": 95,
+				"tick": 567,
+				"time": 9.45
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 9
+				},
+				"seq": 96,
+				"tick": 568,
+				"time": 9.466667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 97,
+				"tick": 594,
+				"time": 9.9
+			},
+			{
+				"action": "move_recovery",
+				"data": {
+					"duration": 1.6,
+					"move": "oath_silent_draw"
+				},
+				"seq": 98,
+				"tick": 594,
+				"time": 9.9
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "oath_silent_draw",
+					"reason": "finished"
+				},
+				"seq": 99,
+				"tick": 594,
+				"time": 9.9
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 100,
+				"tick": 595,
+				"time": 9.916667
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "oath_silent_draw_charged",
+					"phase": 1
+				},
+				"seq": 101,
+				"tick": 595,
+				"time": 9.916667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 10
+				},
+				"seq": 102,
+				"tick": 595,
+				"time": 9.916667
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.0,
+					"attack": "cross_cut",
+					"impact": 2.8,
+					"index": 0,
+					"move": "oath_silent_draw_charged",
+					"serial": 10,
+					"weapon": "sword"
+				},
+				"seq": 103,
+				"tick": 595,
+				"time": 9.916667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 104,
+				"tick": 595,
+				"time": 9.916667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 105,
+				"tick": 596,
+				"time": 9.933333
+			},
+			{
+				"action": "oath_branch",
+				"data": {
+					"at": 1.61666666666667,
+					"close": true
+				},
+				"seq": 106,
+				"tick": 692,
+				"time": 11.533333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 11
+				},
+				"seq": 107,
+				"tick": 692,
+				"time": 11.533333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 1.61666666666667,
+					"attack": "light",
+					"impact": 1.95,
+					"index": 0,
+					"move": "oath_silent_draw_charged",
+					"serial": 11,
+					"weapon": "sword"
+				},
+				"seq": 108,
+				"tick": 692,
+				"time": 11.533333
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "light",
+					"move": "oath_silent_draw_charged",
+					"serial": 11
+				},
+				"seq": 109,
+				"tick": 713,
+				"time": 11.883333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 19.9097241163254,
+						"posture": 31.2129654884338
+					},
+					"kind": "light"
+				},
+				"seq": 110,
+				"tick": 713,
+				"time": 11.883333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "sweep",
+					"serial": 12
+				},
+				"seq": 111,
+				"tick": 713,
+				"time": 11.883333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 1.96666666666666,
+					"attack": "sweep",
+					"impact": 2.6,
+					"index": 1,
+					"move": "oath_silent_draw_charged",
+					"serial": 12,
+					"weapon": "sword"
+				},
+				"seq": 112,
+				"tick": 713,
+				"time": 11.883333
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 12
+				},
+				"seq": 113,
+				"tick": 714,
+				"time": 11.9
+			}
+		],
+		"player_hp": 903.930146098137,
+		"seconds": 12
+	}
+]

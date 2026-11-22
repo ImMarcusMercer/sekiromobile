@@ -24,6 +24,10 @@ var stage_confirmation: ConfirmationDialog
 var settings_panel: SettingsPanel
 
 func _ready() -> void:
+	if NetworkManager.current().cli_server:
+		set_process(false)
+		queue_free()
+		return
 	ThemeAudio.current().set_context("menu")
 	CombatAudio.stop_effects()
 	GameSession.current().mode = "menu"
@@ -31,6 +35,10 @@ func _ready() -> void:
 	build_stage()
 	build_ui()
 	show_main()
+	for hud in [menu_column, profile_status, detail, breadcrumb, showcase_caption]: hud.set_meta("safe_hud", true)
+	GamePreferences.current().changed.connect(apply_safe_hud)
+	get_viewport().size_changed.connect(apply_safe_hud)
+	apply_safe_hud.call_deferred()
 
 func stage_material(color: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
@@ -168,6 +176,10 @@ func create_showcase(entry: Dictionary) -> void:
 		showcase_camera_origin = Vector3(0.20, 3.1, 4.9)
 		showcase_focus = Vector3(0.20, 2.3, 0)
 		showcase_fov = 38
+	elif hero.ai_style == "dragon":
+		showcase_camera_origin = Vector3(0.20, 2.6, 5.5)
+		showcase_focus = Vector3(0.20, 1.3, 0)
+		showcase_fov = 42
 	elif hero.ai_style in ["hound", "rooster"]:
 		showcase_camera_origin = Vector3(0.20, 1.45, 3.8)
 		showcase_focus = Vector3(0.20, 0.72, 0)
@@ -184,7 +196,7 @@ func preview_stage(id: int) -> void:
 	create_showcase(entry)
 	paragraph(str(entry.goal))
 	paragraph("Opponent: " + str(entry.enemy))
-	paragraph("Replay / no additional first-clear rewards" if PlayerProgress.current().data.cleared_stages.has(id) else "First-clear reward: %d credits" % entry.credits)
+	paragraph("Replay / no additional first-clear rewards" if PlayerProgress.current().data.cleared_stages.has(id) else "First-clear reward: %d-%d credits / 1-3 skill points" % [roundi(entry.credits * 0.8), roundi(entry.credits * 1.2)])
 	menu_button("Start Match", request_stage_confirmation, "Begin this stage.")
 	menu_button("Back", show_campaign)
 	focus_first()
@@ -260,10 +272,18 @@ func build_ui() -> void:
 	showcase_caption = portrait_title
 	var eyebrow := text_label(root, "S W O R D   /   P O S T U R E   /   R E S O L V E", 11, GOLD)
 	eyebrow.position = Vector2(78, 48)
-	var title := text_label(root, "SEKIRO", 66)
+	var blade_mark := TextureRect.new()
+	blade_mark.texture = preload("res://assets/ui/mortal_blade_mark.svg")
+	blade_mark.position = Vector2(66, 66)
+	blade_mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	blade_mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	blade_mark.size = Vector2(430, 133)
+	blade_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(blade_mark)
+	var title := text_label(root, "MORTAL BLADE", 42)
 	title.add_theme_font_override("font", TITLE_FONT)
-	title.position = Vector2(72, 75)
-	var subtitle := text_label(root, "M  O  B  I  L  E", 19, GOLD)
+	title.position = Vector2(72, 102)
+	var subtitle := text_label(root, "T H E   L A S T   O A T H", 15, GOLD)
 	subtitle.add_theme_font_override("font", TITLE_FONT)
 	subtitle.position = Vector2(79, 158)
 	var divider := ColorRect.new()
@@ -343,6 +363,7 @@ func menu_button(title: String, action: Callable, hint := "", parent: Node = nul
 	return button
 
 func begin_page(id: String, heading: String) -> void:
+	if page == "lan" and id != "lan": NetworkManager.current().leave()
 	page = id
 	if id != "stage_preview" and showcase_enemy: create_showcase({})
 	profile_status.visible = id != "options"
@@ -378,13 +399,19 @@ func show_main() -> void:
 	menu_button("Multiplayer", show_multiplayer, "Practice PvP, Classic, and Ranked.")
 	menu_button("Reflection Of Strength", show_reflections, "Revisit defeated bosses. Free attempts, no rewards.")
 	menu_button("Options", show_options, "Game settings.")
+	if GameSession.dev_mode_available():
+		menu_button("Dev Mode", show_dev_mode, "Test any boss directly. Editor or dedicated boss-test APK only.")
 	menu_button("Quit", func(): get_tree().quit(), "Close the game.")
 	focus_first()
 
 func show_single_player() -> void:
 	begin_page("single_player", "Single Player")
+	if not GameSession.current().read_checkpoint().is_empty():
+		menu_button("Resume saved run", func(): GameSession.current().resume_checkpoint(), "Resume from the last wave or boss checkpoint.")
 	menu_button("Campaign", show_campaign, "Clear stages, earn first-clear rewards, and unlock boss memories.")
 	menu_button("Guided Training", func(): GameSession.current().start_tutorial(), "Practice each core mechanic with free temporary supplies.")
+	menu_button("Optional Challenges", show_optional, "Permanent offline bosses, unlocked after Stage 6.")
+	menu_button("Focused Practice", show_move_practice, "Repeat a chosen enemy move with free supplies.")
 	menu_button("Offline Duels", show_offline_duels, "Choose from five battlegrounds.")
 	menu_button("Back", show_main)
 	focus_first()
@@ -403,7 +430,7 @@ func show_campaign() -> void:
 	var progress := PlayerProgress.current()
 	var next_id := progress.next_stage()
 	menu_button("Continue / Stage %d" % next_id, func(): preview_stage(next_id), "Resume at your next unlocked encounter.", null, true)
-	var scroll := ScrollContainer.new()
+	var scroll := MenuScroll.new()
 	scroll.custom_minimum_size = Vector2(440, 150)
 	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -439,7 +466,7 @@ func show_supplies() -> void:
 	focus_first()
 
 func equipment_list() -> VBoxContainer:
-	var scroll := ScrollContainer.new()
+	var scroll := MenuScroll.new()
 	scroll.custom_minimum_size = Vector2(450, 180)
 	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -524,18 +551,69 @@ func show_multiplayer() -> void:
 	focus_first()
 
 func show_online_mode(id: String) -> void:
+	if id == "practice":
+		begin_page("lan", "Private LAN Practice")
+		paragraph("Connect on the same Wi-Fi, mark Ready, then let the host start practice. Private practice uses temporary supplies.")
+		var scroll := MenuScroll.new()
+		scroll.name = "LanRoomScroll"
+		scroll.custom_minimum_size = Vector2(440, 220)
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		menu_column.add_child(scroll)
+		var lobby := LanLobby.new()
+		lobby.name = "LanRoom"
+		lobby.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scroll.add_child(lobby)
+		menu_button("Back", show_multiplayer)
+		focus_first()
+		return
 	begin_page("online_" + id, {"practice": "Practice PvP", "classic": "Classic", "ranked": "Ranked"}[id])
 	paragraph({"practice": "Private matches for practice. No rewards or ranked results; temporary supplies do not use your inventory.", "classic": "Online duels without rank-based results.", "ranked": "Competitive duels with players of the same level."}[id])
 	paragraph("\nOnline play is currently unavailable.")
 	menu_button("Back", show_multiplayer)
 	focus_first()
 
+func show_dev_mode() -> void:
+	if not GameSession.dev_mode_available():
+		show_main()
+		return
+	begin_page("dev_mode", "Dev Mode")
+	breadcrumb.text = "DEV MODE  /  BOSS TESTING"
+	paragraph("Jump directly into any boss. Temporary supplies, no rewards or saved records. Available in editor and the dedicated debug phone-test APK; hidden in normal exports.")
+	var candidate := CheckButton.new()
+	candidate.text = "Inspect rejected art candidates (not production approved)"
+	candidate.button_pressed = GameSession.current().dev_art_candidates
+	candidate.toggled.connect(func(enabled: bool): GameSession.current().dev_art_candidates = enabled)
+	menu_column.add_child(candidate)
+	var base_choice := OptionButton.new()
+	base_choice.add_item("Player base 1 — Original")
+	base_choice.add_item("Player base 2 — Samurai")
+	base_choice.select(1 if GameSession.current().base_character_choice == "samurai" else 0)
+	base_choice.item_selected.connect(func(index: int):
+		if GamePreferences.current().set_option("base_character_model", "samurai" if index == 1 else "original") != OK:
+			base_choice.select(1 if GameSession.current().base_character_choice == "samurai" else 0))
+	menu_column.add_child(base_choice)
+	modifier_choice()
+	var scroll := MenuScroll.new()
+	scroll.custom_minimum_size = Vector2(440, 200)
+	scroll.follow_focus = true
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	menu_column.add_child(scroll)
+	var list := VBoxContainer.new()
+	scroll.add_child(list)
+	for boss in GameSession.BOSSES:
+		var id: String = boss.id
+		var button := menu_button(boss.name, func(): GameSession.current().open_dev_boss(id), "Start boss test without a campaign unlock.", list, true)
+		button.disabled = not ResourceLoader.exists(GameSession.current().reflection_scene(id))
+	menu_button("Back", show_main, "", null, true)
+	focus_first()
+
 func show_reflections() -> void:
 	begin_page("reflections", "Reflection Of Strength")
+	modifier_choice()
 	paragraph("Defeat a story or event boss to unlock its permanent rematch.")
 	var rules := text_label(menu_column, "FREE RETRIES  /  NO REWARDS  /  TEMPORARY SUPPLIES", 10, GOLD)
 	rules.custom_minimum_size.y = 24
-	var scroll := ScrollContainer.new()
+	var scroll := MenuScroll.new()
 	scroll.custom_minimum_size = Vector2(440, 140)
 	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -551,7 +629,7 @@ func show_reflections() -> void:
 		var suffix := "" if available else ("  /  COMING SOON" if unlocked else "  /  LOCKED")
 		var button := menu_button(boss.name + suffix, func(): session.open_reflection(id), "Practice rematches never award progression or spend real inventory.", list, true)
 		button.disabled = not available
-		button.tooltip_text = "Encounter content is not available yet." if unlocked and not available else "Defeat this boss in the story or a Seasonal Hunt."
+		button.tooltip_text = "Encounter content is not available yet." if unlocked and not available else "Defeat this boss in the campaign or Optional Challenges."
 		var record: Dictionary = OfflineRecords.current().records.get("reflection:" + id, {})
 		if not record.is_empty(): button.tooltip_text += "\nBest %.1fs / Perfect deflects %d" % [record.best_time, record.deflects]
 	menu_button("Trials / Personal Records", show_trials, "Chain unlocked bosses. No rewards, no actual stock used.", null, true)
@@ -560,6 +638,7 @@ func show_reflections() -> void:
 
 func show_trials() -> void:
 	begin_page("trials", "Trials of the Fallen")
+	modifier_choice()
 	paragraph("Select 2+ bosses in listed order. Resources carry forward. Defeat restarts the trial. Supplies are temporary.")
 	var selected: Array[String] = []
 	var list := equipment_list()
@@ -614,6 +693,7 @@ func navigate_back() -> void:
 	if page.begins_with("online_"): show_multiplayer()
 	else:
 		match page:
+			"lan": show_multiplayer()
 			"stage_preview": show_campaign()
 			"campaign", "offline_duels": show_single_player()
 			"supplies": show_campaign()
@@ -629,6 +709,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif page != "main": navigate_back()
 		get_viewport().set_input_as_handled()
 
+func _exit_tree() -> void:
+	if page == "lan": NetworkManager.current().leave()
+
 func _process(delta: float) -> void:
 	elapsed += delta
 	var torso: Node3D = hero.visual.get_node("UpperBody")
@@ -641,3 +724,45 @@ func _process(delta: float) -> void:
 	camera.position = camera.position.lerp(camera_target, 1.0 - exp(-3 * delta))
 	camera.look_at(showcase_focus)
 
+
+func apply_safe_hud() -> void:
+	ControlLayout.apply_hud(self)
+
+func show_move_practice() -> void:
+	begin_page("move_practice", "Focused Practice")
+	var list := equipment_list()
+	for kind in ["light", "cross_cut", "double_cut", "overhead_cut", "thrust", "sweep", "grab", "spin"]:
+		menu_button(kind.replace("_", " ").capitalize(), func(): GameSession.current().start_move_practice(kind), "Repeat this move. No rewards or owned supplies spent.", list, true)
+	menu_button("Back", show_single_player)
+	focus_first()
+
+func modifier_choice() -> void:
+	var choice := OptionButton.new()
+	var ids := ["standard", "fragile", "iron", "no_items"]
+	for label in ["Standard", "Fragile: 65% vitality", "Iron: one heart", "No items"]: choice.add_item(label)
+	choice.select(ids.find(GameSession.current().challenge_modifier))
+	choice.item_selected.connect(func(index): GameSession.current().challenge_modifier = ids[index])
+	menu_column.add_child(choice)
+
+func show_optional() -> void:
+	begin_page("optional", "Optional Challenges")
+	modifier_choice()
+	var list := equipment_list()
+	for id in CampaignCatalog.OPTIONAL:
+		var entry: Dictionary = CampaignCatalog.OPTIONAL[id]
+		var button := menu_button(entry.title, func(): GameSession.current().start_optional(id), entry.goal, list, true)
+		button.disabled = not PlayerProgress.current().data.cleared_stages.has(6)
+	menu_button("Outfit rewards", show_cosmetics, "Equip unlocked challenge colors.", null, true)
+	menu_button("Back", show_single_player, "", null, true)
+	focus_first()
+
+func show_cosmetics() -> void:
+	begin_page("cosmetics", "Outfit colors")
+	var list := equipment_list()
+	for id in ["default", "veil_dancer", "twin_beasts", "father_memory", "ash_demon"]:
+		var button := menu_button(id.replace("_", " ").capitalize(), func():
+			if GamePreferences.current().set_option("outfit", id) == OK: detail.text = "Outfit color equipped for your next match."
+		, "", list, true)
+		button.disabled = id != "default" and not GameSession.current().unlocked_bosses.has(id)
+	menu_button("Back", show_optional)
+	focus_first()

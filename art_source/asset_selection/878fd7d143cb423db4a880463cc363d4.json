@@ -1,0 +1,266 @@
+{
+  "animationCount": 0,
+  "categories": [
+    {
+      "uid": "2d643ff5ed03405b9c34ecdffff9d8d8",
+      "name": "Characters & Creatures",
+      "slug": "characters-creatures",
+      "uri": "https://api.sketchfab.com/v3/categories/2d643ff5ed03405b9c34ecdffff9d8d8",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/f778c3dbe6efa00a06c257762c0e27ef-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/2d643ff5ed03405b9c34ecdffff9d8d8/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/2d643ff5ed03405b9c34ecdffff9d8d8/800x450.png"
+        }
+      ]
+    },
+    {
+      "uid": "86f23935367b4a1f9647c8a20e03d716",
+      "name": "Cultural Heritage & History",
+      "slug": "cultural-heritage-history",
+      "uri": "https://api.sketchfab.com/v3/categories/86f23935367b4a1f9647c8a20e03d716",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/bb22d75450272105e64c47756c323f1f-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/86f23935367b4a1f9647c8a20e03d716/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/86f23935367b4a1f9647c8a20e03d716/800x450.png"
+        }
+      ]
+    }
+  ],
+  "commentCount": 0,
+  "createdAt": "2026-01-21T20:47:34.850824",
+  "embedUrl": "https://sketchfab.com/models/878fd7d143cb423db4a880463cc363d4/embed",
+  "faceCount": 1994880,
+  "isAgeRestricted": false,
+  "license": {
+    "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+    "label": "CC Attribution",
+    "fullName": "Creative Commons Attribution",
+    "requirements": "Author must be credited. Commercial use is allowed.",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "slug": "by"
+  },
+  "likeCount": 3,
+  "name": "FREE 3D Samurai Model",
+  "publishedAt": "2026-01-21T20:55:11.433459",
+  "soundCount": 0,
+  "staffpickedAt": null,
+  "tags": [
+    {
+      "name": "samurai",
+      "slug": "samurai",
+      "uri": "https://api.sketchfab.com/v3/tags/samurai"
+    },
+    {
+      "name": "digitalsculpture",
+      "slug": "digitalsculpture",
+      "uri": "https://api.sketchfab.com/v3/tags/digitalsculpture"
+    },
+    {
+      "name": "character",
+      "slug": "character",
+      "uri": "https://api.sketchfab.com/v3/tags/character"
+    },
+    {
+      "name": "3d",
+      "slug": "3d",
+      "uri": "https://api.sketchfab.com/v3/tags/3d"
+    },
+    {
+      "name": "blender",
+      "slug": "blender",
+      "uri": "https://api.sketchfab.com/v3/tags/blender"
+    },
+    {
+      "name": "model",
+      "slug": "model",
+      "uri": "https://api.sketchfab.com/v3/tags/model"
+    },
+    {
+      "name": "3dcharactermodel",
+      "slug": "3dcharactermodel",
+      "uri": "https://api.sketchfab.com/v3/tags/3dcharactermodel"
+    },
+    {
+      "name": "realisticcharacter",
+      "slug": "realisticcharacter",
+      "uri": "https://api.sketchfab.com/v3/tags/realisticcharacter"
+    },
+    {
+      "name": "samuraimodel",
+      "slug": "samuraimodel",
+      "uri": "https://api.sketchfab.com/v3/tags/samuraimodel"
+    },
+    {
+      "name": "modelingforgames",
+      "slug": "modelingforgames",
+      "uri": "https://api.sketchfab.com/v3/tags/modelingforgames"
+    },
+    {
+      "name": "gameenvironmentdesign",
+      "slug": "gameenvironmentdesign",
+      "uri": "https://api.sketchfab.com/v3/tags/gameenvironmentdesign"
+    },
+    {
+      "name": "unitytutorial",
+      "slug": "unitytutorial",
+      "uri": "https://api.sketchfab.com/v3/tags/unitytutorial"
+    },
+    {
+      "name": "unityengine2026",
+      "slug": "unityengine2026",
+      "uri": "https://api.sketchfab.com/v3/tags/unityengine2026"
+    },
+    {
+      "name": "speeddesign3d",
+      "slug": "speeddesign3d",
+      "uri": "https://api.sketchfab.com/v3/tags/speeddesign3d"
+    },
+    {
+      "name": "howtomakeagamecharacter",
+      "slug": "howtomakeagamecharacter",
+      "uri": "https://api.sketchfab.com/v3/tags/howtomakeagamecharacter"
+    },
+    {
+      "name": "bestunitymodels",
+      "slug": "bestunitymodels",
+      "uri": "https://api.sketchfab.com/v3/tags/bestunitymodels"
+    },
+    {
+      "name": "highquality3drender",
+      "slug": "highquality3drender",
+      "uri": "https://api.sketchfab.com/v3/tags/highquality3drender"
+    },
+    {
+      "name": "characteranimationunity",
+      "slug": "characteranimationunity",
+      "uri": "https://api.sketchfab.com/v3/tags/characteranimationunity"
+    },
+    {
+      "name": "blendertounity",
+      "slug": "blendertounity",
+      "uri": "https://api.sketchfab.com/v3/tags/blendertounity"
+    },
+    {
+      "name": "3dmodelshowcase",
+      "slug": "3dmodelshowcase",
+      "uri": "https://api.sketchfab.com/v3/tags/3dmodelshowcase"
+    },
+    {
+      "name": "gamedevelopmentprogress",
+      "slug": "gamedevelopmentprogress",
+      "uri": "https://api.sketchfab.com/v3/tags/gamedevelopmentprogress"
+    }
+  ],
+  "thumbnails": {
+    "images": [
+      {
+        "uid": "4a469d290d644d5da729245caa0f9def",
+        "width": 1920,
+        "height": 1080,
+        "size": 86183,
+        "url": "https://media.sketchfab.com/models/878fd7d143cb423db4a880463cc363d4/thumbnails/f0c77aae2caa411f85f0cf025f0f1a15/78869dd5ef714dce80e083453c782bbf.jpeg"
+      },
+      {
+        "uid": "bbd1bfd0fcc549bf826f1d8d700ac754",
+        "width": 1024,
+        "height": 576,
+        "size": 29688,
+        "url": "https://media.sketchfab.com/models/878fd7d143cb423db4a880463cc363d4/thumbnails/f0c77aae2caa411f85f0cf025f0f1a15/9931ea4dd63e45428a9d7bcd06363d42.jpeg"
+      },
+      {
+        "uid": "ece9994300b544b68459260c3b79a25c",
+        "width": 720,
+        "height": 405,
+        "size": 17457,
+        "url": "https://media.sketchfab.com/models/878fd7d143cb423db4a880463cc363d4/thumbnails/f0c77aae2caa411f85f0cf025f0f1a15/5f6ebb61d3184a0a93547c1e14c33b9d.jpeg"
+      },
+      {
+        "uid": "c9a768cc24b7436789fe084f8f8fc05c",
+        "width": 256,
+        "height": 144,
+        "size": 3807,
+        "url": "https://media.sketchfab.com/models/878fd7d143cb423db4a880463cc363d4/thumbnails/f0c77aae2caa411f85f0cf025f0f1a15/96754922f6044426a197081e5cbc053a.jpeg"
+      },
+      {
+        "uid": "462578f0480d42e5abc79d7b4c58bf58",
+        "width": 64,
+        "height": 36,
+        "size": 1039,
+        "url": "https://media.sketchfab.com/models/878fd7d143cb423db4a880463cc363d4/thumbnails/f0c77aae2caa411f85f0cf025f0f1a15/7734cf7795dd4c83a4bb991d60a2bd7d.jpeg"
+      }
+    ]
+  },
+  "uid": "878fd7d143cb423db4a880463cc363d4",
+  "uri": "https://api.sketchfab.com/v3/models/878fd7d143cb423db4a880463cc363d4",
+  "user": {
+    "uid": "2f6d1aa9f4854dd6b4a63d9b0ebc99a1",
+    "username": "wartan3d",
+    "displayName": "wartan3d",
+    "account": "basic",
+    "profileUrl": "https://sketchfab.com/wartan3d",
+    "avatar": {
+      "uid": "f58eb2b94d9b44e99a2079548c2aee17",
+      "uri": "https://api.sketchfab.com/v3/avatars/f58eb2b94d9b44e99a2079548c2aee17",
+      "images": [
+        {
+          "width": 32,
+          "height": 32,
+          "size": 921,
+          "url": "https://media.sketchfab.com/avatars/f58eb2b94d9b44e99a2079548c2aee17/f1c700fa42b84f8baff361fff0f86dd4.jpeg"
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "size": 1190,
+          "url": "https://media.sketchfab.com/avatars/f58eb2b94d9b44e99a2079548c2aee17/fa185e262d934737a7cf7c3cba3c6798.jpeg"
+        },
+        {
+          "width": 90,
+          "height": 90,
+          "size": 2320,
+          "url": "https://media.sketchfab.com/avatars/f58eb2b94d9b44e99a2079548c2aee17/44b2e874ca454df5beddebcb00d84755.jpeg"
+        },
+        {
+          "width": 100,
+          "height": 100,
+          "size": 2675,
+          "url": "https://media.sketchfab.com/avatars/f58eb2b94d9b44e99a2079548c2aee17/619e4a8d89b348df8d444da33640d04e.jpeg"
+        }
+      ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/2f6d1aa9f4854dd6b4a63d9b0ebc99a1"
+  },
+  "vertexCount": 997168,
+  "viewCount": 245,
+  "viewerUrl": "https://sketchfab.com/3d-models/free-3d-samurai-model-878fd7d143cb423db4a880463cc363d4",
+  "isDownloadable": true,
+  "isProtected": false,
+  "description": "FREE 3D Samurai Model\n\n\n\u2705 Full HD Resolution (2K)\n\u2705 Mesh Body\n\u2705 HD Texture\n\ud83d\udd10 CC Attribution License\n \n i hope u guys enjoy it^^\nlike & follow for more :P",
+  "price": null,
+  "downloadCount": 43,
+  "editorUrl": "https://sketchfab.com/models/878fd7d143cb423db4a880463cc363d4/edit",
+  "status": {
+    "warning": {},
+    "processing": "SUCCEEDED"
+  },
+  "source": "website",
+  "hasCommentsDisabled": false,
+  "updatedAt": "2026-01-22T03:46:10.291746",
+  "pbrType": null,
+  "textureCount": 1,
+  "materialCount": 1
+}

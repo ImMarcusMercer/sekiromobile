@@ -1,7 +1,9 @@
 config_version=5
 
 [application]
-config/name="Sekiro-Mobile v1.5 Three-Arena Combat Prototype"
+config/name="Mortal Blade"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/Sekiro-Mobile v1.5 Three-Arena Combat Prototype"
 config/icon="res://assets/ui/app_icon.svg"
 run/main_scene="res://scenes/MainMenu.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
@@ -9,10 +11,13 @@ config/features=PackedStringArray("4.3", "GL Compatibility")
 [autoload]
 CombatSound="*res://scripts/combat_audio.gd"
 Preferences="*res://scripts/game_preferences.gd"
+Graphics="*res://scripts/graphics_quality.gd"
 ThemeSound="*res://scripts/theme_audio.gd"
 Records="*res://scripts/offline_records.gd"
 Progress="*res://scripts/player_progress.gd"
 Session="*res://scripts/game_session.gd"
+Network="*res://scripts/network_manager.gd"
+ResponsiveUI="*res://scripts/responsive_ui.gd"
 
 [rendering]
 renderer/rendering_method="gl_compatibility"

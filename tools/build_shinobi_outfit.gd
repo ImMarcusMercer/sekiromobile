@@ -234,15 +234,25 @@ func tailored(output: ArrayMesh, body: MeshInstance3D, original: Array, part: St
 				point *= factor
 				positions.append(point)
 				uv.append(Vector2(float(segment)/32,float(row)/7))
-				var closest := 0
-				var distance := INF
+				# Blend four nearby source weights instead of copying one vertex.
+				# This prevents abrupt shoulder/elbow seams on the tailored shell.
+				var nearest: Array = []
 				for index in range(points.size()):
 					var d := points[index].distance_squared_to(point)
-					if d < distance:
-						distance = d
-						closest = index
+					if nearest.size() < 4 or d < float(nearest[-1][0]):
+						nearest.append([d, index])
+						nearest.sort_custom(func(a,b): return a[0] < b[0])
+						if nearest.size() > 4: nearest.pop_back()
+				var combined := {}
+				for neighbor in nearest:
+					var share := 1.0 / maxf(float(neighbor[0]), 0.00001)
+					for influence in range(influences):
+						var index: int = int(neighbor[1]) * influences + influence
+						var bone: int = original_bones[index]
+						combined[bone] = float(combined.get(bone, 0.0)) + original_weights[index] * share
 				var weighted := []
-				for influence in range(influences): weighted.append([original_weights[closest*influences+influence],original_bones[closest*influences+influence]])
+				for bone in combined: weighted.append([combined[bone], bone])
+				while weighted.size() < 4: weighted.append([0.0, 0])
 				weighted.sort_custom(func(a,b):return a[0]>b[0])
 				var total := 0.0
 				for i in range(4): total += weighted[i][0]

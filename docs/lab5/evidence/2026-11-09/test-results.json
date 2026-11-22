@@ -1,0 +1,20 @@
+{
+  "platform": "Windows, Godot 4.7.2 headless",
+  "scope": "Focused desktop assessment; not Android acceptance",
+  "checks": {
+    "progress-test.txt": {
+      "pass_marker": true,
+      "script_error": false,
+      "assertion_failure": false
+    },
+    "campaign-test.txt": {
+      "pass_marker": true,
+      "script_error": false,
+      "assertion_failure": false
+    }
+  },
+  "exit_codes": {
+    "verify_progress.gd": 0,
+    "verify_campaign.gd": 0
+  }
+}

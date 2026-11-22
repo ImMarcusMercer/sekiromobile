@@ -8,7 +8,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $outputDirectory = Join-Path $projectRoot 'builds\android'
-$apkPath = Join-Path $outputDirectory 'SekiroMobile.apk'
+$apkPath = Join-Path $outputDirectory 'MortalBlade.apk'
 $exportLog = Join-Path $outputDirectory 'export.log'
 $presetText = Get-Content -LiteralPath (Join-Path $projectRoot 'export_presets.cfg') -Raw
 $versionName = [regex]::Match($presetText, '(?m)^version/name="([^"\r\n]+)"').Groups[1].Value
@@ -46,9 +46,9 @@ try {
     & $signer verify --verbose $apkPath
     if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
     $hash = (Get-FileHash -LiteralPath $apkPath -Algorithm SHA256).Hash.ToLowerInvariant()
-    Set-Content -LiteralPath (Join-Path $outputDirectory 'SekiroMobile.apk.sha256') -Value "$hash  SekiroMobile.apk" -Encoding ascii
+    Set-Content -LiteralPath (Join-Path $outputDirectory 'MortalBlade.apk.sha256') -Value "$hash  MortalBlade.apk" -Encoding ascii
     [ordered]@{
-        file = 'SekiroMobile.apk'
+        file = 'MortalBlade.apk'
         package = 'org.sekiromobile.game'
         version = $versionName
         version_code = $versionCode

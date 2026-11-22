@@ -1,0 +1,274 @@
+{
+	"assets": [
+		{
+			"animations": [
+				{
+					"changed_bones": 22,
+					"name": "run",
+					"seconds": 0.625
+				},
+				{
+					"changed_bones": 22,
+					"name": "walk",
+					"seconds": 1.0
+				}
+			],
+			"asset": "ninja-rigged",
+			"draw_calls_last_frame": 2.0,
+			"mesh_nodes": 1,
+			"primitives_last_frame": 93738.0,
+			"rigs": [
+				[
+					"Hips",
+					"LeftUpLeg",
+					"LeftLeg",
+					"LeftFoot",
+					"LeftToeBase",
+					"RightUpLeg",
+					"RightLeg",
+					"RightFoot",
+					"RightToeBase",
+					"Spine02",
+					"Spine01",
+					"Spine",
+					"LeftShoulder",
+					"LeftArm",
+					"LeftForeArm",
+					"LeftHand",
+					"neck",
+					"Head",
+					"head_end",
+					"headfront",
+					"RightShoulder",
+					"RightArm",
+					"RightForeArm",
+					"RightHand"
+				]
+			],
+			"source_bounds": "[P: (-0.005286, -0.0, -0.058806), S: (0.009749, 0.0175, 0.004274)]"
+		},
+		{
+			"animations": [
+				{
+					"changed_bones": 23,
+					"name": "run",
+					"seconds": 0.625
+				},
+				{
+					"changed_bones": 23,
+					"name": "walk",
+					"seconds": 1.0
+				}
+			],
+			"asset": "samurai-rigged",
+			"draw_calls_last_frame": 2.0,
+			"mesh_nodes": 1,
+			"primitives_last_frame": 184372.0,
+			"rigs": [
+				[
+					"Hips",
+					"LeftUpLeg",
+					"LeftLeg",
+					"LeftFoot",
+					"LeftToeBase",
+					"RightUpLeg",
+					"RightLeg",
+					"RightFoot",
+					"RightToeBase",
+					"Spine02",
+					"Spine01",
+					"Spine",
+					"LeftShoulder",
+					"LeftArm",
+					"LeftForeArm",
+					"LeftHand",
+					"LeftHandIndex1",
+					"LeftHandIndex2",
+					"LeftHandIndex3",
+					"LeftHandMiddle1",
+					"LeftHandMiddle2",
+					"LeftHandMiddle3",
+					"LeftHandPinky1",
+					"LeftHandPinky2",
+					"LeftHandPinky3",
+					"LeftHandRing1",
+					"LeftHandRing2",
+					"LeftHandRing3",
+					"LeftHandThumb1",
+					"LeftHandThumb2",
+					"LeftHandThumb3",
+					"neck",
+					"Head",
+					"head_end",
+					"headfront",
+					"RightShoulder",
+					"RightArm",
+					"RightForeArm",
+					"RightHand",
+					"RightHandIndex1",
+					"RightHandIndex2",
+					"RightHandIndex3",
+					"RightHandMiddle1",
+					"RightHandMiddle2",
+					"RightHandMiddle3",
+					"RightHandPinky1",
+					"RightHandPinky2",
+					"RightHandPinky3",
+					"RightHandRing1",
+					"RightHandRing2",
+					"RightHandRing3",
+					"RightHandThumb1",
+					"RightHandThumb2",
+					"RightHandThumb3"
+				]
+			],
+			"source_bounds": "[P: (-0.005292, 0.0, -0.003295), S: (0.010634, 0.0175, 0.00659)]"
+		},
+		{
+			"animations": [],
+			"asset": "japanese-house",
+			"draw_calls_last_frame": 30.0,
+			"mesh_nodes": 5,
+			"primitives_last_frame": 51088.0,
+			"rigs": [],
+			"source_bounds": "[P: (-7.181934, 0.0, -5.25), S: (14.36387, 5.744736, 10.5)]"
+		},
+		{
+			"animations": [],
+			"asset": "japanese-bridge",
+			"draw_calls_last_frame": 2.0,
+			"mesh_nodes": 1,
+			"primitives_last_frame": 13698.0,
+			"rigs": [],
+			"source_bounds": "[P: (-1.8, 0.0, -0.58), S: (3.6, 1.509, 1.16)]"
+		},
+		{
+			"animations": [
+				{
+					"changed_bones": 22,
+					"name": "run",
+					"seconds": 0.625
+				},
+				{
+					"changed_bones": 22,
+					"name": "walk",
+					"seconds": 1.0
+				}
+			],
+			"asset": "ninja-rigged-reduced",
+			"draw_calls_last_frame": 2.0,
+			"mesh_nodes": 1,
+			"primitives_last_frame": 89998.0,
+			"rigs": [
+				[
+					"Hips",
+					"LeftUpLeg",
+					"LeftLeg",
+					"LeftFoot",
+					"LeftToeBase",
+					"RightUpLeg",
+					"RightLeg",
+					"RightFoot",
+					"RightToeBase",
+					"Spine02",
+					"Spine01",
+					"Spine",
+					"LeftShoulder",
+					"LeftArm",
+					"LeftForeArm",
+					"LeftHand",
+					"neck",
+					"Head",
+					"head_end",
+					"headfront",
+					"RightShoulder",
+					"RightArm",
+					"RightForeArm",
+					"RightHand"
+				]
+			],
+			"source_bounds": "[P: (-0.005292, -0.000009, -0.05938), S: (0.009758, 0.017515, 0.004283)]"
+		},
+		{
+			"animations": [
+				{
+					"changed_bones": 23,
+					"name": "run",
+					"seconds": 0.625
+				},
+				{
+					"changed_bones": 23,
+					"name": "walk",
+					"seconds": 1.0
+				}
+			],
+			"asset": "samurai-rigged-reduced",
+			"draw_calls_last_frame": 2.0,
+			"mesh_nodes": 1,
+			"primitives_last_frame": 88502.0,
+			"rigs": [
+				[
+					"Hips",
+					"LeftUpLeg",
+					"LeftLeg",
+					"LeftFoot",
+					"LeftToeBase",
+					"RightUpLeg",
+					"RightLeg",
+					"RightFoot",
+					"RightToeBase",
+					"Spine02",
+					"Spine01",
+					"Spine",
+					"LeftShoulder",
+					"LeftArm",
+					"LeftForeArm",
+					"LeftHand",
+					"LeftHandIndex1",
+					"LeftHandIndex2",
+					"LeftHandIndex3",
+					"LeftHandMiddle1",
+					"LeftHandMiddle2",
+					"LeftHandMiddle3",
+					"LeftHandPinky1",
+					"LeftHandPinky2",
+					"LeftHandPinky3",
+					"LeftHandRing1",
+					"LeftHandRing2",
+					"LeftHandRing3",
+					"LeftHandThumb1",
+					"LeftHandThumb2",
+					"LeftHandThumb3",
+					"neck",
+					"Head",
+					"head_end",
+					"headfront",
+					"RightShoulder",
+					"RightArm",
+					"RightForeArm",
+					"RightHand",
+					"RightHandIndex1",
+					"RightHandIndex2",
+					"RightHandIndex3",
+					"RightHandMiddle1",
+					"RightHandMiddle2",
+					"RightHandMiddle3",
+					"RightHandPinky1",
+					"RightHandPinky2",
+					"RightHandPinky3",
+					"RightHandRing1",
+					"RightHandRing2",
+					"RightHandRing3",
+					"RightHandThumb1",
+					"RightHandThumb2",
+					"RightHandThumb3"
+				]
+			],
+			"source_bounds": "[P: (-0.0053, -0.000005, -0.003297), S: (0.010632, 0.017507, 0.006586)]"
+		}
+	],
+	"device": "Intel(R) Iris(R) Xe Graphics",
+	"engine": "4.7.2-stable (official)",
+	"renderer": "gl_compatibility",
+	"scope": "Isolated asset import, six views and clip playback. No campaign, retargeting or Android performance approval."
+}

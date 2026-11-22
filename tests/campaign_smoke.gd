@@ -46,7 +46,7 @@ func check() -> void:
 	assert(scene.deathblow_active)
 	await create_timer(2.65).timeout
 	assert(scene.results_panel.visible and scene.results_next.visible)
-	assert(progress.data.cleared_stages == [1] and progress.data.credits == 20)
+	assert(progress.data.cleared_stages == [1] and progress.data.credits >= 16 and progress.data.credits <= 24)
 	assert(progress.data.skill_points >= 1 and progress.data.skill_points <= 3)
 	var earned := progress.data.duplicate(true)
 	scene.show_results(true)

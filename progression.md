@@ -32,7 +32,7 @@ Source of truth: `docs/CREATION.md` (primary roadmap), `docs/CORE.md`, and `docs
 - [x] Attack/block/deflect/hit/stagger/Mikiri animations and automatic final-heart deathblow with cinematic camera.
 - [x] Red danger kanji and sound for enemy thrust/spin windups, with counter/interruption cleanup.
 - [x] Imported katana, Kenney clash/sweep/dust effects, 22 extracted combat effects and three converted music tracks; Sound / Enable Sound defaults ON.
-- [x] Boss-memory roster/unlock persistence and rewardless mode policies; Gate Warden has a playable prototype rematch, other bosses remain pending.
+- [x] Boss-memory roster/unlock persistence and rewardless mode policies; All nine story bosses have playable prototype rematches.
 
 ## Combat and items remaining
 
@@ -92,9 +92,9 @@ Source of truth: `docs/CREATION.md` (primary roadmap), `docs/CORE.md`, and `docs
 - [x] Reflection, Trials and Guided Training grant no XP, credits, skills, loot or ranked results and never spend owned inventory.
 - [x] Trials of the Fallen: select two or more unlocked bosses in listed order; carry vitality, hearts, Focus, buffs, cooldowns and remaining temporary items between bosses. Retry/defeat restarts from the first boss with fresh temporary supplies.
 - [x] Durable non-economic records: best clear time and most perfect deflects for each Reflection and ordered Trial roster.
-- [ ] Four original optional bosses: Veil Dancer, Twin Beasts, Memory of the Father, Ash Demon.
+- [x] Four permanent optional challenge prototypes: Veil Dancer, sequential Twin Beasts, Memory of the Father, Ash Demon. Finished bespoke art remains pending.
 - [ ] Rotating Seasonal Hunts, event rewards/inventory policy and returning schedules. These require decisions and/or online scheduling and are deferred.
-- [ ] Permanent optional-boss Reflection unlocks after implemented event first clears; the unlock mechanism exists but optional encounters do not yet.
+- [x] Permanent optional-boss Reflection unlocks and outfit color rewards after optional challenge victories.
 - [ ] Server-validated event scheduling; never treat the device clock as secure authority.
 
 ## Authoritative LAN multiplayer
@@ -133,7 +133,7 @@ Source of truth: `docs/CREATION.md` (primary roadmap), `docs/CORE.md`, and `docs
 - [ ] Skeletal animation, authored character art, textures, VFX/audio, cosmetics and narrative polish.
 - [x] Reed-field decoration uses three MultiMesh batches instead of individual tuft draw nodes.
 - [ ] LOD/material optimization and physical low/mid-range-phone profiling; no FPS claim is made.
-- [ ] Android SDK, OpenJDK 17, export templates, presets and reproducible debug APK builds.
+- [x] Android SDK, compatible JDK 23, Godot 4.7.2 export templates, presets and reproducible signed test APK builds.
 - [ ] Physical-device touch, orientation, resolution, FPS/1% lows, timing, memory and thermal tests.
 - [ ] Airplane-mode campaign, progress survival across force-close/reopen, and offline boss-replay acceptance.
 - [ ] Lab acceptance: five levels, goals, results/retry/next/menu, save/unlock persistence, Android controls, two-phone LAN Host/Join.
@@ -411,3 +411,7 @@ OpenGL; its software SwiftShader renderer encountered a known shader-linking iss
 - [x] Verify viewport coverage and touch control bounds at 16:9, 19.5:9, 20:9, ultrawide and 4:3 sizes (`tests/screen_fit_smoke.gd`).
 - [x] Increment Android version to 1.5.1 / code 2 for installation over the existing test build.
 - [x] Rebuild and signature-verify APK 1.5.1; install and visually verify full-screen menu/combat on a 2340x1080 Android 16 emulator. Captures are in `builds/android/validation/`.
+
+## Task 2 implementation
+
+See `task2.md` for the current offline implementation status, validation evidence and explicit remaining art/device work. See `movesets.md` for boss phase planning and `docs/offline_balance.md` for reward ranges and economy review.

@@ -1,0 +1,35 @@
+{
+	"device": "Intel(R) Iris(R) Xe Graphics",
+	"fps_cap": 60,
+	"renderer": "gl_compatibility",
+	"runs": [
+		{
+			"art": "baseline",
+			"boss_hearts": 3,
+			"boss_hp": 1000.0,
+			"draw_calls_last_frame": 495.0,
+			"duration_seconds": 8.011894,
+			"median_frame_ms": 165.298,
+			"p95_frame_ms": 180.745,
+			"player_hp": 888.914491206408,
+			"primitives_last_frame": 198248.0,
+			"recorded_frames": 51,
+			"static_memory_bytes": 81899636.0
+		},
+		{
+			"art": "candidate",
+			"boss_hearts": 3,
+			"boss_hp": 1000.0,
+			"draw_calls_last_frame": 350.0,
+			"duration_seconds": 8.074963,
+			"median_frame_ms": 125.937,
+			"p95_frame_ms": 167.103,
+			"player_hp": 981.216549038887,
+			"primitives_last_frame": 173944.0,
+			"recorded_frames": 65,
+			"static_memory_bytes": 82170388.0
+		}
+	],
+	"scope": "Desktop actual boss combat with frame readback/PNG capture overhead; not Android benchmarking or isolated GPU timing",
+	"viewport": "1280x720"
+}

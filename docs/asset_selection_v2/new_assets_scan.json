@@ -1,0 +1,3529 @@
+{
+  "scope": "Static GLB inspection only; source files unchanged. No new Godot import, deformation, licensing clearance or Android profiling performed.",
+  "triangle_note": "Unique mesh primitive triangle count, not runtime instances or draw calls.",
+  "assets": [
+    {
+      "file": "ash_demon_high.glb",
+      "bytes": 26547268,
+      "sha256": "1691e34e5a09d6c3922e53d8b70c4454eab9e749344d083c329c4a3e10db3c3c",
+      "triangles_unique_meshes": 388398,
+      "meshes": 5,
+      "surfaces": 5,
+      "materials": 1,
+      "skins": [
+        25
+      ],
+      "skinned_surfaces": 5,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "emissiveTexture": 1,
+        "baseColorTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "sunita.gupta198011 (https://sketchfab.com/sunita.gupta198011)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/lava-monster-rigged-42b6480b0dec45d8b5aa03b41fb2521c",
+          "title": "Lava Monster (Rigged)"
+        },
+        "generator": "Sketchfab-16.72.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "High geometry cost for target phones; lower texture resolution does not reduce triangles."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "ash_demon_low.glb",
+      "bytes": 23340240,
+      "sha256": "d7f0c877398dc2e7bcb2d4a2a7abe7339e5b45082aa49313bc5c16f9ae7f0930",
+      "triangles_unique_meshes": 388398,
+      "meshes": 5,
+      "surfaces": 5,
+      "materials": 1,
+      "skins": [
+        25
+      ],
+      "skinned_surfaces": 5,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "emissiveTexture": 1,
+        "baseColorTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "sunita.gupta198011 (https://sketchfab.com/sunita.gupta198011)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/lava-monster-rigged-42b6480b0dec45d8b5aa03b41fb2521c",
+          "title": "Lava Monster (Rigged)"
+        },
+        "generator": "Sketchfab-16.72.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "High geometry cost for target phones; lower texture resolution does not reduce triangles."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "bridge_guardian_low.glb",
+      "bytes": 4139704,
+      "sha256": "bb8b74da1d404093623f4365fab13a167b26d76f2793d4a409ce1756377a8719",
+      "triangles_unique_meshes": 21976,
+      "meshes": 4,
+      "surfaces": 4,
+      "materials": 4,
+      "skins": [
+        76
+      ],
+      "skinned_surfaces": 4,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "LA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            256,
+            256
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            256,
+            256
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            256,
+            256
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "specularTexture": 1,
+        "normalTexture": 4,
+        "baseColorTexture": 4,
+        "metallicRoughnessTexture": 3
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "Chenchanchong (https://sketchfab.com/Chenchanchong)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/female-warrior-4146f2baae544bde97a1cfa2d3c16b28",
+          "title": "Female Warrior"
+        },
+        "generator": "Sketchfab-16.74.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "colossus_high.glb",
+      "bytes": 173385536,
+      "sha256": "22b7d398d2958c0d3e34ae84a8b0c03e212e71870a99aefdbe6c776c26acb03b",
+      "triangles_unique_meshes": 61174,
+      "meshes": 2,
+      "surfaces": 2,
+      "materials": 2,
+      "skins": [],
+      "skinned_surfaces": 0,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            8192,
+            8192
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            8192,
+            8192
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            8192,
+            8192
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "normalTexture": 1,
+        "occlusionTexture": 1,
+        "baseColorTexture": 1,
+        "metallicRoughnessTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "Robin.Mikalsen (https://sketchfab.com/Robin.Mikalsen)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/troll-a2b22d2fd97e4f63909fcb9fb8cb53d6",
+          "title": "TROLL"
+        },
+        "generator": "Sketchfab-12.66.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "No glTF skin: requires rigging/skinning or another deformation approach before articulated gameplay."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "colossus_low.glb",
+      "bytes": 51946192,
+      "sha256": "ea9a0036e20d797600eb51e077c288642571cff905d7b3c70794c1ddb0561e6b",
+      "triangles_unique_meshes": 61174,
+      "meshes": 2,
+      "surfaces": 2,
+      "materials": 2,
+      "skins": [],
+      "skinned_surfaces": 0,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "normalTexture": 1,
+        "occlusionTexture": 1,
+        "baseColorTexture": 1,
+        "metallicRoughnessTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "Robin.Mikalsen (https://sketchfab.com/Robin.Mikalsen)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/troll-a2b22d2fd97e4f63909fcb9fb8cb53d6",
+          "title": "TROLL"
+        },
+        "generator": "Sketchfab-12.66.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "No glTF skin: requires rigging/skinning or another deformation approach before articulated gameplay."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "dusk_father.glb",
+      "bytes": 22405128,
+      "sha256": "525458e3dd5a030bbd26e510b3b93007c28fbd452b59c129e54cddb7b194bd8d",
+      "triangles_unique_meshes": 340877,
+      "meshes": 106,
+      "surfaces": 106,
+      "materials": 37,
+      "skins": [],
+      "skinned_surfaces": 0,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            2048
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            256,
+            512
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            256,
+            512
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            256,
+            512
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "baseColorTexture": 6,
+        "normalTexture": 4,
+        "metallicRoughnessTexture": 4
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "dj256 (https://sketchfab.com/dj256)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/ronin-1ba5693b714c4e9fbf5f3689b16909ae",
+          "title": "RONIN"
+        },
+        "generator": "Sketchfab-16.72.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "Actual file has no skin and no animations; rigging/skinning required before articulated combat.",
+        "High geometry cost for target phones; no reduced mesh has been generated or validated."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "NEW"
+    },
+    {
+      "file": "gate_warden_1_high.glb",
+      "bytes": 117224224,
+      "sha256": "896c8e6f005dd698b74a437b380fb69ab6fbd505c0ea2964d64c90a39cc68c0f",
+      "triangles_unique_meshes": 21590,
+      "meshes": 11,
+      "surfaces": 11,
+      "materials": 2,
+      "skins": [
+        97
+      ],
+      "skinned_surfaces": 10,
+      "animations": [
+        "ANM_IDLE",
+        "ANM_WALK",
+        "ANM_RUN",
+        "ANM_ATTACK_CRIT",
+        "ANM_DAMAGED",
+        "ANM_DEATH",
+        "ANM_LIGHT_ATTACK_2",
+        "ANM_ORC_LIGHT_ATTACK",
+        "ANM_ORC_Roar"
+      ],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "P"
+        }
+      ],
+      "texture_slots": {
+        "diffuseTexture": 2,
+        "specularGlossinessTexture": 2,
+        "normalTexture": 2,
+        "occlusionTexture": 2
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "Riltariki (https://sketchfab.com/Riltariki)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/low-poly-orc-62f1637181cb4f6aa38897f5b7ab5edf",
+          "title": "Low-poly orc"
+        },
+        "generator": "Sketchfab-12.63.0",
+        "version": "2.0"
+      },
+      "extensions_required": [
+        "KHR_materials_pbrSpecularGlossiness"
+      ],
+      "missing_dependencies": [],
+      "observations": [
+        "Requires Godot material conversion/import validation; not yet tested."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "NEW"
+    },
+    {
+      "file": "gate_warden_1_low.glb",
+      "bytes": 13632952,
+      "sha256": "d58c0e014db2f1f206a6bb24810fb32bf58c0fb8993127e15bd9257486e0a23c",
+      "triangles_unique_meshes": 21590,
+      "meshes": 11,
+      "surfaces": 11,
+      "materials": 2,
+      "skins": [
+        97
+      ],
+      "skinned_surfaces": 10,
+      "animations": [
+        "ANM_IDLE",
+        "ANM_WALK",
+        "ANM_RUN",
+        "ANM_ATTACK_CRIT",
+        "ANM_DAMAGED",
+        "ANM_DEATH",
+        "ANM_LIGHT_ATTACK_2",
+        "ANM_ORC_LIGHT_ATTACK",
+        "ANM_ORC_Roar"
+      ],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "P"
+        }
+      ],
+      "texture_slots": {
+        "diffuseTexture": 2,
+        "specularGlossinessTexture": 2,
+        "normalTexture": 2,
+        "occlusionTexture": 2
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "Riltariki (https://sketchfab.com/Riltariki)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/low-poly-orc-62f1637181cb4f6aa38897f5b7ab5edf",
+          "title": "Low-poly orc"
+        },
+        "generator": "Sketchfab-12.63.0",
+        "version": "2.0"
+      },
+      "extensions_required": [
+        "KHR_materials_pbrSpecularGlossiness"
+      ],
+      "missing_dependencies": [],
+      "observations": [
+        "Requires Godot material conversion/import validation; not yet tested."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "NEW"
+    },
+    {
+      "file": "gate_warden_2_high.glb",
+      "bytes": 8082044,
+      "sha256": "44291a7644dc3e545fb946525ed68d595fe2a73dc4ff7a6c0727d28484137340",
+      "triangles_unique_meshes": 43130,
+      "meshes": 18,
+      "surfaces": 18,
+      "materials": 1,
+      "skins": [
+        105
+      ],
+      "skinned_surfaces": 8,
+      "animations": [
+        "Walking",
+        "StaticPose"
+      ],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "LA"
+        }
+      ],
+      "texture_slots": {
+        "specularTexture": 1,
+        "normalTexture": 1,
+        "baseColorTexture": 1,
+        "metallicRoughnessTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "luch.pok (https://sketchfab.com/lvintoniyak)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/lowpoly-giant-warrior-rigged-66588f8fd6f64212abe49c7c6cababa9",
+          "title": "Lowpoly Giant Warrior (rigged)"
+        },
+        "generator": "Sketchfab-15.38.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "NEW"
+    },
+    {
+      "file": "gate_warden_2_low.glb",
+      "bytes": 3628920,
+      "sha256": "c91698437a4a57c3b501fcac4afb84370d4987e4c988b362874950b276e90824",
+      "triangles_unique_meshes": 43130,
+      "meshes": 18,
+      "surfaces": 18,
+      "materials": 1,
+      "skins": [
+        105
+      ],
+      "skinned_surfaces": 8,
+      "animations": [
+        "Walking",
+        "StaticPose"
+      ],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "LA"
+        }
+      ],
+      "texture_slots": {
+        "specularTexture": 1,
+        "normalTexture": 1,
+        "baseColorTexture": 1,
+        "metallicRoughnessTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "luch.pok (https://sketchfab.com/lvintoniyak)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/lowpoly-giant-warrior-rigged-66588f8fd6f64212abe49c7c6cababa9",
+          "title": "Lowpoly Giant Warrior (rigged)"
+        },
+        "generator": "Sketchfab-15.38.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "NEW"
+    },
+    {
+      "file": "hall_of_echoes_high.glb",
+      "bytes": 22415436,
+      "sha256": "611c27dd3b02d5bfd7a2502afce9d6237bf40f8384ec8c4ac4fc7386072256db",
+      "triangles_unique_meshes": 33692,
+      "meshes": 7,
+      "surfaces": 7,
+      "materials": 7,
+      "skins": [],
+      "skinned_surfaces": 0,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            256,
+            256
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "normalTexture": 4,
+        "baseColorTexture": 5,
+        "metallicRoughnessTexture": 4,
+        "clearcoatNormalTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "creator424 (https://sketchfab.com/creator4241)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/monk-a37a0ea77f654aee830920ed148ec0f2",
+          "title": "Monk"
+        },
+        "generator": "Sketchfab-12.66.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "No glTF skin: requires rigging/skinning or another deformation approach before articulated gameplay."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "hall_of_echoes_low.glb",
+      "bytes": 8456204,
+      "sha256": "007f1b21555acb9edd4e10605287d2233c9be1ce75dfd207a85810059c2560aa",
+      "triangles_unique_meshes": 33692,
+      "meshes": 7,
+      "surfaces": 7,
+      "materials": 7,
+      "skins": [],
+      "skinned_surfaces": 0,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            256,
+            256
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "normalTexture": 4,
+        "baseColorTexture": 5,
+        "metallicRoughnessTexture": 4,
+        "clearcoatNormalTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "creator424 (https://sketchfab.com/creator4241)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/monk-a37a0ea77f654aee830920ed148ec0f2",
+          "title": "Monk"
+        },
+        "generator": "Sketchfab-12.66.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "No glTF skin: requires rigging/skinning or another deformation approach before articulated gameplay."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "mist_sentinel_high.glb",
+      "bytes": 81738512,
+      "sha256": "693aadddc1f1b076df78066c4eb6a1a313d6c085127f0e29b06e272d9eedf105",
+      "triangles_unique_meshes": 26896,
+      "meshes": 22,
+      "surfaces": 22,
+      "materials": 9,
+      "skins": [
+        73
+      ],
+      "skinned_surfaces": 5,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "LA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "LA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "LA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "LA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "diffuseTexture": 9,
+        "specularGlossinessTexture": 9,
+        "normalTexture": 9
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "bigrad1 (https://sketchfab.com/bigrad1)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/warriror-monk-e7280e57dd9a4ce08bdcb671d1b66147",
+          "title": "Warriror Monk"
+        },
+        "generator": "Sketchfab-12.64.0",
+        "version": "2.0"
+      },
+      "extensions_required": [
+        "KHR_materials_pbrSpecularGlossiness"
+      ],
+      "missing_dependencies": [],
+      "observations": [
+        "Required material extension needs isolated Godot import verification; no compatibility result asserted."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "mist_sentinel_low.glb",
+      "bytes": 21381972,
+      "sha256": "32ceb31821b66852fbd92bbd9e398595f60a1b7bbf84fb3b4d734be18749b179",
+      "triangles_unique_meshes": 26896,
+      "meshes": 22,
+      "surfaces": 22,
+      "materials": 9,
+      "skins": [
+        73
+      ],
+      "skinned_surfaces": 5,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "LA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "LA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "LA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "LA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "diffuseTexture": 9,
+        "specularGlossinessTexture": 9,
+        "normalTexture": 9
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "bigrad1 (https://sketchfab.com/bigrad1)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/warriror-monk-e7280e57dd9a4ce08bdcb671d1b66147",
+          "title": "Warriror Monk"
+        },
+        "generator": "Sketchfab-12.64.0",
+        "version": "2.0"
+      },
+      "extensions_required": [
+        "KHR_materials_pbrSpecularGlossiness"
+      ],
+      "missing_dependencies": [],
+      "observations": [
+        "Required material extension needs isolated Godot import verification; no compatibility result asserted."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "mortal_blade_high.glb",
+      "bytes": 19037560,
+      "sha256": "82dec2913bd8e7fb291b8956835912a5ee6838d41d4fb309ef0c5fe8f1704f49",
+      "triangles_unique_meshes": 2212,
+      "meshes": 4,
+      "surfaces": 4,
+      "materials": 1,
+      "skins": [],
+      "skinned_surfaces": 0,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "emissiveTexture": 1,
+        "normalTexture": 1,
+        "occlusionTexture": 1,
+        "baseColorTexture": 1,
+        "metallicRoughnessTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "Sam Carrier (https://sketchfab.com/samcarrier)",
+          "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+          "source": "https://sketchfab.com/3d-models/mortal-blade-a324b03f3849414f820e11447f07a050",
+          "title": "Mortal Blade"
+        },
+        "generator": "Sketchfab-12.68.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "Embedded license includes NonCommercial restriction; not cleared for commercial integration."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "mortal_blade_low.glb",
+      "bytes": 1457216,
+      "sha256": "acbd7d4a9d251cc7bb0e61c287181da8a36f5c3d997916b366b0680e2ab0f2d3",
+      "triangles_unique_meshes": 2212,
+      "meshes": 4,
+      "surfaces": 4,
+      "materials": 1,
+      "skins": [],
+      "skinned_surfaces": 0,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "emissiveTexture": 1,
+        "normalTexture": 1,
+        "occlusionTexture": 1,
+        "baseColorTexture": 1,
+        "metallicRoughnessTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "Sam Carrier (https://sketchfab.com/samcarrier)",
+          "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+          "source": "https://sketchfab.com/3d-models/mortal-blade-a324b03f3849414f820e11447f07a050",
+          "title": "Mortal Blade"
+        },
+        "generator": "Sketchfab-12.68.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "Embedded license includes NonCommercial restriction; not cleared for commercial integration."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "sky_dragon_high.glb",
+      "bytes": 26741552,
+      "sha256": "54a814098168d80cba877c1989ae78f795fc2c283d81c666ed2ff91f24153f46",
+      "triangles_unique_meshes": 50553,
+      "meshes": 2,
+      "surfaces": 2,
+      "materials": 2,
+      "skins": [
+        273
+      ],
+      "skinned_surfaces": 2,
+      "animations": [
+        "Take 001"
+      ],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "emissiveTexture": 1,
+        "clearcoatNormalTexture": 1,
+        "clearcoatTexture": 1,
+        "normalTexture": 1,
+        "baseColorTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "MAXDESIGN-3D (https://sketchfab.com/MAXDESIGN)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/chinese-dragon-a5ad5ec06f43461f95bb93e95fe7553b",
+          "title": "Chinese dragon"
+        },
+        "generator": "Sketchfab-13.66.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "sky_dragon_low.glb",
+      "bytes": 22230168,
+      "sha256": "5a11a37395be922cf9196d2029a4baa9548617801e6a7cf25734954c46a2b206",
+      "triangles_unique_meshes": 50553,
+      "meshes": 2,
+      "surfaces": 2,
+      "materials": 2,
+      "skins": [
+        273
+      ],
+      "skinned_surfaces": 2,
+      "animations": [
+        "Take 001"
+      ],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "emissiveTexture": 1,
+        "clearcoatNormalTexture": 1,
+        "clearcoatTexture": 1,
+        "normalTexture": 1,
+        "baseColorTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "MAXDESIGN-3D (https://sketchfab.com/MAXDESIGN)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/chinese-dragon-a5ad5ec06f43461f95bb93e95fe7553b",
+          "title": "Chinese dragon"
+        },
+        "generator": "Sketchfab-13.66.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "storm_heir.glb",
+      "bytes": 170668624,
+      "sha256": "8db0b26c4ee66b71fa90ad6cbec386017b6758255ada0188913dc71937060b5d",
+      "triangles_unique_meshes": 74032,
+      "meshes": 7,
+      "surfaces": 7,
+      "materials": 6,
+      "skins": [
+        147
+      ],
+      "skinned_surfaces": 6,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "P"
+        }
+      ],
+      "texture_slots": {
+        "normalTexture": 6,
+        "baseColorTexture": 6,
+        "metallicRoughnessTexture": 6,
+        "emissiveTexture": 2
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "dark_igorek (https://sketchfab.com/dark_igorek)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/shadowflame-samurai-03def921ed814b3a9de5c5962b86a45c",
+          "title": "Shadowflame Samurai"
+        },
+        "generator": "Sketchfab-17.8.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "storm_heir_low_quality.glb",
+      "bytes": 29006916,
+      "sha256": "eeb6e04ec7f7abfdd5043ff134464ab377612fdb4a2b7fce93495dbf40be5e9a",
+      "triangles_unique_meshes": 74032,
+      "meshes": 7,
+      "surfaces": 7,
+      "materials": 6,
+      "skins": [
+        147
+      ],
+      "skinned_surfaces": 6,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "normalTexture": 6,
+        "baseColorTexture": 6,
+        "metallicRoughnessTexture": 6,
+        "emissiveTexture": 2
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "dark_igorek (https://sketchfab.com/dark_igorek)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/shadowflame-samurai-03def921ed814b3a9de5c5962b86a45c",
+          "title": "Shadowflame Samurai"
+        },
+        "generator": "Sketchfab-17.8.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "the_last_oath_high.glb",
+      "bytes": 15119776,
+      "sha256": "3b353ae266b95709cf1fe10f8b837e4a9422e9a7c5e1bf50892e7d71dd649aa5",
+      "triangles_unique_meshes": 36456,
+      "meshes": 4,
+      "surfaces": 4,
+      "materials": 4,
+      "skins": [],
+      "skinned_surfaces": 0,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "normalTexture": 4,
+        "baseColorTexture": 4
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "DeimonIC93 (https://sketchfab.com/Deimon)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/shogun-1f13415e1e6d4efab65de85d1d70c872",
+          "title": "Shogun"
+        },
+        "generator": "Sketchfab-13.83.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "No glTF skin: requires rigging/skinning or another deformation approach before articulated gameplay."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "the_last_oath_low.glb",
+      "bytes": 10215320,
+      "sha256": "868dbacbcc5a3f37a2aeed680424e564abdea1f6e7b87d2d28199a47f4f4f100",
+      "triangles_unique_meshes": 36456,
+      "meshes": 4,
+      "surfaces": 4,
+      "materials": 4,
+      "skins": [],
+      "skinned_surfaces": 0,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "normalTexture": 4,
+        "baseColorTexture": 4
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "DeimonIC93 (https://sketchfab.com/Deimon)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/shogun-1f13415e1e6d4efab65de85d1d70c872",
+          "title": "Shogun"
+        },
+        "generator": "Sketchfab-13.83.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "No glTF skin: requires rigging/skinning or another deformation approach before articulated gameplay."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "twin_beast_2_high.glb",
+      "bytes": 123715912,
+      "sha256": "6fd5325eb4f0402084c5fafa4ff5da7306c31214e688fb0b9d01cb4d84a73b37",
+      "triangles_unique_meshes": 1909436,
+      "meshes": 21,
+      "surfaces": 21,
+      "materials": 1,
+      "skins": [],
+      "skinned_surfaces": 0,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "normalTexture": 1,
+        "baseColorTexture": 1,
+        "metallicRoughnessTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "Pigcraft (https://sketchfab.com/s8819296)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/black-wolf-pale-eyed-fierce-dark-predator-d14d5e0957f5450eb025a18635bb0d77",
+          "title": "Black Wolf – Pale-Eyed Fierce Dark Predator"
+        },
+        "generator": "Sketchfab-17.20.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "No glTF skin: requires rigging/skinning or another deformation approach before articulated gameplay.",
+        "High geometry cost for target phones; lower texture resolution does not reduce triangles."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "twin_beasts_1.glb",
+      "bytes": 55197524,
+      "sha256": "9f009a16244ff4cfa0dd96a1dc5caafdce67efd1100d7ea5e34c18ab67e60231",
+      "triangles_unique_meshes": 35323,
+      "meshes": 2,
+      "surfaces": 2,
+      "materials": 2,
+      "skins": [
+        154
+      ],
+      "skinned_surfaces": 2,
+      "animations": [
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Act01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Act02",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Act03",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_AttackDelay_01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_AttackDelay_02",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_BackStep",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_DashStep",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_LeftStep",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_RightStep",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Roar",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill01_01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill01_02",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill02_01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill02_02",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill03_00",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill03_01_BackJump",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill03_01_Left",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill03_01_Right",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill03_02",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill03_02_End",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill04_01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill04_02",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill04_03",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill05_01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill05_02",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill05_03",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill06_01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill06_02",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill07_01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill07_02",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill07_03",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill07_BackStep",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill08_01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill08_02",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill08_03",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Skill09",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_Threat",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_TurnL180",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_TurnL20",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_TurnL90",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_TurnR180",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_TurnR20",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Battle_TurnR90",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_BattleRun",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_BattleSprint",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_BattleStand",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_BattleStand_Pose",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_BattleStand_Pose01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_BattleStand_PoseL",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_BattleStand_PoseR",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_BattleTrot",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_BattleWalk",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_BattleWalkBack",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Damage_Add_BattleStand_Head",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Damage_Add_BattleStand_Left",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Damage_Add_BattleStand_Right",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Damage_Add_Groggy",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Damage_Death01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Damage_Death01_Loop",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Damage_GroggyEnd",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Damage_GroggyLoop",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Damage_GroggyStart",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Damage_Staggering_Back",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Damage_Staggering_Front",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_NeutralStand",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Boss_Spawn",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_AirborneStart",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_BackStrong01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_BackWeak01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_DownFinish",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_DownLoop",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_DownStart",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_FrontStrong01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_FrontWeak01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_KnockBackFinish",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_KnockBackLoop",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_KnockBackStart",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_LeftStrong01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_LeftWeak01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_RightStrong01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_RightWeak01",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_StunEnd",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_StunLoop",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Damage_StunStart",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Normal_Spawn",
+        "SKM_Wolf|SKM_Wolf|DireWolf_Revive",
+        "SKM_Wolf|SKM_Wolf|Wolf_Normal_Battle_TurnL180",
+        "SKM_Wolf|SKM_Wolf|Wolf_Normal_Battle_TurnL20",
+        "SKM_Wolf|SKM_Wolf|Wolf_Normal_Battle_TurnL90",
+        "SKM_Wolf|SKM_Wolf|Wolf_Normal_Battle_TurnR180",
+        "SKM_Wolf|SKM_Wolf|Wolf_Normal_Battle_TurnR20",
+        "SKM_Wolf|SKM_Wolf|Wolf_Normal_Battle_TurnR90",
+        "SKM_Wolf|SKM_Wolf|Wolf_Normal_BattleRun",
+        "SKM_Wolf|SKM_Wolf|Wolf_Normal_BattleSprint",
+        "SKM_Wolf|SKM_Wolf|Wolf_Normal_BattleStand",
+        "SKM_Wolf|SKM_Wolf|Wolf_Normal_BattleTrot",
+        "SKM_Wolf|SKM_Wolf|Wolf_Normal_BattleWalk",
+        "SKM_Wolf|SKM_Wolf|Wolf_Normal_BattleWalkBack"
+      ],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "baseColorTexture": 2
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "emptypen2477 (https://sketchfab.com/emptypen2477)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/animated-wolf-0d82257ee1454f87a05458980e43f1b2",
+          "title": "Animated Wolf"
+        },
+        "generator": "Sketchfab-17.15.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "98 clips include SKM_Wolf / DireWolf_Boss identifiers: investigate original model/animation provenance; a CC BY metadata label alone does not resolve it."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "twin_beasts_2_low.glb",
+      "bytes": 111953168,
+      "sha256": "9cecd86488c7fd1f6e6afb14f4001b7b36a61512d3dc1464c21973a8c2cbe4aa",
+      "triangles_unique_meshes": 1909436,
+      "meshes": 21,
+      "surfaces": 21,
+      "materials": 1,
+      "skins": [],
+      "skinned_surfaces": 0,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/jpeg",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        }
+      ],
+      "texture_slots": {
+        "normalTexture": 1,
+        "baseColorTexture": 1,
+        "metallicRoughnessTexture": 1
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "Pigcraft (https://sketchfab.com/s8819296)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/black-wolf-pale-eyed-fierce-dark-predator-d14d5e0957f5450eb025a18635bb0d77",
+          "title": "Black Wolf – Pale-Eyed Fierce Dark Predator"
+        },
+        "generator": "Sketchfab-17.20.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [
+        "No glTF skin: requires rigging/skinning or another deformation approach before articulated gameplay.",
+        "High geometry cost for target phones; lower texture resolution does not reduce triangles."
+      ],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "veil_dancer_low.glb",
+      "bytes": 3538208,
+      "sha256": "052cdabf327d0b34f53af279f0b3c7bf0ba2b659310073e0323d49aeff21aa28",
+      "triangles_unique_meshes": 33030,
+      "meshes": 15,
+      "surfaces": 15,
+      "materials": 15,
+      "skins": [
+        138
+      ],
+      "skinned_surfaces": 15,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            512
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            512
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            512
+          ],
+          "mode": "LA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            512
+          ],
+          "mode": "L"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            512
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            256
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            256
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            256
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            256
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            256
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            256
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            1024
+          ],
+          "mode": "P"
+        }
+      ],
+      "texture_slots": {
+        "emissiveTexture": 15,
+        "baseColorTexture": 15
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "infinitymanpk (https://sketchfab.com/infinitymanpk)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/anime-dancer-fully-rigged-3d-model-7b400503a66f4c9bafd267e9f77b05c1",
+          "title": "Anime Dancer - Fully Rigged 3D Model"
+        },
+        "generator": "Sketchfab-15.36.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    },
+    {
+      "file": "veil_dancere_high.glb",
+      "bytes": 4945508,
+      "sha256": "720dd095507e119e89106ea13de07176b4c095b52451b2e59206e42bd23d6f35",
+      "triangles_unique_meshes": 33030,
+      "meshes": 15,
+      "surfaces": 15,
+      "materials": 15,
+      "skins": [
+        138
+      ],
+      "skinned_surfaces": 15,
+      "animations": [],
+      "images": [
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            1024
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            512
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            512
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            512
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            512
+          ],
+          "mode": "LA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            512
+          ],
+          "mode": "L"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            512
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            256
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            256
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            256
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            256
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            256
+          ],
+          "mode": "RGBA"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            1024,
+            256
+          ],
+          "mode": "P"
+        },
+        {
+          "name": "",
+          "mime": "image/png",
+          "size": [
+            512,
+            1024
+          ],
+          "mode": "P"
+        }
+      ],
+      "texture_slots": {
+        "emissiveTexture": 15,
+        "baseColorTexture": 15
+      },
+      "asset_metadata": {
+        "extras": {
+          "author": "infinitymanpk (https://sketchfab.com/infinitymanpk)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/anime-dancer-fully-rigged-3d-model-7b400503a66f4c9bafd267e9f77b05c1",
+          "title": "Anime Dancer - Fully Rigged 3D Model"
+        },
+        "generator": "Sketchfab-15.36.0",
+        "version": "2.0"
+      },
+      "extensions_required": [],
+      "missing_dependencies": [],
+      "observations": [],
+      "license_status": "Embedded publisher claim only; not independent rights verification.",
+      "change_since_previous_scan": "UNCHANGED"
+    }
+  ],
+  "removed_since_previous_scan": []
+}

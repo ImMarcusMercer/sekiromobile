@@ -13,20 +13,21 @@ func _has_point(point: Vector2) -> bool:
 	return point.distance_to(size * 0.5) <= size.x * 0.5
 
 func _draw() -> void:
+	var factor := size.x / 160.0
 	var center := size * 0.5
-	draw_circle(center, 79, Color(0.04, 0.05, 0.06, 0.55))
-	draw_arc(center, 79, 0, TAU, 80, Color(0.85, 0.78, 0.6, 0.7), 2.0, true)
-	draw_arc(center, TRAVEL, 0, TAU, 64, Color(0.85, 0.78, 0.6, 0.18), 1.0, true)
+	draw_circle(center, 79 * factor, Color(0.04, 0.05, 0.06, 0.55))
+	draw_arc(center, 79 * factor, 0, TAU, 80, Color(0.85, 0.78, 0.6, 0.7), 2.0, true)
+	draw_arc(center, TRAVEL * factor, 0, TAU, 64, Color(0.85, 0.78, 0.6, 0.18), 1.0, true)
 	for direction in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
-		draw_line(center + direction * 66, center + direction * 72, Color("#b5a17a"), 2, true)
-	var thumb := center + value * TRAVEL
-	draw_circle(thumb, 28, Color(0.48, 0.45, 0.36, 0.9))
-	draw_arc(thumb, 28, 0, TAU, 48, Color("#e6d2a3"), 2.0, true)
-	draw_circle(thumb, 6, Color("#e6d2a3"))
+		draw_line(center + direction * 66 * factor, center + direction * 72 * factor, Color("#b5a17a"), 2, true)
+	var thumb := center + value * TRAVEL * factor
+	draw_circle(thumb, 28 * factor, Color(0.48, 0.45, 0.36, 0.9))
+	draw_arc(thumb, 28 * factor, 0, TAU, 48, Color("#e6d2a3"), 2.0, true)
+	draw_circle(thumb, 6 * factor, Color("#e6d2a3"))
 
 func update_value(point: Vector2) -> void:
-	value = ((point - size * 0.5) / TRAVEL).limit_length(1.0)
-	if value.length() < 0.12: value = Vector2.ZERO
+	value = ((point - size * 0.5) / (TRAVEL * size.x / 160.0)).limit_length(1.0)
+	if value.length() < float(GamePreferences.current().data.joystick_deadzone): value = Vector2.ZERO
 	queue_redraw()
 
 func release() -> void:

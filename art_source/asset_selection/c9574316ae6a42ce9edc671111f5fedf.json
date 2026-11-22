@@ -1,0 +1,252 @@
+{
+  "animationCount": 0,
+  "categories": [
+    {
+      "uid": "2d643ff5ed03405b9c34ecdffff9d8d8",
+      "name": "Characters & Creatures",
+      "slug": "characters-creatures",
+      "uri": "https://api.sketchfab.com/v3/categories/2d643ff5ed03405b9c34ecdffff9d8d8",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/f778c3dbe6efa00a06c257762c0e27ef-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/2d643ff5ed03405b9c34ecdffff9d8d8/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/2d643ff5ed03405b9c34ecdffff9d8d8/800x450.png"
+        }
+      ]
+    }
+  ],
+  "commentCount": 0,
+  "createdAt": "2024-04-27T22:07:43.256121",
+  "embedUrl": "https://sketchfab.com/models/c9574316ae6a42ce9edc671111f5fedf/embed",
+  "faceCount": 167096,
+  "isAgeRestricted": false,
+  "license": {
+    "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+    "label": "CC Attribution",
+    "fullName": "Creative Commons Attribution",
+    "requirements": "Author must be credited. Commercial use is allowed.",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "slug": "by"
+  },
+  "likeCount": 24,
+  "name": "Young female samurai Character",
+  "publishedAt": "2024-04-27T22:19:45.523566",
+  "soundCount": 0,
+  "staffpickedAt": null,
+  "tags": [
+    {
+      "name": "samurai",
+      "slug": "samurai",
+      "uri": "https://api.sketchfab.com/v3/tags/samurai"
+    },
+    {
+      "name": "chinese",
+      "slug": "chinese",
+      "uri": "https://api.sketchfab.com/v3/tags/chinese"
+    },
+    {
+      "name": "woman",
+      "slug": "woman",
+      "uri": "https://api.sketchfab.com/v3/tags/woman"
+    },
+    {
+      "name": "Kimono",
+      "slug": "kimono",
+      "uri": "https://api.sketchfab.com/v3/tags/kimono"
+    },
+    {
+      "name": "Female character",
+      "slug": "female-character",
+      "uri": "https://api.sketchfab.com/v3/tags/female-character"
+    },
+    {
+      "name": "character design",
+      "slug": "character-design",
+      "uri": "https://api.sketchfab.com/v3/tags/character-design"
+    },
+    {
+      "name": "charactermodel",
+      "slug": "charactermodel",
+      "uri": "https://api.sketchfab.com/v3/tags/charactermodel"
+    },
+    {
+      "name": "character-model",
+      "slug": "character-model",
+      "uri": "https://api.sketchfab.com/v3/tags/character-model"
+    },
+    {
+      "name": "femalecharacter",
+      "slug": "femalecharacter",
+      "uri": "https://api.sketchfab.com/v3/tags/femalecharacter"
+    },
+    {
+      "name": "womancharacter",
+      "slug": "womancharacter",
+      "uri": "https://api.sketchfab.com/v3/tags/womancharacter"
+    },
+    {
+      "name": "chinese-style",
+      "slug": "chinese-style",
+      "uri": "https://api.sketchfab.com/v3/tags/chinese-style"
+    },
+    {
+      "name": "samuraiwarriors",
+      "slug": "samuraiwarriors",
+      "uri": "https://api.sketchfab.com/v3/tags/samuraiwarriors"
+    },
+    {
+      "name": "female-nude",
+      "slug": "female-nude",
+      "uri": "https://api.sketchfab.com/v3/tags/female-nude"
+    },
+    {
+      "name": "woman3d",
+      "slug": "woman3d",
+      "uri": "https://api.sketchfab.com/v3/tags/woman3d"
+    },
+    {
+      "name": "samurai-katana",
+      "slug": "samurai-katana",
+      "uri": "https://api.sketchfab.com/v3/tags/samurai-katana"
+    },
+    {
+      "name": "character",
+      "slug": "character",
+      "uri": "https://api.sketchfab.com/v3/tags/character"
+    },
+    {
+      "name": "female",
+      "slug": "female",
+      "uri": "https://api.sketchfab.com/v3/tags/female"
+    },
+    {
+      "name": "characterdesign",
+      "slug": "characterdesign",
+      "uri": "https://api.sketchfab.com/v3/tags/characterdesign"
+    },
+    {
+      "name": "korean-style",
+      "slug": "korean-style",
+      "uri": "https://api.sketchfab.com/v3/tags/korean-style"
+    },
+    {
+      "name": "female-body-base-mesh",
+      "slug": "female-body-base-mesh",
+      "uri": "https://api.sketchfab.com/v3/tags/female-body-base-mesh"
+    },
+    {
+      "name": "kimonogirl",
+      "slug": "kimonogirl",
+      "uri": "https://api.sketchfab.com/v3/tags/kimonogirl"
+    },
+    {
+      "name": "female_fashion",
+      "slug": "female_fashion",
+      "uri": "https://api.sketchfab.com/v3/tags/female_fashion"
+    }
+  ],
+  "thumbnails": {
+    "images": [
+      {
+        "uid": "5b829345530b49a683722623c0b7d050",
+        "width": 1920,
+        "height": 1080,
+        "size": 204911,
+        "url": "https://media.sketchfab.com/models/c9574316ae6a42ce9edc671111f5fedf/thumbnails/800346d71d4e4e14bd096e70875853b6/24710e16dc25438d8e44a839d26ebb6d.jpeg"
+      },
+      {
+        "uid": "bc44549d9509411f81459de8631fd89b",
+        "width": 1024,
+        "height": 576,
+        "size": 39772,
+        "url": "https://media.sketchfab.com/models/c9574316ae6a42ce9edc671111f5fedf/thumbnails/800346d71d4e4e14bd096e70875853b6/94ee52432b27409ea29e72b7886120ac.jpeg"
+      },
+      {
+        "uid": "581283700dc1414a9e648cad6ad9f5f6",
+        "width": 720,
+        "height": 405,
+        "size": 23023,
+        "url": "https://media.sketchfab.com/models/c9574316ae6a42ce9edc671111f5fedf/thumbnails/800346d71d4e4e14bd096e70875853b6/756b6355be7b42dfaf68610b40389f0e.jpeg"
+      },
+      {
+        "uid": "35afa77f142b414596ccd1c9385b32db",
+        "width": 256,
+        "height": 144,
+        "size": 5188,
+        "url": "https://media.sketchfab.com/models/c9574316ae6a42ce9edc671111f5fedf/thumbnails/800346d71d4e4e14bd096e70875853b6/cbb2cb7a2c3e4354977a5bff63caa335.jpeg"
+      },
+      {
+        "uid": "b3f247be77fa492a9b660d98abac093b",
+        "width": 64,
+        "height": 36,
+        "size": 1267,
+        "url": "https://media.sketchfab.com/models/c9574316ae6a42ce9edc671111f5fedf/thumbnails/800346d71d4e4e14bd096e70875853b6/9617a2edc2514bb3babc0f0ef9788fa0.jpeg"
+      }
+    ]
+  },
+  "uid": "c9574316ae6a42ce9edc671111f5fedf",
+  "uri": "https://api.sketchfab.com/v3/models/c9574316ae6a42ce9edc671111f5fedf",
+  "user": {
+    "uid": "9667a00800fd469fb1a8b13fd9936cca",
+    "username": "Dawood3D",
+    "displayName": "Syed's Creation",
+    "account": "basic",
+    "profileUrl": "https://sketchfab.com/Dawood3D",
+    "avatar": {
+      "uid": "9eb108c0e61d4afa8c7008f2d56fb82b",
+      "uri": "https://api.sketchfab.com/v3/avatars/9eb108c0e61d4afa8c7008f2d56fb82b",
+      "images": [
+        {
+          "width": 32,
+          "height": 32,
+          "size": 1226,
+          "url": "https://media.sketchfab.com/avatars/9eb108c0e61d4afa8c7008f2d56fb82b/b36189122bc94eb5b949270fd8524880.jpeg"
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "size": 1816,
+          "url": "https://media.sketchfab.com/avatars/9eb108c0e61d4afa8c7008f2d56fb82b/6c69927454b54326b6866deb43a0784e.jpeg"
+        },
+        {
+          "width": 90,
+          "height": 90,
+          "size": 3402,
+          "url": "https://media.sketchfab.com/avatars/9eb108c0e61d4afa8c7008f2d56fb82b/107a67ec01b14074a8b653ba9f53ca54.jpeg"
+        },
+        {
+          "width": 100,
+          "height": 100,
+          "size": 3884,
+          "url": "https://media.sketchfab.com/avatars/9eb108c0e61d4afa8c7008f2d56fb82b/942d451a2ae3417bb515219c51147787.jpeg"
+        }
+      ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/9667a00800fd469fb1a8b13fd9936cca"
+  },
+  "vertexCount": 87895,
+  "viewCount": 1461,
+  "viewerUrl": "https://sketchfab.com/3d-models/young-female-samurai-character-c9574316ae6a42ce9edc671111f5fedf",
+  "isDownloadable": true,
+  "isProtected": false,
+  "description": "A Young female samurai Character with sword and clothing hidden faces are not deleted. it has all the Textures baked. All the UVs are unwrapped.The model is totally free and ready for Use",
+  "price": null,
+  "downloadCount": 230,
+  "editorUrl": "https://sketchfab.com/models/c9574316ae6a42ce9edc671111f5fedf/edit",
+  "status": {
+    "warning": {},
+    "processing": "SUCCEEDED"
+  },
+  "source": "website",
+  "hasCommentsDisabled": false,
+  "updatedAt": "2024-05-17T20:23:50.858521",
+  "pbrType": null,
+  "textureCount": 8,
+  "materialCount": 9
+}

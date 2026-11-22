@@ -1,0 +1,9 @@
+{
+  "authoring": "Original project artwork; no third-party inputs",
+  "source": "art_source/oath/last_oath_polearm.blend",
+  "builder": "tools/build_oath_polearm.py",
+  "triangles": 3156,
+  "materials": 5,
+  "grip_origin": "Godot (0,0,0); blade toward +Y",
+  "status": "Integrated weapon, not a claim of reference-image graphics quality"
+}

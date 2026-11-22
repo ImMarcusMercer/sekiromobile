@@ -36,18 +36,28 @@ func _process(delta: float) -> void:
 	clock += delta
 	if not is_instance_valid(fighter): queue_free(); return
 	var special := fighter.attack_kind.begins_with("art_") or not CombatRules.warning_type(fighter.attack_kind).is_empty() or fighter.attack_kind == "heavy"
+	if not fighter.boss_strike_profile.is_empty(): special = true
 	var striking := fighter.attack_left > 0 and special and fighter.attack_impact_left < 0.20 and fighter.attack_impact_left > -0.20 and not fighter.combat_locked
 	if fighter.reversal_left > 0 and fighter.anim_player.assigned_animation == "art_reversal": striking = true
 	if fighter.attack_kind == "art_flow" and fighter.followup_left > 0 and fighter.followup_left < 0.20: striking = true
-	if striking and is_instance_valid(fighter.katana_model) and fighter.base_character.is_visible_in_tree():
-		var tip := fighter.katana_model.to_global(Vector3(0.49,0.025,0))
-		var base := fighter.katana_model.to_global(Vector3(-0.12,0.025,0))
+	var equipment := fighter.get_node_or_null("OathEquipment")
+	if equipment != null and equipment.mode == "sheathed": striking = false
+	if striking and fighter.presentation_weapon().is_visible_in_tree() and fighter.base_character.is_visible_in_tree():
+		var segment := fighter.blade_segment()
+		var tip := segment[1]
+		var base := segment[0]
 		if not samples.is_empty() and tip.distance_to(samples.back().tip) > 3.0: samples.clear()
 		if samples.is_empty() or tip.distance_to(samples.back().tip) > 0.012:
 			samples.append({"tip":tip, "base":base, "time":clock, "serial":fighter.attack_serial})
 	while not samples.is_empty() and (clock-samples.front().time > LIFETIME or samples.size()>32): samples.pop_front()
 	ribbon.clear_surfaces()
 	if samples.size()<2: return
+	var connected := false
+	for index in range(1,samples.size()):
+		if samples[index-1].serial == samples[index].serial:
+			connected = true
+			break
+	if not connected: return
 	ribbon.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in range(1,samples.size()):
 		var a := samples[i-1]

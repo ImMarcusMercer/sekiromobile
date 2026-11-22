@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+USER DATA: C:/Users/USER/AppData/Roaming/Godot/app_userdata/Sekiro-Mobile v1.5 Three-Arena Combat Prototype
+PASS: Mortal Blade branding, bounded logo layout, legacy Windows save directory retained

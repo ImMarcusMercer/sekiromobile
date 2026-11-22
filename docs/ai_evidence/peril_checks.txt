@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: kanji attacks use 0.3s setup / 0.55s for sweeps, held pose and committed direction; repeated hits cannot cancel setup/strike/recovery; damage, posture breaks, heart loss and ordinary hit-stun preserved

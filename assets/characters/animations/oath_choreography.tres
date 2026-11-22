@@ -1,0 +1,4962 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[sub_resource type="Animation" id="Animation_s6rvn"]
+length = 1.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.656, 0.8, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(0.15, 0, -0.25), Vector3(0.15, 0, -0.25), Vector3(-1.55, -0.3, 0.45), Vector3(-0.965, -0.165, 0.19350001)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.656, 0.8, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-1.6, 0, -0.15), Vector3(-1.6, 0, -0.15), Vector3(-0.7, 0.3, 0.15), Vector3(-0.439, 0.165, 0.0825)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.656, 0.8, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.18, -0.2, -0.03), Vector3(-0.18, -0.2, -0.03), Vector3(0.28, 0.35, 0.06), Vector3(0.154, 0.1925, 0.033)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.656, 0.8, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 1.08, 0.05), Vector3(0, 1.08, 0.05), Vector3(0, 0.81, -0.15), Vector3(0, 0.8955, -0.0825)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.656, 0.8, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.48, 0.8, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.65, 0.8, 1.3, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(-0.1, 1, -0.1), Vector3(0.25, 1.8, 0.28), Vector3(0.2, 1.85, 0.25), Vector3(0.25, 1.65, -0.35), Vector3(0.25, 1.65, -0.35)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.65, 0.8, 1.3, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-2.4, 0, 0), Vector3(0, 0, 0.65), Vector3(0, 0, 0.65), Vector3(-0.78, 0, 0), Vector3(-0.78, 0, 0)]
+}
+metadata/impact_time = 0.8
+metadata/weapon = "polearm"
+metadata/attack = "wind_bolt"
+metadata/pose = "lightning"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/non_damaging = true
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_devxy"]
+length = 2.85
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 2.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 2.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(-0.75, 0, 0.4), Vector3(-0.75, 0, 0.4), Vector3(-0.95, 0, 0.45), Vector3(-0.635, 0, 0.19350001)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 2.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-0.5, 0, -0.2), Vector3(-0.5, 0, -0.2), Vector3(-0.6, 0, -0.2), Vector3(-0.384, 0, -0.11000001)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 2.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.91, 0), Vector3(0, 0.91, 0), Vector3(0, 0.93, 0.02), Vector3(0, 0.9615, 0.011)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.6724, 0.82, 2.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.492, 0.82, 2.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.85),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2.85),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.82, 0.89, 0.99, 1.06, 1.16, 1.23, 1.33, 1.4, 1.5, 1.57),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.04, -0.2, 0), Vector3(0.08, -0.16, 0), Vector3(-0.04, -0.2, 0), Vector3(0.08, -0.16, 0), Vector3(-0.04, -0.2, 0), Vector3(0.08, -0.16, 0), Vector3(-0.04, -0.2, 0), Vector3(0.08, -0.16, 0), Vector3(-0.04, -0.2, 0), Vector3(0.08, -0.16, 0), Vector3(-0.04, -0.2, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.82, 0.89, 0.99, 1.06, 1.16, 1.23, 1.33, 1.4, 1.5, 1.57),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.3, 1.6, -0.3), Vector3(0.3, 1.62, -0.25), Vector3(0.3, 1.6, -0.3), Vector3(0.3, 1.62, -0.25), Vector3(0.3, 1.6, -0.3), Vector3(0.3, 1.62, -0.25), Vector3(0.3, 1.6, -0.3), Vector3(0.3, 1.62, -0.25), Vector3(0.3, 1.6, -0.3), Vector3(0.3, 1.62, -0.25), Vector3(0.3, 1.6, -0.3)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.82, 0.99, 1.16, 1.33, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}, {
+"args": [],
+"method": &"oath_animation_marker"
+}, {
+"args": [],
+"method": &"oath_animation_marker"
+}, {
+"args": [],
+"method": &"oath_animation_marker"
+}, {
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.82
+metadata/weapon = "polearm"
+metadata/attack = "wind_bolt"
+metadata/pose = "volley"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_n57hr"]
+length = 1.58
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 1.58),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 1.58),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(-0.75, 0, 0.4), Vector3(-0.75, 0, 0.4), Vector3(-0.95, 0, 0.45), Vector3(-0.635, 0, 0.19350001)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 1.58),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-0.5, 0, -0.2), Vector3(-0.5, 0, -0.2), Vector3(-0.6, 0, -0.2), Vector3(-0.384, 0, -0.11000001)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 1.58),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.91, 0), Vector3(0, 0.91, 0), Vector3(0, 0.93, 0.02), Vector3(0, 0.9615, 0.011)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.6724, 0.82, 1.58),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.492, 0.82, 1.58),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.58),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.58),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.82, 0.89, 0.99, 1.06, 1.16, 1.23, 1.33, 1.4, 1.5, 1.57),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.04, -0.2, 0), Vector3(0.08, -0.16, 0), Vector3(-0.04, -0.2, 0), Vector3(0.08, -0.16, 0), Vector3(-0.04, -0.2, 0), Vector3(0.08, -0.16, 0), Vector3(-0.04, -0.2, 0), Vector3(0.08, -0.16, 0), Vector3(-0.04, -0.2, 0), Vector3(0.08, -0.16, 0), Vector3(-0.04, -0.2, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.82, 0.89, 0.99, 1.06, 1.16, 1.23, 1.33, 1.4, 1.5, 1.57),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.3, 1.6, -0.3), Vector3(0.3, 1.62, -0.25), Vector3(0.3, 1.6, -0.3), Vector3(0.3, 1.62, -0.25), Vector3(0.3, 1.6, -0.3), Vector3(0.3, 1.62, -0.25), Vector3(0.3, 1.6, -0.3), Vector3(0.3, 1.62, -0.25), Vector3(0.3, 1.6, -0.3), Vector3(0.3, 1.62, -0.25), Vector3(0.3, 1.6, -0.3)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.82, 0.99, 1.16, 1.33, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}, {
+"args": [],
+"method": &"oath_animation_marker"
+}, {
+"args": [],
+"method": &"oath_animation_marker"
+}, {
+"args": [],
+"method": &"oath_animation_marker"
+}, {
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.82
+metadata/weapon = "polearm"
+metadata/attack = "wind_bolt"
+metadata/pose = "volley"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_re840"]
+length = 1.27
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 1.27),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.3, 1.6, -0.3), Vector3(0.25, 1.5, -0.15), Vector3(0.25, 1.5, -0.15), Vector3(0.12, 1.57, -0.67), Vector3(0.12, 1.57, -0.67)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 1.27),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 1.27),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.95, 0, 0.45), Vector3(-1.2, 0, -0.1), Vector3(-1.2, 0, -0.1), Vector3(-1.55, 0, -0.08), Vector3(-0.965, 0, -0.098)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 1.27),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.6, 0, -0.2), Vector3(-0.35, -0.2, -0.1), Vector3(-0.35, -0.2, -0.1), Vector3(-0.8, 0, -0.1), Vector3(-0.49400002, 0, -0.055000003)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 1.27),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.06, -0.1, 0), Vector3(-0.05, -0.32, -0.03), Vector3(-0.05, -0.32, -0.03), Vector3(0.16, 0.15, 0.02), Vector3(0.088, 0.0825, 0.011)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 1.27),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.93, 0.02), Vector3(0, 0.89, 0.08), Vector3(0, 0.89, 0.08), Vector3(0, 0.93, -0.22), Vector3(0, 0.9615, -0.121)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.492, 0.6, 1.27),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.45), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.36, 0.6, 1.27),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.64, 1.27),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, 0.34478262), Vector3(-0.22, 0.1, 0.34478262)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.57, 0.64, 1.27),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.26, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.6000000000000001
+metadata/weapon = "polearm"
+metadata/attack = "thrust"
+metadata/pose = "thrust"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, 0.34478262)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_ljr1k"]
+length = 0.63
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.186, 0.5084, 0.62, 0.63),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(0.45, 1.95, -0.15), Vector3(0.45, 1.95, -0.15), Vector3(0.1, 1.65, -0.65), Vector3(0.1, 1.65, -0.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.186, 0.5084, 0.62, 0.63),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-0.5, -0.6, -0.35), Vector3(-0.5, -0.6, -0.35), Vector3(-1.77, 0.1, 0), Vector3(-1.77, 0.1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.186, 0.5084, 0.62, 0.63),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(0.55, 0.1, -0.5), Vector3(0.55, 0.1, -0.5), Vector3(-1.65, -0.4, 0.55), Vector3(-1.02, -0.22000001, 0.24850002)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.186, 0.5084, 0.62, 0.63),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-0.85, -0.25, -0.5), Vector3(-0.85, -0.25, -0.5), Vector3(-0.8, 0.65, 0.3), Vector3(-0.49400002, 0.3575, 0.165)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.186, 0.5084, 0.62, 0.63),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.1, -0.45, -0.05), Vector3(-0.1, -0.45, -0.05), Vector3(0.16, 0.5, 0.05), Vector3(0.088, 0.275, 0.027500002)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.186, 0.5084, 0.62, 0.63),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.94, 0.06), Vector3(0, 0.94, 0.06), Vector3(0, 0.96, -0.13), Vector3(0, 0.978, -0.0715)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5084, 0.62, 0.63),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.372, 0.62, 0.63),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.62, 0.63),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, 0.18667984), Vector3(-0.22, 0.1, 0.18667984)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.485, 0.62, 0.63),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.26, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.62),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.62
+metadata/weapon = "sword"
+metadata/attack = "cross_cut"
+metadata/pose = "diagonal"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, 0.18667984)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_x4rx7"]
+length = 0.7300000000000001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.216, 0.5904, 0.72, 0.73),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 1.65, -0.65), Vector3(0.35, 1.65, -0.2), Vector3(0.35, 1.65, -0.2), Vector3(0.12, 1.6, -0.65), Vector3(0.12, 1.6, -0.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.216, 0.5904, 0.72, 0.73),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.77, 0.1, 0), Vector3(-1.57, -1.15, 0), Vector3(-1.57, -1.15, 0), Vector3(-1.57, 0.08, 0), Vector3(-1.57, 0.08, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.216, 0.5904, 0.72, 0.73),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.65, -0.4, 0.55), Vector3(0.25, -0.7, -0.75), Vector3(0.25, -0.7, -0.75), Vector3(-1.5, 0.5, 0.95), Vector3(-0.9375, 0.275, 0.46850002)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.216, 0.5904, 0.72, 0.73),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.8, 0.65, 0.3), Vector3(-0.45, -0.3, -0.6), Vector3(-0.45, -0.3, -0.6), Vector3(-0.65, 0.5, 0.2), Vector3(-0.41149998, 0.275, 0.11000001)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.216, 0.5904, 0.72, 0.73),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.16, 0.5, 0.05), Vector3(-0.05, -0.62, -0.05), Vector3(-0.05, -0.62, -0.05), Vector3(0.1, 0.65, 0.06), Vector3(0.055000003, 0.3575, 0.033)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.216, 0.5904, 0.72, 0.73),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.96, -0.13), Vector3(0, 0.88, 0.02), Vector3(0, 0.88, 0.02), Vector3(0, 0.91, -0.1), Vector3(0, 0.9505, -0.055000003)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5904, 0.72, 0.73),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.432, 0.72, 0.73),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.216, 0.54, 0.73),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, 0.18667984), Vector3(-0.22, 0.22999999, 0.18667984), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.73),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.72),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.7200000000000001
+metadata/weapon = "polearm"
+metadata/attack = "cross_cut"
+metadata/pose = "broad"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_ktuoo"]
+length = 1.99
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.04, 1.12, 1.99),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.12, 1.6, -0.65), Vector3(0.1, 2.1, -0.05), Vector3(0.1, 2.1, -0.05), Vector3(0.1, 1.7, -0.6), Vector3(0.1, 1.7, -0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.04, 1.12, 1.99),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.57, 0.08, 0), Vector3(0.15, 0, 0), Vector3(0.15, 0, 0), Vector3(-1.95, 0, 0), Vector3(-1.95, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.04, 1.12, 1.99),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.5, 0.5, 0.95), Vector3(0.5, 0, -0.12), Vector3(0.5, 0, -0.12), Vector3(-1.7, 0, 0.08), Vector3(-1.0475, 0, -0.00999999)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.04, 1.12, 1.99),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.65, 0.5, 0.2), Vector3(-1.65, -0.15, -0.25), Vector3(-1.65, -0.15, -0.25), Vector3(-0.75, 0.15, 0.12), Vector3(-0.4665, 0.0825, 0.066)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.04, 1.12, 1.99),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 0.65, 0.06), Vector3(-0.13, -0.12, -0.03), Vector3(-0.13, -0.12, -0.03), Vector3(0.26, 0.1, 0.02), Vector3(0.143, 0.055000003, 0.011)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.04, 1.12, 1.99),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.91, -0.1), Vector3(0, 0.91, 0.08), Vector3(0, 0.91, 0.08), Vector3(0, 0.9, -0.19), Vector3(0, 0.945, -0.1045)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.9184, 1.12, 1.99),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.672, 1.12, 1.99),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.99),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.99),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(1.12),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 1.1199999999999999
+metadata/weapon = "polearm"
+metadata/attack = "overhead_cut"
+metadata/pose = "overhead"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_a8j2g"]
+length = 1.85
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33, 0.902, 1.1, 1.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(0.1, 2, -0.1), Vector3(0.1, 2, -0.1), Vector3(0.1, 1.65, -0.6), Vector3(0.1, 1.65, -0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33, 0.902, 1.1, 1.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(0.1, 0, 0), Vector3(0.1, 0, 0), Vector3(-1.93, 0, 0), Vector3(-1.93, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33, 0.902, 1.1, 1.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(0.5, 0, -0.12), Vector3(0.5, 0, -0.12), Vector3(-1.7, 0, 0.08), Vector3(-1.0475, 0, -0.00999999)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.33, 0.902, 1.1, 1.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-1.65, -0.15, -0.25), Vector3(-1.65, -0.15, -0.25), Vector3(-0.75, 0.15, 0.12), Vector3(-0.4665, 0.0825, 0.066)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.33, 0.902, 1.1, 1.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.13, 0, 0), Vector3(-0.13, 0, 0), Vector3(0.26, 0.1, 0.02), Vector3(0.143, 0.055000003, 0.011)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.33, 0.902, 1.1, 1.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.77, 0.1), Vector3(0, 0.77, 0.1), Vector3(0, 0.86, -0.16), Vector3(0, 0.923, -0.088)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.902, 1.1, 1.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.66, 1.1, 1.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.85, 1.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, 1.4910276), Vector3(-0.22, 0.1, 1.4910276)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.65, 0.85, 1.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.26, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(1.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 1.1
+metadata/weapon = "polearm"
+metadata/attack = "overhead_cut"
+metadata/pose = "leap"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, 1.4910276)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_6v7c0"]
+length = 0.53
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(0.45, 1.95, -0.15), Vector3(0.45, 1.95, -0.15), Vector3(0.1, 1.65, -0.65), Vector3(0.1, 1.65, -0.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-0.5, -0.6, -0.35), Vector3(-0.5, -0.6, -0.35), Vector3(-1.77, 0.1, 0), Vector3(-1.77, 0.1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(0.55, 0.1, -0.5), Vector3(0.55, 0.1, -0.5), Vector3(-1.65, -0.4, 0.55), Vector3(-1.02, -0.22000001, 0.24850002)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-0.85, -0.25, -0.5), Vector3(-0.85, -0.25, -0.5), Vector3(-0.8, 0.65, 0.3), Vector3(-0.49400002, 0.3575, 0.165)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.1, -0.45, -0.05), Vector3(-0.1, -0.45, -0.05), Vector3(0.16, 0.5, 0.05), Vector3(0.088, 0.275, 0.027500002)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.94, 0.06), Vector3(0, 0.94, 0.06), Vector3(0, 0.96, -0.13), Vector3(0, 0.978, -0.0715)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.312, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.53),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.53),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.52),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.52
+metadata/weapon = "sword"
+metadata/attack = "cross_cut"
+metadata/pose = "diagonal"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_lbr4v"]
+length = 0.33999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 1.65, -0.65), Vector3(-0.35, 1.5, -0.4), Vector3(-0.35, 1.5, -0.4), Vector3(0.18, 1.75, -0.5), Vector3(0.18, 1.75, -0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.77, 0.1, 0), Vector3(-1.5, 0.8, 0.2), Vector3(-1.5, 0.8, 0.2), Vector3(-1.5, -0.12, 0), Vector3(-1.5, -0.12, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.65, -0.4, 0.55), Vector3(-1.25, 0.1, 0.6), Vector3(-1.25, 0.1, 0.6), Vector3(0.15, -0.3, -0.7), Vector3(-0.029999986, -0.165, -0.439)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.8, 0.65, 0.3), Vector3(-0.65, 0.5, 0.15), Vector3(-0.65, 0.5, 0.15), Vector3(-0.75, -0.4, -0.3), Vector3(-0.4665, -0.22000001, -0.165)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.16, 0.5, 0.05), Vector3(0.05, 0.4, 0.03), Vector3(0.05, 0.4, 0.03), Vector3(0.12, -0.45, -0.03), Vector3(0.066, -0.2475, -0.0165)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.96, -0.13), Vector3(0, 0.96, -0.04), Vector3(0, 0.96, -0.04), Vector3(0, 0.95, -0.12), Vector3(0, 0.97249997, -0.066)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.198, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.34),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.34),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.33),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.32999999999999996
+metadata/weapon = "sword"
+metadata/attack = "light_reverse"
+metadata/pose = "reverse"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_dey4x"]
+length = 0.61
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 0.61),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.18, 1.75, -0.5), Vector3(0.35, 1.65, -0.2), Vector3(0.35, 1.65, -0.2), Vector3(0.12, 1.6, -0.65), Vector3(0.12, 1.6, -0.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 0.61),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.5, -0.12, 0), Vector3(-1.57, -1.15, 0), Vector3(-1.57, -1.15, 0), Vector3(-1.57, 0.08, 0), Vector3(-1.57, 0.08, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 0.61),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.15, -0.3, -0.7), Vector3(0.25, -0.7, -0.75), Vector3(0.25, -0.7, -0.75), Vector3(-1.5, 0.5, 0.95), Vector3(-0.9375, 0.275, 0.46850002)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 0.61),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.75, -0.4, -0.3), Vector3(-0.45, -0.3, -0.6), Vector3(-0.45, -0.3, -0.6), Vector3(-0.65, 0.5, 0.2), Vector3(-0.41149998, 0.275, 0.11000001)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 0.61),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.12, -0.45, -0.03), Vector3(-0.05, -0.62, -0.05), Vector3(-0.05, -0.62, -0.05), Vector3(0.1, 0.65, 0.06), Vector3(0.055000003, 0.3575, 0.033)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 0.61),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.95, -0.12), Vector3(0, 0.88, 0.02), Vector3(0, 0.88, 0.02), Vector3(0, 0.91, -0.1), Vector3(0, 0.9505, -0.055000003)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.492, 0.6, 0.61),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.36, 0.6, 0.61),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.61),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.61),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.6
+metadata/weapon = "polearm"
+metadata/attack = "cross_cut"
+metadata/pose = "broad"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_x6o8q"]
+length = 0.52
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.153, 0.4182, 0.51, 0.52),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.12, 1.6, -0.65), Vector3(0.1, 2.1, -0.05), Vector3(0.1, 2.1, -0.05), Vector3(0.1, 1.7, -0.6), Vector3(0.1, 1.7, -0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.153, 0.4182, 0.51, 0.52),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.57, 0.08, 0), Vector3(0.15, 0, 0), Vector3(0.15, 0, 0), Vector3(-1.95, 0, 0), Vector3(-1.95, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.153, 0.4182, 0.51, 0.52),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.5, 0.5, 0.95), Vector3(0.5, 0, -0.12), Vector3(0.5, 0, -0.12), Vector3(-1.7, 0, 0.08), Vector3(-1.0475, 0, -0.00999999)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.153, 0.4182, 0.51, 0.52),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.65, 0.5, 0.2), Vector3(-1.65, -0.15, -0.25), Vector3(-1.65, -0.15, -0.25), Vector3(-0.75, 0.15, 0.12), Vector3(-0.4665, 0.0825, 0.066)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.153, 0.4182, 0.51, 0.52),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 0.65, 0.06), Vector3(-0.13, -0.12, -0.03), Vector3(-0.13, -0.12, -0.03), Vector3(0.26, 0.1, 0.02), Vector3(0.143, 0.055000003, 0.011)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.153, 0.4182, 0.51, 0.52),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.91, -0.1), Vector3(0, 0.91, 0.08), Vector3(0, 0.91, 0.08), Vector3(0, 0.9, -0.19), Vector3(0, 0.945, -0.1045)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4182, 0.51, 0.52),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.306, 0.51, 0.52),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.52),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.52),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.51),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.51
+metadata/weapon = "polearm"
+metadata/attack = "overhead_cut"
+metadata/pose = "overhead"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_008ir"]
+length = 1.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.195, 0.533, 0.65, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 1.7, -0.6), Vector3(0.35, 1.65, -0.2), Vector3(0.35, 1.65, -0.2), Vector3(0.12, 1.6, -0.65), Vector3(0.12, 1.6, -0.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.195, 0.533, 0.65, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.95, 0, 0), Vector3(-1.57, -1.15, 0), Vector3(-1.57, -1.15, 0), Vector3(-1.57, 0.08, 0), Vector3(-1.57, 0.08, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.195, 0.533, 0.65, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.7, 0, 0.08), Vector3(0.25, -0.7, -0.75), Vector3(0.25, -0.7, -0.75), Vector3(-1.5, 0.5, 0.95), Vector3(-0.9375, 0.275, 0.46850002)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.195, 0.533, 0.65, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.75, 0.15, 0.12), Vector3(-0.45, -0.3, -0.6), Vector3(-0.45, -0.3, -0.6), Vector3(-0.65, 0.5, 0.2), Vector3(-0.41149998, 0.275, 0.11000001)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.195, 0.533, 0.65, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.26, 0.1, 0.02), Vector3(-0.05, -0.62, -0.05), Vector3(-0.05, -0.62, -0.05), Vector3(0.1, 0.65, 0.06), Vector3(0.055000003, 0.3575, 0.033)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.195, 0.533, 0.65, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.9, -0.19), Vector3(0, 0.88, 0.02), Vector3(0, 0.88, 0.02), Vector3(0, 0.91, -0.1), Vector3(0, 0.9505, -0.055000003)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.533, 0.65, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.39, 0.65, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.65),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.6499999999999999
+metadata/weapon = "polearm"
+metadata/attack = "cross_cut"
+metadata/pose = "broad"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_2406b"]
+length = 0.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.162, 0.4428, 0.54, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(0.45, 1.95, -0.15), Vector3(0.45, 1.95, -0.15), Vector3(0.1, 1.65, -0.65), Vector3(0.1, 1.65, -0.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.162, 0.4428, 0.54, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-0.5, -0.6, -0.35), Vector3(-0.5, -0.6, -0.35), Vector3(-1.77, 0.1, 0), Vector3(-1.77, 0.1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.162, 0.4428, 0.54, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(0.55, 0.1, -0.5), Vector3(0.55, 0.1, -0.5), Vector3(-1.65, -0.4, 0.55), Vector3(-1.02, -0.22000001, 0.24850002)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.162, 0.4428, 0.54, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-0.85, -0.25, -0.5), Vector3(-0.85, -0.25, -0.5), Vector3(-0.8, 0.65, 0.3), Vector3(-0.49400002, 0.3575, 0.165)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.162, 0.4428, 0.54, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.1, -0.45, -0.05), Vector3(-0.1, -0.45, -0.05), Vector3(0.16, 0.5, 0.05), Vector3(0.088, 0.275, 0.027500002)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.162, 0.4428, 0.54, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.94, 0.06), Vector3(0, 0.94, 0.06), Vector3(0, 0.96, -0.13), Vector3(0, 0.978, -0.0715)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4428, 0.54, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.324, 0.54, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.4, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09), Vector3(-0.49667984, 0.1, -0.09), Vector3(-0.49667984, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.325, 0.4, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.26, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.54),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.54
+metadata/weapon = "sword"
+metadata/attack = "cross_cut"
+metadata/pose = "diagonal"
+metadata/foot_pose_Left = Vector3(-0.49667984, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[sub_resource type="Animation" id="Animation_dae1r"]
+length = 0.33999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 1.65, -0.65), Vector3(-0.35, 1.5, -0.4), Vector3(-0.35, 1.5, -0.4), Vector3(0.18, 1.75, -0.5), Vector3(0.18, 1.75, -0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.77, 0.1, 0), Vector3(-1.5, 0.8, 0.2), Vector3(-1.5, 0.8, 0.2), Vector3(-1.5, -0.12, 0), Vector3(-1.5, -0.12, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.65, -0.4, 0.55), Vector3(-1.25, 0.1, 0.6), Vector3(-1.25, 0.1, 0.6), Vector3(0.15, -0.3, -0.7), Vector3(-0.029999986, -0.165, -0.439)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.8, 0.65, 0.3), Vector3(-0.65, 0.5, 0.15), Vector3(-0.65, 0.5, 0.15), Vector3(-0.75, -0.4, -0.3), Vector3(-0.4665, -0.22000001, -0.165)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.16, 0.5, 0.05), Vector3(0.05, 0.4, 0.03), Vector3(0.05, 0.4, 0.03), Vector3(0.12, -0.45, -0.03), Vector3(0.066, -0.2475, -0.0165)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.96, -0.13), Vector3(0, 0.96, -0.04), Vector3(0, 0.96, -0.04), Vector3(0, 0.95, -0.12), Vector3(0, 0.97249997, -0.066)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.198, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2475, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.49667984, 0.1, -0.09), Vector3(-0.49667984, 0.22999999, -0.09), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.34),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.33),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.32999999999999996
+metadata/weapon = "sword"
+metadata/attack = "light_reverse"
+metadata/pose = "reverse"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[sub_resource type="Animation" id="Animation_858pw"]
+length = 0.33999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.18, 1.75, -0.5), Vector3(0.45, 1.95, -0.15), Vector3(0.45, 1.95, -0.15), Vector3(0.1, 1.65, -0.65), Vector3(0.1, 1.65, -0.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.5, -0.12, 0), Vector3(-0.5, -0.6, -0.35), Vector3(-0.5, -0.6, -0.35), Vector3(-1.77, 0.1, 0), Vector3(-1.77, 0.1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.15, -0.3, -0.7), Vector3(0.55, 0.1, -0.5), Vector3(0.55, 0.1, -0.5), Vector3(-1.65, -0.4, 0.55), Vector3(-1.02, -0.22000001, 0.24850002)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.75, -0.4, -0.3), Vector3(-0.85, -0.25, -0.5), Vector3(-0.85, -0.25, -0.5), Vector3(-0.8, 0.65, 0.3), Vector3(-0.49400002, 0.3575, 0.165)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.12, -0.45, -0.03), Vector3(-0.1, -0.45, -0.05), Vector3(-0.1, -0.45, -0.05), Vector3(0.16, 0.5, 0.05), Vector3(0.088, 0.275, 0.027500002)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.95, -0.12), Vector3(0, 0.94, 0.06), Vector3(0, 0.94, 0.06), Vector3(0, 0.96, -0.13), Vector3(0, 0.978, -0.0715)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.2706, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.198, 0.33, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.34),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.34),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.33),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.32999999999999996
+metadata/weapon = "sword"
+metadata/attack = "cross_cut"
+metadata/pose = "diagonal"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[sub_resource type="Animation" id="Animation_xiqe0"]
+length = 1.2400000000000002
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.177, 0.4838, 0.59, 1.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 1.65, -0.65), Vector3(0.1, 2.1, -0.05), Vector3(0.1, 2.1, -0.05), Vector3(0.1, 1.7, -0.6), Vector3(0.1, 1.7, -0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.177, 0.4838, 0.59, 1.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.77, 0.1, 0), Vector3(0.15, 0, 0), Vector3(0.15, 0, 0), Vector3(-1.95, 0, 0), Vector3(-1.95, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.177, 0.4838, 0.59, 1.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.65, -0.4, 0.55), Vector3(0.5, 0, -0.12), Vector3(0.5, 0, -0.12), Vector3(-1.7, 0, 0.08), Vector3(-1.0475, 0, -0.00999999)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.177, 0.4838, 0.59, 1.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.8, 0.65, 0.3), Vector3(-1.65, -0.15, -0.25), Vector3(-1.65, -0.15, -0.25), Vector3(-0.75, 0.15, 0.12), Vector3(-0.4665, 0.0825, 0.066)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.177, 0.4838, 0.59, 1.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.16, 0.5, 0.05), Vector3(-0.13, -0.12, -0.03), Vector3(-0.13, -0.12, -0.03), Vector3(0.26, 0.1, 0.02), Vector3(0.143, 0.055000003, 0.011)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.177, 0.4838, 0.59, 1.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.96, -0.13), Vector3(0, 0.91, 0.08), Vector3(0, 0.91, 0.08), Vector3(0, 0.9, -0.19), Vector3(0, 0.945, -0.1045)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4838, 0.59, 1.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.354, 0.59, 1.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.24),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.24),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.59),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.5900000000000001
+metadata/weapon = "sword"
+metadata/attack = "heavy"
+metadata/pose = "overhead"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[sub_resource type="Animation" id="Animation_j7s2b"]
+length = 0.47000000000000003
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.138, 0.3772, 0.46, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(0.45, 1.95, -0.15), Vector3(0.45, 1.95, -0.15), Vector3(0.1, 1.65, -0.65), Vector3(0.1, 1.65, -0.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.138, 0.3772, 0.46, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-0.5, -0.6, -0.35), Vector3(-0.5, -0.6, -0.35), Vector3(-1.77, 0.1, 0), Vector3(-1.77, 0.1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.138, 0.3772, 0.46, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(0.55, 0.1, -0.5), Vector3(0.55, 0.1, -0.5), Vector3(-1.65, -0.4, 0.55), Vector3(-1.02, -0.22000001, 0.24850002)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.138, 0.3772, 0.46, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-0.85, -0.25, -0.5), Vector3(-0.85, -0.25, -0.5), Vector3(-0.8, 0.65, 0.3), Vector3(-0.49400002, 0.3575, 0.165)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.138, 0.3772, 0.46, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.1, -0.45, -0.05), Vector3(-0.1, -0.45, -0.05), Vector3(0.16, 0.5, 0.05), Vector3(0.088, 0.275, 0.027500002)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.138, 0.3772, 0.46, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.94, 0.06), Vector3(0, 0.94, 0.06), Vector3(0, 0.96, -0.13), Vector3(0, 0.978, -0.0715)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.3772, 0.46, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.276, 0.46, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.47),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.47),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.46),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.46
+metadata/weapon = "sword"
+metadata/attack = "cross_cut"
+metadata/pose = "diagonal"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[sub_resource type="Animation" id="Animation_70mdj"]
+length = 0.32000000000000006
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.093, 0.2542, 0.31, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 1.65, -0.65), Vector3(0.3, 1.4, -0.2), Vector3(0.3, 1.4, -0.2), Vector3(0.2, 1.5, -0.7), Vector3(0.2, 1.5, -0.7)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.093, 0.2542, 0.31, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.77, 0.1, 0), Vector3(-0.8, 0, 0), Vector3(-0.8, 0, 0), Vector3(-0.8, 0, 0), Vector3(-0.8, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.093, 0.2542, 0.31, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.65, -0.4, 0.55), Vector3(-0.45, 0, -0.2), Vector3(-0.45, 0, -0.2), Vector3(-0.45, 0, -0.2), Vector3(-0.36, 0, -0.164)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.093, 0.2542, 0.31, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.8, 0.65, 0.3), Vector3(-0.3, -0.1, 0.1), Vector3(-0.3, -0.1, 0.1), Vector3(-0.7, 0, -0.2), Vector3(-0.439, 0, -0.11000001)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.093, 0.2542, 0.31, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.16, 0.5, 0.05), Vector3(-0.05, -0.2, 0), Vector3(-0.05, -0.2, 0), Vector3(0.16, 0.2, 0), Vector3(0.088, 0.11000001, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.093, 0.2542, 0.31, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.96, -0.13), Vector3(0, 0.93, 0.02), Vector3(0, 0.93, 0.02), Vector3(0, 0.91, -0.15), Vector3(0, 0.9505, -0.0825)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.2542, 0.31, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.186, 0.31, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.32),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.32),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.31),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.31000000000000005
+metadata/weapon = "sword"
+metadata/attack = "light"
+metadata/pose = "palm"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[sub_resource type="Animation" id="Animation_qwmj1"]
+length = 1.06
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 1.06),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 1.5, -0.7), Vector3(0.25, 1.5, -0.15), Vector3(0.25, 1.5, -0.15), Vector3(0.12, 1.57, -0.67), Vector3(0.12, 1.57, -0.67)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 1.06),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.8, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 1.06),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.45, 0, -0.2), Vector3(-1.2, 0, -0.1), Vector3(-1.2, 0, -0.1), Vector3(-1.55, 0, -0.08), Vector3(-0.965, 0, -0.098)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 1.06),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.7, 0, -0.2), Vector3(-0.35, -0.2, -0.1), Vector3(-0.35, -0.2, -0.1), Vector3(-0.8, 0, -0.1), Vector3(-0.49400002, 0, -0.055000003)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 1.06),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.16, 0.2, 0), Vector3(-0.05, -0.32, -0.03), Vector3(-0.05, -0.32, -0.03), Vector3(0.16, 0.15, 0.02), Vector3(0.088, 0.0825, 0.011)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.492, 0.6, 1.06),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.91, -0.15), Vector3(0, 0.89, 0.08), Vector3(0, 0.89, 0.08), Vector3(0, 0.93, -0.22), Vector3(0, 0.9615, -0.121)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.492, 0.6, 1.06),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.45), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.36, 0.6, 1.06),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.49, 0.64, 1.06),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, 0.26573122), Vector3(-0.22, 0.1, 0.26573122)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.49, 0.565, 0.64, 1.06),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.26, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.5999999999999999
+metadata/weapon = "sword"
+metadata/attack = "thrust"
+metadata/pose = "thrust"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, 0.26573122)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[sub_resource type="Animation" id="Animation_2rj25"]
+length = 1.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.135, 0.369, 0.45, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(0.35, 1.65, -0.2), Vector3(0.35, 1.65, -0.2), Vector3(0.12, 1.6, -0.65), Vector3(0.12, 1.6, -0.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.135, 0.369, 0.45, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-1.57, -1.15, 0), Vector3(-1.57, -1.15, 0), Vector3(-1.57, 0.08, 0), Vector3(-1.57, 0.08, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.135, 0.369, 0.45, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(0.25, -0.7, -0.75), Vector3(0.25, -0.7, -0.75), Vector3(-1.5, 0.5, 0.95), Vector3(-0.9375, 0.275, 0.46850002)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.135, 0.369, 0.45, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-0.45, -0.3, -0.6), Vector3(-0.45, -0.3, -0.6), Vector3(-0.65, 0.5, 0.2), Vector3(-0.41149998, 0.275, 0.11000001)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.135, 0.369, 0.45, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.05, -0.62, -0.05), Vector3(-0.05, -0.62, -0.05), Vector3(0.1, 0.65, 0.06), Vector3(0.055000003, 0.3575, 0.033)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.135, 0.369, 0.45, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.88, 0.02), Vector3(0, 0.88, 0.02), Vector3(0, 0.91, -0.1), Vector3(0, 0.9505, -0.055000003)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.369, 0.45, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.27, 0.45, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.26, -0.09), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.45, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -1.0386167), Vector3(0.22, 0.1, -1.0386167)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.45),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.45
+metadata/weapon = "polearm"
+metadata/attack = "retreat"
+metadata/pose = "broad"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -1.0386167)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_xgsoi"]
+length = 0.83
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(-0.2, 1.1, -0.2), Vector3(-0.2, 1.1, -0.2), Vector3(0.1, 1.75, -0.5), Vector3(0.1, 1.75, -0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-1.5, 0.8, 0), Vector3(-1.5, 0.8, 0), Vector3(-1.57, 0.1, 0), Vector3(-1.57, 0.1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(-0.6, 0, 0.65), Vector3(-0.6, 0, 0.65), Vector3(-1.2, 0.3, -0.9), Vector3(-0.77250004, 0.165, -0.549)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-0.4, -0.3, 0.15), Vector3(-0.4, -0.3, 0.15), Vector3(-0.75, -0.2, -0.45), Vector3(-0.4665, -0.11000001, -0.2475)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.1, -0.25, 0.05), Vector3(0.1, -0.25, 0.05), Vector3(0.16, -0.5, -0.03), Vector3(0.088, -0.275, -0.0165)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.246, 0.6724, 0.82, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.83, 0.08), Vector3(0, 0.83, 0.08), Vector3(0, 0.93, -0.18), Vector3(0, 0.9615, -0.09900001)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.6724, 0.82, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.492, 0.82, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.82, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, 0.50288534), Vector3(-0.22, 0.1, 0.50288534)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.76, 0.82, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.26, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.82),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.82
+metadata/weapon = "sword"
+metadata/attack = "cross_cut"
+metadata/pose = "draw"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, 0.50288534)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+metadata/sheathed_until = 0.7
+
+[sub_resource type="Animation" id="Animation_v35og"]
+length = 0.7700000000000001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 1.75, -0.5), Vector3(-0.35, 1.5, -0.4), Vector3(-0.35, 1.5, -0.4), Vector3(0.18, 1.75, -0.5), Vector3(0.18, 1.75, -0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.57, 0.1, 0), Vector3(-1.5, 0.8, 0.2), Vector3(-1.5, 0.8, 0.2), Vector3(-1.5, -0.12, 0), Vector3(-1.5, -0.12, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.2, 0.3, -0.9), Vector3(-1.25, 0.1, 0.6), Vector3(-1.25, 0.1, 0.6), Vector3(0.15, -0.3, -0.7), Vector3(-0.029999986, -0.165, -0.439)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.75, -0.2, -0.45), Vector3(-0.65, 0.5, 0.15), Vector3(-0.65, 0.5, 0.15), Vector3(-0.75, -0.4, -0.3), Vector3(-0.4665, -0.22000001, -0.165)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.16, -0.5, -0.03), Vector3(0.05, 0.4, 0.03), Vector3(0.05, 0.4, 0.03), Vector3(0.12, -0.45, -0.03), Vector3(0.066, -0.2475, -0.0165)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.93, -0.18), Vector3(0, 0.96, -0.04), Vector3(0, 0.96, -0.04), Vector3(0, 0.95, -0.12), Vector3(0, 0.97249997, -0.066)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.2706, 0.33, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.198, 0.33, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2475, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, 0.50288534), Vector3(-0.22, 0.22999999, 0.50288534), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.77),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.33),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.32999999999999996
+metadata/weapon = "sword"
+metadata/attack = "light_reverse"
+metadata/pose = "reverse"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[sub_resource type="Animation" id="Animation_t28n3"]
+length = 2.81
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.84, 2.296, 2.8, 2.81),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(-0.2, 1.1, -0.2), Vector3(-0.2, 1.1, -0.2), Vector3(0.1, 1.75, -0.5), Vector3(0.1, 1.75, -0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.84, 2.296, 2.8, 2.81),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-1.5, 0.8, 0), Vector3(-1.5, 0.8, 0), Vector3(-1.57, 0.1, 0), Vector3(-1.57, 0.1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.84, 2.296, 2.8, 2.81),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(-0.6, 0, 0.65), Vector3(-0.6, 0, 0.65), Vector3(-1.2, 0.3, -0.9), Vector3(-0.77250004, 0.165, -0.549)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.84, 2.296, 2.8, 2.81),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-0.4, -0.3, 0.15), Vector3(-0.4, -0.3, 0.15), Vector3(-0.75, -0.2, -0.45), Vector3(-0.4665, -0.11000001, -0.2475)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.84, 2.296, 2.8, 2.81),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.1, -0.25, 0.05), Vector3(0.1, -0.25, 0.05), Vector3(0.16, -0.5, -0.03), Vector3(0.088, -0.275, -0.0165)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.84, 2.296, 2.8, 2.81),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.83, 0.08), Vector3(0, 0.83, 0.08), Vector3(0, 0.93, -0.18), Vector3(0, 0.9615, -0.09900001)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.296, 2.8, 2.81),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.68, 2.8, 2.81),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.62, 2.8, 2.81),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, 0.62146246), Vector3(-0.22, 0.1, 0.62146246)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.62, 2.71, 2.8, 2.81),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.26, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(2.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 2.8
+metadata/weapon = "sword"
+metadata/attack = "cross_cut"
+metadata/pose = "draw"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, 0.62146246)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+metadata/sheathed_until = 2.62
+
+[sub_resource type="Animation" id="Animation_7eobh"]
+length = 0.9699999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.97),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 1.75, -0.5), Vector3(-0.35, 1.5, -0.4), Vector3(-0.35, 1.5, -0.4), Vector3(0.18, 1.75, -0.5), Vector3(0.18, 1.75, -0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.97),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.57, 0.1, 0), Vector3(-1.5, 0.8, 0.2), Vector3(-1.5, 0.8, 0.2), Vector3(-1.5, -0.12, 0), Vector3(-1.5, -0.12, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.97),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.2, 0.3, -0.9), Vector3(-1.25, 0.1, 0.6), Vector3(-1.25, 0.1, 0.6), Vector3(0.15, -0.3, -0.7), Vector3(-0.029999986, -0.165, -0.439)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.97),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.75, -0.2, -0.45), Vector3(-0.65, 0.5, 0.15), Vector3(-0.65, 0.5, 0.15), Vector3(-0.75, -0.4, -0.3), Vector3(-0.4665, -0.22000001, -0.165)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.97),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.16, -0.5, -0.03), Vector3(0.05, 0.4, 0.03), Vector3(0.05, 0.4, 0.03), Vector3(0.12, -0.45, -0.03), Vector3(0.066, -0.2475, -0.0165)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2706, 0.33, 0.97),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.93, -0.18), Vector3(0, 0.96, -0.04), Vector3(0, 0.96, -0.04), Vector3(0, 0.95, -0.12), Vector3(0, 0.97249997, -0.066)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.2706, 0.33, 0.97),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.198, 0.33, 0.97),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.2475, 0.97),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, 0.62146246), Vector3(-0.22, 0.22999999, 0.62146246), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.97),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.33),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.33000000000000007
+metadata/weapon = "sword"
+metadata/attack = "light_reverse"
+metadata/pose = "reverse"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[sub_resource type="Animation" id="Animation_etpeh"]
+length = 0.3599999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.105, 0.287, 0.35, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(0.3, 1.4, -0.2), Vector3(0.3, 1.4, -0.2), Vector3(0.2, 1.5, -0.7), Vector3(0.2, 1.5, -0.7)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.105, 0.287, 0.35, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-0.8, 0, 0), Vector3(-0.8, 0, 0), Vector3(-0.8, 0, 0), Vector3(-0.8, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.105, 0.287, 0.35, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(-0.45, 0, -0.2), Vector3(-0.45, 0, -0.2), Vector3(-0.45, 0, -0.2), Vector3(-0.36, 0, -0.164)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.105, 0.287, 0.35, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-0.3, -0.1, 0.1), Vector3(-0.3, -0.1, 0.1), Vector3(-0.7, 0, -0.2), Vector3(-0.439, 0, -0.11000001)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.105, 0.287, 0.35, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.05, -0.2, 0), Vector3(-0.05, -0.2, 0), Vector3(0.16, 0.2, 0), Vector3(0.088, 0.11000001, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.105, 0.287, 0.35, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.93, 0.02), Vector3(0, 0.93, 0.02), Vector3(0, 0.91, -0.15), Vector3(0, 0.9505, -0.0825)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.287, 0.35, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.21, 0.35, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.36),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.36),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.35),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.34999999999999987
+metadata/weapon = "sword"
+metadata/attack = "light"
+metadata/pose = "palm"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[sub_resource type="Animation" id="Animation_qm7tm"]
+length = 1.29
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.192, 0.5248, 0.64, 1.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 1.5, -0.7), Vector3(0.3, 0.8, -0.2), Vector3(0.3, 0.8, -0.2), Vector3(0.1, 1.15, -0.5), Vector3(0.1, 1.15, -0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.192, 0.5248, 0.64, 1.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.8, 0, 0), Vector3(-1.57, -1.1, 0), Vector3(-1.57, -1.1, 0), Vector3(-2.15, 0.1, 0), Vector3(-2.15, 0.1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.192, 0.5248, 0.64, 1.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.45, 0, -0.2), Vector3(-1.4, -0.5, -0.7), Vector3(-1.4, -0.5, -0.7), Vector3(-1.5, 0.5, 1), Vector3(-0.9375, 0.275, 0.496)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.192, 0.5248, 0.64, 1.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.7, 0, -0.2), Vector3(-0.25, -0.2, -0.6), Vector3(-0.25, -0.2, -0.6), Vector3(-0.35, 0.6, 0.2), Vector3(-0.2465, 0.33, 0.11000001)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.192, 0.5248, 0.64, 1.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.16, 0.2, 0), Vector3(0.18, -0.65, -0.1), Vector3(0.18, -0.65, -0.1), Vector3(0.2, 0.7, 0.12), Vector3(0.11000001, 0.385, 0.066)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.192, 0.5248, 0.64, 1.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.91, -0.15), Vector3(0, 0.67, 0.05), Vector3(0, 0.67, 0.05), Vector3(0, 0.71, -0.09), Vector3(0, 0.8405, -0.049500003)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5248, 0.64, 1.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.384, 0.64, 1.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.29),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.29),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.64),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.6400000000000001
+metadata/weapon = "sword"
+metadata/attack = "sweep"
+metadata/pose = "low_sweep"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[sub_resource type="Animation" id="Animation_pa1j4"]
+length = 0.86
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.255, 0.697, 0.85, 0.86),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(0.35, 1.65, -0.2), Vector3(0.35, 1.65, -0.2), Vector3(0.12, 1.6, -0.65), Vector3(0.12, 1.6, -0.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.255, 0.697, 0.85, 0.86),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-1.57, -1.15, 0), Vector3(-1.57, -1.15, 0), Vector3(-1.57, 0.08, 0), Vector3(-1.57, 0.08, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.255, 0.697, 0.85, 0.86),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(0.25, -0.7, -0.75), Vector3(0.25, -0.7, -0.75), Vector3(-1.5, 0.5, 0.95), Vector3(-0.9375, 0.275, 0.46850002)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.255, 0.697, 0.85, 0.86),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-0.45, -0.3, -0.6), Vector3(-0.45, -0.3, -0.6), Vector3(-0.65, 0.5, 0.2), Vector3(-0.41149998, 0.275, 0.11000001)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.255, 0.697, 0.85, 0.86),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.05, -0.62, -0.05), Vector3(-0.05, -0.62, -0.05), Vector3(0.1, 0.65, 0.06), Vector3(0.055000003, 0.3575, 0.033)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.255, 0.697, 0.85, 0.86),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.88, 0.02), Vector3(0, 0.88, 0.02), Vector3(0, 0.91, -0.1), Vector3(0, 0.9505, -0.055000003)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.697, 0.85, 0.86),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.51, 0.85, 0.86),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.86),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.86),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.85),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.85
+metadata/weapon = "polearm"
+metadata/attack = "cross_cut"
+metadata/pose = "broad"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_ctoyg"]
+length = 0.5299999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.12, 1.6, -0.65), Vector3(0.25, 1.2, -0.4), Vector3(0.25, 1.2, -0.4), Vector3(0.1, 1.65, -0.6), Vector3(0.1, 1.65, -0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.57, 0.08, 0), Vector3(-2.05, -0.6, 0), Vector3(-2.05, -0.6, 0), Vector3(-1.33, 0, 0), Vector3(-1.33, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.5, 0.5, 0.95), Vector3(-1.8, -0.2, 0.3), Vector3(-1.8, -0.2, 0.3), Vector3(0.4, 0.3, -0.4), Vector3(0.10750002, 0.165, -0.274)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.65, 0.5, 0.2), Vector3(-0.5, 0.25, 0.2), Vector3(-0.5, 0.25, 0.2), Vector3(-1.4, -0.2, -0.2), Vector3(-0.824, -0.11000001, -0.11000001)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 0.65, 0.06), Vector3(0.16, 0.3, 0.03), Vector3(0.16, 0.3, 0.03), Vector3(-0.12, -0.3, -0.04), Vector3(-0.066, -0.165, -0.022)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.91, -0.1), Vector3(0, 0.86, 0.04), Vector3(0, 0.86, 0.04), Vector3(0, 1.02, -0.1), Vector3(0, 1.011, -0.055000003)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4264, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.312, 0.52, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.53),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.53),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.52),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.5199999999999999
+metadata/weapon = "polearm"
+metadata/attack = "rising_cut"
+metadata/pose = "rising"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_gxte6"]
+length = 1.26
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.141, 0.3854, 0.47, 1.26),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 1.65, -0.6), Vector3(0.1, 2.1, -0.05), Vector3(0.1, 2.1, -0.05), Vector3(0.1, 1.7, -0.6), Vector3(0.1, 1.7, -0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.141, 0.3854, 0.47, 1.26),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.33, 0, 0), Vector3(0.15, 0, 0), Vector3(0.15, 0, 0), Vector3(-1.95, 0, 0), Vector3(-1.95, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.141, 0.3854, 0.47, 1.26),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.4, 0.3, -0.4), Vector3(0.5, 0, -0.12), Vector3(0.5, 0, -0.12), Vector3(-1.7, 0, 0.08), Vector3(-1.0475, 0, -0.00999999)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.141, 0.3854, 0.47, 1.26),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.4, -0.2, -0.2), Vector3(-1.65, -0.15, -0.25), Vector3(-1.65, -0.15, -0.25), Vector3(-0.75, 0.15, 0.12), Vector3(-0.4665, 0.0825, 0.066)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.141, 0.3854, 0.47, 1.26),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, -0.3, -0.04), Vector3(-0.13, -0.12, -0.03), Vector3(-0.13, -0.12, -0.03), Vector3(0.26, 0.1, 0.02), Vector3(0.143, 0.055000003, 0.011)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.141, 0.3854, 0.47, 1.26),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.02, -0.1), Vector3(0, 0.91, 0.08), Vector3(0, 0.91, 0.08), Vector3(0, 0.9, -0.19), Vector3(0, 0.945, -0.1045)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.3854, 0.47, 1.26),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.282, 0.47, 1.26),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.26),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.26),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.47),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 0.4700000000000002
+metadata/weapon = "polearm"
+metadata/attack = "overhead_cut"
+metadata/pose = "overhead"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_m1shb"]
+length = 2.65
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.54, 1.476, 1.8, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(0.1, 2, -0.1), Vector3(0.1, 2, -0.1), Vector3(0.1, 1.7, -0.6), Vector3(0.1, 1.7, -0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.54, 1.476, 1.8, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(0.2, 0, 0), Vector3(0.2, 0, 0), Vector3(-1.9, 0, 0), Vector3(-1.9, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.54, 1.476, 1.8, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(0.15, 0, -0.25), Vector3(0.15, 0, -0.25), Vector3(-1.55, -0.3, 0.45), Vector3(-0.965, -0.165, 0.19350001)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.54, 1.476, 1.8, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-1.6, 0, -0.15), Vector3(-1.6, 0, -0.15), Vector3(-0.7, 0.3, 0.15), Vector3(-0.439, 0.165, 0.0825)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.54, 1.476, 1.8, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.18, -0.2, -0.03), Vector3(-0.18, -0.2, -0.03), Vector3(0.28, 0.35, 0.06), Vector3(0.154, 0.1925, 0.033)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.54, 1.476, 1.8, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 1.08, 0.05), Vector3(0, 1.08, 0.05), Vector3(0, 0.81, -0.15), Vector3(0, 0.8955, -0.0825)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.476, 1.8, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.08, 1.8, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(1.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 1.8
+metadata/weapon = "polearm"
+metadata/attack = "wind_bolt"
+metadata/pose = "lightning"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_4v61e"]
+length = 2.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.555, 1.517, 1.85, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(0.15, 2.05, 0.05), Vector3(0.15, 2.05, 0.05), Vector3(0.1, 1.7, -0.6), Vector3(0.1, 1.7, -0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.555, 1.517, 1.85, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(0.35, -0.15, 0), Vector3(0.35, -0.15, 0), Vector3(-1.9, 0.1, 0), Vector3(-1.9, 0.1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.555, 1.517, 1.85, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(0.22, -0.1, -0.25), Vector3(0.22, -0.1, -0.25), Vector3(-1.65, -0.45, 0.55), Vector3(-1.02, -0.2475, 0.24850002)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.555, 1.517, 1.85, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-1.75, 0, -0.15), Vector3(-1.75, 0, -0.15), Vector3(-0.75, 0.35, 0.15), Vector3(-0.4665, 0.1925, 0.0825)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.555, 1.517, 1.85, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.3, -0.25, -0.06), Vector3(-0.3, -0.25, -0.06), Vector3(0.3, 0.4, 0.07), Vector3(0.165, 0.22000001, 0.0385)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.555, 1.517, 1.85, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 1.04, 0.09), Vector3(0, 1.04, 0.09), Vector3(0, 0.78, -0.18), Vector3(0, 0.87899995, -0.09900001)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.517, 1.85, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.11, 1.85, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(1.85),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 1.85
+metadata/weapon = "polearm"
+metadata/attack = "wind_bolt"
+metadata/pose = "storm_lightning"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 2
+
+[sub_resource type="Animation" id="Animation_2x5gv"]
+length = 1.65
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.82, 1, 1.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(0.25, 1.5, -0.15), Vector3(0.25, 1.5, -0.15), Vector3(0.12, 1.57, -0.67), Vector3(0.12, 1.57, -0.67)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.82, 1, 1.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0), Vector3(-1.57, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.82, 1, 1.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(-1.2, 0, -0.1), Vector3(-1.2, 0, -0.1), Vector3(-1.55, 0, -0.08), Vector3(-0.965, 0, -0.098)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.82, 1, 1.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-0.35, -0.2, -0.1), Vector3(-0.35, -0.2, -0.1), Vector3(-0.8, 0, -0.1), Vector3(-0.49400002, 0, -0.055000003)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.82, 1, 1.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.05, -0.32, -0.03), Vector3(-0.05, -0.32, -0.03), Vector3(0.16, 0.15, 0.02), Vector3(0.088, 0.0825, 0.011)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.82, 1, 1.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.89, 0.08), Vector3(0, 0.89, 0.08), Vector3(0, 0.93, -0.22), Vector3(0, 0.9615, -0.121)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.82, 1, 1.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.45), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.6, 1, 1.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.35, 0.9, 1.05, 1.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09), Vector3(-0.49667984, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, 0.7795652), Vector3(-0.22, 0.1, 0.7795652)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.215, 0.35, 0.9, 0.975, 1.05, 1.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.26, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.26, -0.09), Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 1.0
+metadata/weapon = "sword"
+metadata/attack = "thrust"
+metadata/pose = "thrust"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, 0.7795652)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[sub_resource type="Animation" id="Animation_1i42n"]
+length = 2.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EditableLowPolyVisual/OathWeaponControl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.375, 1.025, 1.25, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.25, 1.65, -0.35), Vector3(0, 2.05, -0.05), Vector3(0, 2.05, -0.05), Vector3(0.1, 1.7, -0.6), Vector3(0.1, 1.7, -0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EditableLowPolyVisual/OathWeaponControl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.375, 1.025, 1.25, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.78, 0, 0), Vector3(0.15, 0, 0), Vector3(0.15, 0, 0), Vector3(-1.9, 0, 0), Vector3(-1.9, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.375, 1.025, 1.25, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25, 0, -0.12), Vector3(0.48, 0, -0.1), Vector3(0.48, 0, -0.1), Vector3(-1.7, 0, 0), Vector3(-1.0475, 0, -0.053999998)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.375, 1.025, 1.25, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.12, 0, 0), Vector3(-1.65, 0, -0.2), Vector3(-1.65, 0, -0.2), Vector3(-0.8, 0, 0.1), Vector3(-0.49400002, 0, 0.055000003)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EditableLowPolyVisual/UpperBody:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.375, 1.025, 1.25, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.13, -0.12, 0), Vector3(-0.13, -0.12, 0), Vector3(0.25, 0.12, 0), Vector3(0.1375, 0.066, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EditableLowPolyVisual/UpperBody:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.375, 1.025, 1.25, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.9, 0.06), Vector3(0, 0.9, 0.06), Vector3(0, 0.91, -0.14), Vector3(0, 0.9505, -0.077)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EditableLowPolyVisual/UpperBody/RightArm/SwordPivot:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.025, 1.25, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05), Vector3(0.01, -0.17, -0.05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EditableLowPolyVisual/UpperBody/LeftArm:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.75, 1.25, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.7, 0.1, 0.3), Vector3(-0.8, -0.2, 0.3), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EditableLowPolyVisual/LeftBoot:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.22, 0.1, -0.09), Vector3(-0.22, 0.1, -0.09)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EditableLowPolyVisual/RightBoot:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.22, 0.1, -0.09), Vector3(0.22, 0.1, -0.09)]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(1.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"oath_animation_marker"
+}]
+}
+metadata/impact_time = 1.25
+metadata/weapon = "sword"
+metadata/attack = "wind_bolt"
+metadata/pose = "wind"
+metadata/foot_pose_Left = Vector3(-0.22, 0.1, -0.09)
+metadata/foot_pose_Right = Vector3(0.22, 0.1, -0.09)
+metadata/phase = 1
+
+[resource]
+_data = {
+&"equip": SubResource("Animation_s6rvn"),
+&"oath_fivefold_gale_0": SubResource("Animation_devxy"),
+&"oath_fivefold_gale_thrust_0": SubResource("Animation_n57hr"),
+&"oath_fivefold_gale_thrust_1": SubResource("Animation_re840"),
+&"oath_last_breath_reprise_0": SubResource("Animation_ljr1k"),
+&"oath_last_breath_reprise_1": SubResource("Animation_x4rx7"),
+&"oath_last_breath_reprise_2": SubResource("Animation_ktuoo"),
+&"oath_leaping_standard_0": SubResource("Animation_a8j2g"),
+&"oath_mixed_standard_0": SubResource("Animation_6v7c0"),
+&"oath_mixed_standard_1": SubResource("Animation_lbr4v"),
+&"oath_mixed_standard_2": SubResource("Animation_dey4x"),
+&"oath_mixed_standard_3": SubResource("Animation_x6o8q"),
+&"oath_mixed_standard_4": SubResource("Animation_008ir"),
+&"oath_oathkeepers_exchange_0": SubResource("Animation_2406b"),
+&"oath_oathkeepers_exchange_1": SubResource("Animation_dae1r"),
+&"oath_oathkeepers_exchange_2": SubResource("Animation_858pw"),
+&"oath_oathkeepers_exchange_3": SubResource("Animation_xiqe0"),
+&"oath_parry_retort_0": SubResource("Animation_j7s2b"),
+&"oath_parry_retort_1": SubResource("Animation_70mdj"),
+&"oath_parry_retort_2": SubResource("Animation_qwmj1"),
+&"oath_retreating_standard_0": SubResource("Animation_2rj25"),
+&"oath_silent_draw_0": SubResource("Animation_xgsoi"),
+&"oath_silent_draw_1": SubResource("Animation_v35og"),
+&"oath_silent_draw_charged_0": SubResource("Animation_t28n3"),
+&"oath_silent_draw_charged_1": SubResource("Animation_7eobh"),
+&"oath_silent_draw_charged_close_0": SubResource("Animation_etpeh"),
+&"oath_silent_draw_charged_close_1": SubResource("Animation_qm7tm"),
+&"oath_standard_of_ruin_0": SubResource("Animation_pa1j4"),
+&"oath_standard_of_ruin_1": SubResource("Animation_ctoyg"),
+&"oath_standard_of_ruin_2": SubResource("Animation_gxte6"),
+&"oath_storm_spear_verdict_0": SubResource("Animation_m1shb"),
+&"oath_storm_spear_verdict_storm_0": SubResource("Animation_4v61e"),
+&"oath_vow_piercer_0": SubResource("Animation_2x5gv"),
+&"oath_wind_cleaving_oath_0": SubResource("Animation_1i42n")
+}

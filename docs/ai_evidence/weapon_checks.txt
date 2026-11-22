@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: 19 weapon attacks; unchanged damage profiles; visible melee contacts/no distant hits; real swept arrows, once-only deflection; stagger cancellation and weapon transition locks

@@ -1,0 +1,19 @@
+{
+  "logs": {
+    "import.log": {
+      "errors": [],
+      "warnings": []
+    },
+    "render.log": {
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "screenshots": 60,
+  "production_integrity": {
+    "checked_files": 756,
+    "changed": [],
+    "new_production_files": [],
+    "verdict": "UNCHANGED"
+  }
+}

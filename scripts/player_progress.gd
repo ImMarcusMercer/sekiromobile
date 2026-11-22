@@ -135,14 +135,16 @@ func stage_unlocked(id: int) -> bool:
 func next_stage() -> int:
 	return mini(CampaignCatalog.STAGES.size(), data.cleared_stages.size() + 1)
 
-func complete_stage(id: int, skill_reward: int) -> Dictionary:
+func complete_stage(id: int, skill_reward: int, performance := 0.5) -> Dictionary:
 	if not stage_unlocked(id): return {"error": ERR_UNAUTHORIZED, "credits": 0, "skill_points": 0}
 	if data.cleared_stages.has(id): return {"error": OK, "credits": 0, "skill_points": 0, "first_clear": false}
 	var entry := CampaignCatalog.stage(id)
 	var next := data.duplicate(true)
 	next.cleared_stages.append(id)
 	var skills := clampi(skill_reward, 1, 3)
-	next.credits += int(entry.credits)
+	var score := clampf(performance, 0.0, 1.0) if is_finite(performance) else 0.5
+	var awarded_credits := roundi(float(entry.credits) * lerpf(0.8, 1.2, score))
+	next.credits += awarded_credits
 	next.skill_points += skills
 	next.xp += 100 if not entry.boss.is_empty() else 25
 	# Deterministic first-clear drop, rarer than guaranteed skill points.
@@ -154,7 +156,7 @@ func complete_stage(id: int, skill_reward: int) -> Dictionary:
 				next.owned_arts.append(art)
 				break
 	var error := commit(next)
-	return {"error": error, "credits": entry.credits if error == OK else 0, "skill_points": skills if error == OK else 0, "xp": (100 if not entry.boss.is_empty() else 25) if error == OK else 0, "art": dropped if error == OK else "", "first_clear": error == OK}
+	return {"error": error, "credits": awarded_credits if error == OK else 0, "skill_points": skills if error == OK else 0, "xp": (100 if not entry.boss.is_empty() else 25) if error == OK else 0, "art": dropped if error == OK else "", "first_clear": error == OK}
 
 func item_count(id: String) -> int:
 	return int(data.inventory.get(id, 0))

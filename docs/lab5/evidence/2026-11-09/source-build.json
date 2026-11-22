@@ -1,0 +1,33 @@
+{
+  "assessed_at": "2026-11-09T18:47:09.454466+08:00",
+  "head": "6af8ad81e72693f82501ccb22e98731813ae7ea0",
+  "dirty": true,
+  "tracked_diff_sha256": "49acbe161a3f20bb84d878ff838848a3ea1a9492344b94c8d0f9d64e02dd5230",
+  "apk_path": "builds\\android\\SekiroMobile.apk",
+  "apk_sha256": "2fc7db5f8393f230a1a8aa085eec6b18d3bedd54c30a12ea88d577a84ab43d79",
+  "apk_bytes": 130595878,
+  "apk_metadata": {
+    "file": "SekiroMobile.apk",
+    "package": "org.sekiromobile.game",
+    "version": "1.6.0",
+    "version_code": 3,
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "bytes": 130595878,
+    "sha256": "2fc7db5f8393f230a1a8aa085eec6b18d3bedd54c30a12ea88d577a84ab43d79",
+    "built_utc": "2026-11-07T11:38:43.6187572Z",
+    "signing": "Local Android test certificate; release engine",
+    "architectures": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "validation": {
+      "signature": "v2/v3 verified",
+      "runtime": "Windows Godot headless and OpenGL regression checks passed; this version not yet run on Android hardware",
+      "checkpoints": "Separate-process forced-termination recovery passed; campaign waves and Trial boss carryover verified",
+      "remaining": "Physical profiling, recorded voice performances, finished art and full campaign balance"
+    }
+  },
+  "current_source_rebuilt": false,
+  "scope": "Initial working tree snapshot; subsequent assessment document/evidence additions are excluded from gameplay implementation."
+}

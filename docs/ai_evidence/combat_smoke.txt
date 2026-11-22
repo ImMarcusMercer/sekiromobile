@@ -1,0 +1,7 @@
+﻿Godot: 4.7.2.stable.official.ed1daf0bf
+Command: godot --headless --path . --script tests/combat_smoke.gd
+Exit: 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: close camera, simultaneous joystick + guard, circular hit area, stagger lockout/recovery/vulnerability, HP heart loss, all arenas
+

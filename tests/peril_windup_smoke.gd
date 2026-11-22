@@ -87,7 +87,9 @@ func check() -> void:
 		enemy.posture = enemy.max_posture - 1
 		enemy.receive_attack({"hp": 1.0, "posture": 2.0}, "light", player)
 		scene.update_peril_warning(0)
-		assert(enemy.stagger_left > 0 and enemy.attack_left == 0 and not scene.peril_indicator.visible)
+		assert(enemy.stagger_left == 0 and enemy.attack_left > 0 and scene.peril_indicator.visible)
+		enemy._physics_process(enemy.attack_left + .01)
+		assert(enemy.stagger_left > 0 and enemy.attack_left == 0)
 		enemy.reset_for_practice()
 		enemy.hearts = 2
 		enemy.hp = 1

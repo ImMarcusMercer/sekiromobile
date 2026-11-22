@@ -1,0 +1,211 @@
+{
+  "animationCount": 0,
+  "categories": [
+    {
+      "uid": "e56c5de1e9344241909de76c5886f551",
+      "name": "Art & Abstract",
+      "slug": "art-abstract",
+      "uri": "https://api.sketchfab.com/v3/categories/e56c5de1e9344241909de76c5886f551",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/876106eddb2a54aa1391eb2f4db0acb2-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/e56c5de1e9344241909de76c5886f551/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/e56c5de1e9344241909de76c5886f551/800x450.png"
+        }
+      ]
+    },
+    {
+      "uid": "2d643ff5ed03405b9c34ecdffff9d8d8",
+      "name": "Characters & Creatures",
+      "slug": "characters-creatures",
+      "uri": "https://api.sketchfab.com/v3/categories/2d643ff5ed03405b9c34ecdffff9d8d8",
+      "icon": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/icons/categories/f778c3dbe6efa00a06c257762c0e27ef-v2.svg",
+      "thumbnails": [
+        {
+          "width": "512",
+          "height": "288",
+          "url": "https://static.sketchfab.com/categories/2d643ff5ed03405b9c34ecdffff9d8d8/512x288.png"
+        },
+        {
+          "width": "800",
+          "height": "450",
+          "url": "https://static.sketchfab.com/categories/2d643ff5ed03405b9c34ecdffff9d8d8/800x450.png"
+        }
+      ]
+    }
+  ],
+  "commentCount": 0,
+  "createdAt": "2024-12-11T12:42:24.826406",
+  "embedUrl": "https://sketchfab.com/models/1c4ccd5c4ba0490f8c126977a77d7eee/embed",
+  "faceCount": 5754,
+  "isAgeRestricted": false,
+  "license": {
+    "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+    "label": "CC Attribution",
+    "fullName": "Creative Commons Attribution",
+    "requirements": "Author must be credited. Commercial use is allowed.",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "slug": "by"
+  },
+  "likeCount": 2,
+  "name": "Lowpoly_samurai_rigged",
+  "publishedAt": "2024-12-11T13:17:00.451358",
+  "soundCount": 0,
+  "staffpickedAt": null,
+  "tags": [
+    {
+      "name": "rigged-character",
+      "slug": "rigged-character",
+      "uri": "https://api.sketchfab.com/v3/tags/rigged-character"
+    },
+    {
+      "name": "samurai-armor",
+      "slug": "samurai-armor",
+      "uri": "https://api.sketchfab.com/v3/tags/samurai-armor"
+    },
+    {
+      "name": "character",
+      "slug": "character",
+      "uri": "https://api.sketchfab.com/v3/tags/character"
+    },
+    {
+      "name": "game",
+      "slug": "game",
+      "uri": "https://api.sketchfab.com/v3/tags/game"
+    },
+    {
+      "name": "3d",
+      "slug": "3d",
+      "uri": "https://api.sketchfab.com/v3/tags/3d"
+    },
+    {
+      "name": "lowpoly",
+      "slug": "lowpoly",
+      "uri": "https://api.sketchfab.com/v3/tags/lowpoly"
+    },
+    {
+      "name": "blender3d",
+      "slug": "blender3d",
+      "uri": "https://api.sketchfab.com/v3/tags/blender3d"
+    },
+    {
+      "name": "model",
+      "slug": "model",
+      "uri": "https://api.sketchfab.com/v3/tags/model"
+    },
+    {
+      "name": "gameasset",
+      "slug": "gameasset",
+      "uri": "https://api.sketchfab.com/v3/tags/gameasset"
+    },
+    {
+      "name": "male",
+      "slug": "male",
+      "uri": "https://api.sketchfab.com/v3/tags/male"
+    }
+  ],
+  "thumbnails": {
+    "images": [
+      {
+        "uid": "c5cdf302c9f84f2188703325f66d7732",
+        "width": 1920,
+        "height": 1080,
+        "size": 50017,
+        "url": "https://media.sketchfab.com/models/1c4ccd5c4ba0490f8c126977a77d7eee/thumbnails/14ed9364530846aaa60669680449e4a2/7e34c9e92d0143cc930aca9239d1c93f.jpeg"
+      },
+      {
+        "uid": "9f08971b7f2749e692425a181245bc12",
+        "width": 1024,
+        "height": 576,
+        "size": 16635,
+        "url": "https://media.sketchfab.com/models/1c4ccd5c4ba0490f8c126977a77d7eee/thumbnails/14ed9364530846aaa60669680449e4a2/e540ee86bdf24422bad95e6444fe5159.jpeg"
+      },
+      {
+        "uid": "3ee88e62ab8045808fe20517801c6ed6",
+        "width": 720,
+        "height": 405,
+        "size": 9563,
+        "url": "https://media.sketchfab.com/models/1c4ccd5c4ba0490f8c126977a77d7eee/thumbnails/14ed9364530846aaa60669680449e4a2/eead02b8a5df46ec9f2f1bdb829dd0f9.jpeg"
+      },
+      {
+        "uid": "863b0a84a26a45b0bb8c038e44cf4db2",
+        "width": 256,
+        "height": 144,
+        "size": 2237,
+        "url": "https://media.sketchfab.com/models/1c4ccd5c4ba0490f8c126977a77d7eee/thumbnails/14ed9364530846aaa60669680449e4a2/c61f05ea0cf94264bb16e4e1d5469381.jpeg"
+      },
+      {
+        "uid": "2ae8059d69834589870626b79d0df8b5",
+        "width": 64,
+        "height": 36,
+        "size": 801,
+        "url": "https://media.sketchfab.com/models/1c4ccd5c4ba0490f8c126977a77d7eee/thumbnails/14ed9364530846aaa60669680449e4a2/82e5769df7eb4d3989cfd64732bb97af.jpeg"
+      }
+    ]
+  },
+  "uid": "1c4ccd5c4ba0490f8c126977a77d7eee",
+  "uri": "https://api.sketchfab.com/v3/models/1c4ccd5c4ba0490f8c126977a77d7eee",
+  "user": {
+    "uid": "81e2190ee71840b2904249f7e5d85647",
+    "username": "07_MYsT_00",
+    "displayName": "07_MYsT_00",
+    "account": "basic",
+    "profileUrl": "https://sketchfab.com/07_MYsT_00",
+    "avatar": {
+      "uid": "022052ce0c1948dda1c1cfc743f901b3",
+      "uri": "https://api.sketchfab.com/v3/avatars/022052ce0c1948dda1c1cfc743f901b3",
+      "images": [
+        {
+          "width": 32,
+          "height": 32,
+          "size": 920,
+          "url": "https://media.sketchfab.com/avatars/022052ce0c1948dda1c1cfc743f901b3/e124089ba6b4411baa0c93340290ba86.jpeg"
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "size": 1168,
+          "url": "https://media.sketchfab.com/avatars/022052ce0c1948dda1c1cfc743f901b3/dc48715ab6d7496cae9b6e205dc147ea.jpeg"
+        },
+        {
+          "width": 90,
+          "height": 90,
+          "size": 1976,
+          "url": "https://media.sketchfab.com/avatars/022052ce0c1948dda1c1cfc743f901b3/777d9698dfba480eb08bff65477e0a60.jpeg"
+        },
+        {
+          "width": 100,
+          "height": 100,
+          "size": 2192,
+          "url": "https://media.sketchfab.com/avatars/022052ce0c1948dda1c1cfc743f901b3/f39bcc7f4dfe4d1cbbf1d5904832056a.jpeg"
+        }
+      ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/81e2190ee71840b2904249f7e5d85647"
+  },
+  "vertexCount": 4037,
+  "viewCount": 614,
+  "viewerUrl": "https://sketchfab.com/3d-models/lowpoly-samurai-rigged-1c4ccd5c4ba0490f8c126977a77d7eee",
+  "isDownloadable": true,
+  "isProtected": false,
+  "description": "this is a low poly 3d samurai character rigged",
+  "price": null,
+  "downloadCount": 111,
+  "editorUrl": "https://sketchfab.com/models/1c4ccd5c4ba0490f8c126977a77d7eee/edit",
+  "status": {
+    "warning": {},
+    "processing": "SUCCEEDED"
+  },
+  "source": "website",
+  "hasCommentsDisabled": false,
+  "updatedAt": "2024-12-11T13:17:00.775220",
+  "pbrType": null,
+  "textureCount": 0,
+  "materialCount": 10
+}

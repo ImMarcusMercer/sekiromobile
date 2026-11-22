@@ -1,0 +1,115 @@
+{
+	"android": "UNTESTED",
+	"engine": "4.7.2-stable (official)",
+	"results": [
+		{
+			"actual_player_melee": true,
+			"boss": "gate_warden",
+			"finite_pose_samples": 30,
+			"model": "warden_orc",
+			"native_bones": 97,
+			"normal_ai_attack": true,
+			"normal_ai_distance": 1.88102293014526
+		},
+		{
+			"actual_player_melee": true,
+			"boss": "gate_warden",
+			"finite_pose_samples": 30,
+			"model": "warden_giant",
+			"native_bones": 105,
+			"normal_ai_attack": true,
+			"normal_ai_distance": 1.3452695608139
+		},
+		{
+			"actual_player_melee": true,
+			"boss": "storm_heir",
+			"finite_pose_samples": 30,
+			"model": "storm",
+			"native_bones": 147,
+			"normal_ai_attack": true,
+			"normal_ai_distance": 3.64473438262939
+		},
+		{
+			"actual_player_melee": true,
+			"boss": "hall_of_echoes",
+			"finite_pose_samples": 30,
+			"model": "illusion",
+			"native_bones": 50,
+			"normal_ai_attack": true,
+			"normal_ai_distance": 1.48053586483002
+		},
+		{
+			"actual_player_melee": true,
+			"boss": "marsh_colossus",
+			"finite_pose_samples": 30,
+			"model": "colossus",
+			"native_bones": 50,
+			"normal_ai_attack": true,
+			"normal_ai_distance": 1.73250675201416
+		},
+		{
+			"actual_player_melee": true,
+			"boss": "mist_sentinel",
+			"finite_pose_samples": 30,
+			"model": "mist",
+			"native_bones": 73,
+			"normal_ai_attack": true,
+			"normal_ai_distance": 3.13957595825195
+		},
+		{
+			"actual_player_melee": true,
+			"boss": "dusk_father",
+			"finite_pose_samples": 30,
+			"model": "father",
+			"native_bones": 50,
+			"normal_ai_attack": true,
+			"normal_ai_distance": 4.08396434783936
+		},
+		{
+			"actual_player_melee": true,
+			"boss": "bridge_guardian",
+			"finite_pose_samples": 30,
+			"model": "guardian",
+			"native_bones": 76,
+			"normal_ai_attack": true,
+			"normal_ai_distance": 2.15819144248962
+		},
+		{
+			"actual_player_melee": true,
+			"boss": "sky_dragon",
+			"finite_pose_samples": 30,
+			"model": "dragon",
+			"native_bones": 273,
+			"normal_ai_attack": true,
+			"normal_ai_distance": 4.97960376739502
+		},
+		{
+			"actual_player_melee": true,
+			"boss": "veil_dancer",
+			"finite_pose_samples": 30,
+			"model": "veil",
+			"native_bones": 138,
+			"normal_ai_attack": true,
+			"normal_ai_distance": 4.36315298080444
+		},
+		{
+			"actual_player_melee": true,
+			"boss": "twin_beasts",
+			"finite_pose_samples": 30,
+			"model": "wolf_one",
+			"native_bones": 154,
+			"normal_ai_attack": true,
+			"normal_ai_distance": 2.6811728477478
+		},
+		{
+			"actual_player_melee": true,
+			"boss": "ash_demon",
+			"finite_pose_samples": 30,
+			"model": "demon",
+			"native_bones": 25,
+			"normal_ai_attack": true,
+			"normal_ai_distance": 3.3303234577179
+		}
+	],
+	"scope": "Actual assigned encounter load, native skin finite poses and real player melee. Not visual-quality acceptance."
+}

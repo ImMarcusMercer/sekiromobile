@@ -1,0 +1,32 @@
+{
+  "apk": "builds/android/MortalBlade-BossTest.apk",
+  "bytes": 377972467,
+  "sha256": "de0fa5667d6fdceb2c8f02af83ae24676319c4945c797c7083b085cc1a16a5e1",
+  "package": "org.sekiromobile.bosstest",
+  "debug_features": [
+    "boss_asset_testing"
+  ],
+  "architectures": [
+    "armeabi-v7a",
+    "arm64-v8a"
+  ],
+  "runtime_model_roles": [
+    "warden_orc",
+    "warden_giant",
+    "storm",
+    "illusion",
+    "colossus",
+    "mist",
+    "father",
+    "guardian",
+    "dragon",
+    "veil",
+    "wolf_one",
+    "demon"
+  ],
+  "archive_crc": "PASS",
+  "runtime_json_exact": "PASS",
+  "all_model_import_remaps_present": "PASS",
+  "blocked_source_files_absent": "PASS",
+  "hardware_test": "UNTESTED"
+}

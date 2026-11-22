@@ -1,0 +1,8 @@
+﻿Godot: 4.7.2.stable.official.ed1daf0bf
+Command: godot --headless --path . --script tests/boss_move_effects_smoke.gd
+Exit: 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS boss effects: tells, single hits, ring escape gaps, projectile deflect, execution cleanup and pause
+PASS oath effects: five staggered unique shots at 30/60 Hz, projectile deflection, 1.8/1.85s lane tells, single hits, lane escape and transition cleanup
+
