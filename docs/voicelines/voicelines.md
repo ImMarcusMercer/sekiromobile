@@ -7,12 +7,71 @@ The aim is to make opponents sound present, tired, frightened, proud, or determi
 ## Reading and recording this script
 
 - Words in quotation marks are spoken. Bracketed descriptions are performance directions or nonverbal sounds, not spoken text.
-- Each section gives a speaker ID. Combine it with the cue ID for filenames: `vo_gate_warden_intro_01.wav`, for example. Number additional takes `_02`, `_03`, and so on.
+- Each section gives a speaker ID and cue IDs. Name new source recordings `vo_<speaker>_<cue_id>_take01.<original extension>`, for example `vo_gate_warden_intro_01_take01.m4a`. Use `_take02`, `_take03`, and so on for additional takes of the same cue. Keep the cue ID unchanged: `intro_02` is a different scripted cue, not take two of `intro_01`. Existing recordings named without a take suffix can be retained.
 - Record clean, dry mono masters, preferably 48 kHz / 24-bit WAV. Keep source takes separate from any later compressed game assets. Provide light, medium, and strong versions where requested.
 - Record effort sounds on a real exhale. Separate attack effort, guarded impact, pain, exhaustion, and defeat; they should not all be the same grunt pitched differently.
 - Keep attack calls under about one second, ordinary efforts around 0.15–0.6 seconds, and introductions around 2–5 seconds. Long dialogue belongs before combat or after a clear.
 - Every human boss should record the shared human vocal bank below in their own character voice, in addition to their signature lines. Shared cue names do not mean sharing one recording across all characters.
 - The current enemy special has a 0.3-second added preparation phase, and a posture break gives a three-second deathblow window. Fit vocals to those timings; never delay a hit, warning, or deathblow opportunity to finish a sentence.
+
+## Where to record, rename, and save files
+
+A phone is enough. Use its voice recorder, a computer microphone, a handheld recorder, or any other recorder that produces a clear recording. Professional equipment is not required to start.
+
+### 1. Record the line
+
+1. Choose the speaker and cue from this script. Speak only the dialogue; use bracketed notes as performance directions.
+2. Record in a quiet room with curtains, bedding, or clothes to reduce echo. Avoid fans, traffic, wind, and background music.
+3. With a phone, keep the microphone about 15-25 cm from your mouth and slightly off to one side to reduce pops. Keep the distance consistent. Move farther away for loud shouts; re-record anything that crackles or distorts. Do not strain your voice to imitate painful sounds.
+4. Choose the highest recording quality available. Clean mono WAV at 48 kHz / 24-bit is preferred if your recorder supports it, but M4A, AAC, MP3, or another recorder's original audio format is acceptable. Do not rename an extension to pretend a file is WAV or OGG; that does not convert the audio.
+5. Record one cue per file when practical, with about one second of silence before and after it. Make two or three takes. If your recorder only makes a long session file, keep it intact and note the cue timestamps for later splitting.
+6. Keep recordings dry: no music, reverb, voice filters, pitch effects, or aggressive noise reduction. Preserve the untouched original before editing or converting anything.
+
+### 2. Rename the original recording
+
+Use the speaker ID in the section heading, the complete cue ID in its table, and a separate take number. Use lowercase letters and underscores.
+
+| Recording | Source filename example |
+| --- | --- |
+| Gate Warden, `intro_01`, first take | `vo_gate_warden_intro_01_take01.m4a` |
+| Same cue, second take | `vo_gate_warden_intro_01_take02.m4a` |
+| Gate Warden's different `intro_02` cue | `vo_gate_warden_intro_02_take01.m4a` |
+| Last Oath, `effort_heavy_01`, WAV recording | `vo_last_oath_effort_heavy_01_take01.wav` |
+
+Keep the actual extension supplied by the recorder. These are original/master filenames, not the filenames the current game automatically loads.
+
+### 3. Save originals in the source folder
+
+After recording on a phone, transfer the original audio files to the computer by USB, file sharing, or a cloud-drive download. Prefer sending the actual file instead of a messaging-app voice message that may recompress it.
+
+Save them under **`art_source/voicelines/<speaker_id>/`**, relative to the project root. The recording folders have been created for every speaker in this script. For example:
+
+```text
+Sekiro Mobile/
+  art_source/
+    voicelines/
+      gate_warden/
+        vo_gate_warden_intro_01_take01.m4a
+        vo_gate_warden_intro_01_take02.m4a
+      last_oath/
+        vo_last_oath_effort_heavy_01_take01.wav
+```
+
+A `.gdignore` in `art_source/voicelines/` keeps original takes out of Godot imports and game builds. Leave that file in place. Do not store raw sessions, rejected takes, or recording masters in the runtime audio folder.
+
+### 4. Put approved game-ready files in the runtime folder
+
+The game-ready folder is **`assets/sounds/voices/`**. It has also been created. After selecting a take, cleaning/trimming a copy, and actually converting that copy to OGG, use the current loader's **AI style + event** filename:
+
+```text
+assets/sounds/voices/warden_intro.ogg
+assets/sounds/voices/storm_effort.ogg
+assets/sounds/voices/oath_phase.ogg
+```
+
+Current events are `intro`, `phase`, `hurt`, `effort`, and `defeat`. For story bosses, the style IDs are `warden`, `storm`, `illusion`, `colossus`, `mist`, `father`, `guardian`, `dragon`, and `oath`; see the integrated cue table at the end of this document. These differ from full speaker IDs: `gate_warden` becomes `warden`, and `last_oath` becomes `oath` in current runtime filenames.
+
+For immediate playback with matching subtitles, record the lines in the **Integrated offline cue script** table. The longer character scripts above it are candidates for later integration and can have different wording. The current loader does not automatically discover numbered takes or connect every detailed cue in this script. Adding files alone does not implement new triggers or update subtitles. Keep all original takes in the source folder; integration will choose and map the appropriate recordings. Missing recordings never block combat.
 
 ## Shared human vocal bank
 
