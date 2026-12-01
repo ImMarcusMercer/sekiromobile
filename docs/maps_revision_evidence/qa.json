@@ -1,0 +1,11 @@
+{
+  "gallery_links": "PASS",
+  "gallery_render": "PASS, isolated headless Edge 1440x1100",
+  "video_review": "PASS, final unobstructed timelines inspected; both beast waves observed",
+  "mp4_hashes": "PASS, six files",
+  "source_exports": "PASS, 24 GLBs and eight packed Blender files",
+  "regression": "PASS, six map configurations plus campaign and compatibility",
+  "git_diff_check": "PASS",
+  "android": "NOT TESTED, no device attached",
+  "apk_rebuilt": false
+}

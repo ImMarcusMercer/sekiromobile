@@ -197,7 +197,7 @@ func check() -> void:
 	fighter.was_airborne = true
 	assert(fighter.select_light_attack() == "aerial")
 	foe.start_attack("sweep")
-	assert(fighter.try_jump_counter() and foe.posture == 160 and fighter.velocity.y > 0)
+	assert(fighter.try_jump_counter() and foe.posture == 0 and foe.attack_left > 0)
 	assert(not fighter.try_jump_counter())
 	# Arts spend exactly once, reject insufficient focus, cooldown, locked state, unequipped Art.
 	reset_pair()

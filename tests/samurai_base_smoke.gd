@@ -8,7 +8,7 @@ func check() -> void:
 	preload("res://tests/oath_test_fixture.gd").isolate("samurai_compatibility")
 	var prefs := GamePreferences.current()
 	var session := GameSession.current()
-	assert(prefs.defaults().base_character_model == "samurai")
+	assert(prefs.defaults().base_character_model == "original")
 	assert(prefs.set_option("base_character_model", "bad_model") == ERR_INVALID_PARAMETER)
 	assert(prefs.set_option("base_character_model", "original") == OK)
 	assert(session.base_character_choice == "original")
@@ -20,7 +20,13 @@ func check() -> void:
 	assert(old.save(prefs.save_path) == OK)
 	prefs.load_settings()
 	session.sync_base_character()
-	assert(prefs.data.base_character_model == "samurai" and is_equal_approx(prefs.data.camera_distance, 6.3))
+	assert(prefs.data.base_character_model == "original" and is_equal_approx(prefs.data.camera_distance, 6.3))
+	var progress := PlayerProgress.current()
+	var funded := progress.data.duplicate(true)
+	funded.credits = StoreCatalog.CHARACTERS.samurai.price
+	assert(progress.commit(funded) == OK)
+	assert(progress.purchase_character("samurai") == OK)
+	assert(session.base_character_choice == "samurai")
 	var preview = load("res://tools/AnimationPreview.tscn").instantiate()
 	root.add_child(preview)
 	preview.playing = false
@@ -50,6 +56,16 @@ func check() -> void:
 			adapter.sync_pose()
 			for bone in range(adapter.target.get_bone_count()):
 				assert(adapter.target.get_bone_global_pose(bone).is_finite(), clip)
+			for side in ["L","R"]:
+				var rig:Skeleton3D=adapter.target
+				var shoulder:int=adapter.find(side+"_shoulder_")
+				var upper:int=adapter.find(side+"_arm_")
+				var guard:int=adapter.find(side+"_armojian_")
+				var unit_scale:float=rig.global_basis.get_scale().y
+				assert(rig.get_bone_pose_position(shoulder).distance_to(rig.get_bone_rest(shoulder).origin)*unit_scale<.0001,"Clavicle must remain attached to chest")
+				var expected:float=rig.get_bone_global_rest(guard).origin.distance_to(rig.get_bone_global_rest(upper).origin)*unit_scale
+				var actual:float=rig.get_bone_global_pose(guard).origin.distance_to(rig.get_bone_global_pose(upper).origin)*unit_scale
+				assert(absf(actual-expected)<.0001,"Shoulder plate must stay on its native sleeve hinge")
 			for side in adapter.hand_errors:
 				maximum = maxf(maximum, adapter.hand_errors[side])
 				if adapter.hand_errors[side] > .1: errors.append(str(clip)+":"+str(side)+"="+str(adapter.hand_errors[side]))
@@ -109,5 +125,5 @@ func check() -> void:
 	await process_frame
 	CombatAudio.stop_effects()
 	await create_timer(.12).timeout
-	print("PASS Samurai default migration, model selection, 96-bone presentation compatibility and unchanged combat state")
+	print("PASS Original default migration, purchased Samurai selection, 96-bone presentation compatibility and unchanged combat state")
 	quit()

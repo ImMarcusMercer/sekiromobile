@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS map ember_rooftop { "low": { "triangles": 128992, "meshes": 12, "texture_resolution": 512 }, "medium": { "triangles": 227832, "meshes": 24, "texture_resolution": 1024 }, "high": { "triangles": 241440, "meshes": 28, "texture_resolution": 1024 } }
+PASS map reed_field { "low": { "triangles": 45688, "meshes": 14, "texture_resolution": 512 }, "medium": { "triangles": 98552, "meshes": 27, "texture_resolution": 1024 }, "high": { "triangles": 155500, "meshes": 38, "texture_resolution": 1024 } }
+PASS map celestial_court { "low": { "triangles": 80856, "meshes": 15, "texture_resolution": 512 }, "medium": { "triangles": 129196, "meshes": 27, "texture_resolution": 1024 }, "high": { "triangles": 141724, "meshes": 31, "texture_resolution": 1024 } }
+PASS map ravine_bridge { "low": { "triangles": 125586, "meshes": 19, "texture_resolution": 512 }, "medium": { "triangles": 234078, "meshes": 30, "texture_resolution": 1024 }, "high": { "triangles": 236958, "meshes": 32, "texture_resolution": 1024 } }
+PASS map echo_monastery { "low": { "triangles": 102608, "meshes": 14, "texture_resolution": 512 }, "medium": { "triangles": 221084, "meshes": 26, "texture_resolution": 1024 }, "high": { "triangles": 241532, "meshes": 30, "texture_resolution": 1024 } }
+PASS map hunt_ground { "low": { "triangles": 52252, "meshes": 15, "texture_resolution": 512 }, "medium": { "triangles": 115232, "meshes": 28, "texture_resolution": 1024 }, "high": { "triangles": 180172, "meshes": 39, "texture_resolution": 1024 } }
+PASS all maps: collision, transforms, presets, movement, contacts, beast sequence, reload, profile and combat fingerprint

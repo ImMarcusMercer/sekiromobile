@@ -27,6 +27,20 @@ func check() -> void:
 		if network.practice_world != null:
 			var view := network.practice_world.get_node_or_null("PracticeView")
 			if view != null: view.input_enabled = controls_test)
+	var load_delay:=0
+	if args.has("--load-delay-ms"):load_delay=int(args[args.find("--load-delay-ms")+1])
+	var host_delay:=0
+	if args.has("--host-load-delay-ms"):host_delay=int(args[args.find("--host-load-delay-ms")+1])
+	var local_load_delay:=host_delay if host else load_delay
+	if local_load_delay>0:
+		flow.preparation_requested.disconnect(network.prepare_world)
+		flow.preparation_requested.connect(func(value):
+			print("SIMULATED_ANDROID_LOAD_BEGIN ",local_load_delay," host=",host)
+			OS.delay_msec(local_load_delay)
+			print("SIMULATED_ANDROID_LOAD_END")
+			network.prepare_world(value)
+			var view:=network.practice_world.get_node_or_null("PracticeView")
+			if view!=null:view.input_enabled=controls_test)
 	var before := JSON.stringify(PlayerProgress.current().data)
 	var prepared := false
 	var begun := false
@@ -81,6 +95,9 @@ func check() -> void:
 				network.submit_match_input({"match": match_id, "epoch": network.epoch, "seq": 2,
 					"move": Vector2.ZERO, "attack": false, "guard": false,
 					"actions": [{"name": "deathblow", "value": null}]})
+		if begun and not saw_running and (load_delay>0 or host_delay>0) and (network.state=="idle" or (network.state=="lobby" and flow.config.is_empty())):
+			print("FAIL startup during slow model load: ",network.status)
+			quit(1);return
 		if network.state == "lobby" and not begun:
 			if menu_test and network.members.has(network.multiplayer.get_unique_id()):
 				if not loadout_requested:
@@ -196,7 +213,7 @@ func check() -> void:
 			else:
 				while network.state == "finished": await process_frame
 		if begun and network.state == "lobby":
-			assert(prepared and (saw_running or stall))
+			assert(prepared and (saw_running or stall),"Returned to lobby before startup: "+network.status)
 			assert(flow.config.is_empty() and not network.all_ready())
 			if world_test: assert(network.practice_world == null)
 			if menu_test:
@@ -246,7 +263,16 @@ func exercise_controls(network: NetworkManager) -> void:
 	var jump_button: Control = buttons.filter(func(n): return n is CombatButton and n.text == "JUMP")[0]
 	touch_control(guard_button, true)
 	await wait_until(func(): return actor.guarding, "Touch guard must reach authority and replica")
+	# Keyboard and touch holds combine; releasing one must not release the other.
+	var guard_key := InputEventKey.new()
+	guard_key.keycode = GamePreferences.current().key("guard")
+	guard_key.pressed = true
+	view._unhandled_input(guard_key)
 	touch_control(guard_button, false)
+	await create_timer(.15).timeout
+	assert(actor.guarding)
+	guard_key.pressed = false
+	view._input(guard_key)
 	await wait_until(func(): return not actor.guarding, "Touch release must clear authoritative guard")
 	touch_control(guard_button, true)
 	await wait_until(func(): return actor.guarding, "Guard must re-enter")
@@ -263,6 +289,16 @@ func exercise_controls(network: NetworkManager) -> void:
 	touch_control(jump_button, false)
 	await wait_until(func(): return actor.position.y > 0.2, "Jump button must move authoritative actor")
 	await wait_until(func(): return actor.position.y < 0.1, "Jump must land")
+	var old_heavy: int = GamePreferences.current().data.bindings.heavy
+	GamePreferences.current().data.bindings.heavy = KEY_B
+	var heavy_key := InputEventKey.new()
+	heavy_key.keycode = KEY_B
+	heavy_key.pressed = true
+	var heavy_serial := actor.attack_serial
+	view._unhandled_input(heavy_key)
+	await wait_until(func(): return actor.attack_serial > heavy_serial and actor.attack_kind == "heavy", "Remapped heavy key must reach authority")
+	await wait_until(func(): return actor.attack_left <= 0 and actor.reaction_left <= 0, "Remapped heavy must recover")
+	GamePreferences.current().data.bindings.heavy = old_heavy
 	var thrust_serial := actor.attack_serial
 	touch_control(attack_button, true)
 	await wait_until(func(): return actor.attack_serial > thrust_serial and actor.attack_kind == "thrust", "Held button must begin thrust")
@@ -272,9 +308,13 @@ func exercise_controls(network: NetworkManager) -> void:
 	touch_control(attack_button, false)
 	await wait_until(func(): return actor.attack_left <= 0 and actor.reaction_left <= 0 and actor.special_hit_left <= 0, "Thrust must recover")
 	await create_timer(0.5).timeout
+	# The other peer's lunging thrust may arrive after our own recovery. Item
+	# inputs during that real hit lock are correctly rejected, not a transport bug.
+	await wait_until(func(): return actor.journal.can_act(actor) and actor.opponent.attack_left <= 0 and not actor.opponent.light_held, "Both thrusts must recover before the item phase")
 	touch_control(view.item_buttons[0], true)
 	touch_control(view.item_buttons[0], false)
 	await wait_until(func(): return actor.combatant_state.available_item("vitality_flask") == 1, "Touch item must consume one temporary allowance")
+	await wait_until(func(): return actor.opponent.combatant_state.available_item("vitality_flask") == 1, "Both peers finish healing before testing interrupting combat arts")
 	touch_control(view.art_buttons[0], true)
 	touch_control(view.art_buttons[0], false)
 	await wait_until(func(): return actor.art_cooldowns.get("whirlwind", 0) > 0, "Touch art must replicate cooldown")

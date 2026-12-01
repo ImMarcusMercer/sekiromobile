@@ -6,6 +6,7 @@ signal cue_played(cue: String, stream: AudioStream)
 
 const VOICE_LIMIT := 12
 const CLIPS := {
+	"oath_gunshot": [preload("res://assets/sounds/sfx/oath_sidearm.wav")],
 	"slash": [preload("res://assets/sounds/sfx/slash_01.wav"), preload("res://assets/sounds/sfx/slash_02.wav"), preload("res://assets/sounds/sfx/slash_03.wav")],
 	"thrust": [preload("res://assets/sounds/sfx/thrust_01.wav"), preload("res://assets/sounds/sfx/thrust_02.wav")],
 	"dash": [preload("res://assets/sounds/sfx/dash.wav")],
@@ -74,7 +75,7 @@ func play_sfx(cue: String, gain_db: float = 0.0, pitch: float = 1.0) -> void:
 	if voice == null:
 		# Prefer the oldest low-priority sound; never steal a finisher for a whoosh.
 		for candidate in voices:
-			if int(candidate.get_meta("priority", 0)) > int(PRIORITY[cue]): continue
+			if int(candidate.get_meta("priority", 0)) > int(PRIORITY.get(cue,2)): continue
 			if voice == null:
 				voice = candidate
 				continue
@@ -90,9 +91,9 @@ func play_sfx(cue: String, gain_db: float = 0.0, pitch: float = 1.0) -> void:
 	last_played[cue] = now
 	voice.stop()
 	voice.stream = clips[variant]
-	voice.volume_db = float(GAIN_DB[cue]) + gain_db
+	voice.volume_db = float(GAIN_DB.get(cue,-4.0)) + gain_db
 	voice.pitch_scale = pitch
-	voice.set_meta("priority", PRIORITY[cue])
+	voice.set_meta("priority", PRIORITY.get(cue,2))
 	voice.set_meta("started", now)
 	voice.set_meta("cue", cue)
 	voice.play()

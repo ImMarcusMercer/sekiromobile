@@ -1,0 +1,59 @@
+{
+	"android": "UNTESTED",
+	"engine": "4.7.2-stable (official)",
+	"fixed_frame_recording": false,
+	"gpu": "",
+	"grip_metric_note": "Proxy measurement; shoulders/fingers/cloth still need visual review. No art approval is inferred.",
+	"guard_contacts": 10,
+	"guardian_moves": [
+		{
+			"catalog_estimate_seconds": 3.60000000178814,
+			"id": "guardian_bridge_lantern_dance",
+			"simulated_seconds": 3.63333333333333
+		},
+		{
+			"catalog_estimate_seconds": 1.74999998807907,
+			"id": "guardian_railing_spear",
+			"simulated_seconds": 1.75
+		},
+		{
+			"catalog_estimate_seconds": 1.91999998092651,
+			"id": "guardian_river_moon_sweep",
+			"simulated_seconds": 1.91666666666666
+		},
+		{
+			"catalog_estimate_seconds": 1.76000002324581,
+			"id": "guardian_ferrying_reversal",
+			"simulated_seconds": 1.76666666666667
+		},
+		{
+			"catalog_estimate_seconds": 2.50000000298023,
+			"id": "guardian_shade_of_the_span",
+			"simulated_seconds": 2.0
+		},
+		{
+			"catalog_estimate_seconds": 2.35000002384186,
+			"id": "guardian_rotten_current",
+			"simulated_seconds": 2.33333333333333
+		}
+	],
+	"heart_phase_logic": "PASS",
+	"hurt_volume_unchanged": true,
+	"idle_simulated_seconds": 30,
+	"maximum_palm_proxy_error_m": 0.000000734855404971313,
+	"maximum_round_trip_joint_delta_m": 0.00000384905979444738,
+	"network_rules_after": "6541a920140d0bee41a7246ae7aabfff2e18f4b620c32555fb7a8d8dd7cc6bd5",
+	"network_rules_before": "6541a920140d0bee41a7246ae7aabfff2e18f4b620c32555fb7a8d8dd7cc6bd5",
+	"perfect_deflect": true,
+	"pose_samples": 60,
+	"processor": "12th Gen Intel(R) Core(TM) i5-1235U",
+	"production_promotion": false,
+	"quality_switch_during_attack_preserves_actor": true,
+	"real_user_save_files_unchanged": true,
+	"rendering_method": "gl_compatibility",
+	"source_bones": 65,
+	"status": "technical_test; needs visual owner review and named-phone evidence",
+	"target_bones": 76,
+	"thrust_and_sweep_counters": true,
+	"variant_policy": "Low only; Medium and High resolve to same candidate; selection at scene creation, no hot mesh swap"
+}

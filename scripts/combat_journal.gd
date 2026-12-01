@@ -21,6 +21,7 @@ func step(fighter: Fighter, delta: float) -> void:
 	elif fighter.combat_locked or fighter.phase_transition_left > 0: next = State.LOCKED
 	elif fighter.stagger_left > 0: next = State.STAGGERED
 	elif fighter.healing_left > 0: next = State.USING_ITEM
+	elif fighter.boss_recovery_left > 0: next = State.USING_ITEM
 	elif fighter.reaction_left > 0 or fighter.special_hit_left > 0: next = State.HIT
 	elif fighter.dash_left > 0: next = State.DASHING
 	elif fighter.attack_left > 0: next = State.ATTACKING
@@ -32,4 +33,6 @@ func step(fighter: Fighter, delta: float) -> void:
 		record("state", {"value": State.keys()[state]})
 
 func can_act(fighter: Fighter) -> bool:
-	return fighter.hearts > 0 and fighter.phase_transition_left <= 0 and not fighter.combat_locked and fighter.stagger_left <= 0 and fighter.special_hit_left <= 0 and fighter.reaction_left <= 0 and fighter.healing_left <= 0 and fighter.dash_left <= 0 and fighter.attack_left <= 0
+	if fighter.captured_by_father(): return false
+	if fighter.boss_recovery_left > 0: return false
+	return fighter.hearts > 0 and fighter.phase_transition_left <= 0 and not fighter.combat_locked and not fighter.art_preparing and not fighter.prone_waiting and fighter.prone_left <= 0 and fighter.roll_recovery_left <= 0 and fighter.stagger_left <= 0 and fighter.special_hit_left <= 0 and fighter.reaction_left <= 0 and fighter.healing_left <= 0 and fighter.dash_left <= 0 and fighter.attack_left <= 0

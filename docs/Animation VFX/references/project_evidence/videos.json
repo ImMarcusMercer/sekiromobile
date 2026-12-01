@@ -1,0 +1,26 @@
+[
+  {
+    "file": "original.mp4",
+    "fps": 60.0,
+    "duration": 21.52,
+    "resolution": [
+      1280,
+      720
+    ],
+    "bytes": 5489014,
+    "sha256": "f206a4e454f5068c69c4472247775a8a22903875d9a4eeb1a4a50305785874b2",
+    "capture": "Actual Godot 4.7.2 GL Compatibility, fixed 60Hz simulation, offline MovieWriter; normal-speed playback, not an Android benchmark"
+  },
+  {
+    "file": "samurai.mp4",
+    "fps": 60.0,
+    "duration": 21.52,
+    "resolution": [
+      1280,
+      720
+    ],
+    "bytes": 5558732,
+    "sha256": "2fe54c2a8bcb76dc221c9686716dfdf28428e1feab191e467081bc328e8f8dd2",
+    "capture": "Actual Godot 4.7.2 GL Compatibility, fixed 60Hz simulation, offline MovieWriter; normal-speed playback, not an Android benchmark"
+  }
+]

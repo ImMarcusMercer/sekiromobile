@@ -1,0 +1,16 @@
+[
+  {
+    "name": "desktop",
+    "width": 1440,
+    "scroll": 1425,
+    "columns": "680.5px 680.5px",
+    "videos": 4
+  },
+  {
+    "name": "mobile",
+    "width": 390,
+    "scroll": 390,
+    "columns": "342px",
+    "videos": 4
+  }
+]

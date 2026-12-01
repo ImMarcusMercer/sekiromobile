@@ -1,0 +1,359 @@
+{
+  "scope": "Original authored combat presentation plus explicitly authorized sweep correction",
+  "tests": {
+    "pose": [
+      "PASS reference motion clearance / 488 sampled poses / min proxy 1.02317297458649"
+    ],
+    "guard": [
+      "PASS player guard clearance: 1320 poses; minimum proxy distance=1.01855146884918; arm length drift=0.00000104308128"
+    ],
+    "followup": [
+      "PASS 30.0Hz Mortal Draw focus/range/damage, peril recovery and one-use directional/neutral head stomp",
+      "PASS 60.0Hz Mortal Draw focus/range/damage, peril recovery and one-use directional/neutral head stomp",
+      "PASS grounded one-press buffered sweep counter; all boss profiles use the larger jumpable low circular sweep",
+      "PASS counter-to-head-stomp posture break recovers once and clears full posture",
+      "PASS full-posture Father Mikiri/vault/backstab/fall/roll recovery; both postures reset without a second stagger",
+      "PASS Dragon Flash one diagonal slash before two authoritative shockwaves; no decorative damage source",
+      "COMPATIBILITY_FINGERPRINT 328159fdc442213d7a080ab55e2c5f7ddd77500e5967b34535a3c6a5a39c175a"
+    ],
+    "network-arts": [
+      "PASS Mortal Draw authenticated Art input, duplicate rejection, two authority contacts and drawn-weapon snapshot",
+      "PASS authoritative directional dash commands and four recovery clip snapshot round-trips",
+      "PASS down/roll/standing snapshot round-trip and replica orientation reset",
+      "PASS arsenal authoritative network: ordered hold/release, duplicate rejection, exactly-once release and buffered finisher, timeout cancel and late release rejection",
+      "COMPATIBILITY_FINGERPRINT 328159fdc442213d7a080ab55e2c5f7ddd77500e5967b34535a3c6a5a39c175a"
+    ],
+    "boss-sequences": [
+      "PASS oath: 30/60 Hz contact clocks, exclusive charged branches, final-heart gates, once reservation, safe 1.75s visible polearm transition",
+      "PASS oath counterplay: Mikiri, jump sweep avoidance, committed facing, wall-safe lunge and rewardless inventory-isolated practice",
+      "PASS oath parry rhythm: four multi-contact sword/mixed patterns fully deflectable using real guard/reaction commands at 30/60 Hz",
+      "PASS named boss moves: ordered strikes, actual damage/deduplication, recovery, cooldowns, phase gating, interruption/reset and 20% special selection budget"
+    ],
+    "special-skills": [
+      "PASS: input remap/mouse ownership, save migration/store/loadouts/upgrades, replay-safe stock/caps/reconnect, volumes/aerial/sweeps/grabs/jump counter, five Arts/resource checks, buffs/casts/expiry, posture-heart finishers, equipment UI"
+    ],
+    "network": [
+      "COMPATIBILITY_FINGERPRINT 328159fdc442213d7a080ab55e2c5f7ddd77500e5967b34535a3c6a5a39c175a",
+      "PASS: rules fingerprint rejects changed recovery/knockback/attack values; cosmetic settings compatible; authority-held guard resumes; 3s recovery shared; no NPC AI; Samurai teardown safe"
+    ],
+    "reference-arts": [
+      "PASS Mortal Draw purchase/save/icon, focus/cooldown, two contacts, cancellation/carry; Father Dragon Flash two scheduled wind waves"
+    ],
+    "peril": [
+      "PASS: kanji attacks use 0.3s setup / 0.4s for sweeps, held pose and committed direction; repeated hits cannot cancel setup/strike/recovery; damage, posture reset after protected recovery, heart loss and ordinary hit-stun preserved"
+    ],
+    "invariants-final": [
+      "PASS both rigs: identical damage, posture, focus, hearts, contact times/count and root position with choreography on/off",
+      "PASS three graphics presets: fixed 12-slot contact pool, cleanup and presentation-independent network fingerprint",
+      "PASS explicit sweep revision fingerprinted; existing RPC/schema contract retained"
+    ],
+    "choreography-export": [
+      "PASS staged Blender GLB imports into Godot: 65 bones, 13 real baked clips, 117 finite deformation samples; runtime library has no method/damage tracks"
+    ],
+    "rig-repair": [
+      "PASS player rig repair: 648 poses; native fingers intact; thrust forearms clear; palm attachment retained"
+    ],
+    "gait": [
+      "PASS both player gaits: native leg lengths, forward knees, corrected Samurai stance, unchanged combat/hurt volumes; max length drift=0.00000095367432"
+    ]
+  },
+  "rules": {
+    "before": "27f5dcaa52be08c1273945003a1f0d4d915994e5147a7b5530b11e6953d37972",
+    "after": "328159fdc442213d7a080ab55e2c5f7ddd77500e5967b34535a3c6a5a39c175a",
+    "unchanged_except": "sweep_revision",
+    "rpc_contract": "mortal-blade-combat-recovery-20",
+    "sweep_before": {
+      "approach_speed": 6.0,
+      "bounce": 1.05,
+      "escape_speed": 5.0,
+      "head_posture": 90.0,
+      "head_reach": 1.1,
+      "head_window": 1.25,
+      "jump_buffer": 0.4,
+      "jump_reach": 4.0,
+      "neutral_stomp": "vertical_down",
+      "posture_recovery": "reset_after_protected_recovery",
+      "radial": true,
+      "radius": 3.8,
+      "width": 5.8,
+      "windup": 0.4
+    },
+    "sweep_after": {
+      "approach_speed": 6.0,
+      "bounce": 1.05,
+      "escape_speed": 5.0,
+      "first_jump_interrupt": false,
+      "first_jump_posture": 0,
+      "focus_reward_on": "second_jump",
+      "head_bounce": 1.2,
+      "head_posture": 90.0,
+      "head_reach": 1.1,
+      "head_window": 1.25,
+      "jump_buffer": 0.4,
+      "jump_reach": 4.0,
+      "neutral_stomp": "vertical_up",
+      "posture_recovery": "reset_after_protected_recovery",
+      "radial": true,
+      "radius": 3.8,
+      "width": 5.8,
+      "windup": 0.4
+    }
+  },
+  "captures": {
+    "original-before": [
+      "PASS actual Godot GL Compatibility reference combat recording / original / 27.5s at 60 simulation Hz; not a device benchmark",
+      "1651 frames at 60 FPS (movie length: 00:00:27:31), recorded in 00:01:19 (34% of real-time speed)."
+    ],
+    "original-after": [
+      "PASS actual Godot GL Compatibility reference combat recording / original / 27.5s at 60 simulation Hz; not a device benchmark",
+      "1651 frames at 60 FPS (movie length: 00:00:27:31), recorded in 00:01:18 (34% of real-time speed)."
+    ],
+    "original-gameplay": [
+      "PASS gameplay camera / actual Fighter physics and commands / two jump inputs = 0 then 90 posture / original",
+      "781 frames at 60 FPS (movie length: 00:00:13:01), recorded in 00:00:41 (31% of real-time speed)."
+    ],
+    "samurai-before": [
+      "PASS actual Godot GL Compatibility reference combat recording / samurai / 27.5s at 60 simulation Hz; not a device benchmark",
+      "1651 frames at 60 FPS (movie length: 00:00:27:31), recorded in 00:01:20 (33% of real-time speed)."
+    ],
+    "samurai-after": [
+      "PASS actual Godot GL Compatibility reference combat recording / samurai / 27.5s at 60 simulation Hz; not a device benchmark",
+      "1651 frames at 60 FPS (movie length: 00:00:27:31), recorded in 00:01:26 (31% of real-time speed)."
+    ],
+    "samurai-gameplay": [
+      "PASS gameplay camera / actual Fighter physics and commands / two jump inputs = 0 then 90 posture / samurai",
+      "781 frames at 60 FPS (movie length: 00:00:13:01), recorded in 00:00:40 (32% of real-time speed)."
+    ],
+    "samurai-low-gameplay": [
+      "PASS gameplay camera / actual Fighter physics and commands / two jump inputs = 0 then 90 posture / samurai",
+      "721 frames at 60 FPS (movie length: 00:00:12:01), recorded in 00:00:35 (34% of real-time speed)."
+    ],
+    "samurai-medium-gameplay": [
+      "PASS gameplay camera / actual Fighter physics and commands / two jump inputs = 0 then 90 posture / samurai",
+      "721 frames at 60 FPS (movie length: 00:00:12:01), recorded in 00:00:38 (31% of real-time speed)."
+    ]
+  },
+  "android_resource_export": {
+    "files": 1535,
+    "bytes": 436739007,
+    "sha256": "6226c02ecc1937d13b1175a7181749ef1e4a5a989a767e3c8c777d5db1fe27f5",
+    "new_animation_and_three_shaders": "present; shader bytes verified",
+    "staged_sources_tests_docs_black_wolf": "excluded",
+    "scope": "Android preset resource export; not APK install or device test"
+  },
+  "blender_export": {
+    "file": "combat_choreography_preview.glb",
+    "bytes": 1600452,
+    "sha256": "38a15a1e5db305f785b18e705628a9346fef01732e9a4f190ef312409211cfae",
+    "triangles": 14318,
+    "vertices": 8483,
+    "skins": [
+      65
+    ],
+    "animations": [
+      "block__65bone_preview",
+      "block_hit__65bone_preview",
+      "dragon_flash__65bone_preview",
+      "heavy__65bone_preview",
+      "light__65bone_preview",
+      "light_reverse__65bone_preview",
+      "mortal_draw__65bone_preview",
+      "one_mind__65bone_preview",
+      "one_mind_finish__65bone_preview",
+      "one_mind_hold__65bone_preview",
+      "parry__65bone_preview",
+      "stomp__65bone_preview",
+      "thrust__65bone_preview"
+    ],
+    "materials": 0,
+    "scope": "CC0 rig deformation review only; runtime uses existing clothed native models and exported control library"
+  },
+  "physical_android": "PENDING: named device, frame times, memory and thermal measurements",
+  "visual_quality_gate": "OWNER REVIEW PENDING; not a production-art completion claim",
+  "videos": [
+    {
+      "file": "before\\original.mp4",
+      "bytes": 14517649,
+      "sha256": "001a2cf5091a96139471c48d4a4c7ad1bdcdcaa3aaeb812a815350177fb3f262",
+      "metadata": {
+        "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+        "codec": "h264",
+        "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+        "audio_codec": "aac",
+        "fps": 60.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "size": [
+          1280,
+          720
+        ],
+        "rotate": 0,
+        "duration": 27.52
+      },
+      "playback": "1x; fixed-frame Godot MovieWriter; not real-time Android performance"
+    },
+    {
+      "file": "after\\original.mp4",
+      "bytes": 14466554,
+      "sha256": "4983533f261122cccb4ef9d24477ef52371342535a8361c5b5eaa6ad2c3b450a",
+      "metadata": {
+        "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+        "codec": "h264",
+        "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+        "audio_codec": "aac",
+        "fps": 60.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "size": [
+          1280,
+          720
+        ],
+        "rotate": 0,
+        "duration": 27.52
+      },
+      "playback": "1x; fixed-frame Godot MovieWriter; not real-time Android performance"
+    },
+    {
+      "file": "gameplay\\original.mp4",
+      "bytes": 13181288,
+      "sha256": "5f566b891400ea047ed36d76c4a2e297efba3045d5b5f6e391c28ebff7993f67",
+      "metadata": {
+        "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+        "codec": "h264",
+        "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+        "audio_codec": "aac",
+        "fps": 60.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "size": [
+          1280,
+          720
+        ],
+        "rotate": 0,
+        "duration": 13.02
+      },
+      "playback": "1x; fixed-frame Godot MovieWriter; not real-time Android performance"
+    },
+    {
+      "file": "before\\samurai.mp4",
+      "bytes": 14648177,
+      "sha256": "453ff61191931089b67875e7703e1654f023748d61d0a3b512f6e0d58ded399d",
+      "metadata": {
+        "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+        "codec": "h264",
+        "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+        "audio_codec": "aac",
+        "fps": 60.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "size": [
+          1280,
+          720
+        ],
+        "rotate": 0,
+        "duration": 27.52
+      },
+      "playback": "1x; fixed-frame Godot MovieWriter; not real-time Android performance"
+    },
+    {
+      "file": "after\\samurai.mp4",
+      "bytes": 14571577,
+      "sha256": "e86100353abe5e6ec6ef10dc315dcac31107ee30c8938a274116c12ad9638d6f",
+      "metadata": {
+        "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+        "codec": "h264",
+        "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+        "audio_codec": "aac",
+        "fps": 60.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "size": [
+          1280,
+          720
+        ],
+        "rotate": 0,
+        "duration": 27.52
+      },
+      "playback": "1x; fixed-frame Godot MovieWriter; not real-time Android performance"
+    },
+    {
+      "file": "gameplay\\samurai.mp4",
+      "bytes": 13332618,
+      "sha256": "5918617210f6f365a03c269e7e0223b097e6aa03068fde1aa13279305729eeb7",
+      "metadata": {
+        "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+        "codec": "h264",
+        "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+        "audio_codec": "aac",
+        "fps": 60.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "size": [
+          1280,
+          720
+        ],
+        "rotate": 0,
+        "duration": 13.02
+      },
+      "playback": "1x; fixed-frame Godot MovieWriter; not real-time Android performance"
+    },
+    {
+      "file": "gameplay\\samurai-low.mp4",
+      "bytes": 6097886,
+      "sha256": "3d2c7631cb1f4e7b2b4943ff55880fc2d88a058265662cf3ce82968161d0d915",
+      "metadata": {
+        "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+        "codec": "h264",
+        "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+        "audio_codec": "aac",
+        "fps": 60.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "size": [
+          1280,
+          720
+        ],
+        "rotate": 0,
+        "duration": 12.02
+      },
+      "playback": "1x; fixed-frame Godot MovieWriter; not real-time Android performance"
+    },
+    {
+      "file": "gameplay\\samurai-medium.mp4",
+      "bytes": 7739342,
+      "sha256": "435023efe110b054a7f295cb2c5364b81a94acc14f0879484b9a9f7530373379",
+      "metadata": {
+        "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+        "codec": "h264",
+        "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+        "audio_codec": "aac",
+        "fps": 60.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "size": [
+          1280,
+          720
+        ],
+        "rotate": 0,
+        "duration": 12.02
+      },
+      "playback": "1x; fixed-frame Godot MovieWriter; not real-time Android performance"
+    }
+  ]
+}

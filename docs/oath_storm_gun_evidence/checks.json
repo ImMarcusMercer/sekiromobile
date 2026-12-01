@@ -1,0 +1,150 @@
+[
+	{
+		"hover_early": 1.11196517944336,
+		"hover_late": 1.11196517944336,
+		"hz": 30,
+		"shots": 5,
+		"status": "PASS"
+	},
+	{
+		"hover_early": 1.16750335693359,
+		"hover_late": 1.16750335693359,
+		"hz": 60,
+		"shots": 5,
+		"status": "PASS"
+	},
+	{
+		"hover_early": 1.1883293390274,
+		"hover_late": 1.1883293390274,
+		"hz": 120,
+		"shots": 5,
+		"status": "PASS"
+	},
+	{
+		"lightning_casts": 4,
+		"live_ai_seconds": 60,
+		"starts": [
+			{
+				"move": "oath_retreating_standard",
+				"ticket": 1,
+				"time": 0.383333666666775
+			},
+			{
+				"move": "oath_mixed_standard",
+				"ticket": 2,
+				"time": 2.09999966666678
+			},
+			{
+				"move": "oath_fivefold_gale",
+				"ticket": 3,
+				"time": 5.91666666666677
+			},
+			{
+				"move": "oath_leaping_standard",
+				"ticket": 4,
+				"time": 8.79999966666677
+			},
+			{
+				"move": "oath_storm_spear_verdict",
+				"ticket": 5,
+				"time": 10.6833336666668
+			},
+			{
+				"move": "oath_retreating_standard",
+				"ticket": 6,
+				"time": 13.4666666666668
+			},
+			{
+				"move": "oath_standard_of_ruin",
+				"ticket": 7,
+				"time": 15.3499996666668
+			},
+			{
+				"move": "oath_fivefold_gale",
+				"ticket": 8,
+				"time": 18.0333336666668
+			},
+			{
+				"move": "oath_leaping_standard",
+				"ticket": 9,
+				"time": 20.9166666666668
+			},
+			{
+				"move": "oath_storm_spear_verdict",
+				"ticket": 10,
+				"time": 22.7999996666668
+			},
+			{
+				"move": "oath_retreating_standard",
+				"ticket": 11,
+				"time": 26.1166666666668
+			},
+			{
+				"move": "oath_standard_of_ruin",
+				"ticket": 12,
+				"time": 27.4666666666668
+			},
+			{
+				"move": "oath_fivefold_gale",
+				"ticket": 13,
+				"time": 30.1499996666668
+			},
+			{
+				"move": "oath_mixed_standard",
+				"ticket": 14,
+				"time": 33.0333336666668
+			},
+			{
+				"move": "oath_storm_spear_verdict",
+				"ticket": 15,
+				"time": 36.8499996666668
+			},
+			{
+				"move": "oath_leaping_standard",
+				"ticket": 16,
+				"time": 39.6333336666668
+			},
+			{
+				"move": "oath_retreating_standard",
+				"ticket": 17,
+				"time": 41.5166666666668
+			},
+			{
+				"move": "oath_standard_of_ruin",
+				"ticket": 18,
+				"time": 43.7833336666668
+			},
+			{
+				"move": "oath_mixed_standard",
+				"ticket": 19,
+				"time": 46.9999996666668
+			},
+			{
+				"move": "oath_storm_spear_verdict",
+				"ticket": 20,
+				"time": 50.2833336666668
+			},
+			{
+				"move": "oath_retreating_standard",
+				"ticket": 21,
+				"time": 53.0666666666668
+			},
+			{
+				"move": "oath_fivefold_gale",
+				"ticket": 22,
+				"time": 54.2333336666668
+			},
+			{
+				"move": "oath_standard_of_ruin",
+				"ticket": 23,
+				"time": 57.1166666666668
+			},
+			{
+				"move": "oath_mixed_standard",
+				"ticket": 24,
+				"time": 59.7999996666668
+			}
+		],
+		"status": "PASS"
+	}
+]

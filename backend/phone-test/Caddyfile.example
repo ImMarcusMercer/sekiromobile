@@ -1,0 +1,5 @@
+# Copy outside the project. Replace this hostname with your real public domain.
+# Its A record must resolve to the host running Caddy; ports 80/443 must reach it.
+api.YOUR-DOMAIN.example {
+	reverse_proxy 127.0.0.1:17350
+}

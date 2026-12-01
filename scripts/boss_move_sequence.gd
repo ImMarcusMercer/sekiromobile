@@ -3,6 +3,7 @@ extends RefCounted
 
 var actor: Fighter
 var active_id := ""
+var generation := 0
 var next_step := 0
 var waiting := -1.0
 var recovery_left := -1.0
@@ -17,6 +18,7 @@ var timeline: RefCounted
 func available(id: String) -> bool:
 	if not BossMoveCatalog.valid(id): return false
 	var move: Dictionary = BossMoveCatalog.MOVES[id]
+	if move.get("storm_only",false) and BossMovesets.encounter_phase(actor)!=3: return false
 	if move.has("range") and is_instance_valid(actor.opponent):
 		var distance := actor.global_position.distance_to(actor.opponent.global_position)
 		if distance < move.range.x or distance > move.range.y: return false
@@ -35,6 +37,7 @@ func begin(id: String) -> bool:
 	if BossMoveCatalog.MOVES[id].category == "special" and (special_ticket <= consumed_ticket or special_ticket != actor.ai_attack_step): return false
 	if BossMoveCatalog.MOVES[id].category == "special": consumed_ticket = special_ticket
 	active_id = id
+	generation += 1
 	used[id] = true
 	actor.set_meta("last_named_move", id)
 	next_step = 0
@@ -61,7 +64,10 @@ func launch_step() -> bool:
 	if step.has("effect"):
 		actor.attack_left = effects.begin(step)
 	else:
-		actor.start_attack(step.attack, BossMoveCatalog.step_duration(step).x)
+		if step.get("pose","") == "dragon_slash":
+			var profile := CombatRules.attack_profile(step.attack)
+			actor.start_attack(step.attack,-1,{"weapon_attack":true,"profile":profile,"startup":profile.startup,"recovery":profile.recovery,"clip":"arsenal/dragon_flash_slash"})
+		else: actor.start_attack(step.attack, BossMoveCatalog.step_duration(step).x)
 		if is_instance_valid(effects): effects.show_melee_tell(step.attack)
 	if actor.attack_left <= 0:
 		cancel("start_rejected")

@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ONLINE_TEST_STATE idle 
+ONLINE_TEST_STATE lobby Hosting private LAN room on UDP 19377. Waiting for players.
+LAN server: Hosting private LAN room on UDP 19377. Waiting for players. / protocol 1 / rules 02fdaaedf448abb28865fb313f3d86c18273da4a2f9c2255d734800273601c0c
+ONLINE_ADMISSION_READY rules=02fdaaedf448abb28865fb313f3d86c18273da4a2f9c2255d734800273601c0c
+ONLINE_TEST_STATE lobby Players 1/2. Mark Ready when connected.
+ONLINE_TEST_STATE lobby Players 2/2. Mark Ready when connected.
+ONLINE_TEST_STATE lobby Players 2/2. Mark Ready when connected.
+ONLINE_TEST_STATE lobby Both players ready. The host can start practice.
+ONLINE_TEST_STATE loading Preparing match...
+ONLINE_TEST_STATE countdown Match starts shortly...
+ONLINE_TEST_STATE running Match running.
+ONLINE_TEST_STATE lobby Opponent disconnected. Match cancelled.
+ONLINE_TEST_STATE lobby Players 1/2. Mark Ready when connected.
+ONLINE_TEST_STATE idle Private online room closed.
+ONLINE_TEST_STATE idle 
+ONLINE_TEST_STATE lobby Hosting private LAN room on UDP 19377. Waiting for players.
+PASS ONLINE SERVER: authenticated accounts/slots, allocated match ID, server-owned streamed guard/movement, disconnect cancellation and room recycling

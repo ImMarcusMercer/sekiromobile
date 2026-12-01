@@ -1,0 +1,55 @@
+name: mortal-blade-dev
+services:
+  postgres:
+    image: postgres:17.7
+    environment:
+      POSTGRES_DB: nakama
+      POSTGRES_USER: mortalblade
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example and set development secrets}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U mortalblade -d nakama"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  nakama:
+    image: registry.heroiclabs.com/heroiclabs/nakama:3.42.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      MB_DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      MB_SESSION_KEY: ${NAKAMA_SESSION_KEY:?Set NAKAMA_SESSION_KEY}
+      MB_REFRESH_KEY: ${NAKAMA_REFRESH_KEY:?Set NAKAMA_REFRESH_KEY}
+      MB_CONSOLE_PASSWORD: ${NAKAMA_CONSOLE_PASSWORD:?Set NAKAMA_CONSOLE_PASSWORD}
+      MB_RUNTIME_KEY: ${NAKAMA_RUNTIME_KEY:?Set NAKAMA_RUNTIME_KEY}
+      MB_JOIN_KEY: ${MB_JOIN_SIGNING_KEY:?Set MB_JOIN_SIGNING_KEY}
+      MB_SERVERS: ${MB_SERVER_IDS:-local-1}
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - >-
+        /nakama/nakama migrate up --database.address "mortalblade:$$MB_DATABASE_PASSWORD@postgres:5432/nakama" &&
+        exec /nakama/nakama --name mortal-blade-dev --config /nakama/data/local.yml
+        --database.address "mortalblade:$$MB_DATABASE_PASSWORD@postgres:5432/nakama"
+        --session.encryption_key "$$MB_SESSION_KEY"
+        --session.refresh_encryption_key "$$MB_REFRESH_KEY"
+        --console.password "$$MB_CONSOLE_PASSWORD"
+        --runtime.http_key "$$MB_RUNTIME_KEY"
+        --runtime.env "MB_JOIN_SIGNING_KEY=$$MB_JOIN_KEY"
+        --runtime.env "MB_SERVER_IDS=$$MB_SERVERS"
+    volumes:
+      - ./local.yml:/nakama/data/local.yml:ro
+      - ./modules:/nakama/data/modules:ro
+    ports:
+      - "127.0.0.1:17350:7350"
+      - "127.0.0.1:17351:7351"
+    healthcheck:
+      test: [CMD, /nakama/nakama, healthcheck]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  postgres_data:

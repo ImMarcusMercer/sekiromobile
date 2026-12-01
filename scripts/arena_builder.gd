@@ -1,11 +1,17 @@
 class_name ArenaBuilder
 extends Node3D
 
-# Three original, mobile-first arenas inspired by broad feudal-Japanese fantasy motifs.
-# Procedural primitives remain editable and can be replaced by GLB models later.
+# Five historical-fantasy layouts with reversible imported visual kits.
+# The original primitive bodies remain responsible for gameplay collision.
 const SIZE := 24.0
 var style := 0
 var mats := {}
+var ravine_visual: Node3D
+static var use_ravine_upgrade := true # Reversible visual-only fallback for QA.
+static var use_map_upgrade := true # Entire map art pass can be reverted independently.
+static var use_edge_safety := true
+var map_visual: Node3D
+var encounter_theme := ""
 
 func _material(hex: String, rough := 0.85, metallic := 0.0) -> StandardMaterial3D:
 	var key := hex + str(rough) + str(metallic)
@@ -20,6 +26,7 @@ func _material(hex: String, rough := 0.85, metallic := 0.0) -> StandardMaterial3
 func block(n: String, p: Vector3, s: Vector3, c: String, collision := false, angle := Vector3.ZERO) -> Node3D:
 	var root: Node3D = StaticBody3D.new() if collision else Node3D.new()
 	root.name = n
+	root.set_meta("arena_part",n)
 	root.position = p
 	root.rotation_degrees = angle
 	add_child(root)
@@ -40,6 +47,7 @@ func block(n: String, p: Vector3, s: Vector3, c: String, collision := false, ang
 func cylinder(n: String, p: Vector3, radius: float, height: float, c: String, sides := 8) -> void:
 	var m := MeshInstance3D.new()
 	m.name = n
+	m.set_meta("arena_part",n)
 	m.position = p
 	var mesh := CylinderMesh.new()
 	mesh.top_radius = radius
@@ -53,6 +61,7 @@ func cylinder(n: String, p: Vector3, radius: float, height: float, c: String, si
 func orb(n: String, p: Vector3, scale_: Vector3, c: String) -> void:
 	var m := MeshInstance3D.new()
 	m.name = n
+	m.set_meta("arena_part",n)
 	m.position = p
 	m.scale = scale_
 	var mesh := SphereMesh.new()
@@ -72,7 +81,18 @@ func build(index: int) -> void:
 		2: _celestial()
 		3: _bridge()
 		4: _monastery()
+	if use_map_upgrade:
+		for child in get_children():
+			if child is Node3D: child.hide()
+		map_visual = load("res://scripts/environments/authored_map_visual.gd").new()
+		map_visual.map_id = ["ember_rooftop","reed_field","celestial_court","ravine_bridge","echo_monastery"][style]
+		if style == 1 and encounter_theme == "twin_beasts": map_visual.map_id = "hunt_ground"
+		add_child(map_visual)
 	_lighting()
+	if use_edge_safety:
+		var safety:=ArenaSafety.new()
+		safety.configure(style)
+		add_child(safety)
 
 func _lighting() -> void:
 	var sun := DirectionalLight3D.new()
@@ -91,9 +111,17 @@ func _lighting() -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = [Color("#c9a6a1"), Color("#c4c4b3"), Color("#d2d4ee"), Color("#b6c7d0"), Color("#adc9bd")][style]
 	env.ambient_light_energy = 0.78
-	CharacterSurfaceQuality.light_reflections(env)
+	# The upgraded bridge installs its own panorama and reflection source.
+	# Avoid allocating a temporary second sky before bridge-specific setup.
+	if not use_map_upgrade and (style != 3 or not use_ravine_upgrade): CharacterSurfaceQuality.light_reflections(env)
 	world.environment = env
 	add_child(world)
+	if use_map_upgrade and is_instance_valid(map_visual):
+		map_visual.call("configure_lighting",world,sun)
+	elif style == 3 and use_ravine_upgrade and is_instance_valid(ravine_visual):
+		# Pass the newly built resources directly: queued old arena nodes may
+		# still have the same names until the end of the current frame.
+		ravine_visual.call("configure_lighting",world,sun)
 
 func _bridge() -> void:
 	block("RavineBridge", Vector3(0, -0.3, 0), Vector3(11, 0.6, 30), "#79685a", true)
@@ -106,6 +134,13 @@ func _bridge() -> void:
 	for x in [-12, 12]:
 		block("RavineCliff", Vector3(x, -2, -6), Vector3(10, 8, 45), "#53616a")
 		block("FarCliff", Vector3(x * 2, 3, -25), Vector3(13, 16, 10), "#697a81")
+	if use_ravine_upgrade and not use_map_upgrade:
+		# Keep every existing collision body/shape. Replace only render geometry.
+		for child in get_children():
+			if child is Node3D: child.hide()
+		var visual: Node3D = load("res://scenes/environments/RavineBridgeVisual.tscn").instantiate()
+		ravine_visual = visual
+		add_child(visual)
 
 func _monastery() -> void:
 	block("MonasteryFloor", Vector3(0, -0.3, 0), Vector3(26, 0.6, 26), "#6c7772", true)
@@ -219,6 +254,7 @@ func _celestial() -> void:
 
 func decorate_chapter(chapter: int) -> void:
 	if chapter < 1: return
+	if style == 3 and use_ravine_upgrade: return # The bridge kit supplies its banks/landmarks.
 	var palette := ["#a36a48", "#6a8292", "#8c7358", "#526951", "#878b9c", "#684953", "#77716c", "#a4c9c4", "#c08c52"]
 	var tint: String = palette[posmod(chapter - 1, palette.size())]
 	# Keep the bridge travel lane clear; vary silhouettes along its banks.
@@ -235,3 +271,4 @@ func decorate_chapter(chapter: int) -> void:
 					orb("ChapterLantern", point + Vector3.UP * 2.5, Vector3(0.4,0.6,0.4), tint)
 				2:
 					block("ChapterStone", point + Vector3.UP * 0.65, Vector3(1.0,1.3,1.5), tint, style != 3, Vector3(0,chapter * 13,0))
+	if use_map_upgrade and is_instance_valid(map_visual):map_visual.call("decorate_chapter_legacy",self)

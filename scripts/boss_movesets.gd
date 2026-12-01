@@ -330,4 +330,9 @@ const PROFILES := {
 }
 
 static func phase(actor: Fighter) -> int:
+	# Keep two weapon-pool indices; Last Oath enters polearm on its second life.
+	if actor.ai_style == "oath": return 2 if actor.hearts <= 2 else 1
 	return 2 if actor.hearts <= 1 else 1
+
+static func encounter_phase(actor: Fighter) -> int:
+	return clampi(4-actor.hearts,1,3) if actor.ai_style=="oath" else phase(actor)

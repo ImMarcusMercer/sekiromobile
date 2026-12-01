@@ -26,7 +26,7 @@ func begin(owner_sequence: BossMoveSequence, data: Dictionary) -> bool:
 	preload("res://scripts/oath_equipment.gd").ensure(actor)
 	preload("res://scripts/oath_animations.gd").install(actor)
 	actor.named_move_announced.emit(str(definition.get("tell_label",definition.name)).to_upper())
-	if definition.has("storm_impact") and actor.hp / maxf(actor.max_hp,1) < .35:
+	if definition.has("storm_impact") and BossMovesets.encounter_phase(actor)==3:
 		steps[0].impact = definition.storm_impact
 		steps[0].tell = definition.storm_impact
 		steps[0].storm = true
@@ -111,9 +111,11 @@ func step(delta: float) -> bool:
 
 func apply_motion(delta: float) -> void:
 	var pose: String = steps[maxi(0,index-1)].pose
-	if not jumped and pose in ["leap","lightning","storm_lightning"] and clock >= (.45 if pose == "leap" else .35):
+	var storm := pose in ["lightning","storm_lightning"]
+	if not jumped and pose in ["leap","lightning","storm_lightning"] and clock >= (.18 if storm else .45):
 		jumped = true
-		if actor.is_on_floor(): actor.velocity.y = 5.8
+		if actor.is_on_floor(): actor.velocity.y = 7.0 if storm else 5.8
+	actor.oath_hovering = storm and jumped and clock>=.50 and clock<1.95 and not actor.is_on_floor()
 	for motion in definition.get("motion", []):
 		var interval: float = maxf(0,minf(clock,float(motion.to))-maxf(clock-delta,float(motion.from)))
 		if interval <= 0: continue
@@ -127,6 +129,7 @@ func apply_motion(delta: float) -> void:
 		actor.move_and_collide(displacement)
 
 func cancel() -> void:
+	actor.oath_hovering = false
 	actor.boss_strike_profile.clear()
 	actor.hit_serial = actor.attack_serial
 	actor.attack_done = true
@@ -135,4 +138,4 @@ func cancel() -> void:
 	actor.followup_left = 0
 	if actor.has_node("OathEquipment"):
 		actor.get_node("OathEquipment").set_electric(false)
-		actor.get_node("OathEquipment").select_weapon("polearm" if actor.hearts == 1 else "sword")
+		actor.get_node("OathEquipment").select_weapon("polearm" if BossMovesets.phase(actor)==2 else "sword")

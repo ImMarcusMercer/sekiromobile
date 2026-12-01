@@ -1,5 +1,17 @@
 # Implementation checklist
 
+## Store update — 2026-11-23
+
+- [x] Main-menu Store with bulk supplies, Combat Arts and cosmetic characters.
+- [x] Original default; Samurai permanently purchasable for 300 earned credits.
+- [x] Profile v1→v2 migration preserves progress/currency and enforces ownership;
+  unlock/equip/payment commit atomically, with no charges on failed saves.
+- [x] Original/Samurai appearance is replicated per private participant; tested
+  with a purchased Samurai owner and an Original guest on real local services.
+
+See [Store rules/evidence](docs/STORE.md). Price is provisional. Trusted online
+economy, public internet and Android acceptance remain separate gates. APK unchanged.
+
 Source of truth: `docs/CREATION.md` (primary roadmap), `docs/CORE.md`, and `docs/NETWORKING.md`, together with the user's subsequent requests. Checked means implemented and verified in the prototype, not production-ready or phone-tested. Unchecked items may have partial scaffolding; that is stated explicitly. The build now has **54 playable prototype stages / 9 story-boss prototypes**. Finished authored boss art, dialogue, stage design and four optional Seasonal Hunt bosses remain separate work; the earlier 78-stage roster is superseded. Online/LAN/backend work is deferred until after offline work, per the latest user request.
 
 ## Current batch: offline foundations

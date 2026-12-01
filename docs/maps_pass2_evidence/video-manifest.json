@@ -1,0 +1,128 @@
+{
+  "ember_rooftop": {
+    "bytes": 13473796,
+    "sha256": "e1134ec3497a8f1d5c4cce7522322898261dcff3fd48943ccb4117f93f205894",
+    "video": {
+      "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+      "codec": "h264",
+      "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+      "fps": 60.0,
+      "source_size": [
+        1280,
+        720
+      ],
+      "size": [
+        1280,
+        720
+      ],
+      "rotate": 0,
+      "duration": 12.58
+    },
+    "scope": "Actual Godot MovieWriter, fixed 60 Hz, normal-speed playback, not Android performance"
+  },
+  "reed_field": {
+    "bytes": 27252590,
+    "sha256": "06c0a76c00b4eefe841241eaece5d7504769d82dfaaa4ac9f1b3aad89f984031",
+    "video": {
+      "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+      "codec": "h264",
+      "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+      "fps": 60.0,
+      "source_size": [
+        1280,
+        720
+      ],
+      "size": [
+        1280,
+        720
+      ],
+      "rotate": 0,
+      "duration": 12.58
+    },
+    "scope": "Actual Godot MovieWriter, fixed 60 Hz, normal-speed playback, not Android performance"
+  },
+  "celestial_court": {
+    "bytes": 31853027,
+    "sha256": "f66569ae1a54ae8eb3ce27ccc583c6eeda4091cc8f2e5c973228d17878368ed7",
+    "video": {
+      "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+      "codec": "h264",
+      "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+      "fps": 60.0,
+      "source_size": [
+        1280,
+        720
+      ],
+      "size": [
+        1280,
+        720
+      ],
+      "rotate": 0,
+      "duration": 12.58
+    },
+    "scope": "Actual Godot MovieWriter, fixed 60 Hz, normal-speed playback, not Android performance"
+  },
+  "ravine_bridge": {
+    "bytes": 27313437,
+    "sha256": "2402296a3fa55b9a50a7b1d3baa4106b87c3d9fcf31faa90b9eadc934e7b5993",
+    "video": {
+      "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+      "codec": "h264",
+      "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+      "fps": 60.0,
+      "source_size": [
+        1280,
+        720
+      ],
+      "size": [
+        1280,
+        720
+      ],
+      "rotate": 0,
+      "duration": 12.78
+    },
+    "scope": "Actual Godot MovieWriter, fixed 60 Hz, normal-speed playback, not Android performance"
+  },
+  "echo_monastery": {
+    "bytes": 16253812,
+    "sha256": "f4f5b51405abe3e2fcda2b9c8bc775447c67b56bd1126523e253c0c1ac92cd73",
+    "video": {
+      "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+      "codec": "h264",
+      "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+      "fps": 60.0,
+      "source_size": [
+        1280,
+        720
+      ],
+      "size": [
+        1280,
+        720
+      ],
+      "rotate": 0,
+      "duration": 12.58
+    },
+    "scope": "Actual Godot MovieWriter, fixed 60 Hz, normal-speed playback, not Android performance"
+  },
+  "hunt_ground": {
+    "bytes": 28498962,
+    "sha256": "c445ef5e7c31c798e67e46b1dbf86eefd74524e6b064324d3ef86a018b82fbdb",
+    "video": {
+      "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+      "codec": "h264",
+      "pix_fmt": "yuvj420p(pc, bt470bg/unknown/unknown, progressive)",
+      "fps": 60.0,
+      "source_size": [
+        1280,
+        720
+      ],
+      "size": [
+        1280,
+        720
+      ],
+      "rotate": 0,
+      "duration": 12.58
+    },
+    "scope": "Actual Godot MovieWriter, fixed 60 Hz, normal-speed playback, not Android performance"
+  }
+}

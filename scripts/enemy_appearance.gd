@@ -3,6 +3,7 @@ extends RefCounted
 
 static func configure(fighter: Fighter, style: String) -> void:
 	if style == "oath":
+		fighter.lightning.install()
 		preload("res://scripts/oath_equipment.gd").ensure(fighter)
 		preload("res://scripts/oath_animations.gd").install(fighter)
 	if style not in ["hound", "rooster"]:

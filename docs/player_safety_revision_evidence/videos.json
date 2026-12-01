@@ -1,0 +1,10 @@
+{
+  "original": {
+    "bytes": 9658669,
+    "sha256": "ef424cfc529720efbd6f24bf4f9389ada43eeff9265989af01dba990bc48aaf4"
+  },
+  "samurai": {
+    "bytes": 9982211,
+    "sha256": "623c1bcad1f859e43a683f40d0da24b8020727dd39afd7ed1ac12b15d93aa886"
+  }
+}

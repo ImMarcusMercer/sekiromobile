@@ -1,0 +1,12 @@
+logger:
+  level: INFO
+socket:
+  server_key: mortal-blade-dev-client
+session:
+  token_expiry_sec: 900
+  refresh_token_expiry_sec: 86400
+console:
+  username: mortalblade-operator
+runtime:
+  path: /nakama/data/modules
+  js_entrypoint: main.js

@@ -1,11 +1,11 @@
 class_name GraphicsQuality
 extends Node
 
-const DEFAULTS := {"graphics_preset": "high", "render_scale": 1.0, "shadow_quality": 2, "particle_density": 1.0, "fps_limit": 60}
+const DEFAULTS := {"graphics_preset": "high", "render_scale": 1.0, "shadow_quality": 2, "particle_density": 1.0, "fps_limit": 60,"environment_detail":2,"vegetation_density":1.0,"effects_quality":2}
 const PRESETS := {
-	"low": {"render_scale": 0.6, "shadow_quality": 0, "particle_density": 0.35, "fps_limit": 30},
-	"medium": {"render_scale": 0.8, "shadow_quality": 1, "particle_density": 0.65, "fps_limit": 60},
-	"high": {"render_scale": 1.0, "shadow_quality": 2, "particle_density": 1.0, "fps_limit": 60},
+	"low": {"render_scale": 0.6, "shadow_quality": 0, "particle_density": 0.35, "fps_limit": 30,"environment_detail":0,"vegetation_density":.35,"effects_quality":0},
+	"medium": {"render_scale": 0.8, "shadow_quality": 1, "particle_density": 0.65, "fps_limit": 60,"environment_detail":1,"vegetation_density":.65,"effects_quality":1},
+	"high": {"render_scale": 1.0, "shadow_quality": 2, "particle_density": 1.0, "fps_limit": 60,"environment_detail":2,"vegetation_density":1.0,"effects_quality":2},
 }
 
 static func valid_setting(key: String, value: Variant) -> bool:
@@ -13,9 +13,17 @@ static func valid_setting(key: String, value: Variant) -> bool:
 		"graphics_preset": return value is String and value in ["low", "medium", "high", "custom"]
 		"fps_limit": return value is int and value in [30, 60]
 		"shadow_quality": return value is int and value in [0, 1, 2]
+		"environment_detail","effects_quality":return value is int and value in [0,1,2]
+		"vegetation_density":return (value is float or value is int) and is_finite(float(value)) and value>=.25 and value<=1.0
 		"render_scale", "particle_density":
 			return (value is float or value is int) and is_finite(float(value)) and value >= (0.5 if key == "render_scale" else 0.25) and value <= 1.0
 	return false
+
+static func environment_level() -> String:
+	var prefs:=GamePreferences.current().data
+	var selected:String=prefs.get("graphics_preset","high")
+	if selected in ["low","medium","high"]:return selected
+	return ["low","medium","high"][clampi(int(prefs.get("environment_detail",1)),0,2)]
 
 static func set_preset(id: String) -> Error:
 	if not PRESETS.has(id): return ERR_INVALID_PARAMETER

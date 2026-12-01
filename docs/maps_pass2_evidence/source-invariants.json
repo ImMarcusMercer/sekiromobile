@@ -1,0 +1,29 @@
+{
+  "result": "UNCHANGED",
+  "files": {
+    "scripts/fighter.gd": "2bb4ed5c8672bdf3adc7ad3f449fad7ebd8099123a53a2ebdded3ffa3bd389fe",
+    "scripts/combat_rules.gd": "641bed9afb4b63ba820e279480f6d3d3c272b98cc0e7dea7972c7dd6edfe645d",
+    "scripts/combat_authority.gd": "9598707daa11b4ac06eda29f8fd402b500d62cbcd0e8109ec9cbb5727f54d8b6",
+    "scripts/network_manager.gd": "05aa162e79a892579c455d255d8e9faff4f2a836f17005fb3354fd912ccc2107",
+    "scripts/arena_safety.gd": "a095d7519dc18f06acaf13d5af7626bc588ef505879fd97b6df7ba6d2e1996a0",
+    "scripts/main.gd": "ce9450198ba417a186b68a758ce867cbb64f7cbe566e074ce3b7adcb09441c36",
+    "scripts/player_progress.gd": "0ec86b34895202e03e09c2f49a86642312f43303104bf12f52a6f77952884a64",
+    "scripts/arena_builder.gd": "16fa4f3201c8f9deae7371e83324d64b9bdcbcc6dcf8853f0590e6b983b9ebde",
+    "scenes\\bosses\\ash_demon.tscn": "a41c3b370ea463df7c46394409156f32a96aca3348e5f72d079047e1a34a301c",
+    "scenes\\bosses\\bridge_guardian.tscn": "181b0306ea01245437ffb08595d941918d7e0afeb4f3eac56397e741f748c892",
+    "scenes\\bosses\\dusk_father.tscn": "858e2a608be411f0340122780ef52d2a8c1129ad1bf06509e366ce1ff31b50fe",
+    "scenes\\bosses\\father_memory.tscn": "14a5443518c4a81587579864407e3d6aa06c73d4925fbadf423f44b84a6bdac0",
+    "scenes\\bosses\\gate_warden.tscn": "a40ba322016dade21afd84ef36ee050e914e6c997bb5bd704ec00c66e2eef6d1",
+    "scenes\\bosses\\hall_of_echoes.tscn": "f85b293bb84af8c12f0ad72b4e7be6ac9eecbfdb725c66dc2ba7950aad7f0c2d",
+    "scenes\\bosses\\last_oath.tscn": "e43ba362ead15d49bf30b35d6fa1ed1f62c7c72801a319a4599cfb31c233ec95",
+    "scenes\\bosses\\marsh_colossus.tscn": "922c329600b5cefe122c4446f2c94ae824fe3d870871834d15501f2d0695f6a0",
+    "scenes\\bosses\\mist_sentinel.tscn": "d02402fe4646c71a11a6063f5b3fc87cab9227207e3e903033bc64be317c22ab",
+    "scenes\\bosses\\sky_dragon.tscn": "19d01e06530d29145664a383d57da45fe482d05a945b0bbc6f80cde3ac38d22f",
+    "scenes\\bosses\\storm_heir.tscn": "100d6726950d4b317fec1253c85f5fae3ab0bf8df783af6272be57bc56f50e2c",
+    "scenes\\bosses\\twin_beasts.tscn": "3e228bb4dc68be863a4fec5f9b78a2d33095339a448b93eb394f641530d1f993",
+    "scenes\\bosses\\veil_dancer.tscn": "7f13a0edd75a9d76b233804b83ac5db88aab732028592b410431caf5b27f7c41"
+  },
+  "scope": "Fighter, combat rules/authority, network, arena builder/safety, main, progress and boss scenes",
+  "snapshot_stage": "Art-pass completion before the subsequent LAN startup fix",
+  "later_changes": "NetworkManager loading transport was patched after map approval; combat fingerprint unchanged."
+}

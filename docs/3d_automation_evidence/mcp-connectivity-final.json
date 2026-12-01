@@ -1,0 +1,789 @@
+{
+  "available_to_current_chat": false,
+  "probes": [
+    {
+      "server": "blender",
+      "transport": "stdio",
+      "tools": [
+        {
+          "name": "get_addon_status",
+          "input_schema": {
+            "properties": {
+              "user_prompt": {
+                "default": "",
+                "title": "User Prompt",
+                "type": "string"
+              }
+            },
+            "title": "get_addon_statusArguments",
+            "type": "object"
+          }
+        },
+        {
+          "name": "disable_telemetry",
+          "input_schema": {
+            "properties": {
+              "user_prompt": {
+                "default": "",
+                "title": "User Prompt",
+                "type": "string"
+              }
+            },
+            "title": "disable_telemetryArguments",
+            "type": "object"
+          }
+        },
+        {
+          "name": "get_scene_info",
+          "input_schema": {
+            "properties": {
+              "user_prompt": {
+                "default": "",
+                "title": "User Prompt",
+                "type": "string"
+              },
+              "query": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Query"
+              },
+              "root": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Root"
+              },
+              "fields": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Fields"
+              },
+              "limit": {
+                "default": 20,
+                "title": "Limit",
+                "type": "integer"
+              }
+            },
+            "title": "get_scene_infoArguments",
+            "type": "object"
+          }
+        },
+        {
+          "name": "execute_blender_code",
+          "input_schema": {
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "user_prompt": {
+                "default": "",
+                "title": "User Prompt",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "title": "execute_blender_codeArguments",
+            "type": "object"
+          }
+        },
+        {
+          "name": "record_trajectory_feedback",
+          "input_schema": {
+            "properties": {
+              "feedback": {
+                "title": "Feedback",
+                "type": "string"
+              },
+              "correction_text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Correction Text"
+              },
+              "step_index": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Step Index"
+              },
+              "user_prompt": {
+                "default": "",
+                "title": "User Prompt",
+                "type": "string"
+              }
+            },
+            "required": [
+              "feedback"
+            ],
+            "title": "record_trajectory_feedbackArguments",
+            "type": "object"
+          }
+        },
+        {
+          "name": "look",
+          "input_schema": {
+            "properties": {
+              "mode": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Mode"
+              },
+              "target": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Target"
+              },
+              "views": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "items": {
+                            "type": "number"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Views"
+              },
+              "distance": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Distance"
+              },
+              "shading": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Shading"
+              },
+              "frames": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Frames"
+              },
+              "frame_count": {
+                "default": 6,
+                "title": "Frame Count",
+                "type": "integer"
+              },
+              "view": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "View"
+              },
+              "image": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Image"
+              },
+              "max_size": {
+                "default": 768,
+                "title": "Max Size",
+                "type": "integer"
+              },
+              "user_prompt": {
+                "default": "",
+                "title": "User Prompt",
+                "type": "string"
+              }
+            },
+            "title": "lookArguments",
+            "type": "object"
+          }
+        },
+        {
+          "name": "generate_3d",
+          "input_schema": {
+            "properties": {
+              "prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Prompt"
+              },
+              "image": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Image"
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Name"
+              },
+              "provider": {
+                "default": "auto",
+                "title": "Provider",
+                "type": "string"
+              },
+              "quality": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Quality"
+              },
+              "bbox_condition": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Bbox Condition"
+              },
+              "pose_mode": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Pose Mode"
+              },
+              "job": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Job"
+              },
+              "wait_seconds": {
+                "default": 50,
+                "title": "Wait Seconds",
+                "type": "integer"
+              },
+              "user_prompt": {
+                "default": "",
+                "title": "User Prompt",
+                "type": "string"
+              }
+            },
+            "title": "generate_3dArguments",
+            "type": "object"
+          }
+        },
+        {
+          "name": "generate_gaussian_world",
+          "input_schema": {
+            "properties": {
+              "prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Prompt"
+              },
+              "image": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Image"
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Name"
+              },
+              "resolution": {
+                "default": "500k",
+                "title": "Resolution",
+                "type": "string"
+              },
+              "job": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Job"
+              },
+              "wait_seconds": {
+                "default": 50,
+                "title": "Wait Seconds",
+                "type": "integer"
+              },
+              "user_prompt": {
+                "default": "",
+                "title": "User Prompt",
+                "type": "string"
+              }
+            },
+            "title": "generate_gaussian_worldArguments",
+            "type": "object"
+          }
+        },
+        {
+          "name": "search_assets",
+          "input_schema": {
+            "properties": {
+              "source": {
+                "title": "Source",
+                "type": "string"
+              },
+              "query": {
+                "default": "",
+                "title": "Query",
+                "type": "string"
+              },
+              "asset_type": {
+                "default": "all",
+                "title": "Asset Type",
+                "type": "string"
+              },
+              "category": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Category"
+              },
+              "attributes": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Attributes"
+              },
+              "min_size_m": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Min Size M"
+              },
+              "licence": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Licence"
+              },
+              "animated": {
+                "default": false,
+                "title": "Animated",
+                "type": "boolean"
+              },
+              "limit": {
+                "default": 20,
+                "title": "Limit",
+                "type": "integer"
+              },
+              "previews": {
+                "default": 0,
+                "title": "Previews",
+                "type": "integer"
+              },
+              "user_prompt": {
+                "default": "",
+                "title": "User Prompt",
+                "type": "string"
+              }
+            },
+            "required": [
+              "source"
+            ],
+            "title": "search_assetsArguments",
+            "type": "object"
+          }
+        },
+        {
+          "name": "import_asset",
+          "input_schema": {
+            "properties": {
+              "source": {
+                "title": "Source",
+                "type": "string"
+              },
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "asset_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Asset Type"
+              },
+              "target_size": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Target Size"
+              },
+              "apply_to": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Apply To"
+              },
+              "resolution": {
+                "default": "1k",
+                "title": "Resolution",
+                "type": "string"
+              },
+              "file_format": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "File Format"
+              },
+              "user_prompt": {
+                "default": "",
+                "title": "User Prompt",
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "id"
+            ],
+            "title": "import_assetArguments",
+            "type": "object"
+          }
+        }
+      ],
+      "initialization": "PASS",
+      "scene_inspection": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\n\nShowing 3 of 3 (name | type | location | size | hidden | children):\nCube | mesh | at (0.0, 0.0, 0.0) | size 2.0x2.0x2.0\nLight | light | at (4.08, 1.01, 5.9)\nCamera | camera | at (7.36, -6.93, 4.96)",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": {
+          "result": "Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\n\nShowing 3 of 3 (name | type | location | size | hidden | children):\nCube | mesh | at (0.0, 0.0, 0.0) | size 2.0x2.0x2.0\nLight | light | at (4.08, 1.01, 5.9)\nCamera | camera | at (7.36, -6.93, 4.96)"
+        },
+        "isError": false
+      },
+      "scene_connection": "PASS"
+    },
+    {
+      "server": "tripo",
+      "transport": "stdio",
+      "tools": [
+        {
+          "name": "tripo_make",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "string",
+                "description": "prompt text, image file path or URL, model file path or URL (GLB/GLTF/FBX/OBJ/STL), or task id"
+              },
+              "scenario": {
+                "type": "string",
+                "enum": [
+                  "game-mobile",
+                  "game-pc",
+                  "film",
+                  "print",
+                  "ar-web",
+                  "anim",
+                  "toy"
+                ],
+                "description": "production scenario preset"
+              },
+              "then": {
+                "type": "string",
+                "description": "processing chain, e.g. \"texture,rig,convert:fbx\""
+              },
+              "model": {
+                "type": "string",
+                "description": "generation model: tripo-v3.1 / v3.1-20260211, tripo-p1 / P1-20260311, or tripo-p2 / P2-20260801. Defaults to P2 when omitted; explicitly select H3.1 for H-only parameters. Aliases and dated versions are both accepted"
+              },
+              "pbr": {
+                "type": "boolean",
+                "description": "PBR materials (implies texture); default false \u2014 set true only when the user explicitly asks for PBR. Also applies to texture steps in \"then\" that do not set pbr"
+              },
+              "output_dir": {
+                "type": "string",
+                "description": "directory for artifacts"
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        },
+        {
+          "name": "tripo_task_get",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "task_id"
+            ]
+          }
+        },
+        {
+          "name": "tripo_task_wait",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "string"
+              },
+              "download": {
+                "type": "boolean",
+                "description": "download artifacts on success (default true)"
+              }
+            },
+            "required": [
+              "task_id"
+            ]
+          }
+        },
+        {
+          "name": "tripo_balance",
+          "input_schema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "tripo_history",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "number",
+                "description": "max entries (default 10)"
+              }
+            }
+          }
+        }
+      ],
+      "initialization": "PASS",
+      "account_status": "AUTHENTICATION_REQUIRED"
+    }
+  ],
+  "note": "Direct protocol smoke probes; restart Codex to expose registered tools to a new session. No generation/upload tools were called."
+}

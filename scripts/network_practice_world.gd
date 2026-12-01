@@ -7,6 +7,7 @@ var authority: CombatAuthority
 var fighters: Dictionary = {}
 var last_tick := -1
 var acknowledgments: Dictionary = {}
+var event_acknowledgments: Dictionary = {}
 var network: NetworkManager
 var result: Dictionary = {}
 var last_impact_serial := 0
@@ -17,6 +18,9 @@ var feedback: Dictionary = {}
 var motion_buffer := NetworkMotionBuffer.new()
 var presentation_roots: Dictionary = {}
 var authoritative_poses: Dictionary = {}
+var content_ready := false
+var initial_snapshot_received := false
+var ready_reported := false
 
 func _ready() -> void:
 	network = get_parent()
@@ -28,6 +32,9 @@ func _ready() -> void:
 	floor_body.position.y = -0.5
 	floor_body.add_child(collision)
 	add_child(floor_body)
+	var safety:=ArenaSafety.new()
+	safety.configure(5)
+	add_child(safety)
 	if multiplayer.is_server():
 		authority = CombatAuthority.new()
 		add_child(authority)
@@ -39,6 +46,8 @@ func _ready() -> void:
 	for id in ids:
 		var fighter := Fighter.new()
 		fighter.is_player = true
+		fighter.use_profile_character = false
+		fighter.base_character_model = str(config.participants[id].get("character","original"))
 		fighter.combatant_state = CombatantState.private_practice(config.id, config.participants[id].slot,
 			config.participants[id].arts, config.participants[id].items)
 		if authority == null:
@@ -69,8 +78,20 @@ func _ready() -> void:
 	# Wait for collision objects to enter the physics world before acknowledging.
 	await get_tree().physics_frame
 	if not is_inside_tree(): return
+	# Upload the visible models/HUD and finish their first shader frame while
+	# both ENet peers still use the loading grace, before starting countdown.
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		if not is_inside_tree(): return
+	content_ready = true
 	if authority != null: publish(true)
-	else: return # Client readiness requires its first server snapshot.
+	report_loading_ready()
+
+func report_loading_ready() -> void:
+	if ready_reported or not content_ready or not is_inside_tree(): return
+	if authority == null and not initial_snapshot_received: return
+	if network.state != "loading": return
+	ready_reported = true
 	network.match_flow.scene_ready(config.id)
 
 func _physics_process(delta: float) -> void:
@@ -144,11 +165,17 @@ func snapshot() -> Dictionary:
 			"deflect": fighter.deflect_left, "special_hit": fighter.special_hit_left,
 			"charge": fighter.light_pending, "held": fighter.light_held,
 			"hold_time": fighter.hold_time, "airborne": fighter.was_airborne,
+			"art_preparing":fighter.art_preparing,"prone":fighter.prone_left,
+			"floor_wait":fighter.prone_waiting,"roll_left":fighter.roll_recovery_left,"roll_direction":fighter.roll_direction,
 			"lunge": fighter.thrust_lunge_left, "mikiri": fighter.mikiri_left,
+			"posture_reset":fighter.posture_reset_pending,"stomp_pose":fighter.stomp_pose_left,
+			"floor_variant":fighter.floor_variant,"boss_recovery":fighter.boss_recovery_left,
+			"boss_recovery_cooldown":fighter.boss_recovery_cooldown,"boss_recovery_charges":fighter.boss_recovery_charges,
 			"grounded": fighter.is_on_floor(), "playback": fighter.anim_player.get_playing_speed(),
 			"clip": str(fighter.anim_player.current_animation),
 			"time": fighter.anim_player.current_animation_position,
-			"ack": authority.participants[id].ack}
+			"ack": authority.participants[id].ack,
+			"event_ack": authority.participants[id].event_ack}
 	return {"match": config.id, "epoch": config.epoch, "tick": authority.tick, "actors": actors}
 
 func publish(initial: bool) -> void:
@@ -178,6 +205,11 @@ func apply_snapshot(state: Dictionary) -> void:
 		var actor: Fighter = fighters[id]
 		var data: Dictionary = state.actors[id]
 		if actor.combat_locked and not data.locked: actor.restore_standing_pose()
+		if actor.roll_recovery_left>0 and float(data.get("roll_left",0))<=0: actor.visual.rotation.z = 0
+		if (actor.prone_waiting or actor.prone_left > 0 or actor.roll_recovery_left > 0) and float(data.prone)<=0 and not data.get("floor_wait",false) and float(data.get("roll_left",0))<=0:
+			actor.visual.rotation.x = 0
+			actor.visual.rotation.z = 0
+			actor.visual.position.y = 0
 		actor.combat_locked = data.locked
 		actor.position = data.position
 		authoritative_poses[id] = {"position": data.position, "facing": data.facing}
@@ -212,11 +244,24 @@ func apply_snapshot(state: Dictionary) -> void:
 		actor.light_pending = data.charge
 		actor.light_held = data.held
 		actor.hold_time = data.hold_time
+		actor.art_preparing = data.art_preparing
+		actor.prone_left = data.prone
+		actor.prone_waiting = data.get("floor_wait",false)
+		actor.roll_recovery_left = data.get("roll_left",0.0)
+		actor.roll_direction = data.get("roll_direction",Vector3.ZERO)
+		actor.visual.rotation_order = EULER_ORDER_YZX if actor.roll_recovery_left>0 else EULER_ORDER_YXZ
 		actor.was_airborne = data.airborne
 		actor.thrust_lunge_left = data.lunge
 		actor.mikiri_left = data.mikiri
+		actor.posture_reset_pending = bool(data.get("posture_reset",false))
+		actor.stomp_pose_left = float(data.get("stomp_pose",0.0))
+		actor.floor_variant = str(data.get("floor_variant",""))
+		actor.boss_recovery_left = float(data.get("boss_recovery",0.0))
+		actor.boss_recovery_cooldown = float(data.get("boss_recovery_cooldown",0.0))
+		actor.boss_recovery_charges = int(data.get("boss_recovery_charges",CombatRules.BOSS_RECOVERY_CHARGES))
 		actor.flask_model.visible = actor.healing_left > 0
 		acknowledgments[id] = data.ack
+		event_acknowledgments[id] = data.event_ack
 		if actor.anim_player.has_animation(data.clip):
 			var changed_clip: bool = actor.anim_player.current_animation != data.clip
 			if changed_clip: actor.anim_player.play(data.clip, 0.08)
@@ -224,10 +269,12 @@ func apply_snapshot(state: Dictionary) -> void:
 			# Let clips advance each render frame; correct only meaningful drift.
 			if changed_clip or snap or absf(actor.anim_player.current_animation_position - float(data.time)) > 0.12:
 				actor.anim_player.seek(data.time, true)
+		actor.arsenal.sync_visuals()
 	motion_buffer.push(state.tick, authoritative_poses, Time.get_ticks_msec() / 1000.0, snap)
 	if snap:
 		for root in presentation_roots.values(): root.position = Vector3.ZERO
-	if network.state == "loading": network.match_flow.scene_ready(config.id)
+	initial_snapshot_received = true
+	report_loading_ready()
 
 func _exit_tree() -> void:
 	if authority != null: authority.stop()

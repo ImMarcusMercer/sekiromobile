@@ -36,8 +36,9 @@ func _draw() -> void:
 		font_size -= 1
 		width = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	if icon != null:
-		var extent := size.x * 0.34
-		draw_texture_rect(icon, Rect2(center.x - extent * 0.5, size.y * 0.17, extent, extent), false)
+		var painted := UIIcons.is_painted(icon)
+		var extent := size.x * (0.50 if painted else 0.34)
+		draw_texture_rect(icon, Rect2(center.x - extent * 0.5, size.y * (0.10 if painted else 0.17), extent, extent), false)
 	var baseline := size.y * 0.76 if icon != null else center.y + font_size * 0.35
 	draw_string(font, Vector2(center.x - width * 0.5, baseline), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color("#f4ead6"))
 

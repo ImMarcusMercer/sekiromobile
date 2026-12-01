@@ -405,6 +405,16 @@ const BASE_MOVES := {
       }
     ]
   },
+  "father_dragon_flash": {
+    "name": "Dragon Flash", "style": "father", "phase": 1,
+    "category": "ordinary", "cooldown": 12.0, "recovery": 0.85,
+    "orbit": 0, "range": Vector2(1.0,10.0), "steps": [
+      {"attack":"father_dragon_slash", "pose":"dragon_slash", "delay":0},
+      {"effect":"projectiles", "tell":0.01, "count":2, "interval":0.32,
+       "same_lane":true, "speed":9.0, "life":1.40, "pose":"dragon_release",
+       "vfx":"dragon_flash", "warning":"", "delay":0}
+    ]
+  },
   "father_veterans_test": {
     "name": "Veteran\u2019s Test",
     "style": "father",
@@ -1849,7 +1859,7 @@ const BASE_MOVES := {
     ]
   }
 }
-const ORDINARY_ATTACKS := ["light", "light_reverse", "heavy", "overhead_cut", "cross_cut", "rising_cut", "advancing", "retreat", "double_cut", "aerial", "bite", "peck"]
+const ORDINARY_ATTACKS := ["father_dragon_slash","light", "light_reverse", "heavy", "overhead_cut", "cross_cut", "rising_cut", "advancing", "retreat", "double_cut", "aerial", "bite", "peck"]
 
 static var MOVES: Dictionary = build_moves()
 
@@ -1888,14 +1898,24 @@ static func choose(actor: Fighter, base_attack: String) -> String:
 	for id in MOVES:
 		if (MOVES[id].category == "special") != special: continue
 		if actor.move_sequence.available(id):
-			if actor.ai_style == "oath" and is_instance_valid(actor.opponent):
+			if actor.ai_style == "oath" and MOVES[id].has("range") and is_instance_valid(actor.opponent):
 				var distance := actor.global_position.distance_to(actor.opponent.global_position)
 				if distance < MOVES[id].range.x or distance > MOVES[id].range.y: continue
 			choices.append(id)
 	if choices.is_empty(): return ""
+	if actor.ai_style=="father":
+		var distance := actor.global_position.distance_to(actor.opponent.global_position)
+		var seen: Dictionary = actor.enemy_ai.observed if actor.enemy_ai!=null else {}
+		if not special:
+			if bool(seen.get("heal",false)) and "father_stolen_footing" in choices: return "father_stolen_footing"
+			if distance>=3.5 and "father_ashmark_toss" in choices: return "father_ashmark_toss"
+			if distance<2.8 and "father_veterans_test" in choices: return "father_veterans_test"
 	if actor.ai_style == "oath":
 		# Context changes preference, never the special ticket allocated by the
 		# existing ten-choice rhythm. The once-only finisher has ordinary priority.
+		if special and "oath_storm_spear_verdict" in choices:
+			actor.move_sequence.special_ticket = actor.ai_attack_step
+			return "oath_storm_spear_verdict"
 		var preferred: Array[String] = []
 		var distance := actor.global_position.distance_to(actor.opponent.global_position)
 		var offset := actor.opponent.global_position-actor.global_position
@@ -1918,7 +1938,7 @@ static func step_duration(step: Dictionary, enemy := true) -> Vector2:
 	if step.has("at"):
 		return Vector2(float(step.impact)-float(step.at), float(step.get("strike_recovery",0.0)))
 	if step.has("effect"):
-		return Vector2(float(step.get("tell",0.8)) + (int(step.get("count",1))-1)*0.25 + (1.8 if step.effect == "projectiles" else 0.25),0)
+		return Vector2(float(step.get("tell",0.8)) + (int(step.get("count",1))-1)*float(step.get("interval",.25)) + (float(step.get("life",1.8)) if step.effect == "projectiles" else 0.25),0)
 	var profile := CombatRules.attack_profile(step.attack)
 	var special := enemy and not CombatRules.warning_type(step.attack).is_empty()
 	var rate := 0.55 if enemy and step.attack == "thrust" else 1.0

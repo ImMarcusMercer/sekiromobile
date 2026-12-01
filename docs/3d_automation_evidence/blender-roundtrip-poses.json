@@ -1,0 +1,80 @@
+{
+	"android": "UNTESTED",
+	"desktop_scene_counters": {
+		"baseline-front": {
+			"draw_calls": 21.0,
+			"godot_static_allocation_bytes": 70245436.0,
+			"scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+			"texture_memory_bytes": 335930932.0
+		},
+		"pilot-back": {
+			"draw_calls": 30.0,
+			"godot_static_allocation_bytes": 68282800.0,
+			"scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+			"texture_memory_bytes": 322283070.0
+		},
+		"pilot-boots-closeup": {
+			"draw_calls": 14.0,
+			"godot_static_allocation_bytes": 68282076.0,
+			"scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+			"texture_memory_bytes": 322283070.0
+		},
+		"pilot-face-closeup": {
+			"draw_calls": 20.0,
+			"godot_static_allocation_bytes": 68299240.0,
+			"scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+			"texture_memory_bytes": 322283070.0
+		},
+		"pilot-front": {
+			"draw_calls": 23.0,
+			"godot_static_allocation_bytes": 68298516.0,
+			"scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+			"texture_memory_bytes": 322283070.0
+		},
+		"pilot-grip-closeup": {
+			"draw_calls": 21.0,
+			"godot_static_allocation_bytes": 68281352.0,
+			"scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+			"texture_memory_bytes": 322283070.0
+		},
+		"pilot-side": {
+			"draw_calls": 21.0,
+			"godot_static_allocation_bytes": 68283524.0,
+			"scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+			"texture_memory_bytes": 322283070.0
+		},
+		"preset-high": {
+			"draw_calls": 22.0,
+			"godot_static_allocation_bytes": 68184829.0,
+			"scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+			"texture_memory_bytes": 322283070.0
+		},
+		"preset-low": {
+			"draw_calls": 10.0,
+			"godot_static_allocation_bytes": 68039645.0,
+			"scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+			"texture_memory_bytes": 315500094.0
+		},
+		"preset-medium": {
+			"draw_calls": 22.0,
+			"godot_static_allocation_bytes": 68184293.0,
+			"scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+			"texture_memory_bytes": 321693246.0
+		}
+	},
+	"engine": "4.7.2-stable (official)",
+	"fixed_frame_recording": false,
+	"gpu": "Intel(R) Iris(R) Xe Graphics",
+	"grip_metric_note": "Proxy measurement; shoulders/fingers/cloth still need visual review. No art approval is inferred.",
+	"maximum_palm_proxy_error_m": 0.000000745653892408882,
+	"maximum_round_trip_joint_delta_m": 0.00000384905979444738,
+	"network_rules_before": "6541a920140d0bee41a7246ae7aabfff2e18f4b620c32555fb7a8d8dd7cc6bd5",
+	"pose_samples": 60,
+	"processor": "12th Gen Intel(R) Core(TM) i5-1235U",
+	"production_promotion": false,
+	"quality_switch_during_attack_preserves_actor": true,
+	"rendering_method": "gl_compatibility",
+	"source_bones": 65,
+	"target_bones": 76,
+	"variant_policy": "Low only; Medium and High resolve to same candidate; selection at scene creation, no hot mesh swap"
+}

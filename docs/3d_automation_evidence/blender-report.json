@@ -1,0 +1,163 @@
+{
+  "blender": "4.2.3 LTS",
+  "source_file": "Downloads\\new assets\\bridge_guardian_low.glb",
+  "source_sha256": "bb8b74da1d404093623f4365fab13a167b26d76f2793d4a409ce1756377a8719",
+  "source": {
+    "triangles": 21976,
+    "vertices": 18402,
+    "mesh_objects": 4,
+    "material_slots": 4,
+    "unique_materials": 4,
+    "armatures": {
+      "GLTF_created_0": 76
+    },
+    "max_nonzero_weights": 4,
+    "unweighted_skinned_vertices": 0,
+    "images": [
+      {
+        "name": "Image_0",
+        "size": [
+          1024,
+          1024
+        ],
+        "packed": true
+      },
+      {
+        "name": "Image_1",
+        "size": [
+          1024,
+          1024
+        ],
+        "packed": true
+      },
+      {
+        "name": "Image_2",
+        "size": [
+          1024,
+          1024
+        ],
+        "packed": true
+      },
+      {
+        "name": "Image_3",
+        "size": [
+          1024,
+          1024
+        ],
+        "packed": true
+      },
+      {
+        "name": "Image_4",
+        "size": [
+          256,
+          256
+        ],
+        "packed": true
+      },
+      {
+        "name": "Image_5",
+        "size": [
+          256,
+          256
+        ],
+        "packed": true
+      },
+      {
+        "name": "Image_6",
+        "size": [
+          256,
+          256
+        ],
+        "packed": true
+      }
+    ]
+  },
+  "low": {
+    "triangles": 20690,
+    "vertices": 17251,
+    "mesh_objects": 3,
+    "material_slots": 3,
+    "unique_materials": 3,
+    "armatures": {
+      "GLTF_created_0": 76
+    },
+    "max_nonzero_weights": 4,
+    "unweighted_skinned_vertices": 0,
+    "images": [
+      {
+        "name": "Image_0",
+        "size": [
+          1024,
+          1024
+        ],
+        "packed": true
+      },
+      {
+        "name": "Image_1",
+        "size": [
+          1024,
+          1024
+        ],
+        "packed": true
+      },
+      {
+        "name": "Image_2",
+        "size": [
+          1024,
+          1024
+        ],
+        "packed": true
+      },
+      {
+        "name": "Image_3",
+        "size": [
+          1024,
+          1024
+        ],
+        "packed": true
+      },
+      {
+        "name": "Image_4",
+        "size": [
+          256,
+          256
+        ],
+        "packed": true
+      },
+      {
+        "name": "Image_5",
+        "size": [
+          256,
+          256
+        ],
+        "packed": true
+      },
+      {
+        "name": "Image_6",
+        "size": [
+          256,
+          256
+        ],
+        "packed": true
+      }
+    ]
+  },
+  "removed_meshes": [
+    "Object_10"
+  ],
+  "low_glb_bytes": 3836392,
+  "low_glb_sha256": "02db95969e87e54ebc48d55b5d783ea4101f88d24f8516de40b6442fe9fff0fd",
+  "high": "NOT CREATED; Medium/High use the same Low-only pilot",
+  "modifications": "Removed unused original weapon; preserved body geometry, native rig, weights, original PBR materials and <=1024px images; no decimation or invented animation clips.",
+  "deformation_stress_bones": [
+    "Bip001-L-Forearm_31",
+    "Bip001-R-Forearm_43",
+    "Bip001-L-Calf_67",
+    "Bip001-R-Calf_70"
+  ],
+  "source_animations": 0,
+  "runtime_animation": "Existing Fighter controls + BridgeGuardian adapter; validated separately in Godot",
+  "godot": "PENDING",
+  "android": "UNTESTED",
+  "production_promotion": false
+}

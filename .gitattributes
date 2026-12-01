@@ -1,0 +1,4 @@
+# Linux deployment scripts must survive a Windows checkout with LF endings.
+/backend/deploy/*.sh text eol=lf
+/backend/deploy/*Dockerfile text eol=lf
+/.github/workflows/*.yml text eol=lf

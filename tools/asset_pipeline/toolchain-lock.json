@@ -1,0 +1,21 @@
+{
+  "blender": "4.2.3 LTS",
+  "godot": "4.7.2-stable",
+  "mcp_for_blender": "2.3.3",
+  "tripo_cli": "0.11.4",
+  "uv": "0.13.10",
+  "node": "v26.7.0",
+  "blender_addon_sha256": "8f94e20bce81ca83a0b422d931cc4271cc0740f60eeac6bc812ed2b85ce9dda4",
+  "sources": [
+    "https://github.com/ahujasid/mcp-for-blender",
+    "https://developers.tripo3d.com/en/mcp",
+    "https://github.com/vast-enterprise/Tripo-API-CLI"
+  ],
+  "mcp_policy": {
+    "blender_cloud_generation_disabled": true,
+    "tripo_read_only_allowlist": true,
+    "approval_mode": "prompt"
+  },
+  "generation_tasks_created": 0,
+  "uploaded_assets": 0
+}

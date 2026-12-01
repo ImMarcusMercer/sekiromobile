@@ -71,7 +71,9 @@ func check() -> void:
 			assert(player.base_character.pose_driver.guard_blend > 0.8)
 			assert(bones.hand_r.origin.z > 0.15, "Guard must hold the sword in front of the chest")
 			assert(bones.hand_r.origin.distance_to(bones.hand_l.origin) < 0.4, "Guard uses both hands")
-			assert(absf(player.katana_model.global_basis.x.normalized().y) < 0.45, "Guard blade must cross the face")
+			var guard_blade := (player.visual.global_basis.inverse()*player.katana_model.global_basis.x).normalized()
+			assert(guard_blade.y > .25 and guard_blade.y < .75,"Guard blade must rise diagonally across the face")
+			assert(guard_blade.x*player.base_character.pose_driver.guard_side < -.4,"Guard blade must point opposite the blocking side")
 		if clip == "dash":
 			assert(bones.foot_l.origin.distance_to(bones.foot_r.origin) > 0.3, "Dash must extend the legs")
 		previous = pose

@@ -1,0 +1,192 @@
+{
+  "date": "2026-11-29",
+  "scope": [
+    "Dusk Father",
+    "The Last Oath"
+  ],
+  "source_backup": "asset_staging/boss_reference_implementation/source-before.zip",
+  "changed_baseline_files": [
+    "ISSHIN.md",
+    "scripts/base_character_pose.gd",
+    "scripts/boss_movesets.gd",
+    "scripts/boss_move_catalog.gd",
+    "scripts/boss_move_effects.gd",
+    "scripts/boss_move_sequence.gd",
+    "scripts/combat_choreography.gd",
+    "scripts/combat_effects.gd",
+    "scripts/encounter_mechanics.gd",
+    "scripts/enemy_brain.gd",
+    "scripts/fighter.gd",
+    "scripts/network_manager.gd",
+    "scripts/oath_animations.gd",
+    "scripts/oath_equipment.gd",
+    "scripts/oath_move_data.gd",
+    "scripts/oath_timeline.gd",
+    "scripts/ai/enemy_controller.gd",
+    "tests/ai_rhythm_smoke.gd",
+    "tests/oath_one_mind_smoke.gd",
+    "assets/characters/animations/oath_choreography.tres"
+  ],
+  "shared_attack_rules_byte_identical": true,
+  "authored_sources": {
+    "tools/asset_pipeline/build_boss_reference_motion.py": "924f22656922bb0c4fc88efe7804bfdca69c102eba8fb5fb4e9278a37f85c7f0",
+    "art_sources/boss_reference/boss_reference_controls.blend": "003eccce54759592b3cc1a2e3b4f1b6fd37b52a2b6070311288a49e1f1246a49",
+    "assets/characters/animations/boss_reference_motion.json": "b82e7c7574492a4cc83aaaf7aab3bdaecc69ac0ca864ff6f12cb0d0d8ade09cb",
+    "assets/characters/animations/boss_reference_motion.tres": "0368c3ffec7b23485bf9ca99d57f1920ca4bfe303ae2472261944a18a55af096",
+    "assets/characters/animations/oath_choreography.tres": "2aaee568e6c827e5e8805412b4f8aac63c18119dd22635b403c7737a5d390f1d"
+  },
+  "reference_videos": {
+    "docs/Video References/Owl_Father_Short_Gameplay.mp4": "2fbfc3e95ffbfe7cd37a0f94ee747d437446bc7d68fd7041f4f646a494483fa7",
+    "docs/Video References/Sword_Saint_Isshin_Full.mp4": "71742375e11a0981407a4176eb8071d751357659a8742fc06719e018043fdd9b"
+  },
+  "provenance": "Original locally authored controls and effects. Owner-provided footage used as visual reference only. No source animation, model or texture extracted; no third-party upload or Tripo call.",
+  "tools": {
+    "blender": "4.2.3 LTS, local background CLI",
+    "blender_mcp": "listed; connection to 127.0.0.1:9876 failed",
+    "godot": "4.7.2 GL Compatibility / Intel Iris Xe"
+  },
+  "capture": "Fixed-step 60Hz offline MovieWriter; normal-speed playback. Encoding/render times are not real-time Android benchmarks.",
+  "device_validation": "PENDING: named physical device frame time, memory and thermals",
+  "recordings": {
+    "before.mp4": {
+      "sha256": "b26db4d660821e0026ea8a3c5e4e61280c4445eea0782ae83fcb40af02c82033",
+      "bytes": 18474783
+    },
+    "after.mp4": {
+      "sha256": "0fa5cefe828955a349498d524eab2f136746fd1a32af121fb8b66a758c472c10",
+      "bytes": 19475541
+    },
+    "phases.mp4": {
+      "sha256": "a79f765b1113cb81bd135b01af8d3c291f288605445b7bce383c2dac7db4646c",
+      "bytes": 3983309
+    }
+  },
+  "known_limitations": [
+    "Five seeds per policy; not a guarantee against all spam policies.",
+    "Last Oath: one spam victory and one balanced timeout in five final trials.",
+    "Existing combat_revision_smoke Samurai-player grip assertion fails on both baseline and updated builds.",
+    "Palm checks do not prove finger/cloth/mesh collision perfection. No production-art milestone approval."
+  ],
+  "cohort": [
+    {
+      "boss": "father",
+      "revision": "before",
+      "policy": "spam",
+      "trials": 5,
+      "player_wins": 0,
+      "player_losses": 5,
+      "timeouts": 0,
+      "median_seconds": 101.83
+    },
+    {
+      "boss": "father",
+      "revision": "before",
+      "policy": "deflect",
+      "trials": 5,
+      "player_wins": 5,
+      "player_losses": 0,
+      "timeouts": 0,
+      "median_seconds": 60.2
+    },
+    {
+      "boss": "father",
+      "revision": "before",
+      "policy": "balanced",
+      "trials": 5,
+      "player_wins": 5,
+      "player_losses": 0,
+      "timeouts": 0,
+      "median_seconds": 60.2
+    },
+    {
+      "boss": "father",
+      "revision": "after",
+      "policy": "spam",
+      "trials": 5,
+      "player_wins": 0,
+      "player_losses": 5,
+      "timeouts": 0,
+      "median_seconds": 100.58
+    },
+    {
+      "boss": "father",
+      "revision": "after",
+      "policy": "deflect",
+      "trials": 5,
+      "player_wins": 5,
+      "player_losses": 0,
+      "timeouts": 0,
+      "median_seconds": 63.37
+    },
+    {
+      "boss": "father",
+      "revision": "after",
+      "policy": "balanced",
+      "trials": 5,
+      "player_wins": 5,
+      "player_losses": 0,
+      "timeouts": 0,
+      "median_seconds": 63.37
+    },
+    {
+      "boss": "oath",
+      "revision": "before",
+      "policy": "spam",
+      "trials": 5,
+      "player_wins": 1,
+      "player_losses": 4,
+      "timeouts": 0,
+      "median_seconds": 133.75
+    },
+    {
+      "boss": "oath",
+      "revision": "before",
+      "policy": "deflect",
+      "trials": 5,
+      "player_wins": 5,
+      "player_losses": 0,
+      "timeouts": 0,
+      "median_seconds": 81.52
+    },
+    {
+      "boss": "oath",
+      "revision": "before",
+      "policy": "balanced",
+      "trials": 5,
+      "player_wins": 5,
+      "player_losses": 0,
+      "timeouts": 0,
+      "median_seconds": 81.52
+    },
+    {
+      "boss": "oath",
+      "revision": "after",
+      "policy": "spam",
+      "trials": 5,
+      "player_wins": 1,
+      "player_losses": 4,
+      "timeouts": 0,
+      "median_seconds": 140.48
+    },
+    {
+      "boss": "oath",
+      "revision": "after",
+      "policy": "deflect",
+      "trials": 5,
+      "player_wins": 5,
+      "player_losses": 0,
+      "timeouts": 0,
+      "median_seconds": 121.95
+    },
+    {
+      "boss": "oath",
+      "revision": "after",
+      "policy": "balanced",
+      "trials": 5,
+      "player_wins": 4,
+      "player_losses": 0,
+      "timeouts": 1,
+      "median_seconds": 121.95
+    }
+  ]
+}

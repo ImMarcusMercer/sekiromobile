@@ -1,0 +1,69 @@
+{
+  "asset": "Pine Tree 01 - texture maps only, no 17M-triangle model downloaded",
+  "page": "https://polyhaven.com/a/pine_tree_01",
+  "creators": [
+    "Rico Cilliers",
+    "Rob Tuytel"
+  ],
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "files": [
+    {
+      "map": "twig_alpha",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pine_tree_01/pine_tree_01_twig_alpha_1k.png",
+      "md5": "641911a5a3f543911dad04ebb26e7bca",
+      "sha256": "6f91aa99f2c27108d6f817f874954aa7df8bfbb4dea2673e9322555a6ae79d99",
+      "bytes": 351928
+    },
+    {
+      "map": "twig_diff",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pine_tree_01/pine_tree_01_twig_diff_1k.png",
+      "md5": "a4fa4a55aab9231915a4023ea9841577",
+      "sha256": "d02c031de64b8ad671f3dd0da19870fa4783d912ae6674aeab0702871deeaeaa",
+      "bytes": 3208228
+    },
+    {
+      "map": "twig_nor_gl",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_twig_nor_gl_1k.jpg",
+      "md5": "972d28f52f07ea271792b5bfbb8a3286",
+      "sha256": "2a02a482a18d20255c800845902d5e0061d2a2d14107d7c4ed0b789414153141",
+      "bytes": 797935
+    },
+    {
+      "map": "twig_rough",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_twig_rough_1k.jpg",
+      "md5": "806f4a968323b62c47bdabac55e4756f",
+      "sha256": "2e9e6e836d457d38edb07ef8a6d6a7f614d7f4fb31f54e1b01d03e5eb746059d",
+      "bytes": 391582
+    },
+    {
+      "map": "bark_diff",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_bark_diff_1k.jpg",
+      "md5": "7d3a558ed614c7e75594c7be3bf80311",
+      "sha256": "5c76836b01c3536fa0e24207b67bf4f3315b53ebe2b4ecc6f08dfcf3f8d74929",
+      "bytes": 725265
+    },
+    {
+      "map": "bark_nor_gl",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_bark_nor_gl_1k.jpg",
+      "md5": "bb6e3a6eea777d992cef48fabfdc538c",
+      "sha256": "05c46455531781b6cf18cae0648cf627f60ee942adaa8bcbfd1592fc2506a9e0",
+      "bytes": 1016849
+    },
+    {
+      "map": "bark_rough",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_bark_rough_1k.jpg",
+      "md5": "1fb09885fde634d377e1d4f2a8960593",
+      "sha256": "5dcb8d6eb5833720e3cf9f443985e9d427fd736aa86348d170a5d29a259c506b",
+      "bytes": 611111
+    },
+    {
+      "map": "bark_ao",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_bark_ao_1k.jpg",
+      "md5": "455f5c0bf787ed36b8d86d1f98b326ad",
+      "sha256": "f9aee3d1e83968fca85fbf6d27b327c71bea1e35992b0495df7b003d5c854f6f",
+      "bytes": 701354
+    }
+  ],
+  "modifications": "Needle spray crop (0,0,240,448) from original 1K atlas, alpha composed from matching twig_alpha, then 256/512 resampling. Bark 512/1024 resampling. Original files retained."
+}

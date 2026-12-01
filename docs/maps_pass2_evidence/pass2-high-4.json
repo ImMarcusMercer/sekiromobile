@@ -1,0 +1,191 @@
+{
+	"echo_monastery": {
+		"camera": "[X: (0.935849, 0.0, 0.352402), Y: (0.088648, 0.967844, -0.235415), Z: (-0.34107, 0.251553, 0.905755), O: (-3.499814, 3.543487, 8.945011)]",
+		"collision": [
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(-12.0, 1.5, 0.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(0.7, 3.0, 26.0)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(-12.0, 4.0, 0.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(0.7, 8.0, 24.7)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(-6.0, 1.6, -3.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(0.6, 3.2, 0.6)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(-6.0, 1.6, -7.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(0.6, 3.2, 0.6)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(-7.0, 1.8, -6.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(1.2, 3.6, 1.2)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(-7.0, 1.8, 6.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(1.2, 3.6, 1.2)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, -0.3, 0.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(26.0, 0.6, 26.0)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, 0.8, -10.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(2.0, 1.6, 0.7)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, 0.8, 10.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(2.0, 1.6, 0.7)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, 1.5, -12.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(26.0, 3.0, 0.7)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, 1.5, 12.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(26.0, 3.0, 0.7)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, 4.0, -12.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(24.7, 8.0, 0.7)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, 4.0, 12.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(24.7, 8.0, 0.7)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(12.0, 1.5, 0.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(0.7, 3.0, 26.0)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(12.0, 4.0, 0.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(0.7, 8.0, 24.7)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(6.0, 1.6, -3.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(0.6, 3.2, 0.6)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(6.0, 1.6, -7.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(0.6, 3.2, 0.6)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(7.0, 1.8, -6.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(1.2, 3.6, 1.2)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(7.0, 1.8, 6.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(1.2, 3.6, 1.2)"
+			}
+		],
+		"combat": {
+			"capture": "Fixed 60 Hz; normal-speed playback, not a benchmark",
+			"enemy_attacks": [
+				"light",
+				"light_reverse",
+				"wind_bolt",
+				"rising_cut",
+				"retreat",
+				"thrust",
+				"overhead_cut",
+				"cross_cut"
+			],
+			"movement_m": 7.9419982759282,
+			"perfect_deflects": 4,
+			"player_attacks": [
+				"heavy",
+				"spin",
+				"advancing"
+			]
+		},
+		"fingerprint": "b43056751c0013a1d547a29d514c50fae9dcfa7ae039e544937fa394e24a9e45",
+		"render": {
+			"adapter": "Intel(R) Iris(R) Xe Graphics",
+			"draw_calls": 489.0,
+			"primitives": 589174.0,
+			"scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+			"texture_bytes_whole_process": 379163235.0
+		},
+		"spawns": [
+			"[X: (1.15, 0.0, 0.0), Y: (0.0, 1.15, 0.0), Z: (0.0, 0.0, 1.15), O: (-1.8, 0.166667, 4.0)]",
+			"[X: (1.15, 0.0, 0.0), Y: (0.0, 1.15, 0.0), Z: (0.0, 0.0, 1.15), O: (0.974644, 0.166667, -1.953189)]"
+		]
+	}
+}

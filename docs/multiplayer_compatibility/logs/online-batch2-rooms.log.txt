@@ -1,0 +1,6 @@
+PASS private rooms API: membership, duplicate joins/active locks, full/mismatch rejection, unavailable capacity, server allowlist/generation, atomic allocation/join races, signed/expired/forged/wrong-slot tickets, challenge proof, idempotent consume, replay rejection and cancellation/release
+online-enet-no-ticket.log: PASS
+online-enet-client0.log: PASS
+online-enet-client1.log: PASS
+online-enet-server.log: PASS
+PASS private rooms ENet: real Nakama accounts/allocation/tickets, rejected unauthenticated connection, two admitted clients, authoritative combat startup/input and reusable dedicated process

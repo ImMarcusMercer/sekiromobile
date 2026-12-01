@@ -1,0 +1,3286 @@
+{
+	"fingerprint": "27f5dcaa52be08c1273945003a1f0d4d915994e5147a7b5530b11e6953d37972",
+	"rules": {
+		"arena_fall_protection": {
+			"bridge_intentional_edges": [
+				"west",
+				"east"
+			],
+			"half_extents": "[(10.9, 10.9), (20.5, 20.5), (12.15, 12.15), (5.4, 14.5), (12.0, 12.0), (14.6, 14.6)]",
+			"height": 8.0,
+			"thickness": "[0.6, 1.0, 0.6, 0.6, 0.7, 0.6]"
+		},
+		"arsenal_timing": {
+			"burst_end": 2.15,
+			"burst_start": 1.65,
+			"duration": 3.8,
+			"fall": 1.65,
+			"finish_at": 2.27,
+			"finish_end": 3.65,
+			"finish_window": 1.5,
+			"mortal_draw_second_contact": 1.25,
+			"one_mind_draw": 0.35,
+			"one_mind_pause": 1.3,
+			"opening_dash": 1.1,
+			"prepare_move": 0.3,
+			"roll": 0.95,
+			"vault": 0.95
+		},
+		"arts": {
+			"ash_reversal": {
+				"animation": "art_reversal",
+				"attack": "art_reversal",
+				"cooldown": 8.0,
+				"description": "A 0.45 second deflect stance. A successful deflect answers with a cut.",
+				"focus": 30.0,
+				"name": "Ash Reversal",
+				"price": 90
+			},
+			"flowing_edge": {
+				"animation": "art_flow",
+				"attack": "art_flow",
+				"cooldown": 6.0,
+				"description": "Two quick alternating cuts; each can be defended.",
+				"focus": 30.0,
+				"name": "Flowing Edge",
+				"price": 90
+			},
+			"hammer_crash": {
+				"animation": "weapons/hammer_slam",
+				"attack": "art_hammer_crash",
+				"cooldown": 8.0,
+				"description": "A committed overhead blow with heavy posture damage. Evade or deflect.",
+				"focus": 40.0,
+				"name": "Hammer / Ironfall",
+				"price": 120,
+				"weapon": "hammer"
+			},
+			"hammer_quake": {
+				"animation": "weapons/hammer_ground",
+				"attack": "art_hammer_quake",
+				"cooldown": 11.0,
+				"description": "A slow ground slam and short ground-level shock ring. Jump or leave its radius.",
+				"focus": 50.0,
+				"name": "Hammer / Earthbreaker",
+				"price": 150,
+				"weapon": "hammer"
+			},
+			"hammer_wheel": {
+				"animation": "weapons/hammer_swing",
+				"attack": "art_hammer_wheel",
+				"cooldown": 7.0,
+				"description": "A broad hammer swing that controls space. Guard or deflect the impact.",
+				"focus": 35.0,
+				"name": "Hammer / Crushing Wheel",
+				"price": 110,
+				"weapon": "hammer"
+			},
+			"iron_descent": {
+				"animation": "art_descent",
+				"attack": "art_descent",
+				"cooldown": 9.0,
+				"description": "An overhead strike that heavily damages posture.",
+				"focus": 40.0,
+				"name": "Iron Descent",
+				"price": 100
+			},
+			"mortal_draw": {
+				"animation": "arsenal/mortal_draw",
+				"attack": "art_mortal_draw",
+				"cooldown": 11.0,
+				"description": "Spend 50 focus to draw the crimson back blade into two powerful projected cuts reaching 6.5m. Each cut can be guarded, deflected or evaded.",
+				"focus": 50.0,
+				"name": "Mortal Draw",
+				"price": 200
+			},
+			"one_mind": {
+				"animation": "arsenal/one_mind",
+				"attack": "art_one_mind",
+				"cooldown": 12.0,
+				"description": "Hold to prepare while moving slowly. Release to dash into an upward slash, pause 1.3s, then deliver six rapid cuts. Tap attack during the burst or within 1.5s afterward for a sideways dash finisher. Interruption cancels the Art.",
+				"focus": 55.0,
+				"name": "One Mind",
+				"price": 180
+			},
+			"piercing_gale": {
+				"animation": "art_gale",
+				"attack": "art_gale",
+				"cooldown": 7.0,
+				"description": "A long thrust. Can be deflected or Mikiri countered.",
+				"focus": 35.0,
+				"name": "Piercing Gale",
+				"price": 80
+			},
+			"spear_drive": {
+				"animation": "weapons/spear_advancing",
+				"attack": "art_spear_drive",
+				"cooldown": 8.0,
+				"description": "Advance behind two spear thrusts. Each contact can be deflected or countered.",
+				"focus": 40.0,
+				"name": "Spear / Driving Fang",
+				"price": 130,
+				"weapon": "spear"
+			},
+			"spear_pierce": {
+				"animation": "weapons/spear_straight",
+				"attack": "art_spear_pierce",
+				"cooldown": 5.0,
+				"description": "A fast, long-reaching spear thrust. Deflectable and vulnerable to Mikiri.",
+				"focus": 25.0,
+				"name": "Spear / Needle Pierce",
+				"price": 90,
+				"weapon": "spear"
+			},
+			"spear_reaping": {
+				"animation": "weapons/spear_sweep",
+				"attack": "art_spear_reaping",
+				"cooldown": 7.0,
+				"description": "A low, wide spear sweep. Jump clear of the blade.",
+				"focus": 35.0,
+				"name": "Spear / Reaping Crescent",
+				"price": 110,
+				"weapon": "spear"
+			},
+			"whirlwind": {
+				"animation": "art_whirlwind",
+				"attack": "art_whirlwind",
+				"cooldown": 5.0,
+				"description": "A wide, powerful circular cut.",
+				"focus": 25.0,
+				"name": "Whirlwind Cut",
+				"price": 60
+			}
+		},
+		"block": 0.35,
+		"bosses": {
+			"colossus": {
+				"defense2": 0.4,
+				"phase1": [
+					"heavy",
+					"overhead_cut",
+					"cross_cut",
+					"light_reverse",
+					"rising_cut",
+					"double_cut"
+				],
+				"phase2": [
+					"heavy",
+					"advancing",
+					"overhead_cut",
+					"cross_cut",
+					"double_cut",
+					"light_reverse"
+				],
+				"special1": [
+					"grab",
+					"sweep"
+				],
+				"special2": [
+					"grab",
+					"sweep"
+				]
+			},
+			"demon": {
+				"defense2": 0.4,
+				"phase1": [
+					"light_reverse",
+					"double_cut",
+					"cross_cut",
+					"overhead_cut",
+					"advancing",
+					"heavy"
+				],
+				"phase2": [
+					"cross_cut",
+					"light_reverse",
+					"rising_cut",
+					"double_cut",
+					"heavy",
+					"overhead_cut"
+				],
+				"special1": [
+					"grab",
+					"sweep"
+				],
+				"special2": [
+					"grab",
+					"sweep"
+				]
+			},
+			"dragon": {
+				"defense2": 0.4,
+				"phase1": [
+					"rising_cut",
+					"retreat",
+					"overhead_cut",
+					"cross_cut",
+					"advancing",
+					"light_reverse"
+				],
+				"phase2": [
+					"advancing",
+					"double_cut",
+					"overhead_cut",
+					"retreat",
+					"cross_cut",
+					"rising_cut"
+				],
+				"special1": [
+					"spin",
+					"thrust"
+				],
+				"special2": [
+					"sweep",
+					"spin"
+				]
+			},
+			"father": {
+				"defense2": 0.6,
+				"phase1": [
+					"cross_cut",
+					"retreat",
+					"overhead_cut",
+					"double_cut",
+					"rising_cut",
+					"advancing"
+				],
+				"phase2": [
+					"advancing",
+					"double_cut",
+					"retreat",
+					"heavy",
+					"cross_cut",
+					"overhead_cut"
+				],
+				"special1": [
+					"thrust",
+					"sweep"
+				],
+				"special2": [
+					"thrust",
+					"grab"
+				]
+			},
+			"guardian": {
+				"defense2": 0.65,
+				"phase1": [
+					"overhead_cut",
+					"light_reverse",
+					"heavy",
+					"cross_cut",
+					"rising_cut",
+					"retreat"
+				],
+				"phase2": [
+					"advancing",
+					"heavy",
+					"double_cut",
+					"cross_cut",
+					"retreat",
+					"overhead_cut"
+				],
+				"special1": [
+					"sweep",
+					"thrust"
+				],
+				"special2": [
+					"thrust",
+					"sweep"
+				]
+			},
+			"illusion": {
+				"defense2": 0.65,
+				"phase1": [
+					"retreat",
+					"cross_cut",
+					"rising_cut",
+					"light",
+					"advancing",
+					"double_cut"
+				],
+				"phase2": [
+					"retreat",
+					"double_cut",
+					"advancing",
+					"light_reverse",
+					"rising_cut",
+					"cross_cut"
+				],
+				"special1": [
+					"spin",
+					"thrust"
+				],
+				"special2": [
+					"sweep",
+					"spin"
+				]
+			},
+			"memory": {
+				"defense2": 0.6,
+				"phase1": [
+					"overhead_cut",
+					"cross_cut",
+					"heavy",
+					"retreat",
+					"double_cut",
+					"advancing"
+				],
+				"phase2": [
+					"overhead_cut",
+					"double_cut",
+					"rising_cut",
+					"advancing",
+					"cross_cut",
+					"retreat"
+				],
+				"special1": [
+					"thrust",
+					"sweep"
+				],
+				"special2": [
+					"thrust",
+					"grab"
+				]
+			},
+			"mist": {
+				"defense2": 0.7,
+				"phase1": [
+					"light_reverse",
+					"cross_cut",
+					"retreat",
+					"rising_cut",
+					"double_cut",
+					"light"
+				],
+				"phase2": [
+					"retreat",
+					"double_cut",
+					"rising_cut",
+					"advancing",
+					"cross_cut",
+					"overhead_cut"
+				],
+				"special1": [
+					"sweep",
+					"thrust"
+				],
+				"special2": [
+					"sweep",
+					"spin"
+				]
+			},
+			"oath": {
+				"defense2": 0.55,
+				"phase1": [
+					"cross_cut",
+					"double_cut",
+					"overhead_cut",
+					"retreat",
+					"rising_cut",
+					"advancing"
+				],
+				"phase2": [
+					"double_cut",
+					"heavy",
+					"advancing",
+					"light_reverse",
+					"cross_cut",
+					"retreat"
+				],
+				"special1": [
+					"thrust",
+					"sweep"
+				],
+				"special2": [
+					"grab",
+					"spin"
+				]
+			},
+			"storm": {
+				"defense2": 0.45,
+				"phase1": [
+					"advancing",
+					"light_reverse",
+					"rising_cut",
+					"cross_cut",
+					"retreat",
+					"double_cut"
+				],
+				"phase2": [
+					"double_cut",
+					"advancing",
+					"cross_cut",
+					"overhead_cut",
+					"retreat",
+					"light_reverse"
+				],
+				"special1": [
+					"thrust",
+					"sweep"
+				],
+				"special2": [
+					"thrust",
+					"spin"
+				]
+			},
+			"veil": {
+				"defense2": 0.7,
+				"phase1": [
+					"overhead_cut",
+					"cross_cut",
+					"advancing",
+					"rising_cut",
+					"double_cut",
+					"retreat"
+				],
+				"phase2": [
+					"retreat",
+					"rising_cut",
+					"double_cut",
+					"light",
+					"light_reverse",
+					"cross_cut"
+				],
+				"special1": [
+					"sweep",
+					"thrust"
+				],
+				"special2": [
+					"sweep",
+					"spin"
+				]
+			},
+			"warden": {
+				"defense2": 0.6,
+				"phase1": [
+					"overhead_cut",
+					"cross_cut",
+					"heavy",
+					"light_reverse",
+					"rising_cut",
+					"double_cut"
+				],
+				"phase2": [
+					"heavy",
+					"advancing",
+					"overhead_cut",
+					"double_cut",
+					"cross_cut",
+					"rising_cut"
+				],
+				"special1": [
+					"thrust",
+					"grab"
+				],
+				"special2": [
+					"sweep",
+					"grab"
+				]
+			}
+		},
+		"build": "mortal-blade-combat-recovery-20",
+		"deathblow_window": 3.0,
+		"deflect": 0.18,
+		"enemy_peril_health": {
+			"GRAB": "(180.0, 250.0)",
+			"SHOCK": "(200.0, 250.0)",
+			"SPIN": "(140.0, 210.0)",
+			"SWEEP": "(130.0, 190.0)",
+			"THRUST": "(100.0, 160.0)"
+		},
+		"engine": 263938,
+		"hearts": 3,
+		"hp": 1000.0,
+		"items": {
+			"blood_oath_sugar": {
+				"cast": 0.8,
+				"description": "10s: -35% maximum vitality, +25% vitality and posture damage.",
+				"name": "Blood Oath Sugar",
+				"price": 20,
+				"short": "OATH"
+			},
+			"crimson_sugar": {
+				"cast": 0.8,
+				"description": "12s: +15% vitality damage, +10% posture damage.",
+				"name": "Crimson Sugar",
+				"price": 18,
+				"short": "CRIMSON"
+			},
+			"steadfast_charm": {
+				"cast": 0.8,
+				"description": "Remove 120-160 posture. Cannot escape stagger.",
+				"name": "Steadfast Charm",
+				"price": 12,
+				"short": "CHARM"
+			},
+			"vitality_flask": {
+				"cast": 1.2,
+				"description": "Restore 180-220 vitality. Interruptible drink.",
+				"name": "Vitality Flask",
+				"price": 10,
+				"short": "FLASK"
+			}
+		},
+		"moves": {
+			"colossus_boghand_slam": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Boghand Slam",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.2,
+				"steps": [
+					{
+						"attack": "heavy",
+						"delay": 0,
+						"tell": 0.95
+					}
+				],
+				"style": "colossus"
+			},
+			"colossus_hollow_marsh_cry": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Hollow Marsh Cry",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 1.2,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "ring",
+						"tell": 1.15,
+						"warning": ""
+					}
+				],
+				"style": "colossus"
+			},
+			"colossus_mire_roller": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Mire-Roller",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1,
+				"steps": [
+					{
+						"attack": "sweep",
+						"delay": 0,
+						"tell": 0.9
+					}
+				],
+				"style": "colossus"
+			},
+			"colossus_mudburst_heave": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Mudburst Heave",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.2,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "patches",
+						"tell": 1.2,
+						"warning": ""
+					}
+				],
+				"style": "colossus"
+			},
+			"colossus_reed_cage_grasp": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Reed-Cage Grasp",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.1,
+				"steps": [
+					{
+						"attack": "grab",
+						"delay": 0,
+						"tell": 0.85
+					}
+				],
+				"style": "colossus"
+			},
+			"colossus_sunken_blade_dirge": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Sunken Blade Dirge",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 1.3,
+				"steps": [
+					{
+						"attack": "cross_cut",
+						"delay": 0,
+						"tell": 0.78
+					},
+					{
+						"attack": "rising_cut",
+						"delay": 0
+					},
+					{
+						"attack": "overhead_cut",
+						"delay": 0.35,
+						"tell": 0.65
+					}
+				],
+				"style": "colossus"
+			},
+			"demon_ashfall_bombardment": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Ashfall Bombardment",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.2,
+				"steps": [
+					{
+						"count": 3,
+						"delay": 0,
+						"effect": "patches",
+						"tell": 1.0,
+						"warning": ""
+					}
+				],
+				"style": "demon"
+			},
+			"demon_cinder_fist": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Cinder Fist",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"attack": "heavy",
+						"delay": 0,
+						"tell": 0.85
+					},
+					{
+						"attack": "heavy",
+						"delay": 0
+					},
+					{
+						"attack": "overhead_cut",
+						"delay": 0.15,
+						"tell": 0.95
+					}
+				],
+				"style": "demon"
+			},
+			"demon_cremation_leap": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Cremation Leap",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"attack": "aerial",
+						"delay": 0,
+						"tell": 1.3
+					},
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "patches",
+						"tell": 0.6,
+						"warning": ""
+					}
+				],
+				"style": "demon"
+			},
+			"demon_final_ember_ring": {
+				"category": "special",
+				"condition": "once",
+				"cooldown": 15.0,
+				"hp_below": 0.4,
+				"name": "Final Ember Ring",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 1.2,
+				"steps": [
+					{
+						"delay": 0,
+						"effect": "ring",
+						"gaps": true,
+						"tell": 1.4,
+						"warning": "spin"
+					}
+				],
+				"style": "demon"
+			},
+			"demon_singe_stampede": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Singe Stampede",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.1,
+				"steps": [
+					{
+						"attack": "sweep",
+						"delay": 0,
+						"tell": 1.05
+					}
+				],
+				"style": "demon"
+			},
+			"demon_sootfire_corridor": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Sootfire Corridor",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "lanes",
+						"tell": 1.1,
+						"warning": ""
+					}
+				],
+				"style": "demon"
+			},
+			"dragon_celestial_windcut": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Celestial Windcut",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"count": 3,
+						"delay": 0,
+						"effect": "projectiles",
+						"tell": 1.0,
+						"warning": ""
+					}
+				],
+				"style": "dragon"
+			},
+			"dragon_cloudfall_pattern": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Cloudfall Pattern",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"count": 3,
+						"delay": 0,
+						"effect": "patches",
+						"tell": 0.9,
+						"warning": ""
+					}
+				],
+				"style": "dragon"
+			},
+			"dragon_crane_line_pierce": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Crane-Line Pierce",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.9,
+				"steps": [
+					{
+						"attack": "thrust",
+						"delay": 0,
+						"tell": 0.95
+					}
+				],
+				"style": "dragon"
+			},
+			"dragon_halo_sweep": {
+				"category": "special",
+				"cooldown": 10.0,
+				"name": "Halo Sweep",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.1,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "ring",
+						"tell": 1.2,
+						"warning": "spin"
+					}
+				],
+				"style": "dragon"
+			},
+			"dragon_heavens_answer": {
+				"category": "special",
+				"cooldown": 10.0,
+				"name": "Heaven’s Answer",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 1.2,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "patches",
+						"tell": 1.5,
+						"warning": "lightning"
+					}
+				],
+				"style": "dragon"
+			},
+			"dragon_thunder_root": {
+				"category": "special",
+				"cooldown": 10.0,
+				"name": "Thunder Root",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 1.2,
+				"steps": [
+					{
+						"count": 2,
+						"delay": 0,
+						"effect": "lanes",
+						"tell": 1.2,
+						"warning": "lightning"
+					}
+				],
+				"style": "dragon"
+			},
+			"elite_training_phrase": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Elite Training Phrase",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"attack": "light",
+						"delay": 0
+					},
+					{
+						"attack": "light_reverse",
+						"delay": 0
+					},
+					{
+						"attack": "overhead_cut",
+						"delay": 0.3,
+						"tell": 0.5
+					}
+				],
+				"style": "elite"
+			},
+			"father_ashmark_toss": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Ashmark Toss",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "projectiles",
+						"tell": 0.8,
+						"warning": ""
+					},
+					{
+						"attack": "advancing",
+						"delay": 0,
+						"tell": 0.5
+					}
+				],
+				"style": "father"
+			},
+			"father_dragon_flash": {
+				"category": "ordinary",
+				"cooldown": 12.0,
+				"name": "Dragon Flash",
+				"orbit": 0,
+				"phase": 1,
+				"range": "(1.0, 10.0)",
+				"recovery": 0.85,
+				"steps": [
+					{
+						"attack": "father_dragon_slash",
+						"delay": 0,
+						"pose": "dragon_slash"
+					},
+					{
+						"count": 2,
+						"delay": 0,
+						"effect": "projectiles",
+						"interval": 0.32,
+						"life": 1.4,
+						"pose": "dragon_release",
+						"same_lane": true,
+						"speed": 9.0,
+						"tell": 0.01,
+						"vfx": "dragon_flash",
+						"warning": ""
+					}
+				],
+				"style": "father"
+			},
+			"father_mercy_trap": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Mercy Trap",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.9,
+				"steps": [
+					{
+						"attack": "sweep",
+						"delay": 0,
+						"tell": 0.85
+					}
+				],
+				"style": "father"
+			},
+			"father_oathbreaker_point": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Oathbreaker Point",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"attack": "thrust",
+						"delay": 0,
+						"tell": 0.8
+					}
+				],
+				"style": "father"
+			},
+			"father_raven_dust_veil": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Raven-Dust Veil",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.6,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "smoke",
+						"tell": 1.0,
+						"warning": ""
+					},
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "relocate",
+						"tell": 0.8,
+						"warning": ""
+					},
+					{
+						"attack": "cross_cut",
+						"delay": 0,
+						"tell": 0
+					}
+				],
+				"style": "father"
+			},
+			"father_stolen_footing": {
+				"category": "ordinary",
+				"condition": "healing",
+				"cooldown": 10.0,
+				"name": "Stolen Footing",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.85,
+				"steps": [
+					{
+						"attack": "advancing",
+						"delay": 0,
+						"tell": 0.75
+					},
+					{
+						"attack": "heavy",
+						"delay": 0,
+						"tell": 0
+					}
+				],
+				"style": "father"
+			},
+			"father_veterans_test": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Veteran’s Test",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.55,
+				"steps": [
+					{
+						"attack": "light",
+						"delay": 0,
+						"tell": 0.55
+					},
+					{
+						"attack": "light_reverse",
+						"delay": 0.25
+					}
+				],
+				"style": "father"
+			},
+			"guardian_bridge_lantern_dance": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Bridge-Lantern Dance",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.65,
+				"steps": [
+					{
+						"attack": "cross_cut",
+						"delay": 0,
+						"tell": 0.63
+					},
+					{
+						"attack": "light_reverse",
+						"delay": 0
+					},
+					{
+						"attack": "cross_cut",
+						"delay": 0
+					},
+					{
+						"attack": "rising_cut",
+						"delay": 0
+					},
+					{
+						"attack": "overhead_cut",
+						"delay": 0.28,
+						"tell": 0.5
+					}
+				],
+				"style": "guardian"
+			},
+			"guardian_ferrying_reversal": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Ferrying Reversal",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.6,
+				"steps": [
+					{
+						"attack": "retreat",
+						"delay": 0
+					},
+					{
+						"attack": "rising_cut",
+						"delay": 0.2,
+						"tell": 0.6
+					}
+				],
+				"style": "guardian"
+			},
+			"guardian_railing_spear": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Railing Spear",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"attack": "thrust",
+						"delay": 0,
+						"tell": 0.95
+					}
+				],
+				"style": "guardian"
+			},
+			"guardian_river_moon_sweep": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "River-Moon Sweep",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.65,
+				"steps": [
+					{
+						"attack": "sweep",
+						"delay": 0,
+						"tell": 0.75
+					}
+				],
+				"style": "guardian"
+			},
+			"guardian_rotten_current": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Rotten Current",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "lanes",
+						"tell": 1.1,
+						"warning": ""
+					}
+				],
+				"style": "guardian"
+			},
+			"guardian_shade_of_the_span": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Shade of the Span",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"count": 2,
+						"delay": 0,
+						"effect": "decoys",
+						"tell": 1.0,
+						"warning": ""
+					},
+					{
+						"attack": "advancing",
+						"delay": 0,
+						"tell": 0
+					}
+				],
+				"style": "guardian"
+			},
+			"hound_training_phrase": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Hound Training Phrase",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"attack": "bite",
+						"delay": 0,
+						"tell": 0.65
+					}
+				],
+				"style": "hound"
+			},
+			"hunter_training_phrase": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Hunter Training Phrase",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "projectiles",
+						"tell": 0.9,
+						"warning": ""
+					}
+				],
+				"style": "hunter"
+			},
+			"illusion_bell_ring_spin": {
+				"category": "special",
+				"cooldown": 10.0,
+				"name": "Bell-Ring Spin",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.9,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "ring",
+						"tell": 0.95,
+						"warning": "spin"
+					}
+				],
+				"style": "illusion"
+			},
+			"illusion_echo_step_cut": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Echo-Step Cut",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.6,
+				"steps": [
+					{
+						"attack": "retreat",
+						"delay": 0,
+						"tell": 0
+					},
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "relocate",
+						"tell": 0.65,
+						"warning": ""
+					},
+					{
+						"attack": "light_reverse",
+						"delay": 0,
+						"tell": 0
+					},
+					{
+						"attack": "double_cut",
+						"delay": 0,
+						"tell": 0
+					}
+				],
+				"style": "illusion"
+			},
+			"illusion_false_procession": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "False Procession",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.6,
+				"steps": [
+					{
+						"count": 2,
+						"delay": 0,
+						"effect": "decoys",
+						"tell": 0.85,
+						"warning": ""
+					},
+					{
+						"attack": "cross_cut",
+						"delay": 0,
+						"tell": 0
+					}
+				],
+				"style": "illusion"
+			},
+			"illusion_keepers_refrain": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Keeper’s Refrain",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"attack": "double_cut",
+						"delay": 0,
+						"tell": 0
+					},
+					{
+						"attack": "rising_cut",
+						"delay": 0.35,
+						"tell": 0
+					},
+					{
+						"attack": "retreat",
+						"delay": 0,
+						"tell": 0
+					}
+				],
+				"style": "illusion"
+			},
+			"illusion_resonance_needle": {
+				"category": "special",
+				"cooldown": 10.0,
+				"name": "Resonance Needle",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.75,
+				"steps": [
+					{
+						"attack": "thrust",
+						"delay": 0,
+						"tell": 0.85
+					}
+				],
+				"style": "illusion"
+			},
+			"memory_cinder_powder": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Cinder Powder",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "smoke",
+						"tell": 0.9,
+						"warning": ""
+					},
+					{
+						"attack": "overhead_cut",
+						"delay": 0,
+						"tell": 0.65
+					}
+				],
+				"style": "memory"
+			},
+			"memory_kite_shadow": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Kite Shadow",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "relocate",
+						"tell": 1.0,
+						"warning": ""
+					},
+					{
+						"attack": "cross_cut",
+						"delay": 0,
+						"tell": 0
+					}
+				],
+				"style": "memory"
+			},
+			"memory_lost_son_thrust": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Lost-Son Thrust",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"attack": "retreat",
+						"delay": 0
+					},
+					{
+						"attack": "thrust",
+						"delay": 0.2,
+						"tell": 0.85
+					}
+				],
+				"style": "memory"
+			},
+			"memory_phoenix_lantern_sweep": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Phoenix-Lantern Sweep",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.9,
+				"steps": [
+					{
+						"attack": "sweep",
+						"delay": 0,
+						"tell": 0.95
+					}
+				],
+				"style": "memory"
+			},
+			"memory_reversal_lesson": {
+				"category": "ordinary",
+				"condition": "counter_deflect",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Reversal Lesson",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"attack": "cross_cut",
+						"delay": 0,
+						"tell": 0.5
+					},
+					{
+						"attack": "light",
+						"delay": 0
+					},
+					{
+						"attack": "light_reverse",
+						"delay": 0
+					}
+				],
+				"style": "memory"
+			},
+			"mist_grieving_circle": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Grieving Circle",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.85,
+				"steps": [
+					{
+						"attack": "sweep",
+						"delay": 0,
+						"tell": 0.8
+					},
+					{
+						"attack": "overhead_cut",
+						"delay": 0.2,
+						"tell": 0.5
+					}
+				],
+				"style": "mist"
+			},
+			"mist_low_moon_passage": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Low-Moon Passage",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"attack": "sweep",
+						"delay": 0,
+						"tell": 0.76
+					}
+				],
+				"style": "mist"
+			},
+			"mist_mist_mirror_cross": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Mist-Mirror Cross",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"count": 2,
+						"delay": 0,
+						"effect": "decoys",
+						"tell": 1.0,
+						"warning": ""
+					},
+					{
+						"attack": "cross_cut",
+						"delay": 0,
+						"tell": 0
+					}
+				],
+				"style": "mist"
+			},
+			"mist_needle_through_fog": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Needle Through Fog",
+				"orbit": 0.2,
+				"phase": 1,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"attack": "thrust",
+						"delay": 0,
+						"tell": 0.9
+					}
+				],
+				"style": "mist"
+			},
+			"mist_processional_retreat": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Processional Retreat",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"attack": "rising_cut",
+						"delay": 0,
+						"tell": 0.55
+					},
+					{
+						"attack": "retreat",
+						"delay": 0
+					},
+					{
+						"attack": "cross_cut",
+						"delay": 0.2,
+						"tell": 0.65
+					}
+				],
+				"style": "mist"
+			},
+			"mist_veiled_measure": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Veiled Measure",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.55,
+				"steps": [
+					{
+						"attack": "light",
+						"delay": 0,
+						"tell": 0.65
+					},
+					{
+						"attack": "light_reverse",
+						"delay": 0
+					},
+					{
+						"attack": "cross_cut",
+						"delay": 0
+					},
+					{
+						"attack": "light_reverse",
+						"delay": 0.28,
+						"tell": 0.45
+					}
+				],
+				"style": "mist"
+			},
+			"novice_training_phrase": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Novice Training Phrase",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"attack": "light",
+						"delay": 0,
+						"tell": 0.75
+					},
+					{
+						"attack": "light_reverse",
+						"delay": 0
+					}
+				],
+				"style": "novice"
+			},
+			"oath_fivefold_gale": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"duration": 2.85,
+				"max_phase": 2,
+				"name": "Fivefold Gale",
+				"orbit": 0.0,
+				"phase": 2,
+				"range": "(0.0, 10.0)",
+				"recovery": 2.03,
+				"steps": [
+					{
+						"at": 0.0,
+						"count": 5,
+						"delay": 0.0,
+						"effect": "projectiles",
+						"impact": 0.82,
+						"interval": 0.17,
+						"life": 1.25,
+						"pose": "volley",
+						"same_lane": true,
+						"speed": 9.0,
+						"tell": 0.82,
+						"warning": "",
+						"weapon": "polearm"
+					}
+				],
+				"style": "oath",
+				"tell_label": "FIVEFOLD GALE / FIVE SHOTS",
+				"timeline": true
+			},
+			"oath_fivefold_gale_thrust": {
+				"category": "special",
+				"cooldown": 12.0,
+				"duration": 2.85,
+				"max_phase": 2,
+				"motion": [
+					{
+						"forward": 0.55,
+						"from": 2.08,
+						"to": 2.22
+					}
+				],
+				"name": "Fivefold Gale — Pointed Oath",
+				"orbit": 0.0,
+				"phase": 2,
+				"range": "(2.0, 4.0)",
+				"recovery": 0.67,
+				"steps": [
+					{
+						"at": 0.0,
+						"count": 5,
+						"delay": 0.0,
+						"effect": "projectiles",
+						"impact": 0.82,
+						"interval": 0.17,
+						"life": 0.6,
+						"pose": "volley",
+						"same_lane": true,
+						"speed": 9.0,
+						"tell": 0.82,
+						"warning": "",
+						"weapon": "polearm"
+					},
+					{
+						"at": 1.58,
+						"attack": "thrust",
+						"delay": 0.0,
+						"impact": 2.18,
+						"pose": "thrust",
+						"strike_recovery": 0.67,
+						"tell": 0.6,
+						"weapon": "polearm"
+					}
+				],
+				"style": "oath",
+				"tell_label": "FIVEFOLD GALE / FIVE SHOTS, THEN THRUST",
+				"timeline": true
+			},
+			"oath_last_breath_reprise": {
+				"category": "ordinary",
+				"condition": "once",
+				"cooldown": 20.0,
+				"duration": 3.35,
+				"hp_below": 0.35,
+				"max_phase": 2,
+				"motion": [
+					{
+						"forward": 0.35,
+						"from": 0.35,
+						"to": 0.62
+					}
+				],
+				"name": "Last Breath Reprise",
+				"orbit": 0.0,
+				"phase": 2,
+				"range": "(0.0, 4.8)",
+				"recovery": 0.87,
+				"steps": [
+					{
+						"at": 0.0,
+						"attack": "cross_cut",
+						"delay": 0.0,
+						"impact": 0.62,
+						"pose": "diagonal",
+						"strike_recovery": 0.01,
+						"tell": 0.62,
+						"weapon": "sword"
+					},
+					{
+						"at": 0.63,
+						"attack": "cross_cut",
+						"delay": 0.0,
+						"impact": 1.35,
+						"pose": "broad",
+						"strike_recovery": 0.01,
+						"tell": 0.72,
+						"weapon": "polearm"
+					},
+					{
+						"at": 1.36,
+						"attack": "overhead_cut",
+						"delay": 0.0,
+						"hold_from": 1.95,
+						"hold_until": 2.4,
+						"impact": 2.48,
+						"pose": "overhead",
+						"strike_recovery": 0.87,
+						"tell": 1.12,
+						"weapon": "polearm"
+					}
+				],
+				"strict_hp": true,
+				"style": "oath",
+				"timeline": true
+			},
+			"oath_leaping_standard": {
+				"category": "ordinary",
+				"cooldown": 12.0,
+				"duration": 1.85,
+				"max_phase": 2,
+				"motion": [
+					{
+						"forward": 2.0,
+						"from": 0.45,
+						"to": 0.85
+					}
+				],
+				"name": "Standard of Ruin — Leaping Standard",
+				"orbit": 0.0,
+				"phase": 2,
+				"range": "(0.0, 7.0)",
+				"recovery": 0.75,
+				"steps": [
+					{
+						"at": 0.0,
+						"attack": "overhead_cut",
+						"delay": 0.0,
+						"impact": 1.1,
+						"pose": "leap",
+						"strike_recovery": 0.75,
+						"tell": 1.1,
+						"weapon": "polearm"
+					}
+				],
+				"style": "oath",
+				"timeline": true
+			},
+			"oath_mixed_standard": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"duration": 3.25,
+				"max_phase": 2,
+				"name": "Standard of Ruin — Crossed Standard",
+				"orbit": 0.0,
+				"phase": 2,
+				"range": "(0.0, 4.7)",
+				"recovery": 0.6,
+				"steps": [
+					{
+						"at": 0.0,
+						"attack": "cross_cut",
+						"delay": 0.0,
+						"impact": 0.52,
+						"pose": "diagonal",
+						"strike_recovery": 0.01,
+						"tell": 0.52,
+						"weapon": "sword"
+					},
+					{
+						"at": 0.53,
+						"attack": "light_reverse",
+						"delay": 0.0,
+						"impact": 0.86,
+						"pose": "reverse",
+						"strike_recovery": 0.01,
+						"tell": 0.33,
+						"weapon": "sword"
+					},
+					{
+						"at": 0.87,
+						"attack": "cross_cut",
+						"delay": 0.0,
+						"impact": 1.47,
+						"pose": "broad",
+						"strike_recovery": 0.01,
+						"tell": 0.6,
+						"weapon": "polearm"
+					},
+					{
+						"at": 1.48,
+						"attack": "overhead_cut",
+						"delay": 0.0,
+						"impact": 1.99,
+						"pose": "overhead",
+						"strike_recovery": 0.01,
+						"tell": 0.51,
+						"weapon": "polearm"
+					},
+					{
+						"at": 2.0,
+						"attack": "cross_cut",
+						"delay": 0.0,
+						"impact": 2.65,
+						"pose": "broad",
+						"strike_recovery": 0.6,
+						"tell": 0.65,
+						"weapon": "polearm"
+					}
+				],
+				"style": "oath",
+				"timeline": true
+			},
+			"oath_oathkeepers_exchange": {
+				"category": "ordinary",
+				"cooldown": 8.0,
+				"duration": 2.47,
+				"max_phase": 1,
+				"motion": [
+					{
+						"from": 0.25,
+						"right": 0.35,
+						"to": 0.4
+					}
+				],
+				"name": "Oathkeeper’s Exchange",
+				"orbit": 0.0,
+				"phase": 1,
+				"range": "(0.0, 3.0)",
+				"recovery": 0.65,
+				"steps": [
+					{
+						"at": 0.0,
+						"attack": "cross_cut",
+						"delay": 0.0,
+						"impact": 0.54,
+						"pose": "diagonal",
+						"strike_recovery": 0.01,
+						"tell": 0.54,
+						"weapon": "sword"
+					},
+					{
+						"at": 0.55,
+						"attack": "light_reverse",
+						"delay": 0.0,
+						"impact": 0.88,
+						"pose": "reverse",
+						"strike_recovery": 0.01,
+						"tell": 0.33,
+						"weapon": "sword"
+					},
+					{
+						"at": 0.89,
+						"attack": "cross_cut",
+						"delay": 0.0,
+						"impact": 1.22,
+						"pose": "diagonal",
+						"strike_recovery": 0.01,
+						"tell": 0.33,
+						"weapon": "sword"
+					},
+					{
+						"at": 1.23,
+						"attack": "heavy",
+						"delay": 0.0,
+						"impact": 1.82,
+						"pose": "overhead",
+						"strike_recovery": 0.65,
+						"tell": 0.59,
+						"weapon": "sword"
+					}
+				],
+				"style": "oath",
+				"timeline": true
+			},
+			"oath_parry_retort": {
+				"category": "special",
+				"condition": "deflected",
+				"cooldown": 10.0,
+				"duration": 1.85,
+				"max_phase": 1,
+				"motion": [
+					{
+						"forward": 0.45,
+						"from": 1.28,
+						"to": 1.43
+					}
+				],
+				"name": "Vow-Piercer — Parry Retort",
+				"orbit": 0.0,
+				"phase": 1,
+				"range": "(0.0, 3.4)",
+				"recovery": 0.46,
+				"steps": [
+					{
+						"at": 0.0,
+						"attack": "cross_cut",
+						"delay": 0.0,
+						"impact": 0.46,
+						"pose": "diagonal",
+						"strike_recovery": 0.01,
+						"tell": 0.46,
+						"weapon": "sword"
+					},
+					{
+						"at": 0.47,
+						"attack": "light",
+						"delay": 0.0,
+						"impact": 0.78,
+						"pose": "palm",
+						"strike_recovery": 0.01,
+						"tell": 0.31,
+						"weapon": "sword"
+					},
+					{
+						"at": 0.79,
+						"attack": "thrust",
+						"delay": 0.0,
+						"impact": 1.39,
+						"pose": "thrust",
+						"strike_recovery": 0.46,
+						"tell": 0.6,
+						"weapon": "sword"
+					}
+				],
+				"style": "oath",
+				"timeline": true
+			},
+			"oath_retreating_standard": {
+				"category": "ordinary",
+				"cooldown": 8.0,
+				"duration": 1.15,
+				"max_phase": 2,
+				"motion": [
+					{
+						"forward": -1.2,
+						"from": 0.15,
+						"to": 0.45
+					}
+				],
+				"name": "Standard of Ruin — Retreating Cleave",
+				"orbit": 0.0,
+				"phase": 2,
+				"range": "(0.0, 4.4)",
+				"recovery": 0.7,
+				"steps": [
+					{
+						"at": 0.0,
+						"attack": "retreat",
+						"delay": 0.0,
+						"impact": 0.45,
+						"pose": "broad",
+						"strike_recovery": 0.7,
+						"tell": 0.45,
+						"weapon": "polearm"
+					}
+				],
+				"style": "oath",
+				"timeline": true
+			},
+			"oath_silent_draw": {
+				"category": "ordinary",
+				"cooldown": 8.0,
+				"duration": 1.6,
+				"max_phase": 1,
+				"motion": [
+					{
+						"forward": 0.75,
+						"from": 0.7,
+						"to": 0.82
+					}
+				],
+				"name": "Silent Draw",
+				"orbit": 0.0,
+				"phase": 1,
+				"range": "(0.0, 3.5)",
+				"recovery": 0.44,
+				"sheathed_until": 0.7,
+				"steps": [
+					{
+						"at": 0.0,
+						"attack": "cross_cut",
+						"delay": 0.0,
+						"impact": 0.82,
+						"pose": "draw",
+						"strike_recovery": 0.01,
+						"tell": 0.82,
+						"weapon": "sword"
+					},
+					{
+						"at": 0.83,
+						"attack": "light_reverse",
+						"delay": 0.0,
+						"impact": 1.16,
+						"pose": "reverse",
+						"strike_recovery": 0.44,
+						"tell": 0.33,
+						"weapon": "sword"
+					}
+				],
+				"style": "oath",
+				"tell_label": "SILENT DRAW / TWO CUTS",
+				"timeline": true
+			},
+			"oath_silent_draw_charged": {
+				"branch": {
+					"at": 1.6,
+					"distance": 1.8,
+					"duration": 3.25,
+					"sheathed_until": 1.6,
+					"steps": [
+						{
+							"at": 1.6,
+							"attack": "light",
+							"delay": 0.0,
+							"impact": 1.95,
+							"pose": "palm",
+							"strike_recovery": 0.01,
+							"tell": 0.35,
+							"weapon": "sword"
+						},
+						{
+							"at": 1.96,
+							"attack": "sweep",
+							"delay": 0.0,
+							"impact": 2.6,
+							"pose": "low_sweep",
+							"strike_recovery": 0.65,
+							"tell": 0.64,
+							"weapon": "sword"
+						}
+					]
+				},
+				"category": "special",
+				"cooldown": 12.0,
+				"duration": 3.78,
+				"max_phase": 1,
+				"motion": [
+					{
+						"forward": 0.9,
+						"from": 2.62,
+						"to": 2.8
+					}
+				],
+				"name": "Silent Draw — Charged Cross",
+				"orbit": 0.0,
+				"phase": 1,
+				"range": "(0.0, 4.0)",
+				"recovery": 0.64,
+				"sheathed_until": 2.62,
+				"special_choice": true,
+				"steps": [
+					{
+						"at": 0.0,
+						"attack": "cross_cut",
+						"delay": 0.0,
+						"impact": 2.8,
+						"pose": "draw",
+						"strike_recovery": 0.01,
+						"tell": 2.8,
+						"weapon": "sword"
+					},
+					{
+						"at": 2.81,
+						"attack": "light_reverse",
+						"delay": 0.0,
+						"impact": 3.14,
+						"pose": "reverse",
+						"strike_recovery": 0.64,
+						"tell": 0.33,
+						"weapon": "sword"
+					}
+				],
+				"style": "oath",
+				"timeline": true
+			},
+			"oath_standard_of_ruin": {
+				"category": "ordinary",
+				"cooldown": 8.0,
+				"duration": 2.65,
+				"max_phase": 2,
+				"name": "Standard of Ruin",
+				"orbit": 0.0,
+				"phase": 2,
+				"range": "(0.0, 5.0)",
+				"recovery": 0.79,
+				"steps": [
+					{
+						"at": 0.0,
+						"attack": "cross_cut",
+						"delay": 0.0,
+						"impact": 0.85,
+						"pose": "broad",
+						"strike_recovery": 0.01,
+						"tell": 0.85,
+						"weapon": "polearm"
+					},
+					{
+						"at": 0.86,
+						"attack": "rising_cut",
+						"delay": 0.0,
+						"impact": 1.38,
+						"pose": "rising",
+						"strike_recovery": 0.01,
+						"tell": 0.52,
+						"weapon": "polearm"
+					},
+					{
+						"at": 1.39,
+						"attack": "overhead_cut",
+						"delay": 0.0,
+						"impact": 1.86,
+						"pose": "overhead",
+						"strike_recovery": 0.79,
+						"tell": 0.47,
+						"weapon": "polearm"
+					}
+				],
+				"style": "oath",
+				"timeline": true
+			},
+			"oath_storm_spear_verdict": {
+				"category": "special",
+				"cooldown": 12.0,
+				"duration": 2.65,
+				"max_phase": 2,
+				"name": "Storm-Spear Verdict",
+				"orbit": 0.0,
+				"phase": 2,
+				"range": "(0.0, 10.0)",
+				"recovery": 0.85,
+				"steps": [
+					{
+						"at": 0.0,
+						"count": 1,
+						"delay": 0.0,
+						"effect": "lanes",
+						"impact": 1.8,
+						"pose": "lightning",
+						"tell": 1.8,
+						"warning": "lightning",
+						"weapon": "polearm"
+					}
+				],
+				"storm_impact": 1.85,
+				"style": "oath",
+				"timeline": true
+			},
+			"oath_vow_piercer": {
+				"category": "special",
+				"cooldown": 10.0,
+				"duration": 1.65,
+				"max_phase": 1,
+				"motion": [
+					{
+						"from": 0.08,
+						"right": 0.35,
+						"to": 0.35
+					},
+					{
+						"forward": 1.1,
+						"from": 0.9,
+						"to": 1.05
+					}
+				],
+				"name": "Vow-Piercer",
+				"orbit": 0.0,
+				"phase": 1,
+				"range": "(0.0, 4.0)",
+				"recovery": 0.65,
+				"steps": [
+					{
+						"at": 0.0,
+						"attack": "thrust",
+						"delay": 0.0,
+						"impact": 1.0,
+						"pose": "thrust",
+						"strike_recovery": 0.65,
+						"tell": 1.0,
+						"weapon": "sword"
+					}
+				],
+				"style": "oath",
+				"timeline": true
+			},
+			"oath_wind_cleaving_oath": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"duration": 2.05,
+				"max_phase": 1,
+				"name": "Wind-Cleaving Oath",
+				"orbit": 0.0,
+				"phase": 1,
+				"range": "(0.0, 10.0)",
+				"recovery": 0.8,
+				"steps": [
+					{
+						"at": 0.0,
+						"count": 1,
+						"delay": 0.0,
+						"effect": "projectiles",
+						"impact": 1.25,
+						"interval": 0.17,
+						"life": 0.78,
+						"pose": "wind",
+						"speed": 14.0,
+						"tell": 1.25,
+						"warning": "",
+						"weapon": "sword"
+					}
+				],
+				"style": "oath",
+				"timeline": true
+			},
+			"rooster_training_phrase": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Rooster Training Phrase",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"attack": "peck",
+						"delay": 0,
+						"tell": 0.6
+					}
+				],
+				"style": "rooster"
+			},
+			"scout_training_phrase": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Scout Training Phrase",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"attack": "advancing",
+						"delay": 0,
+						"tell": 0.6
+					},
+					{
+						"attack": "retreat",
+						"delay": 0
+					}
+				],
+				"style": "scout"
+			},
+			"sentinel_training_phrase": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Sentinel Training Phrase",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"attack": "cross_cut",
+						"delay": 0,
+						"tell": 0.7
+					}
+				],
+				"style": "sentinel"
+			},
+			"shinobi_training_phrase": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Shinobi Training Phrase",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"attack": "retreat",
+						"delay": 0,
+						"tell": 0
+					},
+					{
+						"attack": "advancing",
+						"delay": 0,
+						"tell": 0.6
+					}
+				],
+				"style": "shinobi"
+			},
+			"storm_charged_tempest": {
+				"category": "special",
+				"cooldown": 10.0,
+				"name": "Charged Tempest",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"count": 2,
+						"delay": 0,
+						"effect": "lanes",
+						"tell": 1.1,
+						"warning": "lightning"
+					}
+				],
+				"style": "storm"
+			},
+			"storm_crosswind_return": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Crosswind Return",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.6,
+				"steps": [
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "relocate",
+						"tell": 0.75,
+						"warning": ""
+					},
+					{
+						"count": 1,
+						"delay": 0,
+						"effect": "projectiles",
+						"tell": 0.75,
+						"warning": ""
+					},
+					{
+						"attack": "advancing",
+						"delay": 0,
+						"tell": 0
+					},
+					{
+						"attack": "light_reverse",
+						"delay": 0,
+						"tell": 0
+					}
+				],
+				"style": "storm"
+			},
+			"storm_falling_crest": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Falling Crest",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"attack": "aerial",
+						"delay": 0,
+						"tell": 0.58
+					},
+					{
+						"attack": "sweep",
+						"delay": 0.15,
+						"tell": 0.52
+					}
+				],
+				"style": "storm"
+			},
+			"storm_gale_thread": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Gale Thread",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"attack": "retreat",
+						"delay": 0,
+						"tell": 0
+					},
+					{
+						"count": 2,
+						"delay": 0,
+						"effect": "projectiles",
+						"tell": 0.65,
+						"warning": ""
+					}
+				],
+				"style": "storm"
+			},
+			"storm_heirs_seven_beats": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Heir’s Seven Beats",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.55,
+				"steps": [
+					{
+						"attack": "double_cut",
+						"delay": 0
+					},
+					{
+						"attack": "cross_cut",
+						"delay": 0
+					},
+					{
+						"attack": "rising_cut",
+						"delay": 0
+					},
+					{
+						"attack": "light",
+						"delay": 0
+					},
+					{
+						"attack": "light_reverse",
+						"delay": 0.3
+					}
+				],
+				"style": "storm"
+			},
+			"storm_storm_piercer": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Storm-Piercer",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.75,
+				"steps": [
+					{
+						"attack": "thrust",
+						"delay": 0,
+						"tell": 0.7
+					}
+				],
+				"style": "storm"
+			},
+			"twins_first_beast_cornered_grab": {
+				"category": "special",
+				"cooldown": 9.0,
+				"name": "First Beast — Cornered Grab",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"attack": "grab",
+						"delay": 0,
+						"tell": 0.82
+					}
+				],
+				"style": "twins",
+				"wave": 0
+			},
+			"twins_first_beast_fang_rush": {
+				"category": "ordinary",
+				"cooldown": 9.0,
+				"name": "First Beast — Fang Rush",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"attack": "bite",
+						"delay": 0,
+						"tell": 0.72
+					},
+					{
+						"attack": "bite",
+						"delay": 0,
+						"tell": 0
+					},
+					{
+						"attack": "bite",
+						"delay": 0,
+						"tell": 0
+					},
+					{
+						"attack": "advancing",
+						"delay": 0,
+						"tell": 0.72
+					}
+				],
+				"style": "twins",
+				"wave": 0
+			},
+			"twins_second_beast_desperate_leap": {
+				"category": "ordinary",
+				"cooldown": 9.0,
+				"name": "Second Beast — Desperate Leap",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"attack": "aerial",
+						"delay": 0,
+						"tell": 1.0
+					},
+					{
+						"delay": 0,
+						"effect": "patches",
+						"tell": 0.8,
+						"warning": ""
+					}
+				],
+				"style": "twins",
+				"wave": 1
+			},
+			"twins_second_beast_howling_sweep": {
+				"category": "special",
+				"cooldown": 9.0,
+				"name": "Second Beast — Howling Sweep",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"attack": "sweep",
+						"delay": 0,
+						"tell": 0.76
+					},
+					{
+						"attack": "bite",
+						"delay": 0,
+						"tell": 0
+					}
+				],
+				"style": "twins",
+				"wave": 1
+			},
+			"twins_second_beast_mirror_pounce": {
+				"category": "ordinary",
+				"cooldown": 9.0,
+				"name": "Second Beast — Mirror Pounce",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"delay": 0,
+						"effect": "relocate",
+						"tell": 0.7,
+						"warning": ""
+					},
+					{
+						"attack": "advancing",
+						"delay": 0,
+						"tell": 0.7
+					}
+				],
+				"style": "twins",
+				"wave": 1
+			},
+			"veil_curtain_call": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Curtain Call",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.7,
+				"steps": [
+					{
+						"count": 2,
+						"delay": 0,
+						"effect": "decoys",
+						"tell": 1.1,
+						"warning": ""
+					},
+					{
+						"attack": "advancing",
+						"delay": 0,
+						"tell": 0
+					}
+				],
+				"style": "veil"
+			},
+			"veil_falling_veil": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Falling Veil",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.9,
+				"steps": [
+					{
+						"attack": "grab",
+						"delay": 0,
+						"tell": 1.0
+					}
+				],
+				"style": "veil"
+			},
+			"veil_moon_thread_sweep": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Moon-Thread Sweep",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"attack": "light",
+						"delay": 0
+					},
+					{
+						"attack": "light_reverse",
+						"delay": 0
+					},
+					{
+						"attack": "sweep",
+						"delay": 0.1,
+						"tell": 0.75
+					}
+				],
+				"style": "veil"
+			},
+			"veil_ribbon_kunai": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Ribbon Kunai",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.8,
+				"steps": [
+					{
+						"count": 3,
+						"delay": 0,
+						"effect": "projectiles",
+						"tell": 0.75,
+						"warning": ""
+					}
+				],
+				"style": "veil"
+			},
+			"veil_silkstep_waltz": {
+				"category": "ordinary",
+				"condition": "",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Silkstep Waltz",
+				"orbit": 0.3,
+				"phase": 1,
+				"recovery": 0.6,
+				"steps": [
+					{
+						"attack": "light",
+						"delay": 0,
+						"tell": 0.48
+					},
+					{
+						"attack": "light_reverse",
+						"delay": 0
+					},
+					{
+						"attack": "cross_cut",
+						"delay": 0
+					}
+				],
+				"style": "veil"
+			},
+			"warden_broken_parry_retort": {
+				"category": "ordinary",
+				"condition": "deflected",
+				"cooldown": 7.0,
+				"hp_below": 1.0,
+				"name": "Broken-Parry Retort",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 0.65,
+				"steps": [
+					{
+						"attack": "overhead_cut",
+						"delay": 0.22,
+						"tell": 0.48
+					}
+				],
+				"style": "warden"
+			},
+			"warden_gate_line_charge": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Gate-Line Charge",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.9,
+				"steps": [
+					{
+						"attack": "thrust",
+						"delay": 0,
+						"tell": 0.85
+					}
+				],
+				"style": "warden"
+			},
+			"warden_gatebreaker": {
+				"category": "ordinary",
+				"cooldown": 8.0,
+				"name": "Gatebreaker Cadence",
+				"orbit": 0.0,
+				"phase": 1,
+				"recovery": 0.75,
+				"steps": [
+					{
+						"attack": "overhead_cut",
+						"delay": 0.0
+					},
+					{
+						"attack": "cross_cut",
+						"delay": 0.0
+					},
+					{
+						"attack": "heavy",
+						"delay": 0.22
+					}
+				],
+				"style": "warden"
+			},
+			"warden_iron_circuit": {
+				"category": "ordinary",
+				"cooldown": 6.0,
+				"name": "Iron Circuit",
+				"orbit": -0.25,
+				"phase": 1,
+				"recovery": 0.5,
+				"steps": [
+					{
+						"attack": "cross_cut",
+						"delay": 0.0
+					},
+					{
+						"attack": "rising_cut",
+						"delay": 0.08
+					}
+				],
+				"style": "warden"
+			},
+			"warden_last_gate_heavy": {
+				"category": "ordinary",
+				"cooldown": 10.0,
+				"name": "Last-Gate Advance",
+				"orbit": 0.0,
+				"phase": 2,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"attack": "advancing",
+						"delay": 0.0
+					},
+					{
+						"attack": "advancing",
+						"delay": 0.12
+					},
+					{
+						"attack": "heavy",
+						"delay": 0.22
+					}
+				],
+				"style": "warden"
+			},
+			"warden_last_gate_thrust": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Warden Last Gate Thrust",
+				"orbit": 0,
+				"phase": 2,
+				"recovery": 1.0,
+				"steps": [
+					{
+						"attack": "advancing",
+						"delay": 0,
+						"tell": 0.55
+					},
+					{
+						"attack": "advancing",
+						"delay": 0.12,
+						"tell": 0.55
+					},
+					{
+						"attack": "thrust",
+						"delay": 0.22,
+						"tell": 0.85
+					}
+				],
+				"style": "warden"
+			},
+			"warden_low_barricade": {
+				"category": "special",
+				"condition": "",
+				"cooldown": 10.0,
+				"hp_below": 1.0,
+				"name": "Low Barricade",
+				"orbit": 0,
+				"phase": 1,
+				"recovery": 0.65,
+				"steps": [
+					{
+						"attack": "sweep",
+						"delay": 0,
+						"tell": 0.7
+					}
+				],
+				"style": "warden"
+			}
+		},
+		"physics_hz": 60,
+		"posture": 800.0,
+		"shared_combat": {
+			"attacks": {
+				"advancing": {
+					"arc": 0.35,
+					"hp_max": 24.0,
+					"hp_min": 18.0,
+					"posture_max": 34.0,
+					"posture_min": 26.0,
+					"reach": 2.95,
+					"recovery": 0.18,
+					"startup": 0.2
+				},
+				"aerial": {
+					"arc": 0.35,
+					"height": 0.4,
+					"hp_max": 30.0,
+					"hp_min": 22.0,
+					"posture_max": 34.0,
+					"posture_min": 26.0,
+					"reach": 2.65,
+					"recovery": 0.22,
+					"startup": 0.16,
+					"thickness": 1.8
+				},
+				"art_descent": {
+					"arc": 0.35,
+					"hp_max": 80.0,
+					"hp_min": 65.0,
+					"posture_max": 190.0,
+					"posture_min": 160.0,
+					"reach": 2.65,
+					"recovery": 0.203703703703704,
+					"startup": 0.601851851851852
+				},
+				"art_flow": {
+					"arc": 0.35,
+					"hp_max": 34.0,
+					"hp_min": 28.0,
+					"posture_max": 50.0,
+					"posture_min": 40.0,
+					"reach": 2.65,
+					"recovery": 0.52,
+					"startup": 0.18
+				},
+				"art_gale": {
+					"arc": 0.75,
+					"hp_max": 100.0,
+					"hp_min": 85.0,
+					"posture_max": 115.0,
+					"posture_min": 95.0,
+					"reach": 4.2,
+					"recovery": 0.28,
+					"startup": 0.32,
+					"thickness": 0.65,
+					"width": 0.65
+				},
+				"art_hammer_crash": {
+					"arc": 0.35,
+					"hp_max": 100.0,
+					"hp_min": 85.0,
+					"posture_max": 195.0,
+					"posture_min": 170.0,
+					"reach": 3.3,
+					"recovery": 0.75,
+					"startup": 0.85,
+					"width": 1.2
+				},
+				"art_hammer_quake": {
+					"arc": 0.35,
+					"height": 0.2,
+					"hp_max": 110.0,
+					"hp_min": 90.0,
+					"posture_max": 230.0,
+					"posture_min": 200.0,
+					"radial": true,
+					"reach": 3.5,
+					"recovery": 0.9,
+					"startup": 1.05,
+					"thickness": 0.35,
+					"width": 7.0
+				},
+				"art_hammer_wheel": {
+					"arc": 0.35,
+					"hp_max": 70.0,
+					"hp_min": 55.0,
+					"posture_max": 120.0,
+					"posture_min": 95.0,
+					"reach": 3.5,
+					"recovery": 0.65,
+					"startup": 0.65,
+					"width": 4.5
+				},
+				"art_mortal_draw": {
+					"arc": 0.35,
+					"hp_max": 180.0,
+					"hp_min": 140.0,
+					"posture_max": 125.0,
+					"posture_min": 100.0,
+					"reach": 6.5,
+					"recovery": 1.5,
+					"startup": 0.62,
+					"width": 4.8
+				},
+				"art_one_mind": {
+					"arc": 0.35,
+					"hp_max": 50.0,
+					"hp_min": 40.0,
+					"posture_max": 75.0,
+					"posture_min": 65.0,
+					"reach": 3.2,
+					"recovery": 3.45,
+					"startup": 0.35,
+					"width": 4.0
+				},
+				"art_one_mind_finish": {
+					"arc": 0.35,
+					"hp_max": 50.0,
+					"hp_min": 40.0,
+					"posture_max": 120.0,
+					"posture_min": 100.0,
+					"reach": 3.6,
+					"recovery": 0.52,
+					"startup": 0.24,
+					"width": 4.2
+				},
+				"art_reversal": {
+					"arc": 0.35,
+					"hp_max": 22.0,
+					"hp_min": 16.0,
+					"posture_max": 34.0,
+					"posture_min": 26.0,
+					"reach": 2.65,
+					"recovery": 0.16,
+					"startup": 0.18
+				},
+				"art_spear_drive": {
+					"arc": 0.35,
+					"hp_max": 45.0,
+					"hp_min": 35.0,
+					"posture_max": 60.0,
+					"posture_min": 45.0,
+					"reach": 4.2,
+					"recovery": 0.8,
+					"startup": 0.55,
+					"thickness": 0.65,
+					"width": 0.65
+				},
+				"art_spear_pierce": {
+					"arc": 0.35,
+					"hp_max": 65.0,
+					"hp_min": 55.0,
+					"posture_max": 85.0,
+					"posture_min": 70.0,
+					"reach": 4.0,
+					"recovery": 0.4,
+					"startup": 0.38,
+					"thickness": 0.65,
+					"width": 0.65
+				},
+				"art_spear_reaping": {
+					"arc": 0.35,
+					"height": 0.35,
+					"hp_max": 75.0,
+					"hp_min": 60.0,
+					"posture_max": 110.0,
+					"posture_min": 95.0,
+					"reach": 3.8,
+					"recovery": 0.55,
+					"startup": 0.62,
+					"thickness": 0.35,
+					"width": 5.2
+				},
+				"art_whirlwind": {
+					"arc": -0.15,
+					"hp_max": 72.0,
+					"hp_min": 60.0,
+					"posture_max": 110.0,
+					"posture_min": 90.0,
+					"radial": true,
+					"reach": 3.3,
+					"recovery": 0.26,
+					"startup": 0.24,
+					"width": 6.0
+				},
+				"bite": {
+					"arc": 0.35,
+					"height": 0.65,
+					"hp_max": 20.0,
+					"hp_min": 14.0,
+					"posture_max": 34.0,
+					"posture_min": 26.0,
+					"reach": 2.1,
+					"recovery": 0.3,
+					"startup": 0.24,
+					"thickness": 0.7
+				},
+				"charged": {
+					"arc": 0.75,
+					"hp_max": 60.0,
+					"hp_min": 44.0,
+					"posture_max": 78.0,
+					"posture_min": 58.0,
+					"reach": 3.4,
+					"recovery": 0.28,
+					"startup": 0.32,
+					"thickness": 0.65,
+					"width": 0.65
+				},
+				"cross_cut": {
+					"arc": 0.35,
+					"hp_max": 29.0,
+					"hp_min": 22.0,
+					"posture_max": 34.0,
+					"posture_min": 26.0,
+					"reach": 2.65,
+					"recovery": 0.23,
+					"startup": 0.24,
+					"width": 2.1
+				},
+				"double_cut": {
+					"arc": 0.35,
+					"hp_max": 17.0,
+					"hp_min": 12.0,
+					"posture_max": 26.0,
+					"posture_min": 19.0,
+					"reach": 2.65,
+					"recovery": 0.48,
+					"startup": 0.2
+				},
+				"father_backstab": {
+					"arc": 0.35,
+					"hp_max": 340.0,
+					"hp_min": 280.0,
+					"posture_max": 330.0,
+					"posture_min": 260.0,
+					"reach": 2.1,
+					"recovery": 1.1,
+					"startup": 0.6,
+					"width": 0.85
+				},
+				"father_dragon_slash": {
+					"arc": 0.35,
+					"hp_max": 110.0,
+					"hp_min": 90.0,
+					"posture_max": 120.0,
+					"posture_min": 100.0,
+					"reach": 3.3,
+					"recovery": 0.24,
+					"startup": 0.96,
+					"width": 3.4
+				},
+				"grab": {
+					"arc": 0.35,
+					"hp_max": 130.0,
+					"hp_min": 100.0,
+					"posture_max": 55.0,
+					"posture_min": 40.0,
+					"reach": 1.65,
+					"recovery": 0.65,
+					"startup": 0.85,
+					"width": 0.8
+				},
+				"heavy": {
+					"arc": 0.35,
+					"hp_max": 56.0,
+					"hp_min": 40.0,
+					"posture_max": 74.0,
+					"posture_min": 54.0,
+					"reach": 2.65,
+					"recovery": 0.203703703703704,
+					"startup": 0.601851851851852
+				},
+				"light": {
+					"arc": 0.35,
+					"hp_max": 22.0,
+					"hp_min": 16.0,
+					"posture_max": 34.0,
+					"posture_min": 26.0,
+					"reach": 2.65,
+					"recovery": 0.16,
+					"startup": 0.18
+				},
+				"light_reverse": {
+					"arc": 0.35,
+					"hp_max": 22.0,
+					"hp_min": 16.0,
+					"posture_max": 34.0,
+					"posture_min": 26.0,
+					"reach": 2.65,
+					"recovery": 0.16,
+					"startup": 0.18
+				},
+				"overhead_cut": {
+					"arc": 0.35,
+					"hp_max": 42.0,
+					"hp_min": 32.0,
+					"posture_max": 56.0,
+					"posture_min": 44.0,
+					"reach": 2.65,
+					"recovery": 0.26,
+					"startup": 0.42,
+					"width": 1.1
+				},
+				"peck": {
+					"arc": 0.35,
+					"height": 0.65,
+					"hp_max": 20.0,
+					"hp_min": 14.0,
+					"posture_max": 34.0,
+					"posture_min": 26.0,
+					"reach": 2.1,
+					"recovery": 0.3,
+					"startup": 0.18,
+					"thickness": 0.7
+				},
+				"retreat": {
+					"arc": 0.35,
+					"hp_max": 22.0,
+					"hp_min": 16.0,
+					"posture_max": 34.0,
+					"posture_min": 26.0,
+					"reach": 2.8,
+					"recovery": 0.17,
+					"startup": 0.19
+				},
+				"rising_cut": {
+					"arc": 0.35,
+					"hp_max": 31.0,
+					"hp_min": 24.0,
+					"posture_max": 44.0,
+					"posture_min": 34.0,
+					"reach": 2.65,
+					"recovery": 0.22,
+					"startup": 0.28
+				},
+				"spin": {
+					"arc": -0.15,
+					"hp_max": 25.0,
+					"hp_min": 18.0,
+					"posture_max": 44.0,
+					"posture_min": 32.0,
+					"radial": true,
+					"reach": 2.9,
+					"recovery": 0.26,
+					"startup": 0.24
+				},
+				"sprint": {
+					"arc": 0.35,
+					"hp_max": 24.0,
+					"hp_min": 18.0,
+					"posture_max": 34.0,
+					"posture_min": 26.0,
+					"reach": 2.95,
+					"recovery": 0.18,
+					"startup": 0.2
+				},
+				"sweep": {
+					"arc": 0.35,
+					"height": 0.18,
+					"hp_max": 60.0,
+					"hp_min": 45.0,
+					"posture_max": 85.0,
+					"posture_min": 65.0,
+					"reach": 3.1,
+					"recovery": 0.4,
+					"startup": 0.72,
+					"thickness": 0.25,
+					"width": 4.5
+				},
+				"thrust": {
+					"arc": 0.75,
+					"hp_max": 60.0,
+					"hp_min": 44.0,
+					"posture_max": 78.0,
+					"posture_min": 58.0,
+					"reach": 3.4,
+					"recovery": 0.28,
+					"startup": 0.32,
+					"thickness": 0.65,
+					"width": 0.65
+				}
+			},
+			"dash_cooldown": 0.55,
+			"dash_duration": 0.22,
+			"dash_speed": 11.5,
+			"guard_delay": 3.0,
+			"guard_multiplier": 3.0,
+			"heal_duration": 1.2,
+			"hit_push": 4.5,
+			"jump_speed": 7.4,
+			"lunge_speed": 28.75,
+			"mikiri": 0.32,
+			"move_speed": 4.0,
+			"peril_windup": 0.3,
+			"posture_delay": 1.5,
+			"push_duration": 0.2,
+			"recovery_rates": [
+				36.0,
+				28.0,
+				20.0,
+				12.0
+			],
+			"special_hit_lock": 0.3,
+			"thrust_posture": 1.15,
+			"thrust_push": 11.25
+		},
+		"sweep_lock": 0.2,
+		"sweep_revision": {
+			"approach_speed": 6.0,
+			"bounce": 1.05,
+			"escape_speed": 5.0,
+			"head_posture": 90.0,
+			"head_reach": 1.1,
+			"head_window": 1.25,
+			"jump_buffer": 0.4,
+			"jump_reach": 4.0,
+			"neutral_stomp": "vertical_down",
+			"posture_recovery": "reset_after_protected_recovery",
+			"radial": true,
+			"radius": 3.8,
+			"width": 5.8,
+			"windup": 0.4
+		}
+	}
+}

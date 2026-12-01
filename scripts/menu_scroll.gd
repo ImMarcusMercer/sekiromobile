@@ -18,7 +18,7 @@ func _input(event: InputEvent) -> void:
 		touch_index = -1
 		return
 	if event is InputEventScreenTouch:
-		if event.pressed and touch_index == -1 and get_global_rect().has_point(event.position):
+		if event.pressed and touch_index == -1 and get_global_rect().has_point(event.position) and not nested_scroll_at(event.position):
 			touch_index = event.index
 			start_position = event.position
 			initial_scroll = scroll_vertical
@@ -36,3 +36,8 @@ func _input(event: InputEvent) -> void:
 		if dragging:
 			scroll_vertical = initial_scroll + roundi(start_position.y - event.position.y)
 			get_viewport().set_input_as_handled()
+
+func nested_scroll_at(point: Vector2) -> bool:
+	for control in find_children("*","ScrollContainer",true,false):
+		if control is MenuScroll and control.is_visible_in_tree() and control.get_global_rect().has_point(point): return true
+	return false

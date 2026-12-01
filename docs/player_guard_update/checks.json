@@ -1,0 +1,16 @@
+{
+	"android": "UNTESTED",
+	"arms": [
+		"left",
+		"right"
+	],
+	"automatic_selection_and_attack_latching": "PASS",
+	"fingerprint": "328159fdc442213d7a080ab55e2c5f7ddd77500e5967b34535a3c6a5a39c175a",
+	"max_arm_length_drift_m": 0.00000104308128356934,
+	"minimum_forearm_torso_proxy_distance_normalized": 1.01855146884918,
+	"samples": 1320,
+	"variants": [
+		"right_up_left",
+		"left_up_right"
+	]
+}

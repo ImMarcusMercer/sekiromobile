@@ -1,0 +1,242 @@
+:root {
+  --ink: #171613;
+  --muted: #68635a;
+  --paper: #f4f0e7;
+  --paper-strong: #fffdf7;
+  --line: #d8d0be;
+  --red: #9f2f26;
+  --gold: #bda46a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(189, 164, 106, 0.16), transparent 28rem),
+    linear-gradient(135deg, #ece6d8 0%, var(--paper) 48%, #eee8db 100%);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.72;
+}
+
+.topbar {
+  height: 5px;
+  background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+}
+
+.shell {
+  width: min(920px, calc(100% - 32px));
+  margin: 32px auto 64px;
+}
+
+.policy {
+  overflow: hidden;
+  background: rgba(255, 253, 247, 0.96);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(54, 47, 35, 0.12);
+}
+
+header {
+  position: relative;
+  padding: 52px 64px 38px;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(135deg, rgba(159, 47, 38, 0.07), transparent 58%);
+}
+
+.seal {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 20px;
+  place-items: center;
+  color: var(--paper-strong);
+  background: var(--red);
+  border: 3px solid #c9b979;
+  border-radius: 50%;
+  font-family: "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 0 0 4px rgba(159, 47, 38, 0.12);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(38px, 7vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.subtitle {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+}
+
+nav {
+  padding: 36px 24px 36px 32px;
+  border-right: 1px solid var(--line);
+  background: rgba(244, 240, 231, 0.48);
+}
+
+nav ul {
+  position: sticky;
+  top: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav li {
+  margin: 4px 0;
+}
+
+nav a {
+  display: block;
+  padding: 7px 8px;
+  color: var(--muted);
+  border-left: 2px solid transparent;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: var(--red);
+  border-left-color: var(--red);
+}
+
+article {
+  min-width: 0;
+  padding: 28px 64px 56px;
+}
+
+section {
+  padding: 26px 0 8px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+
+section:last-child {
+  border-bottom: 0;
+}
+
+h2 {
+  margin: 0 0 12px;
+  color: #27241e;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  margin: 0 10px 7px 0;
+  background: var(--red);
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+
+li {
+  margin: 7px 0;
+}
+
+strong {
+  color: #302b23;
+}
+
+.callout {
+  margin: 18px 0;
+  padding: 16px 18px;
+  background: #f6f1e3;
+  border-left: 3px solid var(--gold);
+  border-radius: 4px;
+}
+
+footer {
+  width: min(920px, calc(100% - 32px));
+  margin: 18px auto 0;
+  color: var(--muted);
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .shell {
+    width: min(100% - 20px, 920px);
+    margin-top: 10px;
+  }
+
+  header {
+    padding: 34px 24px 28px;
+  }
+
+  main {
+    display: block;
+  }
+
+  nav {
+    padding: 12px 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav ul {
+    position: static;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+
+  nav li {
+    flex: 0 0 auto;
+  }
+
+  nav a {
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  nav a:hover,
+  nav a:focus-visible {
+    border-bottom-color: var(--red);
+  }
+
+  article {
+    padding: 12px 24px 36px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+}

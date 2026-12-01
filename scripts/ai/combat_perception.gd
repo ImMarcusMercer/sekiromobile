@@ -3,6 +3,7 @@ extends RefCounted
 
 var samples: Array[Dictionary] = []
 var attack_history: Array[String] = []
+var attack_times: Array[float] = []
 var seen_serial := -1
 var sample_left := 0.0
 var guard_duration := 0.0
@@ -18,11 +19,14 @@ var last_dash_end := -100.0
 
 func observe(actor: Fighter, delta: float, delay: float) -> Dictionary:
 	var target := actor.opponent
+	while not attack_times.is_empty() and actor.journal.elapsed-attack_times[0]>3.0:
+		attack_times.pop_front(); attack_history.pop_front()
 	guard_duration = guard_duration + delta if target.guarding and target.attack_left <= 0 else 0.0
 	if target.attack_serial != seen_serial and target.attack_left > 0:
 		seen_serial = target.attack_serial
 		attack_history.append(target.attack_kind)
-		if attack_history.size() > 8: attack_history.pop_front()
+		attack_times.append(actor.journal.elapsed)
+		if attack_history.size() > 8: attack_history.pop_front(); attack_times.pop_front()
 		if actor.journal.elapsed - last_defended_at < 0.7: counter_patterns = mini(4, counter_patterns + 1)
 	if target.healing_left > 0 and not previous_heal: healing_attempts = mini(4, healing_attempts + 1)
 	if target.dash_left > 0 and not previous_dash:
@@ -49,7 +53,9 @@ func observe(actor: Fighter, delta: float, delay: float) -> Dictionary:
 		for kind in attack_history:
 			if kind == target.attack_kind: repeat_count += 1
 		var snapshot := {"at":actor.journal.elapsed,"serial":target.attack_serial,"kind":target.attack_kind,
+			"direction":target.attack_direction,
 			"distance":offset.length(),"attacking":target.attack_left > 0,"impact":target.attack_impact_left,
+			"charging":target.light_pending and target.light_held,"art_preparing":target.art_preparing,
 			"recovery":target.attack_done and target.attack_left > 0,"remaining":target.attack_left,
 			"missed":target.attack_done and target.hit_serial != target.attack_serial,
 			"guard":target.guarding,"guard_duration":guard_duration,"heal":target.healing_left > 0,
@@ -59,7 +65,7 @@ func observe(actor: Fighter, delta: float, delay: float) -> Dictionary:
 			"interrupted_art":target.reaction_left > 0 and target.attack_kind.begins_with("art_")}
 		snapshot["visible"] = visible
 		if not visible:
-			for key in ["attacking","recovery","missed","guard","heal","stagger","predictable","failed_dodge","interrupted_art"]: snapshot[key] = false
+			for key in ["attacking","recovery","missed","guard","heal","stagger","predictable","failed_dodge","interrupted_art","charging","art_preparing"]: snapshot[key] = false
 			snapshot.reaction = 0.0
 		samples.append(snapshot)
 		while samples.size() > 16: samples.pop_front()

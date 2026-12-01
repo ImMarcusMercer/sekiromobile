@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS down/roll/standing snapshot round-trip and replica orientation reset
+PASS arsenal authoritative network: ordered hold/release, duplicate rejection, exactly-once release and buffered finisher, timeout cancel and late release rejection
+COMPATIBILITY_FINGERPRINT 158590dac16cf78516eccd4bdb9f742c5b374cce56eb038641fdee5a6525b976

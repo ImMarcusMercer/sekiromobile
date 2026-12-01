@@ -1,0 +1,31 @@
+# Copy to C:/MortalBladeServer/private/nakama.yml; never commit the filled file.
+# Windows pilot setup. Replace every REPLACE_* value before starting.
+name: mortal-blade-phone-pilot
+data_dir: C:/MortalBladeServer/nakama-data
+logger:
+  level: INFO
+database:
+  address:
+    - "mortalblade:REPLACE_DB_PASSWORD_HEX@127.0.0.1:15432/nakama"
+socket:
+  address: 127.0.0.1
+  port: 17350
+  server_key: mortal-blade-dev-client
+session:
+  encryption_key: REPLACE_SESSION_KEY_HEX
+  refresh_encryption_key: REPLACE_REFRESH_KEY_HEX
+  token_expiry_sec: 900
+  refresh_token_expiry_sec: 86400
+console:
+  address: 127.0.0.1
+  port: 17351
+  username: mortalblade-operator
+  password: REPLACE_CONSOLE_PASSWORD_HEX
+  signing_key: REPLACE_CONSOLE_SIGNING_KEY_HEX
+runtime:
+  path: C:/Users/USER/Desktop/Sekiro Mobile/backend/modules
+  js_entrypoint: main.js
+  http_key: REPLACE_RUNTIME_KEY_HEX
+  env:
+    - "MB_SERVER_IDS=phone-test-1"
+    - "MB_JOIN_SIGNING_KEY=REPLACE_JOIN_SIGNING_KEY_HEX"

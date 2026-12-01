@@ -17,7 +17,7 @@ func button(text: String, action: Callable, icon := "settings") -> Button:
 	control.add_theme_constant_override("icon_max_width", 22)
 	control.add_theme_constant_override("h_separation", 12)
 	control.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	control.custom_minimum_size = Vector2(390, 36)
+	control.custom_minimum_size = Vector2(390, 46)
 	list.add_child(control)
 	control.pressed.connect(action)
 	return control
@@ -27,7 +27,7 @@ func label(text: String) -> Label:
 	control.text = text
 	control.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	control.custom_minimum_size.x = 390
-	control.add_theme_font_size_override("font_size", 14)
+	control.add_theme_font_size_override("font_size", 18)
 	list.add_child(control)
 	return control
 
@@ -114,7 +114,7 @@ func build() -> void:
 			label("Notch protection is automatic on Android. Use Button Mapping to separate controls after enlarging them.")
 			button("Button Mapping", open_mapping, "mapping")
 		"graphics":
-			choice("base_character_model", "Player character (applies next match)", ["Samurai", "Original"], ["samurai", "original"])
+			label("Choose and unlock player characters in Main Menu > Store > Characters.")
 			toggle("downloaded_boss_models", "Downloaded boss models (next match)")
 			choice("warden_model", "Gate Warden appearance (next match)", ["Orc", "Giant Warrior"], ["orc", "giant"])
 			label("Preset: " + str(GamePreferences.current().data.graphics_preset).capitalize()).set_meta("preset_title", true)
@@ -124,6 +124,10 @@ func build() -> void:
 				)
 			slider("render_scale", "3D render scale (UI stays sharp)", 0.5, 1.0, 0.05)
 			choice("shadow_quality", "Shadows", ["Off", "Low", "High"], [0, 1, 2])
+			choice("environment_detail","Environment detail",["Low","Medium","High"],[0,1,2])
+			slider("vegetation_density","Vegetation density",.25,1.0,.05)
+			choice("effects_quality","Environment effects",["Low","Medium","High"],[0,1,2])
+			label("Environment changes apply while paused or on entering the next arena.")
 			slider("particle_density", "Particle density", 0.25, 1.0, 0.05)
 			choice("fps_limit", "Frame-rate limit", ["30 FPS", "60 FPS"], [30, 60])
 			label("Lower settings can reduce heat and battery use. Frame rate depends on your device.")

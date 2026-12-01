@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ONLINE_TEST_STATE idle 
+ONLINE_TEST_STATE connecting Connecting to 127.0.0.1:19377...
+ONLINE_TEST_STATE connecting Connected. Checking room compatibility...
+ONLINE_TEST_STATE lobby Players 1/2. Mark Ready when connected.
+ONLINE_TEST_STATE lobby Players 2/2. Mark Ready when connected.
+ONLINE_TEST_STATE lobby Players 2/2. Mark Ready when connected.
+ONLINE_TEST_STATE lobby Both players ready. Waiting for practice to start.
+ONLINE_TEST_STATE loading Preparing match...
+ONLINE_TEST_STATE countdown Match starts shortly...
+ONLINE_TEST_STATE running Match running.
+PASS ONLINE CLIENT: account RPC, ticket/challenge admission, owned slot, authoritative guard/movement snapshots, no replica simulation and deliberate disconnect
+ONLINE_TEST_STATE idle Room closed. You can host or join again.

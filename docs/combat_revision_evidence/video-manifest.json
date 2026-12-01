@@ -1,0 +1,10 @@
+{
+  "original.mp4": {
+    "bytes": 4226007,
+    "sha256": "dfed160e4e8c532baf793663568cb0a7e35515fd248bb2c4f0a455a46048690e"
+  },
+  "samurai.mp4": {
+    "bytes": 4336641,
+    "sha256": "d301a71ae8f7965779c45c9bc91bf7b2ee61308486af0d47a8f3e0c7b01cb439"
+  }
+}

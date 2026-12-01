@@ -1,0 +1,142 @@
+{
+	"celestial_court": {
+		"camera": "[X: (0.935849, 0.0, 0.352402), Y: (0.088648, 0.967844, -0.235415), Z: (-0.34107, 0.251553, 0.905755), O: (-3.499814, 3.543487, 8.945011)]",
+		"collision": [
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(-12.15, 4.0, 0.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(0.6, 8.0, 24.9)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(-6.0, 0.65, -3.0)",
+				"rotation": "(0.0, 1.134464, 0.0)",
+				"shape": "(1.0, 1.3, 1.5)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(-6.0, 0.65, -7.0)",
+				"rotation": "(0.0, 1.134464, 0.0)",
+				"shape": "(1.0, 1.3, 1.5)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(-6.0, 0.65, 1.0)",
+				"rotation": "(0.0, 1.134464, 0.0)",
+				"shape": "(1.0, 1.3, 1.5)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(-6.0, 0.65, 5.0)",
+				"rotation": "(0.0, 1.134464, 0.0)",
+				"shape": "(1.0, 1.3, 1.5)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, -0.4, 0.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(25.0, 0.8, 25.0)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, 4.0, -12.15)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(24.9, 8.0, 0.6)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, 4.0, 12.15)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(24.9, 8.0, 0.6)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(12.15, 4.0, 0.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(0.6, 8.0, 24.9)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(6.0, 0.65, -3.0)",
+				"rotation": "(0.0, 1.134464, 0.0)",
+				"shape": "(1.0, 1.3, 1.5)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(6.0, 0.65, -7.0)",
+				"rotation": "(0.0, 1.134464, 0.0)",
+				"shape": "(1.0, 1.3, 1.5)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(6.0, 0.65, 1.0)",
+				"rotation": "(0.0, 1.134464, 0.0)",
+				"shape": "(1.0, 1.3, 1.5)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(6.0, 0.65, 5.0)",
+				"rotation": "(0.0, 1.134464, 0.0)",
+				"shape": "(1.0, 1.3, 1.5)"
+			}
+		],
+		"combat": {
+			"capture": "Fixed 60 Hz; normal-speed playback, not a benchmark",
+			"enemy_attacks": [
+				"light",
+				"light_reverse",
+				"cross_cut",
+				"rising_cut",
+				"retreat",
+				"double_cut",
+				"thrust"
+			],
+			"movement_m": 7.02848013612675,
+			"perfect_deflects": 10,
+			"player_attacks": [
+				"heavy",
+				"spin",
+				"advancing"
+			]
+		},
+		"fingerprint": "b43056751c0013a1d547a29d514c50fae9dcfa7ae039e544937fa394e24a9e45",
+		"render": {
+			"adapter": "Intel(R) Iris(R) Xe Graphics",
+			"draw_calls": 421.0,
+			"primitives": 373728.0,
+			"scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+			"texture_bytes_whole_process": 452738196.0
+		},
+		"spawns": [
+			"[X: (1.15, 0.0, 0.0), Y: (0.0, 1.15, 0.0), Z: (0.0, 0.0, 1.15), O: (-1.8, 0.166667, 4.0)]",
+			"[X: (1.15, 0.0, 0.0), Y: (0.0, 1.15, 0.0), Z: (0.0, 0.0, 1.15), O: (0.974644, 0.166667, -1.953189)]"
+		]
+	}
+}

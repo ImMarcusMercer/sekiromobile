@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+COMPATIBILITY_FINGERPRINT 48f6e8ac323b32992d7e9db792d84617eff10c354ed9fe2cb353433e076b08f9
+PASS: rules fingerprint rejects changed recovery/knockback/attack values; cosmetic settings compatible; authority-held guard resumes; 3s recovery shared; no NPC AI; Samurai teardown safe

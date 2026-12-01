@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161512">
+  <meta name="description" content="Privacy Policy for Mortal Blade">
+  <title>Privacy Policy | Mortal Blade</title>
+  <style>
+    :root {
+      --ink: #171613;
+      --muted: #68635a;
+      --paper: #f4f0e7;
+      --paper-strong: #fffdf7;
+      --line: #d8d0be;
+      --red: #9f2f26;
+      --gold: #bda46a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(189, 164, 106, 0.16), transparent 28rem),
+        linear-gradient(135deg, #ece6d8 0%, var(--paper) 48%, #eee8db 100%);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.72;
+    }
+
+    .topbar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+    }
+
+    .shell {
+      width: min(920px, calc(100% - 32px));
+      margin: 32px auto 64px;
+    }
+
+    .policy {
+      overflow: hidden;
+      background: rgba(255, 253, 247, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 18px 50px rgba(54, 47, 35, 0.12);
+    }
+
+    header {
+      position: relative;
+      padding: 52px 64px 38px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(159, 47, 38, 0.07), transparent 58%);
+    }
+
+    .seal {
+      display: grid;
+      width: 62px;
+      height: 62px;
+      margin-bottom: 20px;
+      place-items: center;
+      color: var(--paper-strong);
+      background: var(--red);
+      border: 3px solid #c9b979;
+      border-radius: 50%;
+      font-family: "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 0 0 4px rgba(159, 47, 38, 0.12);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 7vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    nav {
+      padding: 36px 24px 36px 32px;
+      border-right: 1px solid var(--line);
+      background: rgba(244, 240, 231, 0.48);
+    }
+
+    nav ul {
+      position: sticky;
+      top: 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav li {
+      margin: 4px 0;
+    }
+
+    nav a {
+      display: block;
+      padding: 7px 8px;
+      color: var(--muted);
+      border-left: 2px solid transparent;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--red);
+      border-left-color: var(--red);
+    }
+
+    article {
+      min-width: 0;
+      padding: 28px 64px 56px;
+    }
+
+    section {
+      padding: 26px 0 8px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 24px;
+    }
+
+    section:last-child {
+      border-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      color: #27241e;
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 2px;
+      margin: 0 10px 7px 0;
+      background: var(--red);
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    strong {
+      color: #302b23;
+    }
+
+    .callout {
+      margin: 18px 0;
+      padding: 16px 18px;
+      background: #f6f1e3;
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+    }
+
+    footer {
+      width: min(920px, calc(100% - 32px));
+      margin: 18px auto 0;
+      color: var(--muted);
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(100% - 20px, 920px);
+        margin-top: 10px;
+      }
+
+      header {
+        padding: 34px 24px 28px;
+      }
+
+      main {
+        display: block;
+      }
+
+      nav {
+        padding: 12px 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      nav ul {
+        position: static;
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+      }
+
+      nav li {
+        flex: 0 0 auto;
+      }
+
+      nav a {
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+      }
+
+      nav a:hover,
+      nav a:focus-visible {
+        border-bottom-color: var(--red);
+      }
+
+      article {
+        padding: 12px 24px 36px;
+      }
+
+      h2 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+
+  <div class="shell">
+    <div class="policy">
+      <header>
+        <div class="seal" aria-hidden="true">MB</div>
+        <h1>Privacy Policy</h1>
+        <p class="subtitle">Mortal Blade &nbsp;•&nbsp; Effective 29 November 2026</p>
+      </header>
+
+      <main>
+        <nav aria-label="Policy sections">
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#data">Data collected</a></li>
+            <li><a href="#use">How data is used</a></li>
+            <li><a href="#storage">Storage and security</a></li>
+            <li><a href="#sharing">Sharing</a></li>
+            <li><a href="#choices">Your choices</a></li>
+            <li><a href="#children">Children</a></li>
+            <li><a href="#changes">Policy changes</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <article>
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>This Privacy Policy explains how the Mortal Blade game handles information. Mortal Blade provides offline gameplay and, when separately configured by the player or operator, a private online multiplayer preview.</p>
+            <p>The game is not designed to sell personal data or serve advertising. Offline progress remains local to the device unless you choose to use an optional private online service.</p>
+          </section>
+
+          <section id="data">
+            <h2>Data we collect</h2>
+            <p><strong>Offline game data.</strong> Mortal Blade stores progress and preferences on the device, which may include:</p>
+            <ul>
+              <li>earned credits, owned items and combat Arts, character unlocks and equipment;</li>
+              <li>campaign progress, unlocked encounters, skill upgrades and offline records;</li>
+              <li>graphics, sound, accessibility, camera and control preferences;</li>
+              <li>button positions and other device-specific settings.</li>
+            </ul>
+
+            <p><strong>Optional private online account data.</strong> If you create or use an account through the private multiplayer feature, the configured server may receive:</p>
+            <ul>
+              <li>the email address and password used for authentication;</li>
+              <li>a display name or username, if provided;</li>
+              <li>account identifier, session information and private-room activity;</li>
+              <li>room codes, selected combat rules, membership status and server/connection information;</li>
+              <li>temporary multiplayer tickets and account/slot admission records.</li>
+            </ul>
+            <p>Email and password fields are used for account sign-in. Session tokens and live account information are held in app memory and are not intended to be stored as ordinary offline preference files.</p>
+
+            <div class="callout">
+              Mortal Blade does not upload local campaign saves or the offline player economy to the private online service.
+            </div>
+          </section>
+
+          <section id="use">
+            <h2>How data is used</h2>
+            <p>Local data is used to preserve your game progress, choices and unlocked content. Optional online data is used to authenticate accounts, operate invitation rooms, allocate a private game server and admit players to multiplayer sessions.</p>
+            <p>Private multiplayer uses temporary supplies and does not provide ranked rewards or online currency settlement.</p>
+          </section>
+
+          <section id="storage">
+            <h2>Storage and security</h2>
+            <p>Offline saves are stored in the app's local user-data directory. The game validates some progression files and keeps backup copies for economic data. Uninstalling the app may remove local saves unless your device or store backup mechanism preserves them.</p>
+            <p>Optional account and room records are stored by the private server operator and its database. Private online sessions are intended to use certificate-verified encrypted transport. No private backend or public multiplayer host is activated automatically by the default app configuration.</p>
+            <p>We use reasonable measures appropriate to the feature, but no system can guarantee absolute security. Keep account credentials private and use only a backend operated by someone you trust.</p>
+          </section>
+
+          <section id="sharing">
+            <h2>Data sharing</h2>
+            <p>Mortal Blade does not sell or rent personal data. Information may be disclosed only when necessary to operate a private backend you selected, protect the service or comply with applicable law.</p>
+            <p>The private server operator, database provider and network infrastructure provider may process account, room and connection information as part of hosting and delivery.</p>
+          </section>
+
+          <section id="choices">
+            <h2>Your choices</h2>
+            <ul>
+              <li>Use the game without creating an online account; offline gameplay does not require an account.</li>
+              <li>Clear or uninstall the app to remove local data and preferences stored on the device.</li>
+              <li>Sign out of a private online account through the in-game account controls.</li>
+              <li>Leave a private room to end its active multiplayer membership.</li>
+              <li>Contact the operator of a private server to request account or server-side record deletion.</li>
+            </ul>
+          </section>
+
+          <section id="children">
+            <h2>Children's privacy</h2>
+            <p>Mortal Blade is a fantasy action game with combat. We do not knowingly create additional profiles for children. If you believe information about a child has been supplied through a private server, contact that server operator and the publisher so the data can be addressed.</p>
+          </section>
+
+          <section id="changes">
+            <h2>Policy changes</h2>
+            <p>This policy may be updated when features, storage practices or hosting arrangements change. The effective date above identifies the latest published revision. Material changes should be accompanied by an updated policy before or at release.</p>
+          </section>
+
+          <section id="contact">
+            <h2>Contact</h2>
+            <p>For questions about this policy or for offline data requests, use the contact method provided in the Mortal Blade store listing or app-distribution page. For private online account or server records, contact the operator of the specific server you used.</p>
+          </section>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <footer>Mortal Blade &nbsp;•&nbsp; Privacy Policy</footer>
+</body>
+</html>

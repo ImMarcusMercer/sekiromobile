@@ -1,0 +1,14 @@
+{
+  "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy_puresky.jpg",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "creators": [
+    "Greg Zaal",
+    "Jarod Guest"
+  ],
+  "sha256": "2bdd7abe32f1d2f7a626e0a6e45bb808313f29bd41d758eacbdba91560e93f04",
+  "md5": "3f2b19fa9c14943b34e5d4f480ba13ba",
+  "bytes": 22162150,
+  "modification": "Lanczos resampling to 512/1024 equirectangular JPEG; no photograph geometry or other gallery images reused"
+}

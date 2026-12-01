@@ -34,7 +34,9 @@ func register_fighter(peer_id: int, fighter: Fighter) -> bool:
 	fighter.is_player = true # Remote human, never EnemyBrain.
 	fighter.externally_simulated = true
 	participants[peer_id] = {"fighter": fighter, "queue": [], "received": 0,
-		"ack": 0, "last_tick": tick, "attack": false, "guard": false}
+		"ack": 0, "last_tick": tick, "attack": false, "guard": false,
+		"stream":false,"packet_seq":0,"event_received":0,"event_ack":0,
+		"events":[],"stream_move":Vector2.ZERO}
 	if participants.size() == 2:
 		var entries := participants.values()
 		entries[0].fighter.opponent = entries[1].fighter
@@ -45,6 +47,56 @@ func reject_input() -> bool:
 	rejected_inputs += 1
 	return false
 
+func valid_event(fighter: Fighter, name: Variant, value: Variant) -> bool:
+	if not name is String: return false
+	match name:
+		"attack", "guard": return value is bool
+		"dash": return value is Vector2 and value.is_finite() and value.length() <= 1.001
+		"jump", "heavy", "deathblow", "art_cancel": return value == null
+		"art", "art_release": return value is int and value >= 0 and value < SkillCatalog.ART_SLOTS
+		"item": return value is String and fighter.combatant_state.item_slots.has(value) and SkillCatalog.ITEMS.has(value)
+	return false
+
+# Internet stream: replaceable movement plus bounded redundant action history.
+# Validate the whole packet before committing any state; duplicate event IDs never
+# execute twice. The ordinary frame API below remains for local regression fixtures.
+func accept_stream_input(sender: int, packet: Dictionary) -> bool:
+	if not participants.has(sender) or packet.size() != 6: return reject_input()
+	for key in ["match","epoch","seq","move","head","events"]:
+		if not packet.has(key): return reject_input()
+	if packet.match != match_id or packet.epoch != epoch: return reject_input()
+	var entry: Dictionary = participants[sender]
+	if not is_instance_valid(entry.fighter): return reject_input()
+	if not packet.seq is int or packet.seq <= entry.packet_seq or packet.seq > entry.packet_seq + MAX_SEQUENCE_ADVANCE: return reject_input()
+	if not packet.move is Vector2 or not packet.move.is_finite() or packet.move.length() > 1.001: return reject_input()
+	if not packet.head is int or packet.head < entry.event_received or packet.head > entry.event_ack + NetworkInputStream.MAX_PENDING: return reject_input()
+	if not packet.events is Array or packet.events.size() > NetworkInputStream.EVENTS_PER_PACKET: return reject_input()
+	var received: int = entry.event_received
+	var previous := -1
+	var additions: Array[Dictionary] = []
+	for event in packet.events:
+		if not event is Dictionary or event.size() != 3: return reject_input()
+		for key in ["id","name","value"]:
+			if not event.has(key): return reject_input()
+		if not event.id is int or event.id <= 0 or event.id > packet.head: return reject_input()
+		if previous >= 0 and event.id != previous + 1: return reject_input()
+		previous = event.id
+		if not valid_event(entry.fighter,event.name,event.value): return reject_input()
+		if event.id <= received: continue
+		if event.id != received + 1: return reject_input()
+		additions.append(event.duplicate(true))
+		received = event.id
+	if received < packet.head and packet.events.is_empty(): return reject_input()
+	if entry.events.size() + additions.size() > NetworkInputStream.MAX_PENDING: return reject_input()
+	if not entry.stream and not entry.queue.is_empty(): return reject_input()
+	entry.stream = true
+	entry.packet_seq = packet.seq
+	entry.stream_move = packet.move
+	entry.event_received = received
+	entry.events.append_array(additions)
+	entry.last_tick = tick
+	return true
+
 # Full held state is redundant in every frame: lost releases cannot stick forever.
 # Discrete actions are sequenced and processed once, not reconstructed from held state.
 func accept_input(sender: int, frame: Dictionary) -> bool:
@@ -53,6 +105,7 @@ func accept_input(sender: int, frame: Dictionary) -> bool:
 		if not frame.has(key): return reject_input()
 	if frame.match != match_id or frame.epoch != epoch or not frame.seq is int: return reject_input()
 	var entry: Dictionary = participants[sender]
+	if entry.stream: return reject_input() # Do not mix protocols for one fighter.
 	if not is_instance_valid(entry.fighter): return reject_input()
 	if frame.seq <= entry.received or frame.seq > entry.received + MAX_SEQUENCE_ADVANCE: return reject_input()
 	if not frame.move is Vector2 or not frame.move.is_finite() or frame.move.length() > 1.001: return reject_input()
@@ -79,6 +132,7 @@ func clear_input(entry: Dictionary) -> void:
 	var fighter: Fighter = entry.fighter
 	fighter.move_axis = Vector2.ZERO
 	fighter.cancel_light_input() # Timeout must not turn a held charge into an attack.
+	if fighter.art_preparing: fighter.arsenal.cancel()
 	fighter.end_guard()
 	entry.attack = false
 	entry.guard = false
@@ -99,11 +153,35 @@ func apply_frame(entry: Dictionary, frame: Dictionary) -> void:
 		var payload := {}
 		match action.name:
 			"dash": payload = {"direction": action.value}
-			"art": payload = {"slot": action.value}
+			"art", "art_release": payload = {"slot": action.value}
 			"item": payload = {"id": action.value}
 		fighter.command(action.name, payload)
 	entry.ack = frame.seq # Processed, not a claim that each requested action succeeded.
 	entry.last_tick = tick
+
+func apply_stream_event(entry: Dictionary, event: Dictionary) -> void:
+	var fighter: Fighter = entry.fighter
+	match event.name:
+		"attack":
+			if entry.attack != event.value: fighter.command("light_down" if event.value else "light_up")
+			entry.attack = event.value
+		"guard":
+			if entry.guard != event.value: fighter.command("guard_down" if event.value else "guard_up")
+			entry.guard = event.value
+		"deathblow": try_execution(fighter)
+		_:
+			var payload := {}
+			match event.name:
+				"dash": payload = {"direction":event.value}
+				"art", "art_release": payload = {"slot":event.value}
+				"item": payload = {"id":event.value}
+			fighter.command(event.name,payload)
+	entry.event_ack = maxi(entry.event_ack,int(event.id))
+
+func discard_stream_events(entry: Dictionary) -> void:
+	entry.events.clear()
+	entry.event_ack = entry.event_received
+	entry.stream_move = Vector2.ZERO
 
 func _physics_process(delta: float) -> void:
 	if participants.size() != 2: return
@@ -115,9 +193,25 @@ func _physics_process(delta: float) -> void:
 	# Both inputs are applied before either actor advances. Stable registration
 	# order is the current simulation ordering, not yet a simultaneous-hit policy.
 	for entry in participants.values():
-		if not entry.queue.is_empty(): apply_frame(entry, entry.queue.pop_front())
+		if entry.stream:
+			if tick - int(entry.last_tick) >= INPUT_TIMEOUT_TICKS:
+				discard_stream_events(entry)
+				clear_input(entry)
+			else:
+				entry.fighter.move_axis = entry.stream_move
+				if not entry.events.is_empty():
+					# Keep press/release on separate simulation ticks, without a
+					# round trip between them. Discard actions during paired locks.
+					var event: Dictionary = entry.events.pop_front()
+					if execution.is_empty(): apply_stream_event(entry,event)
+					else: entry.event_ack = event.id
+			entry.ack = entry.packet_seq
+		elif not entry.queue.is_empty(): apply_frame(entry, entry.queue.pop_front())
 		elif tick - int(entry.last_tick) == INPUT_TIMEOUT_TICKS: clear_input(entry)
 	for entry in participants.values():
+		# Held guard resumes after attacks, hit recovery, healing and stagger,
+		# matching offline input. begin_guard enforces every physical action lock.
+		if entry.guard: entry.fighter.begin_guard()
 		entry.fighter.simulate_step(delta)
 	advance_execution(delta)
 
@@ -139,6 +233,7 @@ func try_execution(attacker: Fighter) -> bool:
 		"start": attacker.global_position, "target": victim.global_position - forward * 1.15}
 	for entry in participants.values():
 		entry.queue.clear()
+		discard_stream_events(entry)
 		clear_input(entry)
 	attacker.lock_for_deathblow(false)
 	victim.lock_for_deathblow(true)
@@ -175,6 +270,7 @@ func advance_execution(delta: float) -> void:
 		victim.recovery_wait = CombatRules.POSTURE_DELAY
 	for entry in participants.values():
 		entry.queue.clear()
+		discard_stream_events(entry)
 		clear_input(entry)
 	execution.clear()
 

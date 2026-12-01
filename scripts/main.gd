@@ -142,6 +142,7 @@ func build_arena() -> void:
 	arena = ArenaBuilder.new()
 	arena.name = "EditableArena"
 	add_child(arena)
+	arena.encounter_theme = str(encounter.get("boss",""))
 	arena.build(arena_index)
 	if not encounter.is_empty(): arena.decorate_chapter(int(encounter.get("chapter", 1)))
 
@@ -266,6 +267,9 @@ func build_ui() -> void:
 	layer.add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var screen_blood := preload("res://scripts/screen_blood.gd").new()
+	root.add_child(screen_blood)
+	screen_blood.bind(player)
 	deathblow_marker = DeathblowMarker.new()
 	root.add_child(deathblow_marker)
 	deathblow_marker.activated.connect(request_posture_execution)
@@ -426,9 +430,9 @@ func update_peril_warning(delta: float) -> void:
 	peril_indicator.scale = Vector2.ONE if GamePreferences.current().data.reduced_motion else Vector2.ONE * (pop + pulse)
 	peril_indicator.modulate.a = 1.0 if shock else minf(1.0, maxf(0.35, enemy.attack_impact_left / 0.07))
 	peril_indicator.rotation = 0.0 if GamePreferences.current().data.reduced_motion else 0.025 * sin(peril_elapsed * 34.0)
-	threat_label.text = {"THRUST": "THRUST / NEUTRAL DASH TO COUNTER", "SPIN": "SPIN / GUARD OR DEFLECT", "SWEEP": "SWEEP / JUMP, THEN JUMP AGAIN TO COUNTER", "GRAB": "GRAB / DASH AWAY", "SHOCK": "SHOCK / LEAVE THE CIRCLE OR JUMP"}.get(warning, "DANGER")
+	threat_label.text = {"THRUST": "THRUST / NEUTRAL DASH TO COUNTER", "SPIN": "SPIN / GUARD OR DEFLECT", "SWEEP": "SWEEP / JUMP TO COUNTER / AGAIN TO STOMP", "GRAB": "GRAB / DASH AWAY", "SHOCK": "SHOCK / LEAVE THE CIRCLE OR JUMP"}.get(warning, "DANGER")
 	threat_label.visible = bool(GamePreferences.current().data.show_hints)
-	if enemy.ai_style == "oath" and warning == "SHOCK": threat_label.text = "SHOCK / LEAVE THE MARKED LANE"
+	if enemy.ai_style == "oath" and warning == "SHOCK": threat_label.text = "LIGHTNING / JUMP, THEN ATTACK IN AIR"
 	if not shock and enemy.peril_windup_left > 0.0: threat_label.text = "PREPARING / " + threat_label.text
 
 func panel_style(color: Color, border: Color = Color("#645943")) -> StyleBoxFlat:
@@ -618,6 +622,8 @@ func dispatch_action(action: String, pressed: bool, source: String) -> void:
 		if pressed: begin_player_light(source)
 		else: release_player_light(source)
 	elif action == "guard": set_guard_source(source, pressed)
+	elif action in ["art_1","art_2","art_3"]:
+		player.command("art" if pressed else "art_release",{"slot":int(action.right(1))-1})
 	elif pressed:
 		match action:
 			"jump", "heavy": player.command(action)
@@ -677,6 +683,8 @@ func build_skill_controls(root: Control) -> void:
 		button.offset_top = -205
 		button.offset_bottom = -123
 		button.button_down.connect(func(): player.command("art", {"slot": slot}))
+		button.button_up.connect(func(): player.command("art_release",{"slot":slot}))
+		button.cancelled.connect(func(): player.command("art_cancel"))
 		art_buttons.append(button)
 	buffs_label = Label.new()
 	root.add_child(buffs_label)
@@ -709,7 +717,8 @@ func update_skill_controls() -> void:
 		if SkillCatalog.ARTS.has(id):
 			var art: Dictionary = SkillCatalog.ARTS[id]
 			var short_name := {"whirlwind": "WHIRL", "piercing_gale": "GALE", "iron_descent": "DESCENT", "flowing_edge": "FLOW", "ash_reversal": "REVERSAL"}
-			button.text = "%d %s" % [slot + 1, short_name[id]]
+			button.text = "%d %s" % [slot + 1,short_name.get(id, {"spear_pierce":"PIERCE","spear_reaping":"REAP","spear_drive":"DRIVE","hammer_crash":"IRONFALL","hammer_wheel":"WHEEL","hammer_quake":"QUAKE","one_mind":"ONE MIND","mortal_draw":"DRAW"}.get(id,id.to_upper()))]
+			if id == "one_mind" and player.art_preparing: button.text = "RELEASE"
 			button.tooltip_text = "%s / %d Focus / %ds cooldown\n%s" % [art.name, art.focus, art.cooldown, art.description]
 			button.cooldown = float(player.art_cooldowns.get(id, 0)) / float(art.cooldown)
 			button.modulate = Color("#889096") if player.focus < float(art.focus) else Color.WHITE
@@ -791,7 +800,7 @@ func begin_player_light(source := "touch") -> void:
 	if attack_sources.has(source): return
 	attack_sources[source] = true
 	if attack_sources.size() > 1: return
-	if request_posture_execution(): return
+	if not player.lightning.charged and request_posture_execution(): return
 	player.move_axis = world_movement(movement_input())
 	player.command("light_down")
 
@@ -817,6 +826,7 @@ func release_combat_inputs() -> void:
 	hold_guard = false
 	joystick.release()
 	player.cancel_light_input()
+	player.command("art_cancel")
 	player.end_guard()
 	for button in find_children("*", "Control", true, false):
 		if button is CombatButton:
@@ -849,7 +859,8 @@ func _process(delta: float) -> void:
 	update_skill_controls()
 	if hold_guard and attack_sources.is_empty() and not game_over: player.begin_guard()
 	player.move_axis = Vector2.ZERO if game_over else world_movement(movement_input())
-	dash_button.cooldown = player.dash_cooldown / CombatRules.DASH_COOLDOWN
+	dash_button.text = "ROLL" if player.prone_waiting or player.roll_recovery_left > 0 else "DASH"
+	dash_button.cooldown = 0.0 if player.prone_waiting else player.dash_cooldown / CombatRules.DASH_COOLDOWN
 	dash_button.queue_redraw()
 	light_button.charge = minf(1.0, player.hold_time / CombatRules.HOLD_THRUST_TIME) if player.light_pending else 0.0
 	light_button.queue_redraw()
@@ -947,7 +958,7 @@ func update_deathblow(elapsed: float) -> void:
 	var focus := center + Vector3.UP * 1.15
 	var ray := PhysicsRayQueryParameters3D.create(focus, desired)
 	ray.exclude = [player.get_rid(), enemy.get_rid()]
-	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	var hit := CombatCamera.obstruction(get_world_3d().direct_space_state, ray)
 	if not hit.is_empty(): desired = hit.position + hit.normal * 0.25
 	var framing := smoothstep(0.0, 0.6, elapsed)
 	camera.global_position = deathblow_camera_start.lerp(desired, framing)

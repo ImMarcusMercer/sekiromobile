@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+STARTED 80fbba4cabfdce56164eb9adccea3bb9
+PASS result: authoritative winner/final state, idempotent result, input stopped
+PASS startup: ready barrier/countdown/start/cancel

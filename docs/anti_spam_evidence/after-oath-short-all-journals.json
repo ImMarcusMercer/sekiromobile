@@ -1,0 +1,9851 @@
+[
+	{
+		"behavior": "spam",
+		"encounter": 54,
+		"enemy": [
+			{
+				"action": "state",
+				"data": {
+					"value": "AIRBORNE"
+				},
+				"seq": 1,
+				"tick": 1,
+				"time": 0.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 2,
+				"tick": 3,
+				"time": 0.05
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 3,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "double_cut",
+					"phase": 1
+				},
+				"seq": 4,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "oath_oathkeepers_exchange",
+					"phase": 1
+				},
+				"seq": 5,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 1
+				},
+				"seq": 6,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.0,
+					"attack": "cross_cut",
+					"impact": 0.54,
+					"index": 0,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 1,
+					"weapon": "sword"
+				},
+				"seq": 7,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 8,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 9,
+				"tick": 13,
+				"time": 0.216667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 22.5441645383835,
+						"posture": 32.058886051178
+					},
+					"kind": "advancing"
+				},
+				"seq": 10,
+				"tick": 14,
+				"time": 0.233333
+			},
+			{
+				"action": "hit_interrupt",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 1
+				},
+				"seq": 11,
+				"tick": 14,
+				"time": 0.233333
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "oath_oathkeepers_exchange",
+					"reason": "interrupted"
+				},
+				"seq": 12,
+				"tick": 14,
+				"time": 0.233333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 13,
+				"tick": 15,
+				"time": 0.25
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 14,
+				"tick": 15,
+				"time": 0.25
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 15,
+				"tick": 33,
+				"time": 0.55
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 16,
+				"tick": 34,
+				"time": 0.566667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 21.9855790138245,
+						"posture": 33.9807720184326
+					},
+					"kind": "light"
+				},
+				"seq": 17,
+				"tick": 35,
+				"time": 0.583333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 18,
+				"tick": 36,
+				"time": 0.6
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 19,
+				"tick": 36,
+				"time": 0.6
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 20,
+				"tick": 51,
+				"time": 0.85
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 21,
+				"tick": 52,
+				"time": 0.866667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.4229545891285,
+						"posture": 26.5639394521713
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 22,
+				"tick": 56,
+				"time": 0.933333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 23,
+				"tick": 57,
+				"time": 0.95
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 24,
+				"tick": 57,
+				"time": 0.95
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 25,
+				"tick": 72,
+				"time": 1.2
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 26,
+				"tick": 73,
+				"time": 1.216667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 20.5025060176849,
+						"posture": 29.3366746902466
+					},
+					"kind": "advancing"
+				},
+				"seq": 27,
+				"tick": 79,
+				"time": 1.316667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 28,
+				"tick": 80,
+				"time": 1.333333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 29,
+				"tick": 80,
+				"time": 1.333333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 30,
+				"tick": 95,
+				"time": 1.583333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 31,
+				"tick": 96,
+				"time": 1.6
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 18.1543921232224,
+						"posture": 28.8725228309631
+					},
+					"kind": "light"
+				},
+				"seq": 32,
+				"tick": 100,
+				"time": 1.666667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 33,
+				"tick": 101,
+				"time": 1.683333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 34,
+				"tick": 101,
+				"time": 1.683333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 35,
+				"tick": 116,
+				"time": 1.933333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 36,
+				"tick": 117,
+				"time": 1.95
+			},
+			{
+				"action": "anticipated_guard",
+				"data": {
+					"observed_serial": 5,
+					"predicted_impact": 2.06333333333333
+				},
+				"seq": 37,
+				"tick": 118,
+				"time": 1.966667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "DEFLECT"
+				},
+				"seq": 38,
+				"tick": 118,
+				"time": 1.966667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 21.1757299900055,
+						"posture": 32.9009733200073
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 39,
+				"tick": 121,
+				"time": 2.016667
+			},
+			{
+				"action": "initiative_gained",
+				"data": {
+					"after": 2.18666666666666,
+					"reason": "deflection"
+				},
+				"seq": 40,
+				"tick": 121,
+				"time": 2.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 41,
+				"tick": 122,
+				"time": 2.033333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 42,
+				"tick": 122,
+				"time": 2.033333
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "retreat",
+					"phase": 1
+				},
+				"seq": 43,
+				"tick": 137,
+				"time": 2.283333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 44,
+				"tick": 137,
+				"time": 2.283333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 45,
+				"tick": 138,
+				"time": 2.3
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 20.2575961947441,
+						"posture": 29.0101282596588
+					},
+					"kind": "advancing"
+				},
+				"seq": 46,
+				"tick": 144,
+				"time": 2.4
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 47,
+				"tick": 145,
+				"time": 2.416667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 48,
+				"tick": 145,
+				"time": 2.416667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 49,
+				"tick": 160,
+				"time": 2.666667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 50,
+				"tick": 161,
+				"time": 2.683333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.9504115283489,
+						"posture": 27.2672153711319
+					},
+					"kind": "light"
+				},
+				"seq": 51,
+				"tick": 165,
+				"time": 2.75
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 52,
+				"tick": 166,
+				"time": 2.766667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 53,
+				"tick": 166,
+				"time": 2.766667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 54,
+				"tick": 181,
+				"time": 3.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 55,
+				"tick": 182,
+				"time": 3.033333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.5161932706833,
+						"posture": 26.6882576942444
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 56,
+				"tick": 186,
+				"time": 3.1
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 57,
+				"tick": 187,
+				"time": 3.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 58,
+				"tick": 187,
+				"time": 3.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 59,
+				"tick": 202,
+				"time": 3.366667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 60,
+				"tick": 203,
+				"time": 3.383333
+			},
+			{
+				"action": "initiative_expired",
+				"data": {},
+				"seq": 61,
+				"tick": 206,
+				"time": 3.433333
+			},
+			{
+				"action": "anticipated_guard",
+				"data": {
+					"observed_serial": 9,
+					"predicted_impact": 3.46333333333333
+				},
+				"seq": 62,
+				"tick": 206,
+				"time": 3.433333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "DEFLECT"
+				},
+				"seq": 63,
+				"tick": 206,
+				"time": 3.433333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 21.6404033899307,
+						"posture": 33.520537853241
+					},
+					"kind": "light"
+				},
+				"seq": 64,
+				"tick": 207,
+				"time": 3.45
+			},
+			{
+				"action": "initiative_gained",
+				"data": {
+					"after": 3.61999999999999,
+					"reason": "deflection"
+				},
+				"seq": 65,
+				"tick": 207,
+				"time": 3.45
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 66,
+				"tick": 208,
+				"time": 3.466667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 67,
+				"tick": 208,
+				"time": 3.466667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 68,
+				"tick": 223,
+				"time": 3.716667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 69,
+				"tick": 224,
+				"time": 3.733333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 18.4146379232407,
+						"posture": 29.2195172309875
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 70,
+				"tick": 228,
+				"time": 3.8
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 71,
+				"tick": 229,
+				"time": 3.816667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 72,
+				"tick": 229,
+				"time": 3.816667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 73,
+				"tick": 244,
+				"time": 4.066667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 74,
+				"tick": 245,
+				"time": 4.083333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 19.6123476028442,
+						"posture": 30.816463470459
+					},
+					"kind": "light"
+				},
+				"seq": 75,
+				"tick": 249,
+				"time": 4.15
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 76,
+				"tick": 250,
+				"time": 4.166667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 77,
+				"tick": 250,
+				"time": 4.166667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 78,
+				"tick": 265,
+				"time": 4.416667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 79,
+				"tick": 266,
+				"time": 4.433333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 21.0298278331757,
+						"posture": 32.7064371109009
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 80,
+				"tick": 270,
+				"time": 4.5
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 81,
+				"tick": 271,
+				"time": 4.516667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 82,
+				"tick": 271,
+				"time": 4.516667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 83,
+				"tick": 286,
+				"time": 4.766667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 84,
+				"tick": 287,
+				"time": 4.783333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.7381126731634,
+						"posture": 26.9841502308846
+					},
+					"kind": "light"
+				},
+				"seq": 85,
+				"tick": 291,
+				"time": 4.85
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 86,
+				"tick": 292,
+				"time": 4.866667
+			},
+			{
+				"action": "initiative_expired",
+				"data": {},
+				"seq": 87,
+				"tick": 292,
+				"time": 4.866667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 88,
+				"tick": 292,
+				"time": 4.866667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 89,
+				"tick": 307,
+				"time": 5.116667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 90,
+				"tick": 308,
+				"time": 5.133333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.2303760498762,
+						"posture": 26.3071680665016
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 91,
+				"tick": 312,
+				"time": 5.2
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 92,
+				"tick": 313,
+				"time": 5.216667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 93,
+				"tick": 313,
+				"time": 5.216667
+			},
+			{
+				"action": "anticipated_guard",
+				"data": {
+					"observed_serial": 15,
+					"predicted_impact": 5.56333333333332
+				},
+				"seq": 94,
+				"tick": 328,
+				"time": 5.466667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "DEFLECT"
+				},
+				"seq": 95,
+				"tick": 328,
+				"time": 5.466667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 96,
+				"tick": 329,
+				"time": 5.483333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 20.812711596489,
+						"posture": 32.4169487953186
+					},
+					"kind": "light"
+				},
+				"seq": 97,
+				"tick": 333,
+				"time": 5.55
+			},
+			{
+				"action": "initiative_gained",
+				"data": {
+					"after": 5.71999999999999,
+					"reason": "deflection"
+				},
+				"seq": 98,
+				"tick": 333,
+				"time": 5.55
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 99,
+				"tick": 334,
+				"time": 5.566667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 100,
+				"tick": 334,
+				"time": 5.566667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 101,
+				"tick": 349,
+				"time": 5.816667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 102,
+				"tick": 350,
+				"time": 5.833333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 20.5514976978302,
+						"posture": 32.0686635971069
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 103,
+				"tick": 354,
+				"time": 5.9
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 104,
+				"tick": 355,
+				"time": 5.916667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 105,
+				"tick": 355,
+				"time": 5.916667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 106,
+				"tick": 370,
+				"time": 6.166667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 107,
+				"tick": 371,
+				"time": 6.183333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 21.471488237381,
+						"posture": 33.2953176498413
+					},
+					"kind": "light"
+				},
+				"seq": 108,
+				"tick": 375,
+				"time": 6.25
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 109,
+				"tick": 376,
+				"time": 6.266667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 110,
+				"tick": 376,
+				"time": 6.266667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 111,
+				"tick": 391,
+				"time": 6.516667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 112,
+				"tick": 392,
+				"time": 6.533333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 17.9349066019058,
+						"posture": 28.5798754692078
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 113,
+				"tick": 396,
+				"time": 6.6
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 114,
+				"tick": 397,
+				"time": 6.616667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 115,
+				"tick": 397,
+				"time": 6.616667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 116,
+				"tick": 412,
+				"time": 6.866667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 117,
+				"tick": 413,
+				"time": 6.883333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.0610713344067,
+						"posture": 26.0814284458756
+					},
+					"kind": "light"
+				},
+				"seq": 118,
+				"tick": 417,
+				"time": 6.95
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 119,
+				"tick": 418,
+				"time": 6.966667
+			},
+			{
+				"action": "initiative_expired",
+				"data": {},
+				"seq": 120,
+				"tick": 418,
+				"time": 6.966667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 121,
+				"tick": 418,
+				"time": 6.966667
+			},
+			{
+				"action": "anticipated_guard",
+				"data": {
+					"observed_serial": 20,
+					"predicted_impact": 7.31333333333331
+				},
+				"seq": 122,
+				"tick": 433,
+				"time": 7.216667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "DEFLECT"
+				},
+				"seq": 123,
+				"tick": 433,
+				"time": 7.216667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 124,
+				"tick": 434,
+				"time": 7.233333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 17.7843658328056,
+						"posture": 28.3791544437408
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 125,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "initiative_gained",
+				"data": {
+					"after": 7.46999999999998,
+					"reason": "deflection"
+				},
+				"seq": 126,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 127,
+				"tick": 439,
+				"time": 7.316667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 128,
+				"tick": 439,
+				"time": 7.316667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 129,
+				"tick": 454,
+				"time": 7.566667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 130,
+				"tick": 455,
+				"time": 7.583333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 22.9678090810776,
+						"posture": 32.6237454414368
+					},
+					"kind": "advancing"
+				},
+				"seq": 131,
+				"tick": 461,
+				"time": 7.683333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 132,
+				"tick": 462,
+				"time": 7.7
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 133,
+				"tick": 462,
+				"time": 7.7
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 134,
+				"tick": 477,
+				"time": 7.95
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 135,
+				"tick": 478,
+				"time": 7.966667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.2169101312757,
+						"posture": 26.2892135083675
+					},
+					"kind": "light"
+				},
+				"seq": 136,
+				"tick": 482,
+				"time": 8.033333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 137,
+				"tick": 483,
+				"time": 8.05
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 138,
+				"tick": 483,
+				"time": 8.05
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "oath_oathkeepers_exchange",
+					"phase": 1
+				},
+				"seq": 139,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 2
+				},
+				"seq": 140,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.0,
+					"attack": "cross_cut",
+					"impact": 0.54,
+					"index": 0,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 2,
+					"weapon": "sword"
+				},
+				"seq": 141,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "initiative_counter",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 2
+				},
+				"seq": 142,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "COUNTERATTACK"
+				},
+				"seq": 143,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "ATTACK"
+				},
+				"seq": 144,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 145,
+				"tick": 499,
+				"time": 8.316667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 18.7620685696602,
+						"posture": 29.6827580928802
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 146,
+				"tick": 503,
+				"time": 8.383333
+			},
+			{
+				"action": "committed_hit",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 2
+				},
+				"seq": 147,
+				"tick": 503,
+				"time": 8.383333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.6674037873745,
+						"posture": 26.8898717164993
+					},
+					"kind": "light"
+				},
+				"seq": 148,
+				"tick": 524,
+				"time": 8.733333
+			},
+			{
+				"action": "committed_hit",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 2
+				},
+				"seq": 149,
+				"tick": 524,
+				"time": 8.733333
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "cross_cut",
+					"move": "oath_oathkeepers_exchange",
+					"serial": 2
+				},
+				"seq": 150,
+				"tick": 531,
+				"time": 8.85
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 28.5943778157234,
+						"posture": 33.5364317893982
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 151,
+				"tick": 531,
+				"time": 8.85
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 3
+				},
+				"seq": 152,
+				"tick": 531,
+				"time": 8.85
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.55,
+					"attack": "light_reverse",
+					"impact": 0.88,
+					"index": 1,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 3,
+					"weapon": "sword"
+				},
+				"seq": 153,
+				"tick": 531,
+				"time": 8.85
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "light_reverse",
+					"move": "oath_oathkeepers_exchange",
+					"serial": 3
+				},
+				"seq": 154,
+				"tick": 551,
+				"time": 9.183333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 18.6270892620087,
+						"posture": 29.5027856826782
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 155,
+				"tick": 551,
+				"time": 9.183333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "interrupted recovery",
+					"state": "RECOVER"
+				},
+				"seq": 156,
+				"tick": 551,
+				"time": 9.183333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 4
+				},
+				"seq": 157,
+				"tick": 552,
+				"time": 9.2
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.900000000000001,
+					"attack": "cross_cut",
+					"impact": 1.22,
+					"index": 2,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 4,
+					"weapon": "sword"
+				},
+				"seq": 158,
+				"tick": 552,
+				"time": 9.2
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "ATTACK"
+				},
+				"seq": 159,
+				"tick": 552,
+				"time": 9.2
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "cross_cut",
+					"move": "oath_oathkeepers_exchange",
+					"serial": 4
+				},
+				"seq": 160,
+				"tick": 572,
+				"time": 9.533333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 28.5828768014908,
+						"posture": 33.5232877731323
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 161,
+				"tick": 572,
+				"time": 9.533333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "heavy",
+					"serial": 5
+				},
+				"seq": 162,
+				"tick": 572,
+				"time": 9.533333
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 1.23333333333333,
+					"attack": "heavy",
+					"impact": 1.82,
+					"index": 3,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 5,
+					"weapon": "sword"
+				},
+				"seq": 163,
+				"tick": 572,
+				"time": 9.533333
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 5
+				},
+				"seq": 164,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 5
+				},
+				"seq": 165,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 5
+				},
+				"seq": 166,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "heavy",
+					"move": "oath_oathkeepers_exchange",
+					"serial": 5
+				},
+				"seq": 167,
+				"tick": 608,
+				"time": 10.133333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 44.8978672027588,
+						"posture": 60.1223340034485
+					},
+					"kind": "heavy"
+				},
+				"seq": 168,
+				"tick": 608,
+				"time": 10.133333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 169,
+				"tick": 608,
+				"time": 10.133333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 20.4316841363907,
+						"posture": 31.9089121818542
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 170,
+				"tick": 642,
+				"time": 10.7
+			},
+			{
+				"action": "hit_interrupt",
+				"data": {
+					"kind": "heavy",
+					"serial": 5
+				},
+				"seq": 171,
+				"tick": 642,
+				"time": 10.7
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "oath_oathkeepers_exchange",
+					"reason": "interrupted"
+				},
+				"seq": 172,
+				"tick": 642,
+				"time": 10.7
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 173,
+				"tick": 643,
+				"time": 10.716667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 174,
+				"tick": 661,
+				"time": 11.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 175,
+				"tick": 662,
+				"time": 11.033333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 19.6784963607788,
+						"posture": 28.2379951477051
+					},
+					"kind": "advancing"
+				},
+				"seq": 176,
+				"tick": 665,
+				"time": 11.083333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 177,
+				"tick": 666,
+				"time": 11.1
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 178,
+				"tick": 666,
+				"time": 11.1
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 179,
+				"tick": 681,
+				"time": 11.35
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 180,
+				"tick": 682,
+				"time": 11.366667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 20.9522236585617,
+						"posture": 32.6029648780823
+					},
+					"kind": "light"
+				},
+				"seq": 181,
+				"tick": 686,
+				"time": 11.433333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 182,
+				"tick": 687,
+				"time": 11.45
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "RECOVER"
+				},
+				"seq": 183,
+				"tick": 687,
+				"time": 11.45
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 184,
+				"tick": 702,
+				"time": 11.7
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 185,
+				"tick": 703,
+				"time": 11.716667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.1079137176275,
+						"posture": 26.1438849568367
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 186,
+				"tick": 707,
+				"time": 11.783333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 187,
+				"tick": 708,
+				"time": 11.8
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 188,
+				"tick": 708,
+				"time": 11.8
+			}
+		],
+		"player": [
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 312,
+					"payload": {},
+					"sequence": 158
+				},
+				"seq": 190,
+				"tick": 312,
+				"time": 5.2
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 16.2303760498762,
+						"posture": 26.3071680665016
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 191,
+				"tick": 313,
+				"time": 5.216667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 314,
+					"payload": {},
+					"sequence": 159
+				},
+				"seq": 192,
+				"tick": 314,
+				"time": 5.233333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 318,
+					"payload": {},
+					"sequence": 160
+				},
+				"seq": 193,
+				"tick": 318,
+				"time": 5.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 318,
+					"payload": {},
+					"sequence": 161
+				},
+				"seq": 194,
+				"tick": 318,
+				"time": 5.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 320,
+					"payload": {},
+					"sequence": 162
+				},
+				"seq": 195,
+				"tick": 320,
+				"time": 5.333333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 16
+				},
+				"seq": 196,
+				"tick": 323,
+				"time": 5.383333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 324,
+					"payload": {},
+					"sequence": 163
+				},
+				"seq": 197,
+				"tick": 324,
+				"time": 5.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 324,
+					"payload": {},
+					"sequence": 164
+				},
+				"seq": 198,
+				"tick": 324,
+				"time": 5.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 326,
+					"payload": {},
+					"sequence": 165
+				},
+				"seq": 199,
+				"tick": 326,
+				"time": 5.433333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 330,
+					"payload": {},
+					"sequence": 166
+				},
+				"seq": 200,
+				"tick": 330,
+				"time": 5.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 330,
+					"payload": {},
+					"sequence": 167
+				},
+				"seq": 201,
+				"tick": 330,
+				"time": 5.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 332,
+					"payload": {},
+					"sequence": 168
+				},
+				"seq": 202,
+				"tick": 332,
+				"time": 5.533333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 20.812711596489,
+						"posture": 32.4169487953186
+					},
+					"kind": "light"
+				},
+				"seq": 203,
+				"tick": 334,
+				"time": 5.566667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 336,
+					"payload": {},
+					"sequence": 169
+				},
+				"seq": 204,
+				"tick": 336,
+				"time": 5.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 336,
+					"payload": {},
+					"sequence": 170
+				},
+				"seq": 205,
+				"tick": 336,
+				"time": 5.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 338,
+					"payload": {},
+					"sequence": 171
+				},
+				"seq": 206,
+				"tick": 338,
+				"time": 5.633333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 342,
+					"payload": {},
+					"sequence": 172
+				},
+				"seq": 207,
+				"tick": 342,
+				"time": 5.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 342,
+					"payload": {},
+					"sequence": 173
+				},
+				"seq": 208,
+				"tick": 342,
+				"time": 5.7
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 17
+				},
+				"seq": 209,
+				"tick": 344,
+				"time": 5.733333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 344,
+					"payload": {},
+					"sequence": 174
+				},
+				"seq": 210,
+				"tick": 344,
+				"time": 5.733333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 348,
+					"payload": {},
+					"sequence": 175
+				},
+				"seq": 211,
+				"tick": 348,
+				"time": 5.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 348,
+					"payload": {},
+					"sequence": 176
+				},
+				"seq": 212,
+				"tick": 348,
+				"time": 5.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 350,
+					"payload": {},
+					"sequence": 177
+				},
+				"seq": 213,
+				"tick": 350,
+				"time": 5.833333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 354,
+					"payload": {},
+					"sequence": 178
+				},
+				"seq": 214,
+				"tick": 354,
+				"time": 5.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 354,
+					"payload": {},
+					"sequence": 179
+				},
+				"seq": 215,
+				"tick": 354,
+				"time": 5.9
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 20.5514976978302,
+						"posture": 32.0686635971069
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 216,
+				"tick": 355,
+				"time": 5.916667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 356,
+					"payload": {},
+					"sequence": 180
+				},
+				"seq": 217,
+				"tick": 356,
+				"time": 5.933333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 360,
+					"payload": {},
+					"sequence": 181
+				},
+				"seq": 218,
+				"tick": 360,
+				"time": 6.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 360,
+					"payload": {},
+					"sequence": 182
+				},
+				"seq": 219,
+				"tick": 360,
+				"time": 6.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 362,
+					"payload": {},
+					"sequence": 183
+				},
+				"seq": 220,
+				"tick": 362,
+				"time": 6.033333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 18
+				},
+				"seq": 221,
+				"tick": 365,
+				"time": 6.083333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 366,
+					"payload": {},
+					"sequence": 184
+				},
+				"seq": 222,
+				"tick": 366,
+				"time": 6.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 366,
+					"payload": {},
+					"sequence": 185
+				},
+				"seq": 223,
+				"tick": 366,
+				"time": 6.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 368,
+					"payload": {},
+					"sequence": 186
+				},
+				"seq": 224,
+				"tick": 368,
+				"time": 6.133333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 372,
+					"payload": {},
+					"sequence": 187
+				},
+				"seq": 225,
+				"tick": 372,
+				"time": 6.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 372,
+					"payload": {},
+					"sequence": 188
+				},
+				"seq": 226,
+				"tick": 372,
+				"time": 6.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 374,
+					"payload": {},
+					"sequence": 189
+				},
+				"seq": 227,
+				"tick": 374,
+				"time": 6.233333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 21.471488237381,
+						"posture": 33.2953176498413
+					},
+					"kind": "light"
+				},
+				"seq": 228,
+				"tick": 376,
+				"time": 6.266667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 378,
+					"payload": {},
+					"sequence": 190
+				},
+				"seq": 229,
+				"tick": 378,
+				"time": 6.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 378,
+					"payload": {},
+					"sequence": 191
+				},
+				"seq": 230,
+				"tick": 378,
+				"time": 6.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 380,
+					"payload": {},
+					"sequence": 192
+				},
+				"seq": 231,
+				"tick": 380,
+				"time": 6.333333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 384,
+					"payload": {},
+					"sequence": 193
+				},
+				"seq": 232,
+				"tick": 384,
+				"time": 6.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 384,
+					"payload": {},
+					"sequence": 194
+				},
+				"seq": 233,
+				"tick": 384,
+				"time": 6.4
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 19
+				},
+				"seq": 234,
+				"tick": 386,
+				"time": 6.433333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 386,
+					"payload": {},
+					"sequence": 195
+				},
+				"seq": 235,
+				"tick": 386,
+				"time": 6.433333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 390,
+					"payload": {},
+					"sequence": 196
+				},
+				"seq": 236,
+				"tick": 390,
+				"time": 6.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 390,
+					"payload": {},
+					"sequence": 197
+				},
+				"seq": 237,
+				"tick": 390,
+				"time": 6.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 392,
+					"payload": {},
+					"sequence": 198
+				},
+				"seq": 238,
+				"tick": 392,
+				"time": 6.533333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 396,
+					"payload": {},
+					"sequence": 199
+				},
+				"seq": 239,
+				"tick": 396,
+				"time": 6.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 396,
+					"payload": {},
+					"sequence": 200
+				},
+				"seq": 240,
+				"tick": 396,
+				"time": 6.6
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 17.9349066019058,
+						"posture": 28.5798754692078
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 241,
+				"tick": 397,
+				"time": 6.616667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 398,
+					"payload": {},
+					"sequence": 201
+				},
+				"seq": 242,
+				"tick": 398,
+				"time": 6.633333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 402,
+					"payload": {},
+					"sequence": 202
+				},
+				"seq": 243,
+				"tick": 402,
+				"time": 6.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 402,
+					"payload": {},
+					"sequence": 203
+				},
+				"seq": 244,
+				"tick": 402,
+				"time": 6.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 404,
+					"payload": {},
+					"sequence": 204
+				},
+				"seq": 245,
+				"tick": 404,
+				"time": 6.733333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 20
+				},
+				"seq": 246,
+				"tick": 407,
+				"time": 6.783333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 408,
+					"payload": {},
+					"sequence": 205
+				},
+				"seq": 247,
+				"tick": 408,
+				"time": 6.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 408,
+					"payload": {},
+					"sequence": 206
+				},
+				"seq": 248,
+				"tick": 408,
+				"time": 6.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 410,
+					"payload": {},
+					"sequence": 207
+				},
+				"seq": 249,
+				"tick": 410,
+				"time": 6.833333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 414,
+					"payload": {},
+					"sequence": 208
+				},
+				"seq": 250,
+				"tick": 414,
+				"time": 6.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 414,
+					"payload": {},
+					"sequence": 209
+				},
+				"seq": 251,
+				"tick": 414,
+				"time": 6.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 416,
+					"payload": {},
+					"sequence": 210
+				},
+				"seq": 252,
+				"tick": 416,
+				"time": 6.933333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 16.0610713344067,
+						"posture": 26.0814284458756
+					},
+					"kind": "light"
+				},
+				"seq": 253,
+				"tick": 418,
+				"time": 6.966667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 420,
+					"payload": {},
+					"sequence": 211
+				},
+				"seq": 254,
+				"tick": 420,
+				"time": 7.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 420,
+					"payload": {},
+					"sequence": 212
+				},
+				"seq": 255,
+				"tick": 420,
+				"time": 7.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 422,
+					"payload": {},
+					"sequence": 213
+				},
+				"seq": 256,
+				"tick": 422,
+				"time": 7.033333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 426,
+					"payload": {},
+					"sequence": 214
+				},
+				"seq": 257,
+				"tick": 426,
+				"time": 7.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 426,
+					"payload": {},
+					"sequence": 215
+				},
+				"seq": 258,
+				"tick": 426,
+				"time": 7.1
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 21
+				},
+				"seq": 259,
+				"tick": 428,
+				"time": 7.133333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 428,
+					"payload": {},
+					"sequence": 216
+				},
+				"seq": 260,
+				"tick": 428,
+				"time": 7.133333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 432,
+					"payload": {},
+					"sequence": 217
+				},
+				"seq": 261,
+				"tick": 432,
+				"time": 7.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 432,
+					"payload": {},
+					"sequence": 218
+				},
+				"seq": 262,
+				"tick": 432,
+				"time": 7.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 434,
+					"payload": {},
+					"sequence": 219
+				},
+				"seq": 263,
+				"tick": 434,
+				"time": 7.233333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 438,
+					"payload": {},
+					"sequence": 220
+				},
+				"seq": 264,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 438,
+					"payload": {},
+					"sequence": 221
+				},
+				"seq": 265,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 17.7843658328056,
+						"posture": 28.3791544437408
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 266,
+				"tick": 439,
+				"time": 7.316667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 440,
+					"payload": {},
+					"sequence": 222
+				},
+				"seq": 267,
+				"tick": 440,
+				"time": 7.333333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 444,
+					"payload": {},
+					"sequence": 223
+				},
+				"seq": 268,
+				"tick": 444,
+				"time": 7.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 444,
+					"payload": {},
+					"sequence": 224
+				},
+				"seq": 269,
+				"tick": 444,
+				"time": 7.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 446,
+					"payload": {},
+					"sequence": 225
+				},
+				"seq": 270,
+				"tick": 446,
+				"time": 7.433333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "advancing",
+					"serial": 22
+				},
+				"seq": 271,
+				"tick": 449,
+				"time": 7.483333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 450,
+					"payload": {},
+					"sequence": 226
+				},
+				"seq": 272,
+				"tick": 450,
+				"time": 7.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 450,
+					"payload": {},
+					"sequence": 227
+				},
+				"seq": 273,
+				"tick": 450,
+				"time": 7.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 452,
+					"payload": {},
+					"sequence": 228
+				},
+				"seq": 274,
+				"tick": 452,
+				"time": 7.533333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 456,
+					"payload": {},
+					"sequence": 229
+				},
+				"seq": 275,
+				"tick": 456,
+				"time": 7.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 456,
+					"payload": {},
+					"sequence": 230
+				},
+				"seq": 276,
+				"tick": 456,
+				"time": 7.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 458,
+					"payload": {},
+					"sequence": 231
+				},
+				"seq": 277,
+				"tick": 458,
+				"time": 7.633333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 22.9678090810776,
+						"posture": 32.6237454414368
+					},
+					"kind": "advancing"
+				},
+				"seq": 278,
+				"tick": 462,
+				"time": 7.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 462,
+					"payload": {},
+					"sequence": 232
+				},
+				"seq": 279,
+				"tick": 462,
+				"time": 7.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 462,
+					"payload": {},
+					"sequence": 233
+				},
+				"seq": 280,
+				"tick": 462,
+				"time": 7.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 464,
+					"payload": {},
+					"sequence": 234
+				},
+				"seq": 281,
+				"tick": 464,
+				"time": 7.733333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 468,
+					"payload": {},
+					"sequence": 235
+				},
+				"seq": 282,
+				"tick": 468,
+				"time": 7.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 468,
+					"payload": {},
+					"sequence": 236
+				},
+				"seq": 283,
+				"tick": 468,
+				"time": 7.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 470,
+					"payload": {},
+					"sequence": 237
+				},
+				"seq": 284,
+				"tick": 470,
+				"time": 7.833333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 23
+				},
+				"seq": 285,
+				"tick": 472,
+				"time": 7.866667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 474,
+					"payload": {},
+					"sequence": 238
+				},
+				"seq": 286,
+				"tick": 474,
+				"time": 7.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 474,
+					"payload": {},
+					"sequence": 239
+				},
+				"seq": 287,
+				"tick": 474,
+				"time": 7.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 476,
+					"payload": {},
+					"sequence": 240
+				},
+				"seq": 288,
+				"tick": 476,
+				"time": 7.933333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 480,
+					"payload": {},
+					"sequence": 241
+				},
+				"seq": 289,
+				"tick": 480,
+				"time": 8.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 480,
+					"payload": {},
+					"sequence": 242
+				},
+				"seq": 290,
+				"tick": 480,
+				"time": 8.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 482,
+					"payload": {},
+					"sequence": 243
+				},
+				"seq": 291,
+				"tick": 482,
+				"time": 8.033333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 16.2169101312757,
+						"posture": 26.2892135083675
+					},
+					"kind": "light"
+				},
+				"seq": 292,
+				"tick": 483,
+				"time": 8.05
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 486,
+					"payload": {},
+					"sequence": 244
+				},
+				"seq": 293,
+				"tick": 486,
+				"time": 8.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 486,
+					"payload": {},
+					"sequence": 245
+				},
+				"seq": 294,
+				"tick": 486,
+				"time": 8.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 488,
+					"payload": {},
+					"sequence": 246
+				},
+				"seq": 295,
+				"tick": 488,
+				"time": 8.133333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 492,
+					"payload": {},
+					"sequence": 247
+				},
+				"seq": 296,
+				"tick": 492,
+				"time": 8.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 492,
+					"payload": {},
+					"sequence": 248
+				},
+				"seq": 297,
+				"tick": 492,
+				"time": 8.2
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 24
+				},
+				"seq": 298,
+				"tick": 493,
+				"time": 8.216667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 494,
+					"payload": {},
+					"sequence": 249
+				},
+				"seq": 299,
+				"tick": 494,
+				"time": 8.233333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 498,
+					"payload": {},
+					"sequence": 250
+				},
+				"seq": 300,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 498,
+					"payload": {},
+					"sequence": 251
+				},
+				"seq": 301,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 500,
+					"payload": {},
+					"sequence": 252
+				},
+				"seq": 302,
+				"tick": 500,
+				"time": 8.333333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 18.7620685696602,
+						"posture": 29.6827580928802
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 303,
+				"tick": 504,
+				"time": 8.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 504,
+					"payload": {},
+					"sequence": 253
+				},
+				"seq": 304,
+				"tick": 504,
+				"time": 8.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 504,
+					"payload": {},
+					"sequence": 254
+				},
+				"seq": 305,
+				"tick": 504,
+				"time": 8.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 506,
+					"payload": {},
+					"sequence": 255
+				},
+				"seq": 306,
+				"tick": 506,
+				"time": 8.433333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 510,
+					"payload": {},
+					"sequence": 256
+				},
+				"seq": 307,
+				"tick": 510,
+				"time": 8.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 510,
+					"payload": {},
+					"sequence": 257
+				},
+				"seq": 308,
+				"tick": 510,
+				"time": 8.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 512,
+					"payload": {},
+					"sequence": 258
+				},
+				"seq": 309,
+				"tick": 512,
+				"time": 8.533333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 25
+				},
+				"seq": 310,
+				"tick": 514,
+				"time": 8.566667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 516,
+					"payload": {},
+					"sequence": 259
+				},
+				"seq": 311,
+				"tick": 516,
+				"time": 8.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 516,
+					"payload": {},
+					"sequence": 260
+				},
+				"seq": 312,
+				"tick": 516,
+				"time": 8.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 518,
+					"payload": {},
+					"sequence": 261
+				},
+				"seq": 313,
+				"tick": 518,
+				"time": 8.633333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 522,
+					"payload": {},
+					"sequence": 262
+				},
+				"seq": 314,
+				"tick": 522,
+				"time": 8.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 522,
+					"payload": {},
+					"sequence": 263
+				},
+				"seq": 315,
+				"tick": 522,
+				"time": 8.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 524,
+					"payload": {},
+					"sequence": 264
+				},
+				"seq": 316,
+				"tick": 524,
+				"time": 8.733333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 16.6674037873745,
+						"posture": 26.8898717164993
+					},
+					"kind": "light"
+				},
+				"seq": 317,
+				"tick": 525,
+				"time": 8.75
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 528,
+					"payload": {},
+					"sequence": 265
+				},
+				"seq": 318,
+				"tick": 528,
+				"time": 8.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 528,
+					"payload": {},
+					"sequence": 266
+				},
+				"seq": 319,
+				"tick": 528,
+				"time": 8.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 530,
+					"payload": {},
+					"sequence": 267
+				},
+				"seq": 320,
+				"tick": 530,
+				"time": 8.833333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 28.5943778157234,
+						"posture": 33.5364317893982
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 321,
+				"tick": 531,
+				"time": 8.85
+			},
+			{
+				"action": "hit_interrupt",
+				"data": {
+					"kind": "light",
+					"serial": 25
+				},
+				"seq": 322,
+				"tick": 531,
+				"time": 8.85
+			},
+			{
+				"action": "weapon_equipped",
+				"data": {
+					"weapon": "sword"
+				},
+				"seq": 323,
+				"tick": 531,
+				"time": 8.85
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 324,
+				"tick": 532,
+				"time": 8.866667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 534,
+					"payload": {},
+					"sequence": 268
+				},
+				"seq": 325,
+				"tick": 534,
+				"time": 8.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 534,
+					"payload": {},
+					"sequence": 269
+				},
+				"seq": 326,
+				"tick": 534,
+				"time": 8.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 536,
+					"payload": {},
+					"sequence": 270
+				},
+				"seq": 327,
+				"tick": 536,
+				"time": 8.933333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 540,
+					"payload": {},
+					"sequence": 271
+				},
+				"seq": 328,
+				"tick": 540,
+				"time": 9.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 540,
+					"payload": {},
+					"sequence": 272
+				},
+				"seq": 329,
+				"tick": 540,
+				"time": 9.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 542,
+					"payload": {},
+					"sequence": 273
+				},
+				"seq": 330,
+				"tick": 542,
+				"time": 9.033333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 546,
+					"payload": {},
+					"sequence": 274
+				},
+				"seq": 331,
+				"tick": 546,
+				"time": 9.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 546,
+					"payload": {},
+					"sequence": 275
+				},
+				"seq": 332,
+				"tick": 546,
+				"time": 9.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 548,
+					"payload": {},
+					"sequence": 276
+				},
+				"seq": 333,
+				"tick": 548,
+				"time": 9.133333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 334,
+				"tick": 551,
+				"time": 9.183333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 18.6270892620087,
+						"posture": 29.5027856826782
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 335,
+				"tick": 551,
+				"time": 9.183333
+			},
+			{
+				"action": "weapon_equipped",
+				"data": {
+					"weapon": "sword"
+				},
+				"seq": 336,
+				"tick": 551,
+				"time": 9.183333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 337,
+				"tick": 552,
+				"time": 9.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 552,
+					"payload": {},
+					"sequence": 277
+				},
+				"seq": 338,
+				"tick": 552,
+				"time": 9.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 552,
+					"payload": {},
+					"sequence": 278
+				},
+				"seq": 339,
+				"tick": 552,
+				"time": 9.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 554,
+					"payload": {},
+					"sequence": 279
+				},
+				"seq": 340,
+				"tick": 554,
+				"time": 9.233333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 558,
+					"payload": {},
+					"sequence": 280
+				},
+				"seq": 341,
+				"tick": 558,
+				"time": 9.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 558,
+					"payload": {},
+					"sequence": 281
+				},
+				"seq": 342,
+				"tick": 558,
+				"time": 9.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 560,
+					"payload": {},
+					"sequence": 282
+				},
+				"seq": 343,
+				"tick": 560,
+				"time": 9.333333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 564,
+					"payload": {},
+					"sequence": 283
+				},
+				"seq": 344,
+				"tick": 564,
+				"time": 9.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 564,
+					"payload": {},
+					"sequence": 284
+				},
+				"seq": 345,
+				"tick": 564,
+				"time": 9.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 566,
+					"payload": {},
+					"sequence": 285
+				},
+				"seq": 346,
+				"tick": 566,
+				"time": 9.433333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 570,
+					"payload": {},
+					"sequence": 286
+				},
+				"seq": 347,
+				"tick": 570,
+				"time": 9.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 570,
+					"payload": {},
+					"sequence": 287
+				},
+				"seq": 348,
+				"tick": 570,
+				"time": 9.5
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "CHARGING"
+				},
+				"seq": 349,
+				"tick": 571,
+				"time": 9.516667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 28.5828768014908,
+						"posture": 33.5232877731323
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 350,
+				"tick": 572,
+				"time": 9.533333
+			},
+			{
+				"action": "weapon_equipped",
+				"data": {
+					"weapon": "sword"
+				},
+				"seq": 351,
+				"tick": 572,
+				"time": 9.533333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 572,
+					"payload": {},
+					"sequence": 288
+				},
+				"seq": 352,
+				"tick": 572,
+				"time": 9.533333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 353,
+				"tick": 573,
+				"time": 9.55
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 576,
+					"payload": {},
+					"sequence": 289
+				},
+				"seq": 354,
+				"tick": 576,
+				"time": 9.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 576,
+					"payload": {},
+					"sequence": 290
+				},
+				"seq": 355,
+				"tick": 576,
+				"time": 9.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 578,
+					"payload": {},
+					"sequence": 291
+				},
+				"seq": 356,
+				"tick": 578,
+				"time": 9.633333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 582,
+					"payload": {},
+					"sequence": 292
+				},
+				"seq": 357,
+				"tick": 582,
+				"time": 9.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 582,
+					"payload": {},
+					"sequence": 293
+				},
+				"seq": 358,
+				"tick": 582,
+				"time": 9.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 584,
+					"payload": {},
+					"sequence": 294
+				},
+				"seq": 359,
+				"tick": 584,
+				"time": 9.733333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 588,
+					"payload": {},
+					"sequence": 295
+				},
+				"seq": 360,
+				"tick": 588,
+				"time": 9.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 588,
+					"payload": {},
+					"sequence": 296
+				},
+				"seq": 361,
+				"tick": 588,
+				"time": 9.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 590,
+					"payload": {},
+					"sequence": 297
+				},
+				"seq": 362,
+				"tick": 590,
+				"time": 9.833333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 363,
+				"tick": 592,
+				"time": 9.866667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 594,
+					"payload": {},
+					"sequence": 298
+				},
+				"seq": 364,
+				"tick": 594,
+				"time": 9.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 594,
+					"payload": {},
+					"sequence": 299
+				},
+				"seq": 365,
+				"tick": 594,
+				"time": 9.9
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "CHARGING"
+				},
+				"seq": 366,
+				"tick": 595,
+				"time": 9.916667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 596,
+					"payload": {},
+					"sequence": 300
+				},
+				"seq": 367,
+				"tick": 596,
+				"time": 9.933333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "advancing",
+					"serial": 26
+				},
+				"seq": 368,
+				"tick": 596,
+				"time": 9.933333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 369,
+				"tick": 597,
+				"time": 9.95
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 600,
+					"payload": {},
+					"sequence": 301
+				},
+				"seq": 370,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 600,
+					"payload": {},
+					"sequence": 302
+				},
+				"seq": 371,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 602,
+					"payload": {},
+					"sequence": 303
+				},
+				"seq": 372,
+				"tick": 602,
+				"time": 10.033333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 606,
+					"payload": {},
+					"sequence": 304
+				},
+				"seq": 373,
+				"tick": 606,
+				"time": 10.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 606,
+					"payload": {},
+					"sequence": 305
+				},
+				"seq": 374,
+				"tick": 606,
+				"time": 10.1
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 44.8978672027588,
+						"posture": 60.1223340034485
+					},
+					"kind": "heavy"
+				},
+				"seq": 375,
+				"tick": 608,
+				"time": 10.133333
+			},
+			{
+				"action": "hit_interrupt",
+				"data": {
+					"kind": "advancing",
+					"serial": 26
+				},
+				"seq": 376,
+				"tick": 608,
+				"time": 10.133333
+			},
+			{
+				"action": "weapon_equipped",
+				"data": {
+					"weapon": "sword"
+				},
+				"seq": 377,
+				"tick": 608,
+				"time": 10.133333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 608,
+					"payload": {},
+					"sequence": 306
+				},
+				"seq": 378,
+				"tick": 608,
+				"time": 10.133333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 379,
+				"tick": 609,
+				"time": 10.15
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 612,
+					"payload": {},
+					"sequence": 307
+				},
+				"seq": 380,
+				"tick": 612,
+				"time": 10.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 612,
+					"payload": {},
+					"sequence": 308
+				},
+				"seq": 381,
+				"tick": 612,
+				"time": 10.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 614,
+					"payload": {},
+					"sequence": 309
+				},
+				"seq": 382,
+				"tick": 614,
+				"time": 10.233333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 618,
+					"payload": {},
+					"sequence": 310
+				},
+				"seq": 383,
+				"tick": 618,
+				"time": 10.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 618,
+					"payload": {},
+					"sequence": 311
+				},
+				"seq": 384,
+				"tick": 618,
+				"time": 10.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 620,
+					"payload": {},
+					"sequence": 312
+				},
+				"seq": 385,
+				"tick": 620,
+				"time": 10.333333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 624,
+					"payload": {},
+					"sequence": 313
+				},
+				"seq": 386,
+				"tick": 624,
+				"time": 10.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 624,
+					"payload": {},
+					"sequence": 314
+				},
+				"seq": 387,
+				"tick": 624,
+				"time": 10.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 626,
+					"payload": {},
+					"sequence": 315
+				},
+				"seq": 388,
+				"tick": 626,
+				"time": 10.433333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 389,
+				"tick": 628,
+				"time": 10.466667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 630,
+					"payload": {},
+					"sequence": 316
+				},
+				"seq": 390,
+				"tick": 630,
+				"time": 10.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 630,
+					"payload": {},
+					"sequence": 317
+				},
+				"seq": 391,
+				"tick": 630,
+				"time": 10.5
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "CHARGING"
+				},
+				"seq": 392,
+				"tick": 631,
+				"time": 10.516667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 632,
+					"payload": {},
+					"sequence": 318
+				},
+				"seq": 393,
+				"tick": 632,
+				"time": 10.533333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 27
+				},
+				"seq": 394,
+				"tick": 632,
+				"time": 10.533333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 395,
+				"tick": 633,
+				"time": 10.55
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 636,
+					"payload": {},
+					"sequence": 319
+				},
+				"seq": 396,
+				"tick": 636,
+				"time": 10.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 636,
+					"payload": {},
+					"sequence": 320
+				},
+				"seq": 397,
+				"tick": 636,
+				"time": 10.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 638,
+					"payload": {},
+					"sequence": 321
+				},
+				"seq": 398,
+				"tick": 638,
+				"time": 10.633333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 642,
+					"payload": {},
+					"sequence": 322
+				},
+				"seq": 399,
+				"tick": 642,
+				"time": 10.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 642,
+					"payload": {},
+					"sequence": 323
+				},
+				"seq": 400,
+				"tick": 642,
+				"time": 10.7
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 20.4316841363907,
+						"posture": 31.9089121818542
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 401,
+				"tick": 643,
+				"time": 10.716667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 644,
+					"payload": {},
+					"sequence": 324
+				},
+				"seq": 402,
+				"tick": 644,
+				"time": 10.733333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 648,
+					"payload": {},
+					"sequence": 325
+				},
+				"seq": 403,
+				"tick": 648,
+				"time": 10.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 648,
+					"payload": {},
+					"sequence": 326
+				},
+				"seq": 404,
+				"tick": 648,
+				"time": 10.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 650,
+					"payload": {},
+					"sequence": 327
+				},
+				"seq": 405,
+				"tick": 650,
+				"time": 10.833333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "advancing",
+					"serial": 28
+				},
+				"seq": 406,
+				"tick": 653,
+				"time": 10.883333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 654,
+					"payload": {},
+					"sequence": 328
+				},
+				"seq": 407,
+				"tick": 654,
+				"time": 10.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 654,
+					"payload": {},
+					"sequence": 329
+				},
+				"seq": 408,
+				"tick": 654,
+				"time": 10.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 656,
+					"payload": {},
+					"sequence": 330
+				},
+				"seq": 409,
+				"tick": 656,
+				"time": 10.933333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 660,
+					"payload": {},
+					"sequence": 331
+				},
+				"seq": 410,
+				"tick": 660,
+				"time": 11.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 660,
+					"payload": {},
+					"sequence": 332
+				},
+				"seq": 411,
+				"tick": 660,
+				"time": 11.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 662,
+					"payload": {},
+					"sequence": 333
+				},
+				"seq": 412,
+				"tick": 662,
+				"time": 11.033333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 19.6784963607788,
+						"posture": 28.2379951477051
+					},
+					"kind": "advancing"
+				},
+				"seq": 413,
+				"tick": 666,
+				"time": 11.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 666,
+					"payload": {},
+					"sequence": 334
+				},
+				"seq": 414,
+				"tick": 666,
+				"time": 11.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 666,
+					"payload": {},
+					"sequence": 335
+				},
+				"seq": 415,
+				"tick": 666,
+				"time": 11.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 668,
+					"payload": {},
+					"sequence": 336
+				},
+				"seq": 416,
+				"tick": 668,
+				"time": 11.133333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 672,
+					"payload": {},
+					"sequence": 337
+				},
+				"seq": 417,
+				"tick": 672,
+				"time": 11.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 672,
+					"payload": {},
+					"sequence": 338
+				},
+				"seq": 418,
+				"tick": 672,
+				"time": 11.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 674,
+					"payload": {},
+					"sequence": 339
+				},
+				"seq": 419,
+				"tick": 674,
+				"time": 11.233333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 29
+				},
+				"seq": 420,
+				"tick": 676,
+				"time": 11.266667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 678,
+					"payload": {},
+					"sequence": 340
+				},
+				"seq": 421,
+				"tick": 678,
+				"time": 11.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 678,
+					"payload": {},
+					"sequence": 341
+				},
+				"seq": 422,
+				"tick": 678,
+				"time": 11.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 680,
+					"payload": {},
+					"sequence": 342
+				},
+				"seq": 423,
+				"tick": 680,
+				"time": 11.333333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 684,
+					"payload": {},
+					"sequence": 343
+				},
+				"seq": 424,
+				"tick": 684,
+				"time": 11.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 684,
+					"payload": {},
+					"sequence": 344
+				},
+				"seq": 425,
+				"tick": 684,
+				"time": 11.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 686,
+					"payload": {},
+					"sequence": 345
+				},
+				"seq": 426,
+				"tick": 686,
+				"time": 11.433333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 20.9522236585617,
+						"posture": 32.6029648780823
+					},
+					"kind": "light"
+				},
+				"seq": 427,
+				"tick": 687,
+				"time": 11.45
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 690,
+					"payload": {},
+					"sequence": 346
+				},
+				"seq": 428,
+				"tick": 690,
+				"time": 11.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 690,
+					"payload": {},
+					"sequence": 347
+				},
+				"seq": 429,
+				"tick": 690,
+				"time": 11.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 692,
+					"payload": {},
+					"sequence": 348
+				},
+				"seq": 430,
+				"tick": 692,
+				"time": 11.533333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 696,
+					"payload": {},
+					"sequence": 349
+				},
+				"seq": 431,
+				"tick": 696,
+				"time": 11.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 696,
+					"payload": {},
+					"sequence": 350
+				},
+				"seq": 432,
+				"tick": 696,
+				"time": 11.6
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 30
+				},
+				"seq": 433,
+				"tick": 697,
+				"time": 11.616667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 698,
+					"payload": {},
+					"sequence": 351
+				},
+				"seq": 434,
+				"tick": 698,
+				"time": 11.633333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 702,
+					"payload": {},
+					"sequence": 352
+				},
+				"seq": 435,
+				"tick": 702,
+				"time": 11.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 702,
+					"payload": {},
+					"sequence": 353
+				},
+				"seq": 436,
+				"tick": 702,
+				"time": 11.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 704,
+					"payload": {},
+					"sequence": 354
+				},
+				"seq": 437,
+				"tick": 704,
+				"time": 11.733333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 16.1079137176275,
+						"posture": 26.1438849568367
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 438,
+				"tick": 708,
+				"time": 11.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 708,
+					"payload": {},
+					"sequence": 355
+				},
+				"seq": 439,
+				"tick": 708,
+				"time": 11.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 708,
+					"payload": {},
+					"sequence": 356
+				},
+				"seq": 440,
+				"tick": 708,
+				"time": 11.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 710,
+					"payload": {},
+					"sequence": 357
+				},
+				"seq": 441,
+				"tick": 710,
+				"time": 11.833333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 714,
+					"payload": {},
+					"sequence": 358
+				},
+				"seq": 442,
+				"tick": 714,
+				"time": 11.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 714,
+					"payload": {},
+					"sequence": 359
+				},
+				"seq": 443,
+				"tick": 714,
+				"time": 11.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 716,
+					"payload": {},
+					"sequence": 360
+				},
+				"seq": 444,
+				"tick": 716,
+				"time": 11.933333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "advancing",
+					"serial": 31
+				},
+				"seq": 445,
+				"tick": 718,
+				"time": 11.966667
+			}
+		]
+	},
+	{
+		"behavior": "balanced",
+		"encounter": 54,
+		"enemy": [
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 43
+				},
+				"seq": 1,
+				"tick": 0,
+				"time": 0.0
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 2,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "double_cut",
+					"phase": 1
+				},
+				"seq": 3,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "oath_oathkeepers_exchange",
+					"phase": 1
+				},
+				"seq": 4,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 44
+				},
+				"seq": 5,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.0,
+					"attack": "cross_cut",
+					"impact": 0.54,
+					"index": 0,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 44,
+					"weapon": "sword"
+				},
+				"seq": 6,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 7,
+				"tick": 12,
+				"time": 0.2
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 8,
+				"tick": 13,
+				"time": 0.216667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 22.5441645383835,
+						"posture": 32.058886051178
+					},
+					"kind": "advancing"
+				},
+				"seq": 9,
+				"tick": 14,
+				"time": 0.233333
+			},
+			{
+				"action": "hit_interrupt",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 44
+				},
+				"seq": 10,
+				"tick": 14,
+				"time": 0.233333
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "oath_oathkeepers_exchange",
+					"reason": "interrupted"
+				},
+				"seq": 11,
+				"tick": 14,
+				"time": 0.233333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 12,
+				"tick": 15,
+				"time": 0.25
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 13,
+				"tick": 15,
+				"time": 0.25
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 14,
+				"tick": 33,
+				"time": 0.55
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 15,
+				"tick": 34,
+				"time": 0.566667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 21.9855790138245,
+						"posture": 33.9807720184326
+					},
+					"kind": "light"
+				},
+				"seq": 16,
+				"tick": 37,
+				"time": 0.616667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 17,
+				"tick": 38,
+				"time": 0.633333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 18,
+				"tick": 38,
+				"time": 0.633333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 19,
+				"tick": 53,
+				"time": 0.883333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 20,
+				"tick": 54,
+				"time": 0.9
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.4229545891285,
+						"posture": 26.5639394521713
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 21,
+				"tick": 61,
+				"time": 1.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 22,
+				"tick": 62,
+				"time": 1.033333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 23,
+				"tick": 62,
+				"time": 1.033333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 24,
+				"tick": 77,
+				"time": 1.283333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 25,
+				"tick": 78,
+				"time": 1.3
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 18.5025060176849,
+						"posture": 29.3366746902466
+					},
+					"kind": "light"
+				},
+				"seq": 26,
+				"tick": 86,
+				"time": 1.433333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 27,
+				"tick": 87,
+				"time": 1.45
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 28,
+				"tick": 87,
+				"time": 1.45
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 29,
+				"tick": 102,
+				"time": 1.7
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 30,
+				"tick": 103,
+				"time": 1.716667
+			},
+			{
+				"action": "anticipated_guard",
+				"data": {
+					"observed_serial": 72,
+					"predicted_impact": 1.86333333333333
+				},
+				"seq": 31,
+				"tick": 106,
+				"time": 1.766667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "DEFLECT"
+				},
+				"seq": 32,
+				"tick": 106,
+				"time": 1.766667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 18.1543921232224,
+						"posture": 28.8725228309631
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 33,
+				"tick": 111,
+				"time": 1.85
+			},
+			{
+				"action": "initiative_gained",
+				"data": {
+					"after": 2.02,
+					"reason": "deflection"
+				},
+				"seq": 34,
+				"tick": 111,
+				"time": 1.85
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 35,
+				"tick": 112,
+				"time": 1.866667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 36,
+				"tick": 112,
+				"time": 1.866667
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "overhead_cut",
+					"phase": 1
+				},
+				"seq": 37,
+				"tick": 127,
+				"time": 2.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 38,
+				"tick": 127,
+				"time": 2.116667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 39,
+				"tick": 128,
+				"time": 2.133333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 20.9918270111084,
+						"posture": 32.6557693481445
+					},
+					"kind": "light"
+				},
+				"seq": 40,
+				"tick": 136,
+				"time": 2.266667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 41,
+				"tick": 137,
+				"time": 2.283333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 42,
+				"tick": 137,
+				"time": 2.283333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 43,
+				"tick": 152,
+				"time": 2.533333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 44,
+				"tick": 153,
+				"time": 2.55
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 18.2575961947441,
+						"posture": 29.0101282596588
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 45,
+				"tick": 161,
+				"time": 2.683333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 46,
+				"tick": 162,
+				"time": 2.7
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 47,
+				"tick": 162,
+				"time": 2.7
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 48,
+				"tick": 177,
+				"time": 2.95
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 49,
+				"tick": 178,
+				"time": 2.966667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.9504115283489,
+						"posture": 27.2672153711319
+					},
+					"kind": "light"
+				},
+				"seq": 50,
+				"tick": 186,
+				"time": 3.1
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 51,
+				"tick": 187,
+				"time": 3.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 52,
+				"tick": 187,
+				"time": 3.116667
+			},
+			{
+				"action": "initiative_expired",
+				"data": {},
+				"seq": 53,
+				"tick": 196,
+				"time": 3.266667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 54,
+				"tick": 202,
+				"time": 3.366667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 55,
+				"tick": 203,
+				"time": 3.383333
+			},
+			{
+				"action": "anticipated_guard",
+				"data": {
+					"observed_serial": 76,
+					"predicted_impact": 3.52999999999999
+				},
+				"seq": 56,
+				"tick": 206,
+				"time": 3.433333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "DEFLECT"
+				},
+				"seq": 57,
+				"tick": 206,
+				"time": 3.433333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.5161932706833,
+						"posture": 26.6882576942444
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 58,
+				"tick": 211,
+				"time": 3.516667
+			},
+			{
+				"action": "initiative_gained",
+				"data": {
+					"after": 3.68666666666666,
+					"reason": "deflection"
+				},
+				"seq": 59,
+				"tick": 211,
+				"time": 3.516667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 60,
+				"tick": 212,
+				"time": 3.533333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 61,
+				"tick": 212,
+				"time": 3.533333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 62,
+				"tick": 227,
+				"time": 3.783333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 63,
+				"tick": 228,
+				"time": 3.8
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 18.7982376217842,
+						"posture": 29.7309834957123
+					},
+					"kind": "light"
+				},
+				"seq": 64,
+				"tick": 236,
+				"time": 3.933333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 65,
+				"tick": 237,
+				"time": 3.95
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 66,
+				"tick": 237,
+				"time": 3.95
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 67,
+				"tick": 252,
+				"time": 4.2
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 68,
+				"tick": 253,
+				"time": 4.216667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 18.4146379232407,
+						"posture": 29.2195172309875
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 69,
+				"tick": 261,
+				"time": 4.35
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 70,
+				"tick": 262,
+				"time": 4.366667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 71,
+				"tick": 262,
+				"time": 4.366667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 72,
+				"tick": 277,
+				"time": 4.616667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 73,
+				"tick": 278,
+				"time": 4.633333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 19.6123476028442,
+						"posture": 30.816463470459
+					},
+					"kind": "light"
+				},
+				"seq": 74,
+				"tick": 286,
+				"time": 4.766667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 75,
+				"tick": 287,
+				"time": 4.783333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 76,
+				"tick": 287,
+				"time": 4.783333
+			},
+			{
+				"action": "initiative_expired",
+				"data": {},
+				"seq": 77,
+				"tick": 296,
+				"time": 4.933333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 78,
+				"tick": 302,
+				"time": 5.033333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 79,
+				"tick": 303,
+				"time": 5.05
+			},
+			{
+				"action": "anticipated_guard",
+				"data": {
+					"observed_serial": 80,
+					"predicted_impact": 5.19666666666665
+				},
+				"seq": 80,
+				"tick": 306,
+				"time": 5.1
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "DEFLECT"
+				},
+				"seq": 81,
+				"tick": 306,
+				"time": 5.1
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 21.0298278331757,
+						"posture": 32.7064371109009
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 82,
+				"tick": 311,
+				"time": 5.183333
+			},
+			{
+				"action": "initiative_gained",
+				"data": {
+					"after": 5.35333333333332,
+					"reason": "deflection"
+				},
+				"seq": 83,
+				"tick": 311,
+				"time": 5.183333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 84,
+				"tick": 312,
+				"time": 5.2
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 85,
+				"tick": 312,
+				"time": 5.2
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 86,
+				"tick": 327,
+				"time": 5.45
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 87,
+				"tick": 328,
+				"time": 5.466667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.2303760498762,
+						"posture": 26.3071680665016
+					},
+					"kind": "light"
+				},
+				"seq": 88,
+				"tick": 336,
+				"time": 5.6
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 89,
+				"tick": 337,
+				"time": 5.616667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 90,
+				"tick": 337,
+				"time": 5.616667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 91,
+				"tick": 352,
+				"time": 5.866667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 92,
+				"tick": 353,
+				"time": 5.883333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 20.812711596489,
+						"posture": 32.4169487953186
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 93,
+				"tick": 361,
+				"time": 6.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 94,
+				"tick": 362,
+				"time": 6.033333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 95,
+				"tick": 362,
+				"time": 6.033333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 96,
+				"tick": 377,
+				"time": 6.283333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 97,
+				"tick": 378,
+				"time": 6.3
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 20.3996585607529,
+						"posture": 31.8662114143372
+					},
+					"kind": "light"
+				},
+				"seq": 98,
+				"tick": 386,
+				"time": 6.433333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 99,
+				"tick": 387,
+				"time": 6.45
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 100,
+				"tick": 387,
+				"time": 6.45
+			},
+			{
+				"action": "initiative_expired",
+				"data": {},
+				"seq": 101,
+				"tick": 396,
+				"time": 6.6
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 102,
+				"tick": 402,
+				"time": 6.7
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 103,
+				"tick": 403,
+				"time": 6.716667
+			},
+			{
+				"action": "anticipated_guard",
+				"data": {
+					"observed_serial": 84,
+					"predicted_impact": 6.86333333333331
+				},
+				"seq": 104,
+				"tick": 406,
+				"time": 6.766667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "DEFLECT"
+				},
+				"seq": 105,
+				"tick": 406,
+				"time": 6.766667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 20.5514976978302,
+						"posture": 32.0686635971069
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 106,
+				"tick": 411,
+				"time": 6.85
+			},
+			{
+				"action": "initiative_gained",
+				"data": {
+					"after": 7.01999999999998,
+					"reason": "deflection"
+				},
+				"seq": 107,
+				"tick": 411,
+				"time": 6.85
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 108,
+				"tick": 412,
+				"time": 6.866667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 109,
+				"tick": 412,
+				"time": 6.866667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 110,
+				"tick": 427,
+				"time": 7.116667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 111,
+				"tick": 428,
+				"time": 7.133333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 17.9349066019058,
+						"posture": 28.5798754692078
+					},
+					"kind": "light"
+				},
+				"seq": 112,
+				"tick": 436,
+				"time": 7.266667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 113,
+				"tick": 437,
+				"time": 7.283333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 114,
+				"tick": 437,
+				"time": 7.283333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 115,
+				"tick": 452,
+				"time": 7.533333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 116,
+				"tick": 453,
+				"time": 7.55
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.0610713344067,
+						"posture": 26.0814284458756
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 117,
+				"tick": 461,
+				"time": 7.683333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 118,
+				"tick": 462,
+				"time": 7.7
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 119,
+				"tick": 462,
+				"time": 7.7
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "GUARD"
+				},
+				"seq": 120,
+				"tick": 477,
+				"time": 7.95
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 121,
+				"tick": 478,
+				"time": 7.966667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 17.7843658328056,
+						"posture": 28.3791544437408
+					},
+					"kind": "light"
+				},
+				"seq": 122,
+				"tick": 486,
+				"time": 8.1
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 123,
+				"tick": 487,
+				"time": 8.116667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 124,
+				"tick": 487,
+				"time": 8.116667
+			},
+			{
+				"action": "initiative_expired",
+				"data": {},
+				"seq": 125,
+				"tick": 495,
+				"time": 8.25
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 126,
+				"tick": 502,
+				"time": 8.366667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 127,
+				"tick": 503,
+				"time": 8.383333
+			},
+			{
+				"action": "anticipated_guard",
+				"data": {
+					"observed_serial": 88,
+					"predicted_impact": 8.52999999999998
+				},
+				"seq": 128,
+				"tick": 506,
+				"time": 8.433333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "DEFLECT"
+				},
+				"seq": 129,
+				"tick": 506,
+				"time": 8.433333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 21.0262451171875,
+						"posture": 32.70166015625
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 130,
+				"tick": 510,
+				"time": 8.5
+			},
+			{
+				"action": "initiative_gained",
+				"data": {
+					"after": 8.67,
+					"reason": "deflection"
+				},
+				"seq": 131,
+				"tick": 510,
+				"time": 8.5
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 132,
+				"tick": 511,
+				"time": 8.516667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "RECOVER"
+				},
+				"seq": 133,
+				"tick": 511,
+				"time": 8.516667
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "oath_oathkeepers_exchange",
+					"phase": 1
+				},
+				"seq": 134,
+				"tick": 526,
+				"time": 8.766667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 45
+				},
+				"seq": 135,
+				"tick": 526,
+				"time": 8.766667
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.0,
+					"attack": "cross_cut",
+					"impact": 0.54,
+					"index": 0,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 45,
+					"weapon": "sword"
+				},
+				"seq": 136,
+				"tick": 526,
+				"time": 8.766667
+			},
+			{
+				"action": "initiative_counter",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 45
+				},
+				"seq": 137,
+				"tick": 526,
+				"time": 8.766667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "COUNTERATTACK"
+				},
+				"seq": 138,
+				"tick": 526,
+				"time": 8.766667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "ATTACK"
+				},
+				"seq": 139,
+				"tick": 526,
+				"time": 8.766667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 140,
+				"tick": 527,
+				"time": 8.783333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 16.2169101312757,
+						"posture": 26.2892135083675
+					},
+					"kind": "light"
+				},
+				"seq": 141,
+				"tick": 534,
+				"time": 8.9
+			},
+			{
+				"action": "committed_hit",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 45
+				},
+				"seq": 142,
+				"tick": 534,
+				"time": 8.9
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "cross_cut",
+					"move": "oath_oathkeepers_exchange",
+					"serial": 45
+				},
+				"seq": 143,
+				"tick": 559,
+				"time": 9.316667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 27.135715842247,
+						"posture": 31.8693895339966
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 144,
+				"tick": 559,
+				"time": 9.316667
+			},
+			{
+				"action": "initiative_yielded",
+				"data": {
+					"reason": "opponent_deflection"
+				},
+				"seq": 145,
+				"tick": 559,
+				"time": 9.316667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 46
+				},
+				"seq": 146,
+				"tick": 559,
+				"time": 9.316667
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.55,
+					"attack": "light_reverse",
+					"impact": 0.88,
+					"index": 1,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 46,
+					"weapon": "sword"
+				},
+				"seq": 147,
+				"tick": 559,
+				"time": 9.316667
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "light_reverse",
+					"move": "oath_oathkeepers_exchange",
+					"serial": 46
+				},
+				"seq": 148,
+				"tick": 579,
+				"time": 9.65
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 17.1050006449223,
+						"posture": 27.4733341932297
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 149,
+				"tick": 579,
+				"time": 9.65
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "interrupted recovery",
+					"state": "RECOVER"
+				},
+				"seq": 150,
+				"tick": 579,
+				"time": 9.65
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 47
+				},
+				"seq": 151,
+				"tick": 580,
+				"time": 9.666667
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.900000000000001,
+					"attack": "cross_cut",
+					"impact": 1.22,
+					"index": 2,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 47,
+					"weapon": "sword"
+				},
+				"seq": 152,
+				"tick": 580,
+				"time": 9.666667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "repeated attack",
+					"state": "ATTACK"
+				},
+				"seq": 153,
+				"tick": 580,
+				"time": 9.666667
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "cross_cut",
+					"move": "oath_oathkeepers_exchange",
+					"serial": 47
+				},
+				"seq": 154,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 24.8938047587872,
+						"posture": 29.3072054386139
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 155,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "initiative_yielded",
+				"data": {
+					"reason": "opponent_deflection"
+				},
+				"seq": 156,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "heavy",
+					"serial": 48
+				},
+				"seq": 157,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 1.23333333333333,
+					"attack": "heavy",
+					"impact": 1.82,
+					"index": 3,
+					"move": "oath_oathkeepers_exchange",
+					"serial": 48,
+					"weapon": "sword"
+				},
+				"seq": 158,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 48
+				},
+				"seq": 159,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 48
+				},
+				"seq": 160,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "oath_animation_marker",
+				"data": {
+					"serial": 48
+				},
+				"seq": 161,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "oath_contact",
+				"data": {
+					"kind": "heavy",
+					"move": "oath_oathkeepers_exchange",
+					"serial": 48
+				},
+				"seq": 162,
+				"tick": 636,
+				"time": 10.6
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 55.0728635787964,
+						"posture": 72.8410794734955
+					},
+					"kind": "heavy"
+				},
+				"seq": 163,
+				"tick": 636,
+				"time": 10.6
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 164,
+				"tick": 636,
+				"time": 10.6
+			},
+			{
+				"action": "move_recovery",
+				"data": {
+					"duration": 2.47,
+					"move": "oath_oathkeepers_exchange"
+				},
+				"seq": 165,
+				"tick": 675,
+				"time": 11.25
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "oath_oathkeepers_exchange",
+					"reason": "finished"
+				},
+				"seq": 166,
+				"tick": 675,
+				"time": 11.25
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 167,
+				"tick": 676,
+				"time": 11.266667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "PRESSURE"
+				},
+				"seq": 168,
+				"tick": 676,
+				"time": 11.266667
+			},
+			{
+				"action": "ai_choice",
+				"data": {
+					"attack": "cross_cut",
+					"phase": 1
+				},
+				"seq": 169,
+				"tick": 676,
+				"time": 11.266667
+			},
+			{
+				"action": "move_started",
+				"data": {
+					"move": "oath_silent_draw",
+					"phase": 1
+				},
+				"seq": 170,
+				"tick": 676,
+				"time": 11.266667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 49
+				},
+				"seq": 171,
+				"tick": 676,
+				"time": 11.266667
+			},
+			{
+				"action": "move_step",
+				"data": {
+					"at": 0.0,
+					"attack": "cross_cut",
+					"impact": 0.82,
+					"index": 0,
+					"move": "oath_silent_draw",
+					"serial": 49,
+					"weapon": "sword"
+				},
+				"seq": 172,
+				"tick": 676,
+				"time": 11.266667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "ATTACK"
+				},
+				"seq": 173,
+				"tick": 676,
+				"time": 11.266667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 174,
+				"tick": 677,
+				"time": 11.283333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 20.9522236585617,
+						"posture": 32.6029648780823
+					},
+					"kind": "light"
+				},
+				"seq": 175,
+				"tick": 682,
+				"time": 11.366667
+			},
+			{
+				"action": "hit_interrupt",
+				"data": {
+					"kind": "cross_cut",
+					"serial": 49
+				},
+				"seq": 176,
+				"tick": 682,
+				"time": 11.366667
+			},
+			{
+				"action": "move_finished",
+				"data": {
+					"move": "oath_silent_draw",
+					"reason": "interrupted"
+				},
+				"seq": 177,
+				"tick": 682,
+				"time": 11.366667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 178,
+				"tick": 683,
+				"time": 11.383333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "lowered guard",
+					"state": "RECOVER"
+				},
+				"seq": 179,
+				"tick": 683,
+				"time": 11.383333
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "attack recovery",
+					"state": "CIRCLE"
+				},
+				"seq": 180,
+				"tick": 701,
+				"time": 11.683333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 181,
+				"tick": 702,
+				"time": 11.7
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "GUARD"
+				},
+				"seq": 182,
+				"tick": 708,
+				"time": 11.8
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 18.1079137176275,
+						"posture": 26.1438849568367
+					},
+					"kind": "advancing"
+				},
+				"seq": 183,
+				"tick": 708,
+				"time": 11.8
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 184,
+				"tick": 709,
+				"time": 11.816667
+			},
+			{
+				"action": "ai_state",
+				"data": {
+					"opening": "none",
+					"state": "RECOVER"
+				},
+				"seq": 185,
+				"tick": 709,
+				"time": 11.816667
+			}
+		],
+		"player": [
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 556,
+				"tick": 427,
+				"time": 7.116667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 427,
+					"payload": {},
+					"sequence": 2313
+				},
+				"seq": 557,
+				"tick": 427,
+				"time": 7.116667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 428,
+					"payload": {},
+					"sequence": 2314
+				},
+				"seq": 558,
+				"tick": 428,
+				"time": 7.133333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 429,
+					"payload": {},
+					"sequence": 2315
+				},
+				"seq": 559,
+				"tick": 429,
+				"time": 7.15
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 430,
+					"payload": {},
+					"sequence": 2316
+				},
+				"seq": 560,
+				"tick": 430,
+				"time": 7.166667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 431,
+					"payload": {},
+					"sequence": 2317
+				},
+				"seq": 561,
+				"tick": 431,
+				"time": 7.183333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 432,
+					"payload": {},
+					"sequence": 2318
+				},
+				"seq": 562,
+				"tick": 432,
+				"time": 7.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 433,
+					"payload": {},
+					"sequence": 2319
+				},
+				"seq": 563,
+				"tick": 433,
+				"time": 7.216667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 434,
+					"payload": {},
+					"sequence": 2320
+				},
+				"seq": 564,
+				"tick": 434,
+				"time": 7.233333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 435,
+					"payload": {},
+					"sequence": 2321
+				},
+				"seq": 565,
+				"tick": 435,
+				"time": 7.25
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 436,
+					"payload": {},
+					"sequence": 2322
+				},
+				"seq": 566,
+				"tick": 436,
+				"time": 7.266667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 17.9349066019058,
+						"posture": 28.5798754692078
+					},
+					"kind": "light"
+				},
+				"seq": 567,
+				"tick": 437,
+				"time": 7.283333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 437,
+					"payload": {},
+					"sequence": 2323
+				},
+				"seq": 568,
+				"tick": 437,
+				"time": 7.283333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 438,
+					"payload": {},
+					"sequence": 2324
+				},
+				"seq": 569,
+				"tick": 438,
+				"time": 7.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 439,
+					"payload": {},
+					"sequence": 2325
+				},
+				"seq": 570,
+				"tick": 439,
+				"time": 7.316667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 440,
+					"payload": {},
+					"sequence": 2326
+				},
+				"seq": 571,
+				"tick": 440,
+				"time": 7.333333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 441,
+					"payload": {},
+					"sequence": 2327
+				},
+				"seq": 572,
+				"tick": 441,
+				"time": 7.35
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 442,
+					"payload": {},
+					"sequence": 2328
+				},
+				"seq": 573,
+				"tick": 442,
+				"time": 7.366667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 443,
+					"payload": {},
+					"sequence": 2329
+				},
+				"seq": 574,
+				"tick": 443,
+				"time": 7.383333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 444,
+					"payload": {},
+					"sequence": 2330
+				},
+				"seq": 575,
+				"tick": 444,
+				"time": 7.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 445,
+					"payload": {},
+					"sequence": 2331
+				},
+				"seq": 576,
+				"tick": 445,
+				"time": 7.416667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 446,
+					"payload": {},
+					"sequence": 2332
+				},
+				"seq": 577,
+				"tick": 446,
+				"time": 7.433333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 447,
+					"payload": {},
+					"sequence": 2333
+				},
+				"seq": 578,
+				"tick": 447,
+				"time": 7.45
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 579,
+				"tick": 448,
+				"time": 7.466667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 448,
+					"payload": {},
+					"sequence": 2334
+				},
+				"seq": 580,
+				"tick": 448,
+				"time": 7.466667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 449,
+					"payload": {},
+					"sequence": 2335
+				},
+				"seq": 581,
+				"tick": 449,
+				"time": 7.483333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 449,
+					"payload": {},
+					"sequence": 2336
+				},
+				"seq": 582,
+				"tick": 449,
+				"time": 7.483333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 449,
+					"payload": {},
+					"sequence": 2337
+				},
+				"seq": 583,
+				"tick": 449,
+				"time": 7.483333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "CHARGING"
+				},
+				"seq": 584,
+				"tick": 450,
+				"time": 7.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 450,
+					"payload": {},
+					"sequence": 2338
+				},
+				"seq": 585,
+				"tick": 450,
+				"time": 7.5
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 451,
+					"payload": {},
+					"sequence": 2339
+				},
+				"seq": 586,
+				"tick": 451,
+				"time": 7.516667
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 87
+				},
+				"seq": 587,
+				"tick": 451,
+				"time": 7.516667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 451,
+					"payload": {},
+					"sequence": 2340
+				},
+				"seq": 588,
+				"tick": 451,
+				"time": 7.516667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 589,
+				"tick": 452,
+				"time": 7.533333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 452,
+					"payload": {},
+					"sequence": 2341
+				},
+				"seq": 590,
+				"tick": 452,
+				"time": 7.533333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 453,
+					"payload": {},
+					"sequence": 2342
+				},
+				"seq": 591,
+				"tick": 453,
+				"time": 7.55
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 454,
+					"payload": {},
+					"sequence": 2343
+				},
+				"seq": 592,
+				"tick": 454,
+				"time": 7.566667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 455,
+					"payload": {},
+					"sequence": 2344
+				},
+				"seq": 593,
+				"tick": 455,
+				"time": 7.583333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 456,
+					"payload": {},
+					"sequence": 2345
+				},
+				"seq": 594,
+				"tick": 456,
+				"time": 7.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 457,
+					"payload": {},
+					"sequence": 2346
+				},
+				"seq": 595,
+				"tick": 457,
+				"time": 7.616667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 458,
+					"payload": {},
+					"sequence": 2347
+				},
+				"seq": 596,
+				"tick": 458,
+				"time": 7.633333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 459,
+					"payload": {},
+					"sequence": 2348
+				},
+				"seq": 597,
+				"tick": 459,
+				"time": 7.65
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 460,
+					"payload": {},
+					"sequence": 2349
+				},
+				"seq": 598,
+				"tick": 460,
+				"time": 7.666667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 461,
+					"payload": {},
+					"sequence": 2350
+				},
+				"seq": 599,
+				"tick": 461,
+				"time": 7.683333
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 16.0610713344067,
+						"posture": 26.0814284458756
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 600,
+				"tick": 462,
+				"time": 7.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 462,
+					"payload": {},
+					"sequence": 2351
+				},
+				"seq": 601,
+				"tick": 462,
+				"time": 7.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 463,
+					"payload": {},
+					"sequence": 2352
+				},
+				"seq": 602,
+				"tick": 463,
+				"time": 7.716667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 464,
+					"payload": {},
+					"sequence": 2353
+				},
+				"seq": 603,
+				"tick": 464,
+				"time": 7.733333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 465,
+					"payload": {},
+					"sequence": 2354
+				},
+				"seq": 604,
+				"tick": 465,
+				"time": 7.75
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 466,
+					"payload": {},
+					"sequence": 2355
+				},
+				"seq": 605,
+				"tick": 466,
+				"time": 7.766667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 467,
+					"payload": {},
+					"sequence": 2356
+				},
+				"seq": 606,
+				"tick": 467,
+				"time": 7.783333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 468,
+					"payload": {},
+					"sequence": 2357
+				},
+				"seq": 607,
+				"tick": 468,
+				"time": 7.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 469,
+					"payload": {},
+					"sequence": 2358
+				},
+				"seq": 608,
+				"tick": 469,
+				"time": 7.816667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 470,
+					"payload": {},
+					"sequence": 2359
+				},
+				"seq": 609,
+				"tick": 470,
+				"time": 7.833333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 471,
+					"payload": {},
+					"sequence": 2360
+				},
+				"seq": 610,
+				"tick": 471,
+				"time": 7.85
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 472,
+					"payload": {},
+					"sequence": 2361
+				},
+				"seq": 611,
+				"tick": 472,
+				"time": 7.866667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 612,
+				"tick": 473,
+				"time": 7.883333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 473,
+					"payload": {},
+					"sequence": 2362
+				},
+				"seq": 613,
+				"tick": 473,
+				"time": 7.883333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 474,
+					"payload": {},
+					"sequence": 2363
+				},
+				"seq": 614,
+				"tick": 474,
+				"time": 7.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 474,
+					"payload": {},
+					"sequence": 2364
+				},
+				"seq": 615,
+				"tick": 474,
+				"time": 7.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 474,
+					"payload": {},
+					"sequence": 2365
+				},
+				"seq": 616,
+				"tick": 474,
+				"time": 7.9
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "CHARGING"
+				},
+				"seq": 617,
+				"tick": 475,
+				"time": 7.916667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 475,
+					"payload": {},
+					"sequence": 2366
+				},
+				"seq": 618,
+				"tick": 475,
+				"time": 7.916667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 476,
+					"payload": {},
+					"sequence": 2367
+				},
+				"seq": 619,
+				"tick": 476,
+				"time": 7.933333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 88
+				},
+				"seq": 620,
+				"tick": 476,
+				"time": 7.933333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 476,
+					"payload": {},
+					"sequence": 2368
+				},
+				"seq": 621,
+				"tick": 476,
+				"time": 7.933333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 622,
+				"tick": 477,
+				"time": 7.95
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 477,
+					"payload": {},
+					"sequence": 2369
+				},
+				"seq": 623,
+				"tick": 477,
+				"time": 7.95
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 478,
+					"payload": {},
+					"sequence": 2370
+				},
+				"seq": 624,
+				"tick": 478,
+				"time": 7.966667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 479,
+					"payload": {},
+					"sequence": 2371
+				},
+				"seq": 625,
+				"tick": 479,
+				"time": 7.983333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 480,
+					"payload": {},
+					"sequence": 2372
+				},
+				"seq": 626,
+				"tick": 480,
+				"time": 8.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 481,
+					"payload": {},
+					"sequence": 2373
+				},
+				"seq": 627,
+				"tick": 481,
+				"time": 8.016667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 482,
+					"payload": {},
+					"sequence": 2374
+				},
+				"seq": 628,
+				"tick": 482,
+				"time": 8.033333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 483,
+					"payload": {},
+					"sequence": 2375
+				},
+				"seq": 629,
+				"tick": 483,
+				"time": 8.05
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 484,
+					"payload": {},
+					"sequence": 2376
+				},
+				"seq": 630,
+				"tick": 484,
+				"time": 8.066667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 485,
+					"payload": {},
+					"sequence": 2377
+				},
+				"seq": 631,
+				"tick": 485,
+				"time": 8.083333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 486,
+					"payload": {},
+					"sequence": 2378
+				},
+				"seq": 632,
+				"tick": 486,
+				"time": 8.1
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 17.7843658328056,
+						"posture": 28.3791544437408
+					},
+					"kind": "light"
+				},
+				"seq": 633,
+				"tick": 487,
+				"time": 8.116667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 487,
+					"payload": {},
+					"sequence": 2379
+				},
+				"seq": 634,
+				"tick": 487,
+				"time": 8.116667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 488,
+					"payload": {},
+					"sequence": 2380
+				},
+				"seq": 635,
+				"tick": 488,
+				"time": 8.133333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 489,
+					"payload": {},
+					"sequence": 2381
+				},
+				"seq": 636,
+				"tick": 489,
+				"time": 8.15
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 490,
+					"payload": {},
+					"sequence": 2382
+				},
+				"seq": 637,
+				"tick": 490,
+				"time": 8.166667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 491,
+					"payload": {},
+					"sequence": 2383
+				},
+				"seq": 638,
+				"tick": 491,
+				"time": 8.183333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 492,
+					"payload": {},
+					"sequence": 2384
+				},
+				"seq": 639,
+				"tick": 492,
+				"time": 8.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 493,
+					"payload": {},
+					"sequence": 2385
+				},
+				"seq": 640,
+				"tick": 493,
+				"time": 8.216667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 494,
+					"payload": {},
+					"sequence": 2386
+				},
+				"seq": 641,
+				"tick": 494,
+				"time": 8.233333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 495,
+					"payload": {},
+					"sequence": 2387
+				},
+				"seq": 642,
+				"tick": 495,
+				"time": 8.25
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 496,
+					"payload": {},
+					"sequence": 2388
+				},
+				"seq": 643,
+				"tick": 496,
+				"time": 8.266667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 497,
+					"payload": {},
+					"sequence": 2389
+				},
+				"seq": 644,
+				"tick": 497,
+				"time": 8.283333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 645,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 498,
+					"payload": {},
+					"sequence": 2390
+				},
+				"seq": 646,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 498,
+					"payload": {},
+					"sequence": 2391
+				},
+				"seq": 647,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 498,
+					"payload": {},
+					"sequence": 2392
+				},
+				"seq": 648,
+				"tick": 498,
+				"time": 8.3
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "CHARGING"
+				},
+				"seq": 649,
+				"tick": 499,
+				"time": 8.316667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 499,
+					"payload": {},
+					"sequence": 2393
+				},
+				"seq": 650,
+				"tick": 499,
+				"time": 8.316667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 500,
+					"payload": {},
+					"sequence": 2394
+				},
+				"seq": 651,
+				"tick": 500,
+				"time": 8.333333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light_reverse",
+					"serial": 89
+				},
+				"seq": 652,
+				"tick": 500,
+				"time": 8.333333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 500,
+					"payload": {},
+					"sequence": 2395
+				},
+				"seq": 653,
+				"tick": 500,
+				"time": 8.333333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 654,
+				"tick": 501,
+				"time": 8.35
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 501,
+					"payload": {},
+					"sequence": 2396
+				},
+				"seq": 655,
+				"tick": 501,
+				"time": 8.35
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 502,
+					"payload": {},
+					"sequence": 2397
+				},
+				"seq": 656,
+				"tick": 502,
+				"time": 8.366667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 503,
+					"payload": {},
+					"sequence": 2398
+				},
+				"seq": 657,
+				"tick": 503,
+				"time": 8.383333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 504,
+					"payload": {},
+					"sequence": 2399
+				},
+				"seq": 658,
+				"tick": 504,
+				"time": 8.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 505,
+					"payload": {},
+					"sequence": 2400
+				},
+				"seq": 659,
+				"tick": 505,
+				"time": 8.416667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 506,
+					"payload": {},
+					"sequence": 2401
+				},
+				"seq": 660,
+				"tick": 506,
+				"time": 8.433333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 507,
+					"payload": {},
+					"sequence": 2402
+				},
+				"seq": 661,
+				"tick": 507,
+				"time": 8.45
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 508,
+					"payload": {},
+					"sequence": 2403
+				},
+				"seq": 662,
+				"tick": 508,
+				"time": 8.466667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 509,
+					"payload": {},
+					"sequence": 2404
+				},
+				"seq": 663,
+				"tick": 509,
+				"time": 8.483333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 510,
+					"payload": {},
+					"sequence": 2405
+				},
+				"seq": 664,
+				"tick": 510,
+				"time": 8.5
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 21.0262451171875,
+						"posture": 32.70166015625
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 665,
+				"tick": 511,
+				"time": 8.516667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 511,
+					"payload": {},
+					"sequence": 2406
+				},
+				"seq": 666,
+				"tick": 511,
+				"time": 8.516667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 512,
+					"payload": {},
+					"sequence": 2407
+				},
+				"seq": 667,
+				"tick": 512,
+				"time": 8.533333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 513,
+					"payload": {},
+					"sequence": 2408
+				},
+				"seq": 668,
+				"tick": 513,
+				"time": 8.55
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 514,
+					"payload": {},
+					"sequence": 2409
+				},
+				"seq": 669,
+				"tick": 514,
+				"time": 8.566667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 515,
+					"payload": {},
+					"sequence": 2410
+				},
+				"seq": 670,
+				"tick": 515,
+				"time": 8.583333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 516,
+					"payload": {},
+					"sequence": 2411
+				},
+				"seq": 671,
+				"tick": 516,
+				"time": 8.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 517,
+					"payload": {},
+					"sequence": 2412
+				},
+				"seq": 672,
+				"tick": 517,
+				"time": 8.616667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 518,
+					"payload": {},
+					"sequence": 2413
+				},
+				"seq": 673,
+				"tick": 518,
+				"time": 8.633333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 519,
+					"payload": {},
+					"sequence": 2414
+				},
+				"seq": 674,
+				"tick": 519,
+				"time": 8.65
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 520,
+					"payload": {},
+					"sequence": 2415
+				},
+				"seq": 675,
+				"tick": 520,
+				"time": 8.666667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 521,
+					"payload": {},
+					"sequence": 2416
+				},
+				"seq": 676,
+				"tick": 521,
+				"time": 8.683333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 677,
+				"tick": 522,
+				"time": 8.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 522,
+					"payload": {},
+					"sequence": 2417
+				},
+				"seq": 678,
+				"tick": 522,
+				"time": 8.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 522,
+					"payload": {},
+					"sequence": 2418
+				},
+				"seq": 679,
+				"tick": 522,
+				"time": 8.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 522,
+					"payload": {},
+					"sequence": 2419
+				},
+				"seq": 680,
+				"tick": 522,
+				"time": 8.7
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "CHARGING"
+				},
+				"seq": 681,
+				"tick": 523,
+				"time": 8.716667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 523,
+					"payload": {},
+					"sequence": 2420
+				},
+				"seq": 682,
+				"tick": 523,
+				"time": 8.716667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 524,
+					"payload": {},
+					"sequence": 2421
+				},
+				"seq": 683,
+				"tick": 524,
+				"time": 8.733333
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 90
+				},
+				"seq": 684,
+				"tick": 524,
+				"time": 8.733333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 524,
+					"payload": {},
+					"sequence": 2422
+				},
+				"seq": 685,
+				"tick": 524,
+				"time": 8.733333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 686,
+				"tick": 525,
+				"time": 8.75
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 525,
+					"payload": {},
+					"sequence": 2423
+				},
+				"seq": 687,
+				"tick": 525,
+				"time": 8.75
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 526,
+					"payload": {},
+					"sequence": 2424
+				},
+				"seq": 688,
+				"tick": 526,
+				"time": 8.766667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 527,
+					"payload": {},
+					"sequence": 2425
+				},
+				"seq": 689,
+				"tick": 527,
+				"time": 8.783333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 528,
+					"payload": {},
+					"sequence": 2426
+				},
+				"seq": 690,
+				"tick": 528,
+				"time": 8.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 529,
+					"payload": {},
+					"sequence": 2427
+				},
+				"seq": 691,
+				"tick": 529,
+				"time": 8.816667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 530,
+					"payload": {},
+					"sequence": 2428
+				},
+				"seq": 692,
+				"tick": 530,
+				"time": 8.833333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 531,
+					"payload": {},
+					"sequence": 2429
+				},
+				"seq": 693,
+				"tick": 531,
+				"time": 8.85
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 532,
+					"payload": {},
+					"sequence": 2430
+				},
+				"seq": 694,
+				"tick": 532,
+				"time": 8.866667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 533,
+					"payload": {},
+					"sequence": 2431
+				},
+				"seq": 695,
+				"tick": 533,
+				"time": 8.883333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 534,
+					"payload": {},
+					"sequence": 2432
+				},
+				"seq": 696,
+				"tick": 534,
+				"time": 8.9
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 16.2169101312757,
+						"posture": 26.2892135083675
+					},
+					"kind": "light"
+				},
+				"seq": 697,
+				"tick": 535,
+				"time": 8.916667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 535,
+					"payload": {},
+					"sequence": 2433
+				},
+				"seq": 698,
+				"tick": 535,
+				"time": 8.916667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 699,
+				"tick": 546,
+				"time": 9.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_down",
+					"input_tick": 549,
+					"payload": {},
+					"sequence": 2434
+				},
+				"seq": 700,
+				"tick": 549,
+				"time": 9.15
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 701,
+				"tick": 550,
+				"time": 9.166667
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 27.135715842247,
+						"posture": 31.8693895339966
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 702,
+				"tick": 559,
+				"time": 9.316667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 703,
+				"tick": 560,
+				"time": 9.333333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 704,
+				"tick": 576,
+				"time": 9.6
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 17.1050006449223,
+						"posture": 27.4733341932297
+					},
+					"kind": "light_reverse"
+				},
+				"seq": 705,
+				"tick": 579,
+				"time": 9.65
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 706,
+				"tick": 580,
+				"time": 9.666667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 589,
+					"payload": {},
+					"sequence": 2435
+				},
+				"seq": 707,
+				"tick": 589,
+				"time": 9.816667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 589,
+					"payload": {},
+					"sequence": 2436
+				},
+				"seq": 708,
+				"tick": 589,
+				"time": 9.816667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 589,
+					"payload": {},
+					"sequence": 2437
+				},
+				"seq": 709,
+				"tick": 589,
+				"time": 9.816667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_down",
+					"input_tick": 590,
+					"payload": {},
+					"sequence": 2438
+				},
+				"seq": 710,
+				"tick": 590,
+				"time": 9.833333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 591,
+					"payload": {},
+					"sequence": 2439
+				},
+				"seq": 711,
+				"tick": 591,
+				"time": 9.85
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_down",
+					"input_tick": 591,
+					"payload": {},
+					"sequence": 2440
+				},
+				"seq": 712,
+				"tick": 591,
+				"time": 9.85
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_down",
+					"input_tick": 592,
+					"payload": {},
+					"sequence": 2441
+				},
+				"seq": 713,
+				"tick": 592,
+				"time": 9.866667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_down",
+					"input_tick": 593,
+					"payload": {},
+					"sequence": 2442
+				},
+				"seq": 714,
+				"tick": 593,
+				"time": 9.883333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_down",
+					"input_tick": 594,
+					"payload": {},
+					"sequence": 2443
+				},
+				"seq": 715,
+				"tick": 594,
+				"time": 9.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_down",
+					"input_tick": 595,
+					"payload": {},
+					"sequence": 2444
+				},
+				"seq": 716,
+				"tick": 595,
+				"time": 9.916667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 717,
+				"tick": 596,
+				"time": 9.933333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 24.8938047587872,
+						"posture": 29.3072054386139
+					},
+					"kind": "cross_cut"
+				},
+				"seq": 718,
+				"tick": 600,
+				"time": 10.0
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 719,
+				"tick": 601,
+				"time": 10.016667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "GUARDING"
+				},
+				"seq": 720,
+				"tick": 617,
+				"time": 10.283333
+			},
+			{
+				"action": "incoming",
+				"data": {
+					"damage": {
+						"hp": 55.0728635787964,
+						"posture": 72.8410794734955
+					},
+					"kind": "heavy"
+				},
+				"seq": 721,
+				"tick": 636,
+				"time": 10.6
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "HIT"
+				},
+				"seq": 722,
+				"tick": 637,
+				"time": 10.616667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 646,
+					"payload": {},
+					"sequence": 2445
+				},
+				"seq": 723,
+				"tick": 646,
+				"time": 10.766667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 646,
+					"payload": {},
+					"sequence": 2446
+				},
+				"seq": 724,
+				"tick": 646,
+				"time": 10.766667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 646,
+					"payload": {},
+					"sequence": 2447
+				},
+				"seq": 725,
+				"tick": 646,
+				"time": 10.766667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 647,
+					"payload": {},
+					"sequence": 2448
+				},
+				"seq": 726,
+				"tick": 647,
+				"time": 10.783333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 648,
+					"payload": {},
+					"sequence": 2449
+				},
+				"seq": 727,
+				"tick": 648,
+				"time": 10.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 648,
+					"payload": {},
+					"sequence": 2450
+				},
+				"seq": 728,
+				"tick": 648,
+				"time": 10.8
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 649,
+					"payload": {},
+					"sequence": 2451
+				},
+				"seq": 729,
+				"tick": 649,
+				"time": 10.816667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 650,
+					"payload": {},
+					"sequence": 2452
+				},
+				"seq": 730,
+				"tick": 650,
+				"time": 10.833333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 651,
+					"payload": {},
+					"sequence": 2453
+				},
+				"seq": 731,
+				"tick": 651,
+				"time": 10.85
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 652,
+					"payload": {},
+					"sequence": 2454
+				},
+				"seq": 732,
+				"tick": 652,
+				"time": 10.866667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 733,
+				"tick": 653,
+				"time": 10.883333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 653,
+					"payload": {},
+					"sequence": 2455
+				},
+				"seq": 734,
+				"tick": 653,
+				"time": 10.883333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 654,
+					"payload": {},
+					"sequence": 2456
+				},
+				"seq": 735,
+				"tick": 654,
+				"time": 10.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 655,
+					"payload": {},
+					"sequence": 2457
+				},
+				"seq": 736,
+				"tick": 655,
+				"time": 10.916667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 656,
+					"payload": {},
+					"sequence": 2458
+				},
+				"seq": 737,
+				"tick": 656,
+				"time": 10.933333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 657,
+					"payload": {},
+					"sequence": 2459
+				},
+				"seq": 738,
+				"tick": 657,
+				"time": 10.95
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 658,
+					"payload": {},
+					"sequence": 2460
+				},
+				"seq": 739,
+				"tick": 658,
+				"time": 10.966667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 659,
+					"payload": {},
+					"sequence": 2461
+				},
+				"seq": 740,
+				"tick": 659,
+				"time": 10.983333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 660,
+					"payload": {},
+					"sequence": 2462
+				},
+				"seq": 741,
+				"tick": 660,
+				"time": 11.0
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 661,
+					"payload": {},
+					"sequence": 2463
+				},
+				"seq": 742,
+				"tick": 661,
+				"time": 11.016667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 662,
+					"payload": {},
+					"sequence": 2464
+				},
+				"seq": 743,
+				"tick": 662,
+				"time": 11.033333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 663,
+					"payload": {},
+					"sequence": 2465
+				},
+				"seq": 744,
+				"tick": 663,
+				"time": 11.05
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 664,
+					"payload": {},
+					"sequence": 2466
+				},
+				"seq": 745,
+				"tick": 664,
+				"time": 11.066667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 665,
+					"payload": {},
+					"sequence": 2467
+				},
+				"seq": 746,
+				"tick": 665,
+				"time": 11.083333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 666,
+					"payload": {},
+					"sequence": 2468
+				},
+				"seq": 747,
+				"tick": 666,
+				"time": 11.1
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 667,
+					"payload": {},
+					"sequence": 2469
+				},
+				"seq": 748,
+				"tick": 667,
+				"time": 11.116667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 668,
+					"payload": {},
+					"sequence": 2470
+				},
+				"seq": 749,
+				"tick": 668,
+				"time": 11.133333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 669,
+					"payload": {},
+					"sequence": 2471
+				},
+				"seq": 750,
+				"tick": 669,
+				"time": 11.15
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 670,
+					"payload": {},
+					"sequence": 2472
+				},
+				"seq": 751,
+				"tick": 670,
+				"time": 11.166667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 670,
+					"payload": {},
+					"sequence": 2473
+				},
+				"seq": 752,
+				"tick": 670,
+				"time": 11.166667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 670,
+					"payload": {},
+					"sequence": 2474
+				},
+				"seq": 753,
+				"tick": 670,
+				"time": 11.166667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "CHARGING"
+				},
+				"seq": 754,
+				"tick": 671,
+				"time": 11.183333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 671,
+					"payload": {},
+					"sequence": 2475
+				},
+				"seq": 755,
+				"tick": 671,
+				"time": 11.183333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 672,
+					"payload": {},
+					"sequence": 2476
+				},
+				"seq": 756,
+				"tick": 672,
+				"time": 11.2
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "light",
+					"serial": 91
+				},
+				"seq": 757,
+				"tick": 672,
+				"time": 11.2
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 672,
+					"payload": {},
+					"sequence": 2477
+				},
+				"seq": 758,
+				"tick": 672,
+				"time": 11.2
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 759,
+				"tick": 673,
+				"time": 11.216667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 673,
+					"payload": {},
+					"sequence": 2478
+				},
+				"seq": 760,
+				"tick": 673,
+				"time": 11.216667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 674,
+					"payload": {},
+					"sequence": 2479
+				},
+				"seq": 761,
+				"tick": 674,
+				"time": 11.233333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 675,
+					"payload": {},
+					"sequence": 2480
+				},
+				"seq": 762,
+				"tick": 675,
+				"time": 11.25
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 676,
+					"payload": {},
+					"sequence": 2481
+				},
+				"seq": 763,
+				"tick": 676,
+				"time": 11.266667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 677,
+					"payload": {},
+					"sequence": 2482
+				},
+				"seq": 764,
+				"tick": 677,
+				"time": 11.283333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 678,
+					"payload": {},
+					"sequence": 2483
+				},
+				"seq": 765,
+				"tick": 678,
+				"time": 11.3
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 679,
+					"payload": {},
+					"sequence": 2484
+				},
+				"seq": 766,
+				"tick": 679,
+				"time": 11.316667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 680,
+					"payload": {},
+					"sequence": 2485
+				},
+				"seq": 767,
+				"tick": 680,
+				"time": 11.333333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 681,
+					"payload": {},
+					"sequence": 2486
+				},
+				"seq": 768,
+				"tick": 681,
+				"time": 11.35
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 682,
+					"payload": {},
+					"sequence": 2487
+				},
+				"seq": 769,
+				"tick": 682,
+				"time": 11.366667
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 20.9522236585617,
+						"posture": 32.6029648780823
+					},
+					"kind": "light"
+				},
+				"seq": 770,
+				"tick": 683,
+				"time": 11.383333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 683,
+					"payload": {},
+					"sequence": 2488
+				},
+				"seq": 771,
+				"tick": 683,
+				"time": 11.383333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 684,
+					"payload": {},
+					"sequence": 2489
+				},
+				"seq": 772,
+				"tick": 684,
+				"time": 11.4
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 685,
+					"payload": {},
+					"sequence": 2490
+				},
+				"seq": 773,
+				"tick": 685,
+				"time": 11.416667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 693,
+					"payload": {},
+					"sequence": 2491
+				},
+				"seq": 774,
+				"tick": 693,
+				"time": 11.55
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "IDLE"
+				},
+				"seq": 775,
+				"tick": 694,
+				"time": 11.566667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 694,
+					"payload": {},
+					"sequence": 2492
+				},
+				"seq": 776,
+				"tick": 694,
+				"time": 11.566667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 694,
+					"payload": {},
+					"sequence": 2493
+				},
+				"seq": 777,
+				"tick": 694,
+				"time": 11.566667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 694,
+					"payload": {},
+					"sequence": 2494
+				},
+				"seq": 778,
+				"tick": 694,
+				"time": 11.566667
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "CHARGING"
+				},
+				"seq": 779,
+				"tick": 695,
+				"time": 11.583333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 695,
+					"payload": {},
+					"sequence": 2495
+				},
+				"seq": 780,
+				"tick": 695,
+				"time": 11.583333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_up",
+					"input_tick": 696,
+					"payload": {},
+					"sequence": 2496
+				},
+				"seq": 781,
+				"tick": 696,
+				"time": 11.6
+			},
+			{
+				"action": "attack",
+				"data": {
+					"kind": "advancing",
+					"serial": 92
+				},
+				"seq": 782,
+				"tick": 696,
+				"time": 11.6
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 696,
+					"payload": {},
+					"sequence": 2497
+				},
+				"seq": 783,
+				"tick": 696,
+				"time": 11.6
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "ATTACKING"
+				},
+				"seq": 784,
+				"tick": 697,
+				"time": 11.616667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 697,
+					"payload": {},
+					"sequence": 2498
+				},
+				"seq": 785,
+				"tick": 697,
+				"time": 11.616667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 698,
+					"payload": {},
+					"sequence": 2499
+				},
+				"seq": 786,
+				"tick": 698,
+				"time": 11.633333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 699,
+					"payload": {},
+					"sequence": 2500
+				},
+				"seq": 787,
+				"tick": 699,
+				"time": 11.65
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 700,
+					"payload": {},
+					"sequence": 2501
+				},
+				"seq": 788,
+				"tick": 700,
+				"time": 11.666667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 701,
+					"payload": {},
+					"sequence": 2502
+				},
+				"seq": 789,
+				"tick": 701,
+				"time": 11.683333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 702,
+					"payload": {},
+					"sequence": 2503
+				},
+				"seq": 790,
+				"tick": 702,
+				"time": 11.7
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 703,
+					"payload": {},
+					"sequence": 2504
+				},
+				"seq": 791,
+				"tick": 703,
+				"time": 11.716667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 704,
+					"payload": {},
+					"sequence": 2505
+				},
+				"seq": 792,
+				"tick": 704,
+				"time": 11.733333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 705,
+					"payload": {},
+					"sequence": 2506
+				},
+				"seq": 793,
+				"tick": 705,
+				"time": 11.75
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 706,
+					"payload": {},
+					"sequence": 2507
+				},
+				"seq": 794,
+				"tick": 706,
+				"time": 11.766667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 707,
+					"payload": {},
+					"sequence": 2508
+				},
+				"seq": 795,
+				"tick": 707,
+				"time": 11.783333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 708,
+					"payload": {},
+					"sequence": 2509
+				},
+				"seq": 796,
+				"tick": 708,
+				"time": 11.8
+			},
+			{
+				"action": "hit_attempt",
+				"data": {
+					"damage": {
+						"hp": 18.1079137176275,
+						"posture": 26.1438849568367
+					},
+					"kind": "advancing"
+				},
+				"seq": 797,
+				"tick": 709,
+				"time": 11.816667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 709,
+					"payload": {},
+					"sequence": 2510
+				},
+				"seq": 798,
+				"tick": 709,
+				"time": 11.816667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 710,
+					"payload": {},
+					"sequence": 2511
+				},
+				"seq": 799,
+				"tick": 710,
+				"time": 11.833333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 711,
+					"payload": {},
+					"sequence": 2512
+				},
+				"seq": 800,
+				"tick": 711,
+				"time": 11.85
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 712,
+					"payload": {},
+					"sequence": 2513
+				},
+				"seq": 801,
+				"tick": 712,
+				"time": 11.866667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 713,
+					"payload": {},
+					"sequence": 2514
+				},
+				"seq": 802,
+				"tick": 713,
+				"time": 11.883333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 714,
+					"payload": {},
+					"sequence": 2515
+				},
+				"seq": 803,
+				"tick": 714,
+				"time": 11.9
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 715,
+					"payload": {},
+					"sequence": 2516
+				},
+				"seq": 804,
+				"tick": 715,
+				"time": 11.916667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 716,
+					"payload": {},
+					"sequence": 2517
+				},
+				"seq": 805,
+				"tick": 716,
+				"time": 11.933333
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 717,
+					"payload": {},
+					"sequence": 2518
+				},
+				"seq": 806,
+				"tick": 717,
+				"time": 11.95
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 718,
+					"payload": {},
+					"sequence": 2519
+				},
+				"seq": 807,
+				"tick": 718,
+				"time": 11.966667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 718,
+					"payload": {},
+					"sequence": 2520
+				},
+				"seq": 808,
+				"tick": 718,
+				"time": 11.966667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "light_down",
+					"input_tick": 718,
+					"payload": {},
+					"sequence": 2521
+				},
+				"seq": 809,
+				"tick": 718,
+				"time": 11.966667
+			},
+			{
+				"action": "input",
+				"data": {
+					"action": "guard_up",
+					"input_tick": 719,
+					"payload": {},
+					"sequence": 2522
+				},
+				"seq": 810,
+				"tick": 719,
+				"time": 11.983333
+			},
+			{
+				"action": "state",
+				"data": {
+					"value": "CHARGING"
+				},
+				"seq": 811,
+				"tick": 720,
+				"time": 12.0
+			}
+		]
+	}
+]

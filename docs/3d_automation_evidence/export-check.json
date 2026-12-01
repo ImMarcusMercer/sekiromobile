@@ -1,0 +1,6 @@
+{
+  "pack_bytes": 322692260,
+  "staging_and_visual_tests_absent": true,
+  "method": "Actual Android Play resource-pack export and forbidden path-marker scan; no new APK/AAB build",
+  "pack_sha256": "57ed5afe48792ab3fd7897bfae4bc5131edb6ad20bc0a947aa08a9e77069d073"
+}

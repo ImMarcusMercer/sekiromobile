@@ -1,0 +1,1030 @@
+{
+  "ember_rooftop": {
+    "variants": {
+      "low": {
+        "triangles": 128992,
+        "meshes": 12,
+        "materials": 9,
+        "bytes": 10279528
+      },
+      "medium": {
+        "triangles": 227832,
+        "meshes": 24,
+        "materials": 11,
+        "bytes": 18478808
+      },
+      "high": {
+        "triangles": 241440,
+        "meshes": 28,
+        "materials": 12,
+        "bytes": 19764908
+      }
+    },
+    "meshes": {
+      "Near_WeatheredTimber": {
+        "triangles": 12120,
+        "material": "WeatheredTimber"
+      },
+      "Near_FadedLacquer": {
+        "triangles": 3360,
+        "material": "FadedLacquer"
+      },
+      "Landscape_CharcoalRoofTile": {
+        "triangles": 81384,
+        "material": "CharcoalRoofTile"
+      },
+      "Landscape_WeatheredTimber": {
+        "triangles": 22320,
+        "material": "WeatheredTimber"
+      },
+      "Near_CourtStone": {
+        "triangles": 240,
+        "material": "CourtStone"
+      },
+      "Near_CharcoalRoofTile": {
+        "triangles": 760,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumTrim_CharcoalRoofTile": {
+        "triangles": 36264,
+        "material": "CharcoalRoofTile"
+      },
+      "HighTrim_CharcoalRoofTile": {
+        "triangles": 960,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumTrim_WarmTileVariation": {
+        "triangles": 3600,
+        "material": "WarmTileVariation"
+      },
+      "MediumTrim_WeatheredTimber": {
+        "triangles": 5760,
+        "material": "WeatheredTimber"
+      },
+      "Landscape_RavineStone": {
+        "triangles": 1320,
+        "material": "RavineStone"
+      },
+      "Landscape_AgedWarmPlaster": {
+        "triangles": 240,
+        "material": "AgedWarmPlaster"
+      },
+      "Landscape_DarkWindowPaper": {
+        "triangles": 1920,
+        "material": "DarkWindowPaper"
+      },
+      "Landscape_CourtStone": {
+        "triangles": 720,
+        "material": "CourtStone"
+      },
+      "MediumLandscape_RavineStone": {
+        "triangles": 1340,
+        "material": "RavineStone"
+      },
+      "MediumLandscape_AgedWarmPlaster": {
+        "triangles": 180,
+        "material": "AgedWarmPlaster"
+      },
+      "MediumLandscape_WeatheredTimber": {
+        "triangles": 16020,
+        "material": "WeatheredTimber"
+      },
+      "MediumLandscape_DarkWindowPaper": {
+        "triangles": 480,
+        "material": "DarkWindowPaper"
+      },
+      "MediumLandscape_CharcoalRoofTile": {
+        "triangles": 25968,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumLandscape_WarmTileVariation": {
+        "triangles": 600,
+        "material": "WarmTileVariation"
+      },
+      "MediumLandscape_CourtStone": {
+        "triangles": 180,
+        "material": "CourtStone"
+      },
+      "Landscape_MountainLayer0": {
+        "triangles": 768,
+        "material": "MountainLayer0"
+      },
+      "MediumLandscape_MountainLayer1": {
+        "triangles": 768,
+        "material": "MountainLayer1"
+      },
+      "HighLandscape_MountainLayer2": {
+        "triangles": 768,
+        "material": "MountainLayer2"
+      },
+      "Landscape_PineNeedles": {
+        "triangles": 3840,
+        "material": "PineNeedles"
+      },
+      "MediumLandscape_PineNeedles": {
+        "triangles": 7680,
+        "material": "PineNeedles"
+      },
+      "HighLandscape_WeatheredTimber": {
+        "triangles": 6120,
+        "material": "WeatheredTimber"
+      },
+      "HighLandscape_PineNeedles": {
+        "triangles": 5760,
+        "material": "PineNeedles"
+      }
+    },
+    "source": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\ember_rooftop.blend"
+  },
+  "reed_field": {
+    "variants": {
+      "low": {
+        "triangles": 45688,
+        "meshes": 14,
+        "materials": 10,
+        "bytes": 3671980
+      },
+      "medium": {
+        "triangles": 98552,
+        "meshes": 27,
+        "materials": 12,
+        "bytes": 8365140
+      },
+      "high": {
+        "triangles": 155500,
+        "meshes": 38,
+        "materials": 13,
+        "bytes": 13888052
+      }
+    },
+    "meshes": {
+      "Landscape_EarthAndGrass": {
+        "triangles": 1080,
+        "material": "EarthAndGrass"
+      },
+      "Landscape_MountainLayer0": {
+        "triangles": 768,
+        "material": "MountainLayer0"
+      },
+      "MediumLandscape_MountainLayer1": {
+        "triangles": 768,
+        "material": "MountainLayer1"
+      },
+      "HighLandscape_MountainLayer2": {
+        "triangles": 768,
+        "material": "MountainLayer2"
+      },
+      "MediumLandscape_RavineStone": {
+        "triangles": 1340,
+        "material": "RavineStone"
+      },
+      "Landscape_WeatheredTimber": {
+        "triangles": 11580,
+        "material": "WeatheredTimber"
+      },
+      "Landscape_PineNeedles": {
+        "triangles": 3840,
+        "material": "PineNeedles"
+      },
+      "MediumLandscape_WeatheredTimber": {
+        "triangles": 13140,
+        "material": "WeatheredTimber"
+      },
+      "MediumLandscape_PineNeedles": {
+        "triangles": 7680,
+        "material": "PineNeedles"
+      },
+      "HighLandscape_WeatheredTimber": {
+        "triangles": 11100,
+        "material": "WeatheredTimber"
+      },
+      "HighLandscape_PineNeedles": {
+        "triangles": 5760,
+        "material": "PineNeedles"
+      },
+      "Landscape_CourtStone": {
+        "triangles": 5340,
+        "material": "CourtStone"
+      },
+      "Landscape_ReedGold": {
+        "triangles": 7272,
+        "material": "ReedGold"
+      },
+      "MediumLandscape_ReedGold": {
+        "triangles": 15912,
+        "material": "ReedGold"
+      },
+      "HighLandscape_ReedGold": {
+        "triangles": 30204,
+        "material": "ReedGold"
+      },
+      "Landscape_RavineStone": {
+        "triangles": 560,
+        "material": "RavineStone"
+      },
+      "Landscape_AgedWarmPlaster": {
+        "triangles": 60,
+        "material": "AgedWarmPlaster"
+      },
+      "Landscape_DarkWindowPaper": {
+        "triangles": 480,
+        "material": "DarkWindowPaper"
+      },
+      "Landscape_CharcoalRoofTile": {
+        "triangles": 11188,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumTrim_WarmTileVariation": {
+        "triangles": 1200,
+        "material": "WarmTileVariation"
+      },
+      "MediumTrim_CharcoalRoofTile": {
+        "triangles": 2616,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumTrim_WeatheredTimber": {
+        "triangles": 1920,
+        "material": "WeatheredTimber"
+      },
+      "MediumLandscape_AgedWarmPlaster": {
+        "triangles": 60,
+        "material": "AgedWarmPlaster"
+      },
+      "MediumLandscape_DarkWindowPaper": {
+        "triangles": 480,
+        "material": "DarkWindowPaper"
+      },
+      "MediumLandscape_CharcoalRoofTile": {
+        "triangles": 6968,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumLandscape_WarmTileVariation": {
+        "triangles": 600,
+        "material": "WarmTileVariation"
+      },
+      "MediumLandscape_CourtStone": {
+        "triangles": 180,
+        "material": "CourtStone"
+      },
+      "HighLandscape_RavineStone": {
+        "triangles": 60,
+        "material": "RavineStone"
+      },
+      "HighLandscape_AgedWarmPlaster": {
+        "triangles": 60,
+        "material": "AgedWarmPlaster"
+      },
+      "HighLandscape_DarkWindowPaper": {
+        "triangles": 480,
+        "material": "DarkWindowPaper"
+      },
+      "HighLandscape_CharcoalRoofTile": {
+        "triangles": 6776,
+        "material": "CharcoalRoofTile"
+      },
+      "HighLandscape_WarmTileVariation": {
+        "triangles": 600,
+        "material": "WarmTileVariation"
+      },
+      "HighLandscape_CourtStone": {
+        "triangles": 180,
+        "material": "CourtStone"
+      },
+      "Near_CourtStone": {
+        "triangles": 360,
+        "material": "CourtStone"
+      },
+      "Near_DarkWindowPaper": {
+        "triangles": 240,
+        "material": "DarkWindowPaper"
+      },
+      "Near_CharcoalRoofTile": {
+        "triangles": 760,
+        "material": "CharcoalRoofTile"
+      },
+      "HighTrim_CharcoalRoofTile": {
+        "triangles": 960,
+        "material": "CharcoalRoofTile"
+      },
+      "Near_WeatheredTimber": {
+        "triangles": 2160,
+        "material": "WeatheredTimber"
+      }
+    },
+    "source": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\reed_field.blend"
+  },
+  "celestial_court": {
+    "variants": {
+      "low": {
+        "triangles": 80856,
+        "meshes": 15,
+        "materials": 10,
+        "bytes": 5730408
+      },
+      "medium": {
+        "triangles": 129196,
+        "meshes": 27,
+        "materials": 12,
+        "bytes": 9612864
+      },
+      "high": {
+        "triangles": 141724,
+        "meshes": 31,
+        "materials": 13,
+        "bytes": 10677460
+      }
+    },
+    "meshes": {
+      "Near_SacredPaleStone": {
+        "triangles": 15616,
+        "material": "SacredPaleStone"
+      },
+      "Landscape_SacredPaleStone": {
+        "triangles": 640,
+        "material": "SacredPaleStone"
+      },
+      "Near_WeatheredTimber": {
+        "triangles": 9120,
+        "material": "WeatheredTimber"
+      },
+      "Near_FadedLacquer": {
+        "triangles": 3120,
+        "material": "FadedLacquer"
+      },
+      "Near_CourtStone": {
+        "triangles": 1488,
+        "material": "CourtStone"
+      },
+      "Near_CharcoalRoofTile": {
+        "triangles": 3040,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumTrim_CharcoalRoofTile": {
+        "triangles": 10836,
+        "material": "CharcoalRoofTile"
+      },
+      "HighTrim_CharcoalRoofTile": {
+        "triangles": 3840,
+        "material": "CharcoalRoofTile"
+      },
+      "Landscape_RavineStone": {
+        "triangles": 300,
+        "material": "RavineStone"
+      },
+      "Landscape_AgedWarmPlaster": {
+        "triangles": 120,
+        "material": "AgedWarmPlaster"
+      },
+      "Landscape_WeatheredTimber": {
+        "triangles": 12900,
+        "material": "WeatheredTimber"
+      },
+      "Landscape_DarkWindowPaper": {
+        "triangles": 960,
+        "material": "DarkWindowPaper"
+      },
+      "Landscape_CharcoalRoofTile": {
+        "triangles": 25104,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumTrim_WarmTileVariation": {
+        "triangles": 1800,
+        "material": "WarmTileVariation"
+      },
+      "MediumTrim_WeatheredTimber": {
+        "triangles": 2880,
+        "material": "WeatheredTimber"
+      },
+      "Landscape_CourtStone": {
+        "triangles": 4320,
+        "material": "CourtStone"
+      },
+      "Near_DarkWindowPaper": {
+        "triangles": 480,
+        "material": "DarkWindowPaper"
+      },
+      "MediumLandscape_RavineStone": {
+        "triangles": 1340,
+        "material": "RavineStone"
+      },
+      "MediumLandscape_AgedWarmPlaster": {
+        "triangles": 60,
+        "material": "AgedWarmPlaster"
+      },
+      "MediumLandscape_WeatheredTimber": {
+        "triangles": 11100,
+        "material": "WeatheredTimber"
+      },
+      "MediumLandscape_DarkWindowPaper": {
+        "triangles": 480,
+        "material": "DarkWindowPaper"
+      },
+      "MediumLandscape_CharcoalRoofTile": {
+        "triangles": 12536,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumLandscape_WarmTileVariation": {
+        "triangles": 600,
+        "material": "WarmTileVariation"
+      },
+      "MediumLandscape_CourtStone": {
+        "triangles": 180,
+        "material": "CourtStone"
+      },
+      "Landscape_MountainLayer0": {
+        "triangles": 768,
+        "material": "MountainLayer0"
+      },
+      "MediumLandscape_MountainLayer1": {
+        "triangles": 768,
+        "material": "MountainLayer1"
+      },
+      "HighLandscape_MountainLayer2": {
+        "triangles": 768,
+        "material": "MountainLayer2"
+      },
+      "Landscape_PineNeedles": {
+        "triangles": 2880,
+        "material": "PineNeedles"
+      },
+      "MediumLandscape_PineNeedles": {
+        "triangles": 5760,
+        "material": "PineNeedles"
+      },
+      "HighLandscape_WeatheredTimber": {
+        "triangles": 4080,
+        "material": "WeatheredTimber"
+      },
+      "HighLandscape_PineNeedles": {
+        "triangles": 3840,
+        "material": "PineNeedles"
+      }
+    },
+    "source": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\celestial_court.blend"
+  },
+  "ravine_bridge": {
+    "variants": {
+      "low": {
+        "triangles": 125586,
+        "meshes": 19,
+        "materials": 14,
+        "bytes": 10230216
+      },
+      "medium": {
+        "triangles": 234078,
+        "meshes": 30,
+        "materials": 15,
+        "bytes": 18743512
+      },
+      "high": {
+        "triangles": 236958,
+        "meshes": 32,
+        "materials": 15,
+        "bytes": 18911724
+      }
+    },
+    "meshes": {
+      "Near_WeatheredTimber": {
+        "triangles": 21720,
+        "material": "WeatheredTimber"
+      },
+      "MediumTrim_DullForgedIron": {
+        "triangles": 2688,
+        "material": "DullForgedIron"
+      },
+      "Near_RavineStone": {
+        "triangles": 2360,
+        "material": "RavineStone"
+      },
+      "Near_DullForgedIron": {
+        "triangles": 1920,
+        "material": "DullForgedIron"
+      },
+      "MediumTrim_WeatheredTimber": {
+        "triangles": 13200,
+        "material": "WeatheredTimber"
+      },
+      "Near_CharcoalRoofTile": {
+        "triangles": 1360,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumTrim_CharcoalRoofTile": {
+        "triangles": 21188,
+        "material": "CharcoalRoofTile"
+      },
+      "HighTrim_CharcoalRoofTile": {
+        "triangles": 960,
+        "material": "CharcoalRoofTile"
+      },
+      "Near_AgedWarmPlaster": {
+        "triangles": 60,
+        "material": "AgedWarmPlaster"
+      },
+      "Near_DarkWindowPaper": {
+        "triangles": 720,
+        "material": "DarkWindowPaper"
+      },
+      "MediumLandscape_RavineStone": {
+        "triangles": 2960,
+        "material": "RavineStone"
+      },
+      "MediumLandscape_AgedWarmPlaster": {
+        "triangles": 240,
+        "material": "AgedWarmPlaster"
+      },
+      "MediumLandscape_WeatheredTimber": {
+        "triangles": 28080,
+        "material": "WeatheredTimber"
+      },
+      "MediumLandscape_DarkWindowPaper": {
+        "triangles": 1920,
+        "material": "DarkWindowPaper"
+      },
+      "MediumLandscape_CharcoalRoofTile": {
+        "triangles": 24752,
+        "material": "CharcoalRoofTile"
+      },
+      "Landscape_RavineStone": {
+        "triangles": 11380,
+        "material": "RavineStone"
+      },
+      "MediumLandscape_MossOnLedges": {
+        "triangles": 144,
+        "material": "MossOnLedges"
+      },
+      "Landscape_WeatheredTimber": {
+        "triangles": 34500,
+        "material": "WeatheredTimber"
+      },
+      "Landscape_PineNeedles": {
+        "triangles": 21120,
+        "material": "PineNeedles"
+      },
+      "MediumLandscape_PineNeedles": {
+        "triangles": 11520,
+        "material": "PineNeedles"
+      },
+      "Landscape_MountainLayer0": {
+        "triangles": 1048,
+        "material": "MountainLayer0"
+      },
+      "Landscape_MountainLayer1": {
+        "triangles": 1048,
+        "material": "MountainLayer1"
+      },
+      "Landscape_MountainLayer2": {
+        "triangles": 1048,
+        "material": "MountainLayer2"
+      },
+      "Landscape_RiverWater": {
+        "triangles": 96,
+        "material": "RiverWater"
+      },
+      "Landscape_Waterfall": {
+        "triangles": 2,
+        "material": "Waterfall"
+      },
+      "Near_WarmTileVariation": {
+        "triangles": 600,
+        "material": "WarmTileVariation"
+      },
+      "Landscape_AgedWarmPlaster": {
+        "triangles": 180,
+        "material": "AgedWarmPlaster"
+      },
+      "Landscape_DarkWindowPaper": {
+        "triangles": 1440,
+        "material": "DarkWindowPaper"
+      },
+      "Landscape_CharcoalRoofTile": {
+        "triangles": 18324,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumTrim_WarmTileVariation": {
+        "triangles": 1800,
+        "material": "WarmTileVariation"
+      },
+      "Landscape_CourtStone": {
+        "triangles": 6660,
+        "material": "CourtStone"
+      },
+      "HighTrim_WarmTileVariation": {
+        "triangles": 1920,
+        "material": "WarmTileVariation"
+      }
+    },
+    "source": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\ravine_bridge.blend"
+  },
+  "echo_monastery": {
+    "variants": {
+      "low": {
+        "triangles": 102608,
+        "meshes": 14,
+        "materials": 9,
+        "bytes": 7713252
+      },
+      "medium": {
+        "triangles": 221084,
+        "meshes": 26,
+        "materials": 11,
+        "bytes": 17185560
+      },
+      "high": {
+        "triangles": 241532,
+        "meshes": 30,
+        "materials": 12,
+        "bytes": 19014996
+      }
+    },
+    "meshes": {
+      "Near_CourtStone": {
+        "triangles": 18180,
+        "material": "CourtStone"
+      },
+      "Near_AgedWarmPlaster": {
+        "triangles": 240,
+        "material": "AgedWarmPlaster"
+      },
+      "Near_CharcoalRoofTile": {
+        "triangles": 3040,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumTrim_CharcoalRoofTile": {
+        "triangles": 54012,
+        "material": "CharcoalRoofTile"
+      },
+      "HighTrim_CharcoalRoofTile": {
+        "triangles": 3840,
+        "material": "CharcoalRoofTile"
+      },
+      "Near_WeatheredTimber": {
+        "triangles": 9480,
+        "material": "WeatheredTimber"
+      },
+      "MediumTrim_WarmTileVariation": {
+        "triangles": 5400,
+        "material": "WarmTileVariation"
+      },
+      "MediumTrim_WeatheredTimber": {
+        "triangles": 8640,
+        "material": "WeatheredTimber"
+      },
+      "Landscape_CharcoalRoofTile": {
+        "triangles": 36940,
+        "material": "CharcoalRoofTile"
+      },
+      "Landscape_WeatheredTimber": {
+        "triangles": 20340,
+        "material": "WeatheredTimber"
+      },
+      "Landscape_RavineStone": {
+        "triangles": 180,
+        "material": "RavineStone"
+      },
+      "Landscape_AgedWarmPlaster": {
+        "triangles": 180,
+        "material": "AgedWarmPlaster"
+      },
+      "Landscape_DarkWindowPaper": {
+        "triangles": 1440,
+        "material": "DarkWindowPaper"
+      },
+      "Landscape_CourtStone": {
+        "triangles": 4740,
+        "material": "CourtStone"
+      },
+      "MediumLandscape_RavineStone": {
+        "triangles": 1400,
+        "material": "RavineStone"
+      },
+      "MediumLandscape_AgedWarmPlaster": {
+        "triangles": 120,
+        "material": "AgedWarmPlaster"
+      },
+      "MediumLandscape_WeatheredTimber": {
+        "triangles": 20160,
+        "material": "WeatheredTimber"
+      },
+      "MediumLandscape_DarkWindowPaper": {
+        "triangles": 960,
+        "material": "DarkWindowPaper"
+      },
+      "MediumLandscape_CharcoalRoofTile": {
+        "triangles": 15856,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumLandscape_WarmTileVariation": {
+        "triangles": 1200,
+        "material": "WarmTileVariation"
+      },
+      "MediumLandscape_CourtStone": {
+        "triangles": 360,
+        "material": "CourtStone"
+      },
+      "Near_DarkWindowPaper": {
+        "triangles": 240,
+        "material": "DarkWindowPaper"
+      },
+      "Landscape_EarthAndGrass": {
+        "triangles": 1080,
+        "material": "EarthAndGrass"
+      },
+      "Landscape_MountainLayer0": {
+        "triangles": 768,
+        "material": "MountainLayer0"
+      },
+      "MediumLandscape_MountainLayer1": {
+        "triangles": 768,
+        "material": "MountainLayer1"
+      },
+      "HighLandscape_MountainLayer2": {
+        "triangles": 768,
+        "material": "MountainLayer2"
+      },
+      "Landscape_PineNeedles": {
+        "triangles": 5760,
+        "material": "PineNeedles"
+      },
+      "MediumLandscape_PineNeedles": {
+        "triangles": 9600,
+        "material": "PineNeedles"
+      },
+      "HighLandscape_WeatheredTimber": {
+        "triangles": 8160,
+        "material": "WeatheredTimber"
+      },
+      "HighLandscape_PineNeedles": {
+        "triangles": 7680,
+        "material": "PineNeedles"
+      }
+    },
+    "source": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\echo_monastery.blend"
+  },
+  "hunt_ground": {
+    "variants": {
+      "low": {
+        "triangles": 52252,
+        "meshes": 15,
+        "materials": 11,
+        "bytes": 4299236
+      },
+      "medium": {
+        "triangles": 115232,
+        "meshes": 28,
+        "materials": 13,
+        "bytes": 9956592
+      },
+      "high": {
+        "triangles": 180172,
+        "meshes": 39,
+        "materials": 14,
+        "bytes": 16245424
+      }
+    },
+    "meshes": {
+      "Landscape_EarthAndGrass": {
+        "triangles": 1080,
+        "material": "EarthAndGrass"
+      },
+      "Landscape_MountainLayer0": {
+        "triangles": 768,
+        "material": "MountainLayer0"
+      },
+      "MediumLandscape_MountainLayer1": {
+        "triangles": 768,
+        "material": "MountainLayer1"
+      },
+      "HighLandscape_MountainLayer2": {
+        "triangles": 768,
+        "material": "MountainLayer2"
+      },
+      "MediumLandscape_RavineStone": {
+        "triangles": 1340,
+        "material": "RavineStone"
+      },
+      "Landscape_WeatheredTimber": {
+        "triangles": 14760,
+        "material": "WeatheredTimber"
+      },
+      "Landscape_PineNeedles": {
+        "triangles": 6720,
+        "material": "PineNeedles"
+      },
+      "MediumLandscape_WeatheredTimber": {
+        "triangles": 18240,
+        "material": "WeatheredTimber"
+      },
+      "MediumLandscape_PineNeedles": {
+        "triangles": 12480,
+        "material": "PineNeedles"
+      },
+      "HighLandscape_WeatheredTimber": {
+        "triangles": 15180,
+        "material": "WeatheredTimber"
+      },
+      "HighLandscape_PineNeedles": {
+        "triangles": 9600,
+        "material": "PineNeedles"
+      },
+      "Landscape_CourtStone": {
+        "triangles": 5340,
+        "material": "CourtStone"
+      },
+      "Landscape_ReedGold": {
+        "triangles": 7236,
+        "material": "ReedGold"
+      },
+      "MediumLandscape_ReedGold": {
+        "triangles": 16128,
+        "material": "ReedGold"
+      },
+      "HighLandscape_ReedGold": {
+        "triangles": 30276,
+        "material": "ReedGold"
+      },
+      "Landscape_RavineStone": {
+        "triangles": 560,
+        "material": "RavineStone"
+      },
+      "Landscape_AgedWarmPlaster": {
+        "triangles": 60,
+        "material": "AgedWarmPlaster"
+      },
+      "Landscape_DarkWindowPaper": {
+        "triangles": 480,
+        "material": "DarkWindowPaper"
+      },
+      "Landscape_CharcoalRoofTile": {
+        "triangles": 11188,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumTrim_WarmTileVariation": {
+        "triangles": 1200,
+        "material": "WarmTileVariation"
+      },
+      "MediumTrim_CharcoalRoofTile": {
+        "triangles": 2616,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumTrim_WeatheredTimber": {
+        "triangles": 1920,
+        "material": "WeatheredTimber"
+      },
+      "MediumLandscape_AgedWarmPlaster": {
+        "triangles": 60,
+        "material": "AgedWarmPlaster"
+      },
+      "MediumLandscape_DarkWindowPaper": {
+        "triangles": 480,
+        "material": "DarkWindowPaper"
+      },
+      "MediumLandscape_CharcoalRoofTile": {
+        "triangles": 6968,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumLandscape_WarmTileVariation": {
+        "triangles": 600,
+        "material": "WarmTileVariation"
+      },
+      "MediumLandscape_CourtStone": {
+        "triangles": 180,
+        "material": "CourtStone"
+      },
+      "HighLandscape_RavineStone": {
+        "triangles": 60,
+        "material": "RavineStone"
+      },
+      "HighLandscape_AgedWarmPlaster": {
+        "triangles": 60,
+        "material": "AgedWarmPlaster"
+      },
+      "HighLandscape_DarkWindowPaper": {
+        "triangles": 480,
+        "material": "DarkWindowPaper"
+      },
+      "HighLandscape_CharcoalRoofTile": {
+        "triangles": 6776,
+        "material": "CharcoalRoofTile"
+      },
+      "HighLandscape_WarmTileVariation": {
+        "triangles": 600,
+        "material": "WarmTileVariation"
+      },
+      "HighLandscape_CourtStone": {
+        "triangles": 180,
+        "material": "CourtStone"
+      },
+      "Near_CourtStone": {
+        "triangles": 360,
+        "material": "CourtStone"
+      },
+      "Near_DarkWindowPaper": {
+        "triangles": 240,
+        "material": "DarkWindowPaper"
+      },
+      "Near_CharcoalRoofTile": {
+        "triangles": 760,
+        "material": "CharcoalRoofTile"
+      },
+      "HighTrim_CharcoalRoofTile": {
+        "triangles": 960,
+        "material": "CharcoalRoofTile"
+      },
+      "Near_WeatheredTimber": {
+        "triangles": 2160,
+        "material": "WeatheredTimber"
+      },
+      "Near_DullForgedIron": {
+        "triangles": 540,
+        "material": "DullForgedIron"
+      }
+    },
+    "source": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\hunt_ground.blend"
+  },
+  "chapter_lantern": {
+    "variants": {
+      "low": {
+        "triangles": 1760,
+        "meshes": 4,
+        "materials": 4,
+        "bytes": 107040
+      },
+      "medium": {
+        "triangles": 2528,
+        "meshes": 5,
+        "materials": 4,
+        "bytes": 162168
+      },
+      "high": {
+        "triangles": 3008,
+        "meshes": 6,
+        "materials": 4,
+        "bytes": 190472
+      }
+    },
+    "meshes": {
+      "Near_CourtStone": {
+        "triangles": 180,
+        "material": "CourtStone"
+      },
+      "Near_DarkWindowPaper": {
+        "triangles": 120,
+        "material": "DarkWindowPaper"
+      },
+      "Near_CharcoalRoofTile": {
+        "triangles": 380,
+        "material": "CharcoalRoofTile"
+      },
+      "MediumTrim_CharcoalRoofTile": {
+        "triangles": 768,
+        "material": "CharcoalRoofTile"
+      },
+      "HighTrim_CharcoalRoofTile": {
+        "triangles": 480,
+        "material": "CharcoalRoofTile"
+      },
+      "Near_WeatheredTimber": {
+        "triangles": 1080,
+        "material": "WeatheredTimber"
+      }
+    },
+    "source": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\chapter_lantern.blend"
+  },
+  "chapter_pier": {
+    "variants": {
+      "low": {
+        "triangles": 300,
+        "meshes": 2,
+        "materials": 2,
+        "bytes": 19444
+      },
+      "medium": {
+        "triangles": 420,
+        "meshes": 3,
+        "materials": 2,
+        "bytes": 28048
+      },
+      "high": {
+        "triangles": 420,
+        "meshes": 3,
+        "materials": 2,
+        "bytes": 28048
+      }
+    },
+    "meshes": {
+      "Near_WeatheredTimber": {
+        "triangles": 180,
+        "material": "WeatheredTimber"
+      },
+      "Near_CourtStone": {
+        "triangles": 120,
+        "material": "CourtStone"
+      },
+      "MediumTrim_WeatheredTimber": {
+        "triangles": 120,
+        "material": "WeatheredTimber"
+      }
+    },
+    "source": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\chapter_pier.blend"
+  }
+}

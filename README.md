@@ -1,5 +1,38 @@
 # Mortal Blade
 
+**Store update:** Original Shinobi is the free default. Unlock Samurai for
+**300 earned credits** in **Main Menu > Store > Characters**. Items support bulk
+purchases; Combat Arts are also available. [Rules, save migration and evidence](docs/STORE.md).
+Current source contract: `mortal-blade-online-dtls-13`. Production APK rebuilt as
+**1.7.0 / code 9**, with Dev Mode hidden and the same signing key/package.
+[Actual-phone internet testing and server setup](docs/ONLINE_PHONE_TESTING.md).
+
+Multiplayer patch **1.6.1**: [compatibility audit and two-device test procedure](docs/multiplayer_compatibility/REPORT.md). Private LAN practice is implemented; Classic/Ranked internet matchmaking remain unavailable. Both peers need the new build.
+
+Internet server integration: [Task 5 assessment and remaining work](docs/multiplayer_compatibility/INTERNET_REPORT.md) (2026-11-23). No online server is deployed; direct-IP WAN play remains untested.
+
+[Online batch 1](docs/multiplayer_compatibility/ONLINE_BATCH_1.md) adds streaming
+movement/acknowledged action events and a real locally tested Nakama account
+adapter. [Backend setup](backend/README.md). Public rooms/matchmaking remain
+pending; the existing APK has not been rebuilt with the new source contract.
+
+[Online batch 2](docs/multiplayer_compatibility/ONLINE_BATCH_2.md) connects private
+rooms, atomic server allocation and signed account/slot admission to real local
+Nakama and Godot ENet tests. Hosted service, online-room menu and Android WAN
+acceptance were pending at that stage (contract `mortal-blade-online-admission-11`).
+
+[Online batch 3](docs/multiplayer_compatibility/ONLINE_BATCH_3.md) adds
+**Multiplayer > Private Online** with account and invitation-room screens, loadouts,
+Ready, match entry/return and cancellation cleanup. Tested with two graphical
+clients and a real local backend. Configure a private endpoint first; public
+hosting and Android WAN acceptance remain pending.
+
+[Online batch 4](docs/multiplayer_compatibility/ONLINE_BATCH_4.md) adds
+certificate-verified DTLS protection to the online gameplay channel, public
+certificate delivery through the backend, and private server identity setup.
+Local real-backend encrypted combat is tested; authenticated reconnect, public
+hosting and cross-network Android validation remain unfinished.
+
 Official game name: **Mortal Blade**. The existing Android application IDs and Windows save directory are retained for upgrade/save compatibility. New exports are `MortalBlade.apk` and `MortalBlade-BossTest.apk`.
 
 Button Mapping now supports per-control size and position editing. See [AI implementation/testing](AI_TEST_RESULTS.md) and [in-engine evidence](docs/ai_evidence/index.html) for the advanced AI and prototype weapon pilots.
@@ -13,7 +46,7 @@ Open `project.godot` with Godot 4.3+ and press F5. Startup opens the main menu. 
 - **Experimental boss models:** thirteen assigned appearances are enabled across campaign and boss rematches. Options > Graphics can restore previous models or switch Gate Warden between Orc/Giant. Last Oath's blocked replacement and Memory of the Father's unassigned replacement remain unchanged. See [implementation and limitations](ANIMATION_INTEGRATION.md) and [current engine evidence](docs/boss_integration_runtime/index.html).
 - **Phone testing:** `builds/android/SekiroMobile-BossTest.apk` installs as a separate app with Dev Mode boss selection and FPS/frame/allocation readouts. Normal APK exports keep Dev Mode hidden. Checkpoint before integration: `8fde10f`, tag `pre-boss-model-integration-20261120`.
 
-- **Player character:** Samurai is the default. Choose **Options > Graphics > Player character** to keep the Original model instead; changes apply next match. Existing saves without this setting select Samurai. Credits are under **Options > Asset Credits**.
+- **Player character:** Original Shinobi is the default. Unlock/equip Samurai through **Store > Characters**. Ownership and equipment persist in the player profile; attribution remains under **Options > Asset Credits**.
 
 - **Single Player > Campaign:** 54 saved sequential prototype encounters, 45 normal stages and nine boss prototypes. First clears grant credits, 1-3 skill points and XP; repeat clears grant no duplicate rewards. Stage 6 unlocks chapter two. Existing saves are preserved.
 - **Guided Training:** nine playable lessons teach movement, jump, slash, deflect, Mikiri, sweep counter, Combat Art, healing and posture deathblow. Free temporary supplies, no progression rewards.
@@ -190,14 +223,16 @@ pose with raised elbow, lowered gaze, cooler lighting and a tied-hair accessory.
 
 ## Android APK
 
-The installable test build is `builds/android/SekiroMobile.apk` (124.2 MiB).
+The current installable build is `builds/android/MortalBlade.apk`, **1.7.0 / code 9**
+(380.5 MiB), with Dev Mode hidden. [Phone internet test guide](docs/ONLINE_PHONE_TESTING.md).
 Copy the APK to an Android 7.0+ device, open it in its file manager and allow
 installation from that app if Android prompts. Only the `.apk` is needed.
 
 This uses the optimized release engine and the local Android test signing key.
-ARM64, ARMv7 and x86-64 are included. Installation, landscape rendering, campaign
-entry and touch controls were checked on an Android 16 emulator with hardware
-OpenGL. Physical phone performance has not been measured.
+ARM64, ARMv7 and x86-64 are included. This build passes package/signature/resource
+checks; Android boot, physical-phone performance and cross-network acceptance
+still need testing. The previous code 8 APK is preserved under
+`builds/android/previous-code8`.
 
 Rebuild on this configured Windows machine:
 

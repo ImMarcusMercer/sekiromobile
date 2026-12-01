@@ -1,0 +1,3 @@
+blender PASS tools: ['get_addon_status', 'disable_telemetry', 'get_scene_info', 'execute_blender_code', 'record_trajectory_feedback', 'look', 'generate_3d', 'generate_gaussian_world', 'search_assets', 'import_asset'] 
+Blender scene connection: PASS
+tripo PASS tools: ['tripo_make', 'tripo_task_get', 'tripo_task_wait', 'tripo_balance', 'tripo_history'] AUTHENTICATION_REQUIRED

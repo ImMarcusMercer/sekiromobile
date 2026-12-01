@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mortal Blade player and safety review</title><style>body{font:17px/1.55 system-ui;background:#151d22;color:#eee;max-width:1280px;margin:auto;padding:28px}a{color:#edce89}img,video{width:100%;border-radius:8px}section{margin:40px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}figure{margin:0}figcaption{padding:8px;color:#ccd4d8}</style><h1>Mortal Blade: player and safety review</h1><p>Actual Godot captures, 28 November 2026. <a href="../PLAYER_SAFETY_REVISION.md">Implementation and limitations</a>. Fixed 60 Hz is not a phone performance measurement.</p>
+<section><h2>Original gameplay</h2><video controls preload="metadata" src="original.mp4" poster="original-gameplay-143.png"></video><p>Hold and move; opening dash/upward cut; pause; six rapid cuts; follow-up pressed 1.40 seconds after burst; thrust; both guards; walking. <a href="original-gameplay.json">Timing receipt</a>.</p><div class="grid">
+<figure><img loading="lazy" src="original-before-charge-body.png"><figcaption>Before: matched thrust windup.</figcaption></figure>
+<figure><img loading="lazy" src="original-after-charge-body.png"><figcaption>After: matched thrust windup.</figcaption></figure>
+<figure><img loading="lazy" src="original-after-idle-left-hand-front.png"><figcaption>Current idle: hand front view.</figcaption></figure>
+<figure><img loading="lazy" src="original-after-guard_right-left-hand-front.png"><figcaption>Current guard right: hand front view.</figcaption></figure>
+<figure><img loading="lazy" src="original-after-thrust-left-hand-front.png"><figcaption>Current thrust: hand front view.</figcaption></figure>
+</div><p>Original rear closeups are retained in this folder; some are obscured by body/carry equipment. Front views show current hand shape.</p></section>
+<section><h2>Samurai gameplay</h2><video controls preload="metadata" src="samurai.mp4" poster="samurai-gameplay-143.png"></video><p>Hold and move; opening dash/upward cut; pause; six rapid cuts; follow-up pressed 1.40 seconds after burst; thrust; both guards; walking. <a href="samurai-gameplay.json">Timing receipt</a>.</p><div class="grid">
+<figure><img loading="lazy" src="samurai-before-charge-body.png"><figcaption>Before: matched thrust windup.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-charge-body.png"><figcaption>After: matched thrust windup.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-idle-left-hand-front.png"><figcaption>Current idle: hand front view.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-guard_right-left-hand-front.png"><figcaption>Current guard right: hand front view.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-thrust-left-hand-front.png"><figcaption>Current thrust: hand front view.</figcaption></figure>
+</div><p>Original rear closeups are retained in this folder; some are obscured by body/carry equipment. Front views show current hand shape.</p></section>
+<section><h2>Arena boundaries</h2><p>Eight-meter invisible walls on protected edges. Bridge west/east cliffs remain open. New stone/rock sections supplement retained architectural rails and walls.</p><div class="grid">
+<figure><a href="arena-0-gameplay.png"><img loading="lazy" src="arena-0-boundaries.png"></a><figcaption>Ember Rooftop; click for gameplay view.</figcaption></figure>
+<figure><a href="arena-1-gameplay.png"><img loading="lazy" src="arena-1-boundaries.png"></a><figcaption>Windswept Reed Field; click for gameplay view.</figcaption></figure>
+<figure><a href="arena-2-gameplay.png"><img loading="lazy" src="arena-2-boundaries.png"></a><figcaption>Celestial Court; click for gameplay view.</figcaption></figure>
+<figure><a href="arena-3-gameplay.png"><img loading="lazy" src="arena-3-boundaries.png"></a><figcaption>Ravine Bridge; click for gameplay view.</figcaption></figure>
+<figure><a href="arena-4-gameplay.png"><img loading="lazy" src="arena-4-boundaries.png"></a><figcaption>Monastery; click for gameplay view.</figcaption></figure>
+<figure><a href="arena-5-gameplay.png"><img loading="lazy" src="arena-5-boundaries.png"></a><figcaption>Twin Beasts hunt ground; click for gameplay view.</figcaption></figure>
+</div></section><section><h2>Validation</h2><p><a href="rig-checks.json">648 rig samples</a> / <a href="arena-checks.json">Boundary physics</a> / <a href="combat-checks.json">Combat regression</a> / <a href="videos.json">Video hashes</a></p><ul>
+<li><a href="logs/player-safety-rig-native-final.log">player-safety-rig-native-final.log</a></li>
+<li><a href="logs/player-safety-edges-final.log">player-safety-edges-final.log</a></li>
+<li><a href="logs/player-safety-final-combat_revision_smoke.log">player-safety-final-combat_revision_smoke.log</a></li>
+<li><a href="logs/player-safety-final-arsenal_network_smoke.log">player-safety-final-arsenal_network_smoke.log</a></li>
+<li><a href="logs/player-safety-final-player_guard_clearance_smoke.log">player-safety-final-player_guard_clearance_smoke.log</a></li>
+<li><a href="logs/player-safety-final-player_gait_smoke.log">player-safety-final-player_gait_smoke.log</a></li>
+<li><a href="logs/player-safety-final-samurai_base_smoke.log">player-safety-final-samurai_base_smoke.log</a></li>
+<li><a href="logs/player-safety-final-network_compatibility_smoke.log">player-safety-final-network_compatibility_smoke.log</a></li>
+<li><a href="logs/player-safety-arsenal-regression.log">player-safety-arsenal-regression.log</a></li>
+</ul><p>No exhaustive mesh self-collision, Android benchmark, APK rebuild or server deployment. Matching updated clients/server required: mortal-blade-arsenal-16. Samurai fingers preserve the supplied native closed grip.</p></section></html>

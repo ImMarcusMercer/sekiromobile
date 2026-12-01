@@ -6,6 +6,61 @@
 
 **Sources:** [NETWORKING.md](docs/NETWORKING.md), [CREATION.md](docs/CREATION.md), [CORE.md](docs/CORE.md), [progression.md](progression.md), and the current scripts. The documented backend direction is Nakama + PostgreSQL with Godot dedicated combat servers. Confirm supported versions during implementation; this plan does not pin versions.
 
+## Internet integration scan — 2026-11-23
+
+**Latest implementation:** [online batch 4](docs/multiplayer_compatibility/ONLINE_BATCH_4.md)
+adds required certificate-verified DTLS for online gameplay, immutable protected
+server endpoints and public certificate delivery through authenticated backend
+responses. Local real-backend/dedicated-server/client tests exercise encrypted
+combat; adversarial UDP tests reject wrong/expired identities and plaintext.
+Source contract is `mortal-blade-online-dtls-13`. APK rebuilt as **1.7.0 / code 9**;
+no public hosting. [Actual-phone test guide](docs/ONLINE_PHONE_TESTING.md).
+Authenticated reconnect, cross-network Android validation and Gates D–H remain
+unfinished. Earlier batch entries below record their historical boundaries.
+
+**Latest UI implementation:** [online batch 3](docs/multiplayer_compatibility/ONLINE_BATCH_3.md)
+exposes Multiplayer > Private Online as a configurable preview. Real graphical
+clients pass account creation, invitation create/join, allocation/ticket admission,
+loadout/Ready, match entry/return, leave/logout and late-response cancellation.
+Public connection settings persist; passwords/tokens do not. Existing LAN/menu and
+offline features regressions pass. Source contract remains admission-11; no APK
+rebuild, public hosting, protected game channel or Android WAN certification yet.
+
+**Latest implementation:** [online batch 2](docs/multiplayer_compatibility/ONLINE_BATCH_2.md)
+adds private invitation-room APIs, per-account locks, atomic process allocation,
+leases/drain/recycling, signed expiring tickets and connection challenge proof.
+Real local Nakama/PostgreSQL + dedicated Godot + two ENet clients pass account-bound
+slot admission, gameplay startup/inputs and disconnect cleanup; unauthorized clients
+and replay/forgery/race cases are rejected. Source contract is now
+`mortal-blade-online-admission-11`. No APK rebuild, public endpoint, protected game
+channel, online-room menu or Android WAN certification yet. Gates D–H remain
+incomplete; this is not full Task 5 completion.
+
+**Implementation follow-up:** [Online batch 1](docs/multiplayer_compatibility/ONLINE_BATCH_1.md)
+now adds streaming movement with redundant acknowledged event IDs, independent
+snapshot event ACKs, a persistent dedicated-server option, local Nakama/PostgreSQL
+configuration and an in-memory account/session adapter tested against real local
+services. Source contract is `mortal-blade-online-stream-10`; the APK is unchanged.
+Authentication/profile/refresh/logout interoperability passes locally. Hosted
+rooms, allocation/tickets, reconnection, Classic/Ranked and internet/phone
+acceptance remain incomplete. The scan below records the preceding baseline.
+
+The owner confirmed there is no online server yet. The current code provides an
+authoritative private duel and direct IPv4 ENet connection, including public IPv4
+addresses, but no deployed internet service. Sections **7/9** (responsiveness and
+diagnostics), **10–17** (backend, trust, online rooms, allocation, settlement,
+reconnect, security and deployment), and **19 Gates D–H** remain the online path.
+The old checklist and later batch logs must be read together; LAN implementation
+and loopback evidence do not certify internet or physical-phone acceptance.
+
+See the [internet compatibility assessment](docs/multiplayer_compatibility/INTERNET_REPORT.md)
+for code findings, a reproducible input-delay model, and staged implementation
+order. Next: address acknowledgment-blocked movement/action delivery and measure
+adverse-network behavior, then validate a hosted private duel across separate
+networks. Full Gate E additionally requires authentication, allocation, admission
+tickets and reconnect. No backend deployment, public mode enablement or APK change
+was made by this scan.
+
 ## 0. Current foundation and implementation boundaries
 
 Existing pieces to reuse:

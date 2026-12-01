@@ -27,6 +27,11 @@ func find(prefix: String) -> int:
 func apply_outfit_tint(_tint: Color) -> void:
 	pass # Keep source materials for the compatibility study.
 
+func create_skin_model() -> Node3D:
+	# The default remains the live approved model. Isolated QA can override only
+	# this factory to exercise the same retarget/IK code on a staged export.
+	return load("res://assets/characters/boss_models/guardian/model.glb").instantiate()
+
 func setup(fighter: Fighter) -> void:
 	actor = fighter
 	source = actor.base_character.skeleton
@@ -35,7 +40,7 @@ func setup(fighter: Fighter) -> void:
 	for mesh in actor.base_character.find_children("*", "MeshInstance3D", true, false):
 		if mesh == actor.flask_model: continue
 		mesh.hide()
-	var model := load("res://assets/characters/boss_models/guardian/model.glb").instantiate() as Node3D
+	var model := create_skin_model()
 	model.name = "BridgeGuardianSkin"
 	actor.base_character.add_child(model)
 	target = model.find_children("*", "Skeleton3D", true, false)[0]
@@ -105,6 +110,7 @@ func setup(fighter: Fighter) -> void:
 	sync_pose()
 
 func sync_pose() -> void:
+	if not pose_ready(): return
 	super.sync_pose()
 	if actor.weapon_controller != null and actor.weapon_controller.pose_active(): return
 	if not is_instance_valid(target): return

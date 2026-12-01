@@ -1,0 +1,160 @@
+{
+	"android": "NOT TESTED",
+	"fingerprint": "b43056751c0013a1d547a29d514c50fae9dcfa7ae039e544937fa394e24a9e45",
+	"maps": {
+		"celestial_court": {
+			"collision": "UNCHANGED",
+			"collision_shapes": 9,
+			"encounter_and_hazards": "UNCHANGED",
+			"floor_move_jump_dash": "PASS",
+			"initial_transforms": "UNCHANGED",
+			"presets": {
+				"high": {
+					"batches": 37,
+					"texture_resolution": 1024,
+					"triangles": 112036
+				},
+				"low": {
+					"batches": 35,
+					"texture_resolution": 512,
+					"triangles": 48404
+				},
+				"medium": {
+					"batches": 36,
+					"texture_resolution": 1024,
+					"triangles": 84482
+				}
+			},
+			"thrust_and_sweep_contacts": "PASS"
+		},
+		"echo_monastery": {
+			"collision": "UNCHANGED",
+			"collision_shapes": 15,
+			"encounter_and_hazards": "UNCHANGED",
+			"floor_move_jump_dash": "PASS",
+			"initial_transforms": "UNCHANGED",
+			"presets": {
+				"high": {
+					"batches": 60,
+					"texture_resolution": 1024,
+					"triangles": 192770
+				},
+				"low": {
+					"batches": 46,
+					"texture_resolution": 512,
+					"triangles": 61558
+				},
+				"medium": {
+					"batches": 54,
+					"texture_resolution": 1024,
+					"triangles": 128658
+				}
+			},
+			"thrust_and_sweep_contacts": "PASS"
+		},
+		"ember_rooftop": {
+			"collision": "UNCHANGED",
+			"collision_shapes": 9,
+			"encounter_and_hazards": "UNCHANGED",
+			"floor_move_jump_dash": "PASS",
+			"initial_transforms": "UNCHANGED",
+			"presets": {
+				"high": {
+					"batches": 63,
+					"texture_resolution": 1024,
+					"triangles": 179664
+				},
+				"low": {
+					"batches": 44,
+					"texture_resolution": 512,
+					"triangles": 48278
+				},
+				"medium": {
+					"batches": 57,
+					"texture_resolution": 1024,
+					"triangles": 112136
+				}
+			},
+			"thrust_and_sweep_contacts": "PASS"
+		},
+		"hunt_ground": {
+			"collision": "UNCHANGED",
+			"collision_shapes": 1,
+			"encounter_and_hazards": "UNCHANGED",
+			"floor_move_jump_dash": "PASS",
+			"initial_transforms": "UNCHANGED",
+			"presets": {
+				"high": {
+					"batches": 84,
+					"texture_resolution": 1024,
+					"triangles": 169592
+				},
+				"low": {
+					"batches": 66,
+					"texture_resolution": 512,
+					"triangles": 35484
+				},
+				"medium": {
+					"batches": 75,
+					"texture_resolution": 1024,
+					"triangles": 107912
+				}
+			},
+			"second_beast_spawn": "(0.0, -0.019922, -2.2)",
+			"sequential_waves": "PASS",
+			"thrust_and_sweep_contacts": "PASS"
+		},
+		"ravine_bridge": {
+			"collision": "UNCHANGED",
+			"collision_shapes": 5,
+			"encounter_and_hazards": "UNCHANGED",
+			"floor_move_jump_dash": "PASS",
+			"initial_transforms": "UNCHANGED",
+			"presets": {
+				"high": {
+					"batches": 88,
+					"texture_resolution": 1024,
+					"triangles": 160832
+				},
+				"low": {
+					"batches": 62,
+					"texture_resolution": 512,
+					"triangles": 60820
+				},
+				"medium": {
+					"batches": 83,
+					"texture_resolution": 1024,
+					"triangles": 119066
+				}
+			},
+			"thrust_and_sweep_contacts": "PASS"
+		},
+		"reed_field": {
+			"collision": "UNCHANGED",
+			"collision_shapes": 1,
+			"encounter_and_hazards": "UNCHANGED",
+			"floor_move_jump_dash": "PASS",
+			"initial_transforms": "UNCHANGED",
+			"presets": {
+				"high": {
+					"batches": 62,
+					"texture_resolution": 1024,
+					"triangles": 142636
+				},
+				"low": {
+					"batches": 55,
+					"texture_resolution": 512,
+					"triangles": 30278
+				},
+				"medium": {
+					"batches": 59,
+					"texture_resolution": 1024,
+					"triangles": 90342
+				}
+			},
+			"thrust_and_sweep_contacts": "PASS"
+		}
+	},
+	"profile": "UNCHANGED",
+	"same_frame_reload": "PASS"
+}

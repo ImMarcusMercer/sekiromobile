@@ -1,0 +1,18 @@
+{
+	"counters": 0,
+	"enemy_attacks": [
+		"cross_cut",
+		"retreat",
+		"rising_cut",
+		"heavy",
+		"sweep"
+	],
+	"fingerprint": "6541a920140d0bee41a7246ae7aabfff2e18f4b620c32555fb7a8d8dd7cc6bd5",
+	"free_camera": "Orbit after frame 700",
+	"perfect_deflects": 0,
+	"player_attacks": [
+		"heavy"
+	],
+	"player_movement_m": 13.5647172097815,
+	"scope": "20 seconds of normal-speed fixed 60Hz gameplay after a short camera-view prelude; silent MovieWriter recording, not real-time FPS evidence. Training invulnerability keeps the review active; normal timing/AI/damage rules remain intact."
+}

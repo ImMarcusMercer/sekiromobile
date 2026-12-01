@@ -1,5 +1,7 @@
 # ISSHIN.md — Final-Boss Animation and Combat Implementation Specification
 
+> **29 November storm/sidearm revision:** [Current implementation and controls](docs/OATH_STORM_AND_SIDEARM.md) supersede older ranged/lighting descriptions: phase-two/three volleys use a side gun and bullets; final-life lightning prioritizes legal special tickets, jumps/suspends/channels before release, and supports airborne catch → Attack return, with three-second shock on a missed return. See the report for explicit damage/cooldown tuning. No extra heart is added.
+
 > **Implementation evidence:** [The Last Oath runtime integration, verified timing adaptations, tests and remaining release gates](docs/isshin/IMPLEMENTATION.md).  
 > **Next graphics update:** [User-supplied reference quality target](docs/art_overhaul/NEXT_GRAPHICS_TARGET.md). The current costume is not claimed to meet that visual bar.
 
@@ -14,10 +16,11 @@
 
 1. Inspect the **current repository**, not just this document. Locate the Stage 54 encounter and actual runtime recipes first; the v1.6.0 report and moveset proposal are snapshots, not a guarantee of present code.
 2. Upgrade **The Last Oath**, the project's original final boss. This is an *inspired-by* combat implementation, **not a request to copy Isshin's copyrighted animations, model, audio, or other game assets**. Preserve the boss's original name, art identity, game lore, and existing named attacks.
-3. Preserve the current **two-profile/final-heart** implementation. The three reference styles below are **behavior tiers**, not three new boss hearts or three mandatory scene phases:
-   - **Tier S / Sword:** existing Phase 1, prior to the final heart.
-   - **Tier P / Polearm:** existing Phase 2, activated **only** upon entry to the final heart.
-   - **Tier L / Storm:** sub-profile **inside Phase 2**, eligible when final-heart vitality falls below 35%. Do not add another deathblow or change the number of hearts.
+3. **Owner-authorized reference revision, 2026-11-29:** retain three hearts and map the footage's escalation to those existing lives. This supersedes the older final-heart-only and 35%-storm policy throughout this document:
+   - **Tier S / Sword:** first life, three hearts remaining.
+   - **Tier P / Polearm:** second life, two hearts remaining; sword, polearm and ranged pressure.
+   - **Tier L / Storm:** third life, one heart remaining; retain the mixed pool and allow lightning at full vitality. No additional heart or Genichiro encounter is added.
+   - `BossMovesets.phase()` remains a two-value weapon-pool index for compatibility with existing move dictionaries; `encounter_phase()` identifies the three lives. See [reference findings](docs/BOSS_GAMEPLAY_REFERENCE_FINDINGS.md) and [implementation evidence](docs/BOSS_REFERENCE_IMPLEMENTATION.md).
 4. Start from the eight existing named-move identities (mapping in §2). Retain their existing attack and counter semantics where already functional; expand them into readable, distinct animation and event sequences.
 5. **All `ms` below are proposed animation-authoring values**, measured from the start of the named sequence. They are **not verified Sekiro frame data**. Treat them as data to tune with real gameplay and Android measurements. The only documented estimate from the community reference is an approximately **2.8-second Ashina Cross charge**.
 6. Make actual changes, tests, and in-engine previews when given access to the repository. **Do not claim work was integrated or validated solely because this document exists.**
@@ -33,7 +36,7 @@
 | Sweeps | Must remain jump-avoidable; existing sweep contact lock **0.20 s** |
 | Boss deathblow | Posture-break → three-second deathblow opportunity; heart removal on confirmed execution |
 | Special choice budget | **At most two special/perilous choices per ten**, separated by ordinary choices. A perilous branch within an otherwise normal chain reserves a special slot. |
-| Phase trigger | Current **Phase 2 on final heart**, not from a random HP threshold |
+| Phase trigger | Sword on first life; mixed weapons on second; lightning eligible from third-life entry |
 | Phase transition | No attack damage or overlapping hazards while the phase cutscene/transition is active |
 | Story vs practice | Standard campaign economy preserved; memories/gauntlets are rewardless and consume **no persistent inventory** |
 | Target devices | Low-to-mid-range Android, responsive controls, visible weapon arcs at 30 FPS; scalable presentation up to 60 FPS |

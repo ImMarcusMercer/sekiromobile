@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-29",
+  "scope": "Last Oath storm and sidearm, existing player counter controls",
+  "authorship": "Original local rigid sidearm, synthesized shot and authored controls. No third-party geometry, texture or animation input; footage studied locally only.",
+  "blender_mcp": "exposed; localhost:9876 connection failed",
+  "blender_cli": "4.2.3 LTS, local background execution",
+  "tripo_operations": 0,
+  "model": {
+    "bytes": 344804,
+    "triangles": 4916,
+    "meshes": 1,
+    "material_surfaces": 4,
+    "materials": 4,
+    "image_textures": 0,
+    "skins": 0,
+    "animations": 0
+  },
+  "sha256": {
+    "tools/asset_pipeline/build_oath_sidearm.py": "6d0e2fbfd90763049bb965f9d5ef224d3368b6619052bc27a3492433dec2f976",
+    "art_sources/oath_sidearm/stormlock_sidearm.blend": "28ade24734fe89463930f130b57cc048a17541d041d1436dd6dd2005783a4022",
+    "assets/weapons/oath/stormlock_sidearm.glb": "adf403de0d887a28812d7510ef6dedee961203fb07eaf10150bb4ee3353552cf",
+    "assets/sounds/sfx/oath_sidearm.wav": "9cac3706b00282f4b30e74b72f187a53b5365e520b5f6c2a7e161bf0aa92d946",
+    "scripts/lightning_state.gd": "0e189aa384ce478a1ebd5d9c5a1dd35f68b87c84c5a6768edb63105ea950d817",
+    "scripts/oath_move_data.gd": "c5c71b8152df08ba0934ffc1dc529751043f35b4337fa5a405b0059031fadfde",
+    "scripts/oath_timeline.gd": "862727e0b311e44f58f1acaf02339741253c6343620a4eb5a6ae58add5612bb5",
+    "scripts/oath_equipment.gd": "6f8019b1f77859604812619ff5f8988449b0b66806491de5c1926bab8f8923b0",
+    "scripts/oath_animations.gd": "eeb14c4abf2a27a708d9b53ed7d1c02c17930384a93b9a5c398addcf9945bd01",
+    "scripts/fighter.gd": "e92bb7c251acd23379021aa186c8fcf605e9a4060ccd5a6e598d62da8048a749",
+    "scripts/boss_move_effects.gd": "c1d7253071c01ca879e8353d1fa52fdee733c663832695d9e2143e72ceea856d",
+    "assets/characters/animations/boss_reference_motion.tres": "2ae2e5d0c757d198de1be1627c87c22c9e0036e11df4ab593d4e21066efa4403",
+    "assets/characters/animations/oath_choreography.tres": "747e25b20d47a20dfa4e760727e2f92b05fc3ae6aa77cf739246e01ef0a2733c"
+  },
+  "build": "mortal-blade-storm-return-24",
+  "fingerprint": "b3b4540bd50a5519b5532d2a89f5e0e7e9880690066e88cdb1d1fbb0465c98eb",
+  "backup": "asset_staging/oath_storm_gun/source-before.zip",
+  "device_testing": "PENDING named physical Android frame time, memory and thermal evidence",
+  "capture": "Scripted Godot 4.7.2 GL Compatibility / Intel Iris Xe / 60Hz offline MovieWriter, normal-speed playback; not an Android benchmark",
+  "movie": {
+    "sha256": "c679875ca34efb4b2a5664a974fc769d04c33cf551317cf049da6ad32b151f69",
+    "bytes": 9900268
+  }
+}

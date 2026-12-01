@@ -5,6 +5,7 @@ func _initialize() -> void:
 	call_deferred("check")
 
 func check() -> void:
+	preload("res://tests/oath_test_fixture.gd").isolate("peril_windup_current")
 	root.size = Vector2i(1280, 720)
 	root.content_scale_size = root.size
 	root.get_node("CombatSound").effects_enabled = false
@@ -32,7 +33,7 @@ func check() -> void:
 		assert(is_equal_approx(enemy.attack_impact_left, expected_impact))
 		assert(is_equal_approx(enemy.peril_windup_left, CombatRules.peril_windup(kind)))
 		assert(enemy.anim_player.current_animation == "peril_" + kind)
-		assert(is_equal_approx(enemy.anim_player.current_animation_length, enemy.attack_left))
+		assert(is_equal_approx(enemy.anim_player.current_animation_length, enemy.attack_left),"%s animation %.4f action %.4f" % [kind,enemy.anim_player.current_animation_length,enemy.attack_left])
 		assert(scene.peril_indicator.visible and scene.threat_label.text.begins_with("PREPARING"))
 		# The starting pose becomes visible quickly and is held during preparation.
 		for frame in range(12): enemy.anim_player.advance(1.0 / 60.0)
@@ -89,7 +90,7 @@ func check() -> void:
 		scene.update_peril_warning(0)
 		assert(enemy.stagger_left == 0 and enemy.attack_left > 0 and scene.peril_indicator.visible)
 		enemy._physics_process(enemy.attack_left + .01)
-		assert(enemy.stagger_left > 0 and enemy.attack_left == 0)
+		assert(enemy.stagger_left == 0 and enemy.attack_left == 0 and enemy.posture == 0 and not enemy.posture_reset_pending)
 		enemy.reset_for_practice()
 		enemy.hearts = 2
 		enemy.hp = 1
@@ -105,7 +106,7 @@ func check() -> void:
 	assert(is_equal_approx(enemy.attack_impact_left, CombatRules.attack_profile("heavy").startup))
 	enemy.receive_attack({"hp": 1.0, "posture": 1.0}, "light", player)
 	assert(enemy.attack_left == 0 and enemy.reaction_left > 0)
-	print("PASS: kanji attacks use 0.3s setup / 0.55s for sweeps, held pose and committed direction; repeated hits cannot cancel setup/strike/recovery; damage, posture breaks, heart loss and ordinary hit-stun preserved")
+	print("PASS: kanji attacks use 0.3s setup / 0.4s for sweeps, held pose and committed direction; repeated hits cannot cancel setup/strike/recovery; damage, posture reset after protected recovery, heart loss and ordinary hit-stun preserved")
 	scene.queue_free()
 	await process_frame
 	quit()

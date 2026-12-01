@@ -13,6 +13,9 @@ var palm_offsets := {}
 var hand_errors := {}
 var bend_axes := {}
 var supplied_katana: MeshInstance3D
+var player_anatomy := false
+var foot_alignment := {}
+var native_fingers := {}
 
 func apply_outfit_tint(tint: Color) -> void:
 	var model := actor.base_character.get_node("SamuraiModel")
@@ -44,6 +47,7 @@ func bind(prefix: String, original: String, next_prefix := "", next_original := 
 
 func setup(fighter: Fighter) -> void:
 	actor = fighter
+	player_anatomy = actor.is_player
 	source = actor.base_character.skeleton
 	sword_local = actor.katana_model.position
 	# Preserve all live weapon/control nodes; hide only the old skin and outfit.
@@ -99,6 +103,8 @@ func setup(fighter: Fighter) -> void:
 			for segment in range(1,4):
 				var tag: String = str(pair[0]) + (str(segment) if pair[0] != "t" else ("" if segment == 1 else str(segment-1)))
 				bind(side+"_"+tag+"_", str(pair[1])+"_0"+str(segment)+"_"+suffix)
+				var finger_bone:=find(side+"_"+tag+"_")
+				if finger_bone>=0:native_fingers[finger_bone]=[side,str(pair[1]),segment]
 	var source_frame := actor.visual.global_transform.affine_inverse() * source.global_transform
 	var target_frame := actor.visual.global_transform.affine_inverse() * target.global_transform
 	for bone in mapping:
@@ -108,16 +114,33 @@ func setup(fighter: Fighter) -> void:
 		var hand := target.get_bone_global_rest(find(side+"_hand_"))
 		var knuckles := (target.get_bone_global_rest(find(side+"_f1_")).origin + target.get_bone_global_rest(find(side+"_m1_")).origin) * .5
 		palm_offsets[side] = hand.affine_inverse() * hand.origin.lerp(knuckles, .5)
+		var ankle: Transform3D = target_rest[find(side+"_ankle_")]
+		var toe := target_frame * target.get_bone_global_rest(find(side+"_foot_"))
+		var forward := toe.origin-ankle.origin
+		forward.y = 0
+		var neutral_forward := Vector3(-.04 if side == "L" else .04,0,-1).normalized()
+		foot_alignment[side] = Basis(Quaternion(forward.normalized(),neutral_forward))*ankle.basis if forward.length_squared() > .0001 else ankle.basis
 	source.skeleton_updated.connect(sync_pose)
 	sync_pose()
 
+func pose_ready() -> bool:
+	return is_inside_tree() and is_instance_valid(actor) and actor.is_inside_tree() and is_instance_valid(source) and source.is_inside_tree() and is_instance_valid(target) and target.is_inside_tree()
+
+func _exit_tree() -> void:
+	if is_instance_valid(source) and source.skeleton_updated.is_connected(sync_pose):
+		source.skeleton_updated.disconnect(sync_pose)
+
 func sync_pose() -> void:
-	if not is_instance_valid(target): return
+	if not pose_ready(): return
 	var source_frame := actor.visual.global_transform.affine_inverse() * source.global_transform
 	var target_frame := actor.visual.global_transform.affine_inverse() * target.global_transform
 	target.reset_bone_poses()
 	for bone in range(target.get_bone_count()):
 		if not mapping.has(bone): continue
+		if player_anatomy and native_fingers.has(bone):continue
+		# Native clavicles also carry the sleeve and sode branches. Aiming them
+		# along the other rig's shoulder offsets twists the armor off the socket.
+		if player_anatomy and bone in [find("L_shoulder_"),find("R_shoulder_")]:continue
 		var pose: Transform3D = source_frame * source.get_bone_global_pose(mapping[bone])
 		var rest: Transform3D = target_rest[bone]
 		var rotation: Basis = pose.basis.orthonormalized() * source_rest[bone].basis.orthonormalized().inverse() * rest.basis.orthonormalized()
@@ -144,22 +167,55 @@ func sync_pose() -> void:
 		var basis := target.get_bone_global_pose(hand).basis
 		var wrist: Vector3 = target.to_local(wanted) - basis * palm_offsets[side]
 		var pole := target.to_local(source.to_global(source.get_bone_global_pose(source.find_bone("lowerarm_"+suffix)).origin))
+		if player_anatomy and (actor.art_preparing or (actor.attack_left > 0 and actor.attack_kind in ["art_one_mind","art_one_mind_finish","art_mortal_draw"])):
+			# The native armored chest projects farther than the source body.
+			# Keep its elbow outside/front while retaining the exact grip goal.
+			pole += target.global_basis.inverse()*actor.visual.global_basis*Vector3(-.15 if side=="L" else .15,0,-.18)
 		solve_chain(find(side+"_arm_"), find(side+"_forarm_"), hand, wrist, pole)
 		var endpoint := target.get_bone_global_pose(hand)
 		endpoint.basis = basis
 		target.set_bone_global_pose(hand, endpoint)
 		hand_errors[side] = target.to_global(endpoint * palm_offsets[side]).distance_to(wanted)
+		if player_anatomy: align_shoulder_guard(side)
 		var ankle := find(side+"_ankle_")
 		var source_foot := source.find_bone("foot_"+suffix)
 		var foot_pose := target.get_bone_global_pose(ankle)
 		var source_foot_pose := source_frame * source.get_bone_global_pose(source_foot)
 		var goal: Vector3 = (target_rest[ankle] as Transform3D).origin + source_foot_pose.origin - (source_rest[ankle] as Transform3D).origin
 		var knee := target.to_local(source.to_global(source.get_bone_global_pose(source.find_bone("calf_"+suffix)).origin))
+		if player_anatomy:
+			# The source asset's bind pose has staggered, widely turned-out feet.
+			# Preserve its anatomy and boot height, but follow the shared planted
+			# foot positions rather than adding that bind-pose stagger every step.
+			var native_rest: Transform3D = target_rest[ankle]
+			var gameplay_rest: Transform3D = source_rest[ankle]
+			goal = source_foot_pose.origin+Vector3.UP*(native_rest.origin.y-gameplay_rest.origin.y)
+			var hip_local: Vector3 = (target_frame*target.get_bone_global_pose(find(side+"_leg_"))).origin
+			knee = target_frame.affine_inverse()*Vector3(hip_local.x,.55,-1.0)
+			var delta_basis := source_foot_pose.basis.orthonormalized()*gameplay_rest.basis.orthonormalized().inverse()
+			foot_pose.basis = target_frame.basis.inverse()*delta_basis*(foot_alignment[side] as Basis)
 		solve_chain(find(side+"_leg_"), find(side+"_knee_"), ankle, target_frame.affine_inverse() * goal, knee)
 		endpoint = target.get_bone_global_pose(ankle)
 		endpoint.basis = foot_pose.basis
 		target.set_bone_global_pose(ankle, endpoint)
 	actor.katana_model.position = sword_local
+
+func align_shoulder_guard(side: String) -> void:
+	var shoulder := find(side+"_shoulder_")
+	var upper := find(side+"_arm_")
+	var guard := find(side+"_armojian_")
+	if guard < 0: return
+	var socket := target.get_bone_global_pose(shoulder)
+	var inherited := socket * target.get_bone_global_rest(shoulder).affine_inverse()
+	var arm_bind := inherited * target.get_bone_global_rest(upper)
+	var arm := target.get_bone_global_pose(upper)
+	var swing := (arm.basis.orthonormalized()*arm_bind.basis.orthonormalized().inverse()).get_rotation_quaternion()
+	# The laced plate rises with the sleeve, while retaining its native hinge.
+	var follow := Basis(Quaternion.IDENTITY.slerp(swing,.55))
+	var plate := inherited * target.get_bone_global_rest(guard)
+	plate.origin = arm.origin + follow*(plate.origin-arm_bind.origin)
+	plate.basis = follow*plate.basis
+	target.set_bone_global_pose(guard,plate)
 
 func solve_chain(upper: int, lower: int, end: int, goal: Vector3, pole: Vector3) -> void:
 	var root := target.get_bone_global_pose(upper)
@@ -167,12 +223,26 @@ func solve_chain(upper: int, lower: int, end: int, goal: Vector3, pole: Vector3)
 	var length_b := target.get_bone_global_rest(lower).origin.distance_to(target.get_bone_global_rest(end).origin)
 	var offset := goal - root.origin
 	if upper in [find("L_arm_"), find("R_arm_")] and offset.length() > length_a + length_b - .001:
-		# Bounded shoulder-girdle translation, not stretched arm segments. Armor
-		# branches share the clavicle and follow this correction.
+		# Reach by rotating the native clavicle, never translating its joint
+		# away from the chest (which separates the sleeve and breastplate).
 		var clavicle := target.get_bone_parent(upper)
 		var socket := target.get_bone_global_pose(clavicle)
-		var limit := .11 / maxf(target.global_basis.get_scale().y, .0001)
-		socket.origin += offset.normalized() * minf(limit, offset.length() - length_a - length_b + .002)
+		if player_anatomy:
+			var lever := root.origin-socket.origin
+			var desired := goal-socket.origin
+			var reach_swing := Quaternion(lever.normalized(),desired.normalized())
+			var maximum := minf(1.0,1.20/maxf(reach_swing.get_angle(),.0001))
+			var minimum := 0.0
+			# Use only the swing needed to reach, rather than a full shrug.
+			for iteration in range(12):
+				var amount := (minimum+maximum)*.5
+				var rotated := Quaternion.IDENTITY.slerp(reach_swing,amount)*lever
+				if (desired-rotated).length()>length_a+length_b-.002: minimum=amount
+				else: maximum=amount
+			socket.basis = Basis(Quaternion.IDENTITY.slerp(reach_swing,maximum))*socket.basis
+		else:
+			var limit := .11 / maxf(target.global_basis.get_scale().y,.0001)
+			socket.origin += offset.normalized()*minf(limit,offset.length()-length_a-length_b+.002)
 		target.set_bone_global_pose(clavicle, socket)
 		root = target.get_bone_global_pose(upper)
 		offset = goal - root.origin

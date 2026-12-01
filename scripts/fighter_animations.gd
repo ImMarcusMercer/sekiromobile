@@ -22,7 +22,9 @@ func build_animations() -> void:
 	# Generation is opt-in; runtime never overwrites artist edits.
 	var path := "res://assets/characters/animations/full_body_%s.tres" % ("player" if is_player else "enemy")
 	if not actor.has_meta("generate_animation_library") and ResourceLoader.exists(path):
-		anim_player.add_animation_library("", (load(path) as AnimationLibrary).duplicate(true))
+		var authored := (load(path) as AnimationLibrary).duplicate(true)
+		if not is_player: align_sweep_windup(authored)
+		anim_player.add_animation_library("", authored)
 		return
 	var library := AnimationLibrary.new()
 	# Every clip keys the same joints, keeping transitions and interrupted attacks clean.
@@ -219,6 +221,26 @@ func build_locomotion(library: AnimationLibrary) -> void:
 		replace_pose_track(clip, "UpperBody/RightArm:rotation", right)
 		replace_pose_track(clip, "UpperBody/LeftArm:rotation", left)
 		library.add_animation("guard_walk" if guarded else "walk", clip)
+
+func align_sweep_windup(library: AnimationLibrary) -> void:
+	# Retain the editable source library. Adapt its old held preparation in the
+	# runtime copy so the stored clip and authoritative 0.4s cue stay in sync.
+	if not library.has_animation("peril_sweep") or not library.has_animation("sweep"): return
+	var clip := library.get_animation("peril_sweep")
+	var old_windup := clip.length-library.get_animation("sweep").length
+	var windup := CombatRules.peril_windup("sweep")
+	if is_equal_approx(old_windup,windup) or old_windup <= .12: return
+	for track in range(clip.get_track_count()):
+		var keys := []
+		for key in range(clip.track_get_key_count(track)):
+			var at := clip.track_get_key_time(track,key)
+			var mapped := at
+			if at > old_windup: mapped += windup-old_windup
+			elif at > .12: mapped = .12+(at-.12)/(old_windup-.12)*(windup-.12)
+			keys.append([mapped,clip.track_get_key_value(track,key)])
+		for key in range(clip.track_get_key_count(track)-1,-1,-1): clip.track_remove_key(track,key)
+		for key in keys: clip.track_insert_key(track,key[0],key[1])
+	clip.length += windup-old_windup
 
 func build_peril_windups(library: AnimationLibrary) -> void:
 	for kind in ["thrust", "spin", "sweep", "grab", "art_gale"]:

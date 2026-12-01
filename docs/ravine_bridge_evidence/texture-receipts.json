@@ -1,0 +1,66 @@
+[
+  {
+    "asset": "wood_planks",
+    "map": "Diffuse",
+    "file": "asset_staging\\ravine_bridge\\textures\\wood_planks_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_diff_1k.jpg",
+    "sha256": "3b0669f683e4bf10f5a55a381cfa9669a7b8dfd921901829daa3b35acc2bbdec",
+    "bytes": 609525
+  },
+  {
+    "asset": "wood_planks",
+    "map": "nor_gl",
+    "file": "asset_staging\\ravine_bridge\\textures\\wood_planks_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_nor_gl_1k.jpg",
+    "sha256": "d02abf113e17a8abe97e1be3e9d6d88add242e8c2291e2200d37aa8c68909f25",
+    "bytes": 652441
+  },
+  {
+    "asset": "wood_planks",
+    "map": "Rough",
+    "file": "asset_staging\\ravine_bridge\\textures\\wood_planks_rough_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_rough_1k.jpg",
+    "sha256": "1b7f115bfa25619b0a2db554eb1ab88a6fc5ef0b74ba4890611eae04d00b9829",
+    "bytes": 299757
+  },
+  {
+    "asset": "wood_planks",
+    "map": "AO",
+    "file": "asset_staging\\ravine_bridge\\textures\\wood_planks_ao_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_ao_1k.jpg",
+    "sha256": "9ab36d73298d789b7bf9c6a873db79e09fbd3fc987217e3ec4cc6110786f05b5",
+    "bytes": 351488
+  },
+  {
+    "asset": "rock_face_03",
+    "map": "Diffuse",
+    "file": "asset_staging\\ravine_bridge\\textures\\rock_face_03_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg",
+    "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d",
+    "bytes": 927082
+  },
+  {
+    "asset": "rock_face_03",
+    "map": "nor_gl",
+    "file": "asset_staging\\ravine_bridge\\textures\\rock_face_03_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_nor_gl_1k.jpg",
+    "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+    "bytes": 1146788
+  },
+  {
+    "asset": "rock_face_03",
+    "map": "Rough",
+    "file": "asset_staging\\ravine_bridge\\textures\\rock_face_03_rough_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_rough_1k.jpg",
+    "sha256": "9e3d9a2fd75244892e7acb6bab2eaed1279299510a7970672c0ee27ff1c19fea",
+    "bytes": 638904
+  },
+  {
+    "asset": "rock_face_03",
+    "map": "AO",
+    "file": "asset_staging\\ravine_bridge\\textures\\rock_face_03_ao_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_ao_1k.jpg",
+    "sha256": "be3536db0cf69c950fff97a196310f486cef8b23d16e6eb48743a58fadef0917",
+    "bytes": 689257
+  }
+]

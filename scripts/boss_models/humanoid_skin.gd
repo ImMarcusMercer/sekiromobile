@@ -117,6 +117,7 @@ func reparent_rest(bone: int, parent: int) -> void:
 	target.reset_bone_pose(bone)
 
 func sync_pose() -> void:
+	if not pose_ready(): return
 	super.sync_pose()
 	if actor.weapon_controller != null and actor.weapon_controller.pose_active(): return
 	if not unarmed or not is_instance_valid(target): return

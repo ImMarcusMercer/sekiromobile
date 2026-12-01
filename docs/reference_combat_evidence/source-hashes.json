@@ -1,0 +1,16 @@
+{
+  "scripts/reference_combat_motion.gd": "ec9ea38d3a531642c25b7ac398e32c725c0901fc5fa840f73872ab32611d44b1",
+  "scripts/base_character_pose.gd": "ff25ff5bffdefd64403767e75f7d21a7bdfd3138c25529bb8a157b5d5140a00c",
+  "scripts/samurai_base.gd": "45e2169472c6b1dcadf7d031ae37c133f5ac45a984b9f9207c811c4bf0aa450a",
+  "scripts/player_arsenal.gd": "4cdd6f719b4500089ac4c3686b788f3c75335c221d43cd24c37b4db6a8c5177a",
+  "scripts/combat_effects.gd": "6436ec74568ba55fa142998769199403c8356a56312d79deecbb13c5ab0e309a",
+  "scripts/fighter.gd": "28f06cc4bcee6dbed8b977bf91e64b708eda658ad55274c35701698d4734492e",
+  "scripts/skill_catalog.gd": "f1d55c09ad6b56906c1dc7d4b9d7c7db61d70a076965f546c3203dc7f51fedf9",
+  "scripts/combat_rules.gd": "13fc5c5c08539c354aa431ce589e113e0a84d19fb566042a0c79c570911f76e7",
+  "scripts/boss_move_catalog.gd": "3285a4c2b34d04675482e33a465f9dbce160030abf758b950207e82f3c7c945a",
+  "scripts/boss_move_effects.gd": "fad4402aac435bc9344ef08d47caa6f703a94d560c8eb290b3af4242edbdc6a6",
+  "scripts/network_manager.gd": "801c29919dc983aad563b423c940647b3cd6bd28f30600cad5bcda131d65f430",
+  "scripts/network_practice_world.gd": "b04c75f3bcec2746d07dad4753e848420abfc5eccb37bd34a88cbf61fed22638",
+  "assets/ui/icons/mortal_draw.svg": "6a81c20aff9f8e350b157debd08ddd266d5445e003132f5f51aaed5aa671dafe",
+  "assets/weapons/player/ashen_oath_blade.tscn": "58cba07f9a68d57b44ee4be7f9d9392d4bde53a4c6714e90e9fcac5288b47597"
+}

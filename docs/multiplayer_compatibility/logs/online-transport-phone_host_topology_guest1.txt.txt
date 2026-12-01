@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+READY_CONFIRMED guest d1de97f28652f5fe03f5ea0905da8025
+PASS LAN guest: handshake, synchronized roster/readiness, leave, unchanged inventory

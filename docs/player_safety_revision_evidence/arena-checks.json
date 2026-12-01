@@ -1,0 +1,51 @@
+{
+	"android": "UNTESTED",
+	"cases": [
+		{
+			"arena": 0,
+			"intentional_edges": [],
+			"jump_dash": "PASS",
+			"presets": "PASS",
+			"protected_edges": 4
+		},
+		{
+			"arena": 1,
+			"intentional_edges": [],
+			"jump_dash": "PASS",
+			"presets": "PASS",
+			"protected_edges": 4
+		},
+		{
+			"arena": 2,
+			"intentional_edges": [],
+			"jump_dash": "PASS",
+			"presets": "PASS",
+			"protected_edges": 4
+		},
+		{
+			"arena": 3,
+			"intentional_edges": [
+				"west",
+				"east"
+			],
+			"jump_dash": "PASS",
+			"presets": "PASS",
+			"protected_edges": 2
+		},
+		{
+			"arena": 4,
+			"intentional_edges": [],
+			"jump_dash": "PASS",
+			"presets": "PASS",
+			"protected_edges": 4
+		},
+		{
+			"arena": 5,
+			"intentional_edges": [],
+			"jump_dash": "PASS",
+			"presets": "PASS",
+			"protected_edges": 4
+		}
+	],
+	"height_m": 8.0
+}

@@ -1,5 +1,11 @@
 # Live boss animation integration
 
+## Current combat polish — 29 November 2026
+
+[Combat polish report](docs/COMBAT_POLISH_UPDATE.md) and [matched Godot review](docs/combat_polish_evidence/index.html) describe the current pass. Thirteen original full-body Blender control Actions feed the existing 65-bone pose layer and native adapters; the staged bone-bake GLB is review-only. The live player/boss model assignments remain unchanged. New pooled steel-contact sparks, sampled blade trails and layered Art fronts are presentation-only.
+
+The owner explicitly revised the sweep counter: first jump evades for zero posture; only the second head stomp deals 90 posture and rebounds higher. The unchanged RPC/schema contract now fingerprints that rule difference, so old peers must update together. Other combat data, 180 ms deflect window, Arts, damage, phases, progression and saves are preserved. Both-rig clearance, authority/snapshot, combat-timing and Android resource-export checks pass; owner visual approval and named physical-device performance checks remain pending. The historical integration notes below are not the current production-quality approval state.
+
 The new models are now active in their assigned encounters for testing. The earlier Bridge-only promotion gate was superseded by the user's explicit full-integration request. The production art milestone remains incomplete.
 
 ## Implementation

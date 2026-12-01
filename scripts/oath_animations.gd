@@ -17,7 +17,7 @@ const WEAPON := {
 	"palm":[Vector3(.3,1.4,-.2),Vector3(-.8,0,0),Vector3(.2,1.5,-.7),Vector3(-.8,0,0)],
 	"low_sweep":[Vector3(.3,.8,-.2),Vector3(-1.57,-1.1,0),Vector3(.1,1.15,-.5),Vector3(-2.15,.1,0)],
 	"wind":[Vector3(0,2.05,-.05),Vector3(.15,0,0),Vector3(.1,1.7,-.6),Vector3(-1.9,0,0)],
-	"volley":[Vector3(.3,1.6,-.3),Vector3(-1.57,0,0),Vector3(.3,1.6,-.3),Vector3(-1.57,0,0)],
+	"volley":[Vector3(.3,1.75,-.55),Vector3(-1.57,0,0),Vector3(.3,1.75,-.55),Vector3(-1.57,0,0)],
 	"lightning":[Vector3(.1,2.0,-.1),Vector3(.20,0,0),Vector3(.10,1.7,-.6),Vector3(-1.9,0,0)],
 	"storm_lightning":[Vector3(.15,2.05,.05),Vector3(.35,-.15,0),Vector3(.1,1.7,-.6),Vector3(-1.9,.1,0)],
 	"leap":[Vector3(.1,2.0,-.1),Vector3(.10,0,0),Vector3(.1,1.65,-.6),Vector3(-1.93,0,0)]
@@ -153,4 +153,8 @@ static func build() -> AnimationLibrary:
 	equip.set_meta("non_damaging",true)
 	equip.set_meta("phase",2)
 	library.add_animation("equip",equip)
+	var storm_awaken := make_clip({"at":0.0,"impact":1.1,"pose":"storm_lightning","weapon":"polearm"},READY,1.75)
+	storm_awaken.set_meta("non_damaging",true)
+	storm_awaken.set_meta("phase",3)
+	library.add_animation("storm_awaken",storm_awaken)
 	return library

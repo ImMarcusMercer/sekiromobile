@@ -1,0 +1,342 @@
+{
+  "terrain": {
+    "low": {
+      "triangles": 3200,
+      "materials": 1,
+      "bytes": 74436
+    },
+    "medium": {
+      "triangles": 8192,
+      "materials": 1,
+      "bytes": 185796
+    },
+    "high": {
+      "triangles": 15488,
+      "materials": 1,
+      "bytes": 347848
+    }
+  },
+  "mountain_rings": {
+    "low": {
+      "triangles": 2880,
+      "materials": 3,
+      "bytes": 100972
+    },
+    "medium": {
+      "triangles": 5760,
+      "materials": 3,
+      "bytes": 184836
+    },
+    "high": {
+      "triangles": 10752,
+      "materials": 3,
+      "bytes": 328468
+    }
+  },
+  "susuki": {
+    "low": {
+      "triangles": 6,
+      "materials": 1,
+      "bytes": 1888
+    },
+    "medium": {
+      "triangles": 8,
+      "materials": 1,
+      "bytes": 2028
+    },
+    "high": {
+      "triangles": 10,
+      "materials": 1,
+      "bytes": 2160
+    }
+  },
+  "pine": {
+    "low": {
+      "triangles": 672,
+      "materials": 2,
+      "bytes": 44848
+    },
+    "medium": {
+      "triangles": 1044,
+      "materials": 2,
+      "bytes": 69356
+    },
+    "high": {
+      "triangles": 1152,
+      "materials": 2,
+      "bytes": 77044
+    }
+  },
+  "maple": {
+    "low": {
+      "triangles": 666,
+      "materials": 2,
+      "bytes": 44332
+    },
+    "medium": {
+      "triangles": 1014,
+      "materials": 2,
+      "bytes": 66556
+    },
+    "high": {
+      "triangles": 1134,
+      "materials": 2,
+      "bytes": 74960
+    }
+  },
+  "blossom": {
+    "low": {
+      "triangles": 666,
+      "materials": 2,
+      "bytes": 44340
+    },
+    "medium": {
+      "triangles": 1014,
+      "materials": 2,
+      "bytes": 66564
+    },
+    "high": {
+      "triangles": 1134,
+      "materials": 2,
+      "bytes": 74968
+    }
+  },
+  "sacred_tree": {
+    "low": {
+      "triangles": 1242,
+      "materials": 2,
+      "bytes": 77224
+    },
+    "medium": {
+      "triangles": 1878,
+      "materials": 2,
+      "bytes": 113876
+    },
+    "high": {
+      "triangles": 1998,
+      "materials": 2,
+      "bytes": 122348
+    }
+  },
+  "bamboo": {
+    "low": {
+      "triangles": 680,
+      "materials": 3,
+      "bytes": 47660
+    },
+    "medium": {
+      "triangles": 1020,
+      "materials": 3,
+      "bytes": 66436
+    },
+    "high": {
+      "triangles": 1060,
+      "materials": 3,
+      "bytes": 69232
+    }
+  },
+  "temple_hall": {
+    "low": {
+      "triangles": 2852,
+      "materials": 6,
+      "bytes": 246268
+    },
+    "medium": {
+      "triangles": 15132,
+      "materials": 6,
+      "bytes": 1129052
+    },
+    "high": {
+      "triangles": 16756,
+      "materials": 6,
+      "bytes": 1208240
+    }
+  },
+  "village_house": {
+    "low": {
+      "triangles": 718,
+      "materials": 5,
+      "bytes": 64396
+    },
+    "medium": {
+      "triangles": 3286,
+      "materials": 5,
+      "bytes": 244404
+    },
+    "high": {
+      "triangles": 3310,
+      "materials": 5,
+      "bytes": 234868
+    }
+  },
+  "ruined_house": {
+    "low": {
+      "triangles": 654,
+      "materials": 5,
+      "bytes": 59920
+    },
+    "medium": {
+      "triangles": 3030,
+      "materials": 5,
+      "bytes": 227020
+    },
+    "high": {
+      "triangles": 3054,
+      "materials": 5,
+      "bytes": 217800
+    }
+  },
+  "castle_keep": {
+    "low": {
+      "triangles": 3880,
+      "materials": 6,
+      "bytes": 327128
+    },
+    "medium": {
+      "triangles": 20784,
+      "materials": 6,
+      "bytes": 1540812
+    },
+    "high": {
+      "triangles": 23672,
+      "materials": 6,
+      "bytes": 1686860
+    }
+  },
+  "covered_walk": {
+    "low": {
+      "triangles": 968,
+      "materials": 4,
+      "bytes": 82200
+    },
+    "medium": {
+      "triangles": 5112,
+      "materials": 4,
+      "bytes": 373836
+    },
+    "high": {
+      "triangles": 6016,
+      "materials": 4,
+      "bytes": 420936
+    }
+  },
+  "shrine_hall": {
+    "low": {
+      "triangles": 2888,
+      "materials": 8,
+      "bytes": 251740
+    },
+    "medium": {
+      "triangles": 15312,
+      "materials": 8,
+      "bytes": 1144052
+    },
+    "high": {
+      "triangles": 16936,
+      "materials": 8,
+      "bytes": 1223232
+    }
+  },
+  "gorge": {
+    "low": {
+      "triangles": 3456,
+      "materials": 2,
+      "bytes": 85920
+    },
+    "medium": {
+      "triangles": 5760,
+      "materials": 2,
+      "bytes": 139824
+    },
+    "high": {
+      "triangles": 8448,
+      "materials": 2,
+      "bytes": 202160
+    }
+  },
+  "waystone": {
+    "low": {
+      "triangles": 108,
+      "materials": 2,
+      "bytes": 12076
+    },
+    "medium": {
+      "triangles": 540,
+      "materials": 2,
+      "bytes": 40688
+    },
+    "high": {
+      "triangles": 540,
+      "materials": 2,
+      "bytes": 43172
+    }
+  },
+  "lantern": {
+    "low": {
+      "triangles": 108,
+      "materials": 3,
+      "bytes": 12856
+    },
+    "medium": {
+      "triangles": 540,
+      "materials": 3,
+      "bytes": 40248
+    },
+    "high": {
+      "triangles": 540,
+      "materials": 3,
+      "bytes": 40244
+    }
+  },
+  "island": {
+    "low": {
+      "triangles": 288,
+      "materials": 1,
+      "bytes": 12152
+    },
+    "medium": {
+      "triangles": 432,
+      "materials": 1,
+      "bytes": 16728
+    },
+    "high": {
+      "triangles": 576,
+      "materials": 1,
+      "bytes": 20920
+    }
+  },
+  "broken_fence": {
+    "low": {
+      "triangles": 120,
+      "materials": 3,
+      "bytes": 11952
+    },
+    "medium": {
+      "triangles": 600,
+      "materials": 3,
+      "bytes": 41804
+    },
+    "high": {
+      "triangles": 600,
+      "materials": 3,
+      "bytes": 39636
+    }
+  },
+  "pedestal": {
+    "low": {
+      "triangles": 108,
+      "materials": 2,
+      "bytes": 12008
+    },
+    "medium": {
+      "triangles": 540,
+      "materials": 2,
+      "bytes": 44388
+    },
+    "high": {
+      "triangles": 540,
+      "materials": 2,
+      "bytes": 44384
+    }
+  }
+}

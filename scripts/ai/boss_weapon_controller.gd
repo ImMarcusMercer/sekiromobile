@@ -33,8 +33,8 @@ func setup(fighter: Fighter) -> void:
 		model.hide()
 		build_model(weapon, model)
 	install_clips()
-	if actor.ai_style == "guardian": select_weapon("spear")
-	elif actor.ai_style == "colossus": select_weapon("hammer")
+	if not actor.is_player and actor.ai_style in ["guardian","hunter"]: select_weapon("spear")
+	elif not actor.is_player and actor.ai_style in ["colossus","warden","sentinel"]: select_weapon("hammer")
 
 func part(parent: Node3D, shape: Mesh, point: Vector3, color: Color) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
@@ -59,6 +59,10 @@ func bar(parent: Node3D, from: Vector3, to: Vector3, radius: float, color: Color
 	return node
 
 func build_model(weapon: String, parent: Node3D) -> void:
+	if weapon in ["hammer","spear"]:
+		var path := "res://assets/weapons/player/"+("iron_mountain_hammer" if weapon == "hammer" else "reed_yari")+".tscn"
+		parent.add_child(load(path).instantiate())
+		return
 	if weapon == "hammer":
 		bar(parent,Vector3(-.25,0,0),Vector3(1.45,0,0),.045,Color("#49382c"))
 		var head := BoxMesh.new()
@@ -118,7 +122,7 @@ func busy() -> bool:
 
 func try_attack(distance: float) -> bool:
 	if busy() or not actor.journal.can_act(actor): return false
-	var weapon := "hammer" if actor.ai_style == "colossus" else ("spear" if actor.ai_style == "guardian" else "bow")
+	var weapon := "hammer" if actor.ai_style in ["colossus","warden","sentinel"] else ("spear" if actor.ai_style in ["guardian","hunter"] else "bow")
 	if weapon == "bow" and (distance < 4.0 or distance > 12.0 or actor.journal.elapsed < next_bow):
 		if mode != "sword": switch_to("sword"); return true
 		return false

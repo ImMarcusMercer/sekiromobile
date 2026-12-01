@@ -1,0 +1,28 @@
+﻿{
+  "date": "2026-11-29",
+  "blender": "4.2.3 LTS",
+  "addon_version": [
+    2,
+    0
+  ],
+  "protocol": 16,
+  "libraries": {
+    "polyhaven": "off",
+    "sketchfab": "off",
+    "polypizza": "off"
+  },
+  "generators": {
+    "tripo": "off",
+    "hunyuan3d": "off",
+    "hyper3d": "off",
+    "meshy": "off"
+  },
+  "telemetry": false,
+  "workspace": "task-owned disposable source",
+  "source_bones": 65,
+  "control_bones": 10,
+  "editable_actions": 26,
+  "staged_bone_clips": 13,
+  "source_images": "all packed; actual scene inspection passed",
+  "export_roundtrip_max_key_deviation": 1.1444091807533141e-7
+}
