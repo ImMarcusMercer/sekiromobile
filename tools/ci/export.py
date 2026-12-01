@@ -9,6 +9,7 @@ import shutil
 import subprocess
 
 from run import ROOT, execute, runtime_import_scope
+from install_godot import godot_directory
 
 
 def metadata():
@@ -20,8 +21,7 @@ def metadata():
 
 def configure_android(sdk, java):
     version = metadata()["godot_version"]
-    data = Path(os.environ["APPDATA"]) if os.name == "nt" else Path.home() / ".config"
-    settings = data / "Godot" / ("editor_settings-" + ".".join(version.split(".")[:2]) + ".tres")
+    settings = godot_directory("config") / ("editor_settings-" + ".".join(version.split(".")[:2]) + ".tres")
     settings.parent.mkdir(parents=True, exist_ok=True)
     # This helper runs in a hosted CI machine, never over an existing local setup.
     if settings.exists():

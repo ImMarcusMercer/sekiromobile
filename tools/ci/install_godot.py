@@ -5,10 +5,27 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sys
 import urllib.request
 import zipfile
 
 CONFIG = json.loads(Path(__file__).with_name("toolchain.json").read_text())
+
+
+def godot_directory(kind, *, platform=None, environ=None, home=None):
+    """Godot's platform-specific editor data/config root (Linux is lowercase)."""
+    platform = platform or sys.platform
+    environ = os.environ if environ is None else environ
+    home = Path.home() if home is None else Path(home)
+    if platform == "win32":
+        return Path(environ["APPDATA"]) / "Godot"
+    if platform == "darwin":
+        return home / "Library/Application Support/Godot"
+    variable, default = {"data": ("XDG_DATA_HOME", ".local/share"),
+                         "config": ("XDG_CONFIG_HOME", ".config")}[kind]
+    override = environ.get(variable, "")
+    base = Path(override) if override and Path(override).is_absolute() else home / default
+    return base / "godot"
 
 
 def main():
@@ -33,8 +50,7 @@ def main():
             raise RuntimeError(f"Official toolchain checksum mismatch: {name}")
         with zipfile.ZipFile(archive) as source:
             if suffix.endswith("tpz"):
-                data = Path(os.environ["APPDATA"]) if os.name == "nt" else Path.home() / ".local/share"
-                destination = data / "Godot/export_templates" / f"{version}.stable"
+                destination = godot_directory("data") / "export_templates" / f"{version}.stable"
                 destination.mkdir(parents=True, exist_ok=True)
                 for entry in source.infolist():
                     relative = Path(entry.filename)
@@ -45,6 +61,12 @@ def main():
                         output.parent.mkdir(parents=True, exist_ok=True)
                         with source.open(entry) as src, output.open("wb") as dst:
                             shutil.copyfileobj(src, dst)
+                required = ["linux_debug.x86_64", "linux_release.x86_64",
+                            "android_debug.apk", "android_release.apk", "android_source.zip"]
+                missing = [name for name in required if not (destination / name).is_file()]
+                if missing:
+                    raise RuntimeError(f"Missing export templates in {destination}: {missing}")
+                print(f"Verified export templates installed: {destination}")
             else:
                 source.extractall(target)
     executable = target / (f"Godot_v{version}-stable_win64_console.exe" if os.name == "nt"
