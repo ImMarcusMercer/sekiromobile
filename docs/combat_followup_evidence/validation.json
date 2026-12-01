@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-29",
+  "checks": [
+    "mechanics",
+    "boss-sequences",
+    "network",
+    "windup",
+    "poses",
+    "original-render",
+    "samurai-render"
+  ],
+  "simulation_rates": [
+    30,
+    60
+  ],
+  "reference_pose_samples": 488,
+  "network_contract": "mortal-blade-combat-recovery-20",
+  "fingerprint": "27f5dcaa52be08c1273945003a1f0d4d915994e5147a7b5530b11e6953d37972",
+  "apk_rebuilt": false,
+  "physical_android": "PENDING"
+}

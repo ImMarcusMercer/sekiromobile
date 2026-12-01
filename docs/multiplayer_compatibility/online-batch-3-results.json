@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Asia/Manila",
+  "contract": "mortal-blade-online-admission-11",
+  "fingerprint": "02fdaaedf448abb28865fb313f3d86c18273da4a2f9c2255d734800273601c0c",
+  "backend": {
+    "passed": true,
+    "backend_passed": true,
+    "nakama": "3.42.0",
+    "postgres": "postgres (PostgreSQL) 17.5",
+    "archive_sha256": "79384b422fd1991d3d83985684579ad046d904c143ebda784f35dfe3e14068ae",
+    "topology": "loopback isolated native services",
+    "internet_test": false,
+    "godot_log": "builds\\online\\run-9a0edac902\\godot.log",
+    "rooms_tested": true,
+    "menu_tested": true,
+    "rooms_passed": true,
+    "rooms_log": "builds\\online\\run-9a0edac902\\rooms.log"
+  },
+  "checks": [
+    {
+      "name": "backend-godot.log",
+      "passed": true,
+      "log": "logs/online-batch3-backend-godot.log.txt"
+    },
+    {
+      "name": "backend-rooms.log",
+      "passed": true,
+      "log": "logs/online-batch3-backend-rooms.log.txt"
+    },
+    {
+      "name": "backend-online-enet-server.log",
+      "passed": true,
+      "log": "logs/online-batch3-backend-online-enet-server.log.txt"
+    },
+    {
+      "name": "backend-online-enet-no-ticket.log",
+      "passed": true,
+      "log": "logs/online-batch3-backend-online-enet-no-ticket.log.txt"
+    },
+    {
+      "name": "backend-online-enet-client0.log",
+      "passed": true,
+      "log": "logs/online-batch3-backend-online-enet-client0.log.txt"
+    },
+    {
+      "name": "backend-online-enet-client1.log",
+      "passed": true,
+      "log": "logs/online-batch3-backend-online-enet-client1.log.txt"
+    },
+    {
+      "name": "backend-online-ui-server.log",
+      "passed": true,
+      "log": "logs/online-batch3-backend-online-ui-server.log.txt"
+    },
+    {
+      "name": "backend-online-ui-client0.log",
+      "passed": true,
+      "log": "logs/online-batch3-backend-online-ui-client0.log.txt"
+    },
+    {
+      "name": "backend-online-ui-client1.log",
+      "passed": true,
+      "log": "logs/online-batch3-backend-online-ui-client1.log.txt"
+    },
+    {
+      "name": "backend-online-ui-cancel.log",
+      "passed": true,
+      "log": "logs/online-batch3-backend-online-ui-cancel.log.txt"
+    },
+    {
+      "name": "graphical-menu",
+      "passed": true,
+      "log": "logs/online-batch3-graphical-menu.txt"
+    },
+    {
+      "name": "lan-menu",
+      "passed": true,
+      "log": "logs/online-batch3-lan-menu.txt"
+    },
+    {
+      "name": "main-menu",
+      "passed": true,
+      "log": "logs/online-batch3-main-menu.txt"
+    },
+    {
+      "name": "offline-features",
+      "passed": true,
+      "log": "logs/online-batch3-offline-features.txt"
+    }
+  ],
+  "check_count": 14,
+  "screenshots": [
+    "online-batch-3/online-combat-guest.png",
+    "online-batch-3/online-combat-owner.png",
+    "online-batch-3/online-return-guest.png",
+    "online-batch-3/online-return-owner.png",
+    "online-batch-3/online-room-owner.png",
+    "online-batch-3/sign-in.png"
+  ],
+  "scope": "Real local Nakama/PostgreSQL + account/room UI signals on two graphical Godot ENet clients; late request cancellation and account-owned room restoration; desktop LAN/menu and offline regression",
+  "wan_tested": false,
+  "android_tested_this_batch": false,
+  "docker_execution_tested": false,
+  "apk_rebuilt": false,
+  "public_service_deployed": false,
+  "online_menu_preview_enabled_in_source": true
+}

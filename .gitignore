@@ -23,15 +23,53 @@
 # Local raw/research models; keep only game-used GLBs under assets tracked.
 /samurai.glb
 /samurai.glb.import
+# Extracted textures belonging to the unused root Samurai download.
+# The live character uses assets/characters/samurai/ instead.
+/samurai_*.png
+/samurai_*.png.import
+/samurai_*.jpg
+/samurai_*.jpg.import
 /art_source/**/*.glb
 /art_source/**/*.glb.import
 /labs/**/*.glb
 /labs/**/*.glb.import
+# Other research/interchange meshes and their Godot import sidecars.
+# Keep editable .blend sources, scripts, licenses and manifests trackable.
+/art_source/**/*.gltf
+/art_source/**/*.gltf.import
+/art_source/**/*.bin
+/art_source/**/*.fbx
+/art_source/**/*.fbx.import
+/art_source/**/*.obj
+/art_source/**/*.obj.import
+/art_source/**/*.mtl
+/art_sources/**/*.glb
+/art_sources/**/*.glb.import
+/art_sources/**/*.gltf
+/art_sources/**/*.gltf.import
+/art_sources/**/*.bin
+/art_sources/**/*.fbx
+/art_sources/**/*.fbx.import
+/art_sources/**/*.obj
+/art_sources/**/*.obj.import
+/art_sources/**/*.mtl
+/labs/**/*.gltf
+/labs/**/*.gltf.import
+/labs/**/*.bin
+/labs/**/*.fbx
+/labs/**/*.fbx.import
+/labs/**/*.obj
+/labs/**/*.obj.import
+/labs/**/*.mtl
 /assets/characters/boss_models/wolf_two/
 /art_source/boss_integration_runtime/wolf_two.blend
 
-# Uncompressed intermediate recordings; retain encoded review videos.
+# Local review/reference recordings. Keep screenshots and evidence reports tracked;
+# publish large recordings separately instead of packing them into Git history.
 *.avi
+/docs/**/*.mp4
+/docs/**/*.mov
+/docs/**/*.webm
 
 # Archives and reference PDFs.
 *.zip
@@ -61,8 +99,9 @@
 *.swo
 *.blend1
 *.blend2
+*.blend@
 
-# Encoded MP4 is retained; intermediate boss-review MovieWriter output is local.
+# Intermediate boss-review MovieWriter output is local.
 /docs/boss_integration_runtime/*.avi
 /docs/boss_integration_runtime/*.wav
 
@@ -88,3 +127,26 @@ Desktop.ini
 .env.*
 !.env.example
 !.env.template
+/backend/*.env
+
+# Local authored interchange exports; runtime TSCNs are tracked.
+/art_sources/player_arsenal/*.glb*
+/docs/arsenal_evidence/*.avi
+/docs/arsenal_evidence/*.wav
+
+# Isolated art automation work, not runtime assets.
+/asset_staging/
+/scenes/visual_tests/generated/
+/art_sources/blender_work/
+/art_sources/imported_originals/
+/art_sources/boss_reference/
+/art_sources/oath_sidearm/
+/docs/player_model_update/*.avi
+/docs/player_model_update/*.wav
+/docs/player_guard_update/*.avi
+/docs/player_guard_update/*.wav
+/docs/ravine_bridge_evidence/*.avi
+/docs/ravine_bridge_evidence/*.wav
+
+/docs/combat_revision_evidence/*.avi
+/docs/combat_revision_evidence/*.wav

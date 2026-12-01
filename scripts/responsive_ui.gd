@@ -21,7 +21,7 @@ func refresh() -> void:
 	var factor := clampf(minf(available.x / 1280.0, available.y / 720.0), 0.9, 1.2)
 	for control in get_tree().root.find_children("*", "Control", true, false):
 		if not is_menu_control(control): continue
-		if control is Label or control is BaseButton:
+		if control is Label or control is BaseButton or control is LineEdit:
 			if not control.has_meta("responsive_font"):
 				control.set_meta("responsive_font", control.get_theme_font_size("font_size"))
 			var base: int = control.get_meta("responsive_font")

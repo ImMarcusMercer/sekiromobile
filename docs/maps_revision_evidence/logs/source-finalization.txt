@@ -1,0 +1,18 @@
+Code executed successfully: Info: Packed 12 file(s)
+Info: Saved "ember_rooftop.blend"
+Info: No new files have been packed
+Info: Saved "reed_field.blend"
+Info: No new files have been packed
+Info: Saved "celestial_court.blend"
+Info: No new files have been packed
+Info: Saved "ravine_bridge.blend"
+Info: No new files have been packed
+Info: Saved "echo_monastery.blend"
+Info: No new files have been packed
+Info: Saved "hunt_ground.blend"
+Info: No new files have been packed
+Info: Saved "chapter_lantern.blend"
+Info: No new files have been packed
+Info: Saved "chapter_pier.blend"
+FINALIZED_MAP_SOURCES 8
+

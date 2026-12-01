@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7085 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+PASS store: legacy-save migration, original default, ownership gate, bulk items/arts, duplicate/insufficient-safe transactions, failed-save rollback, persistent cosmetic equip, real Samurai/katana menu swap, confirmation and quantity focus

@@ -40,7 +40,9 @@ with zipfile.ZipFile(apk) as archive:
     match=re.search(r'^path="([^"]+)"',archive.read(clips[0]).decode(),re.MULTILINE)
     assert match and match.group(1).replace('res://','assets/') in names
 
-report={'apk':'builds/android/MortalBlade-BossTest.apk','bytes':apk.stat().st_size,'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'package':'org.sekiromobile.bosstest','debug_features':['boss_asset_testing'],'architectures':['armeabi-v7a','arm64-v8a'],'runtime_model_roles':list(profiles),'archive_crc':'PASS','runtime_json_exact':'PASS','all_model_import_remaps_present':'PASS','blocked_source_files_absent':'PASS','hardware_test':'UNTESTED'}
+with apk.open('rb') as stream:
+    apk_hash = hashlib.file_digest(stream,'sha256').hexdigest()
+report={'apk':'builds/android/MortalBlade-BossTest.apk','bytes':apk.stat().st_size,'sha256':apk_hash,'package':'org.sekiromobile.bosstest','debug_features':['boss_asset_testing'],'architectures':['armeabi-v7a','arm64-v8a'],'runtime_model_roles':list(profiles),'archive_crc':'PASS','runtime_json_exact':'PASS','all_model_import_remaps_present':'PASS','blocked_source_files_absent':'PASS','hardware_test':'UNTESTED'}
 (ROOT/'docs/ai_evidence/build.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 print('PASS final APK CRC, exact JSON, all 12 active model remaps; Black Wolf absent, source exclusions and ARM test architectures')
 print('APK size',round(apk.stat().st_size/1048576,1),'MiB')

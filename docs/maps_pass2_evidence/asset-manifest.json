@@ -1,0 +1,662 @@
+{
+  "terrain": {
+    "source": "art_sources\\blender_work\\maps_pass2\\terrain.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 3200,
+        "materials": 1,
+        "bytes": 74436,
+        "sha256": "45e1452478479b40ab728a125f2eaf6a934a6397d66c740c32ae8c956b504955",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "medium": {
+        "triangles": 8192,
+        "materials": 1,
+        "bytes": 185796,
+        "sha256": "fd435cdeb2d3961ee4f8e82e0505a2c716fc5fe2d513a6df165d3e50c352a5a1",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "high": {
+        "triangles": 15488,
+        "materials": 1,
+        "bytes": 347848,
+        "sha256": "0502bef335c2ef83ed923738272c58ba79ef27de787fbf251dcd38844405ad73",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      }
+    },
+    "source_sha256": "b6032181d24d2b045018c3fdc4d9db4ef1602a200aa9a0392e720761bb645779",
+    "source_bytes": 5737596
+  },
+  "mountain_rings": {
+    "source": "art_sources\\blender_work\\maps_pass2\\mountain_rings.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 2880,
+        "materials": 3,
+        "bytes": 100972,
+        "sha256": "5dcbe6beb5ffff2350dd4bcb3c8c3be9dcd5fdb0c70d8e72f6b4c4589118bf60",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "medium": {
+        "triangles": 5760,
+        "materials": 3,
+        "bytes": 184836,
+        "sha256": "bce5c54af99e906fd13bdbe2b07105ad196c46e3f05a7da1a9090db4e6ddf596",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "high": {
+        "triangles": 10752,
+        "materials": 3,
+        "bytes": 328468,
+        "sha256": "2ccd4ae6d69333cf37201b5caccdff7d0b3b6c5a98058fc208fc6f62aa4c4ed2",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      }
+    },
+    "source_sha256": "606569486e0ef935c09166e4409b1d4258a559641f1ce69aa696473f7ea1e867",
+    "source_bytes": 5238724
+  },
+  "susuki": {
+    "source": "art_sources\\blender_work\\maps_pass2\\susuki.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 6,
+        "materials": 1,
+        "bytes": 1888,
+        "sha256": "77c4e6057f2f701a7d69c0cd30b5ac8c681fc4ab1a3cb3c3ba986f36ce3b0720",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "medium": {
+        "triangles": 8,
+        "materials": 1,
+        "bytes": 2028,
+        "sha256": "7f24c7c734591c55d5d5fc46a9bb4a8e34db83165cf558e4854e722e6a19aa34",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "high": {
+        "triangles": 10,
+        "materials": 1,
+        "bytes": 2160,
+        "sha256": "86a503e1d8d5141ca3b45a83560168884eae64e7e9a4c38fa610498fea85a425",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      }
+    },
+    "source_sha256": "4a049aca4c2611c16b46e25c6139113d89e1df1b34678db0602287982f490dfe",
+    "source_bytes": 1130676
+  },
+  "pine": {
+    "source": "art_sources\\blender_work\\maps_pass2\\pine.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 672,
+        "materials": 2,
+        "bytes": 44848,
+        "sha256": "e2fa59c361363b4c06626f5dd66969bbeaf428baa27f35f5bf56d1c85b628f3f",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "medium": {
+        "triangles": 1044,
+        "materials": 2,
+        "bytes": 69356,
+        "sha256": "8fd5e9510c619c5db51b337552841e1045208aaa59686edaa5b9706edfdd1d85",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "high": {
+        "triangles": 1152,
+        "materials": 2,
+        "bytes": 77044,
+        "sha256": "72ef5672bc94ca731a9076bd0e1cc2e894b0fed1019482b3b44c8907aef61fc2",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      }
+    },
+    "source_sha256": "888e937e9d9cac78ff8bfa0f3c22d832367134dd1db3ca0c765cae24b6d0e4c4",
+    "source_bytes": 4919724
+  },
+  "maple": {
+    "source": "art_sources\\blender_work\\maps_pass2\\maple.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 666,
+        "materials": 2,
+        "bytes": 44332,
+        "sha256": "b79284ad6700abb19e74ecb53454d667c1134b29bd7b1b7a1e6119f73e445f20",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "medium": {
+        "triangles": 1014,
+        "materials": 2,
+        "bytes": 66556,
+        "sha256": "486517f7f0a4e30ef45b6a60a3947d1585d895c3134d04cf73b51809ee99c9d3",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "high": {
+        "triangles": 1134,
+        "materials": 2,
+        "bytes": 74960,
+        "sha256": "04559004bfb26b161b07aac7a9691cb2f0d308971bcb03d232f05eb14e069b64",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      }
+    },
+    "source_sha256": "519eb3018c1ce214ae55cb46939e2bb4b539941e7c72ab8a9bb798b761301c07",
+    "source_bytes": 4907792
+  },
+  "blossom": {
+    "source": "art_sources\\blender_work\\maps_pass2\\blossom.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 666,
+        "materials": 2,
+        "bytes": 44340,
+        "sha256": "5cb0e6726afd699c1f2bb13bd7f9afc0e4b6d51ee96aaf4dacd05a63b7c1636e",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "medium": {
+        "triangles": 1014,
+        "materials": 2,
+        "bytes": 66564,
+        "sha256": "39d4c8db808cc2dc9ab5b9b856dec0761755ee828d02945f5dd0c6ae41843b43",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "high": {
+        "triangles": 1134,
+        "materials": 2,
+        "bytes": 74968,
+        "sha256": "f265b4e05a5fc88022101928d7e3fa55c5b5efa31062bbb59de9bfdc7cc74708",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      }
+    },
+    "source_sha256": "79c053c2025aef547776478e3aa0f1817d2d5425ab5421bdbce3bfdf3c141ec4",
+    "source_bytes": 4913904
+  },
+  "sacred_tree": {
+    "source": "art_sources\\blender_work\\maps_pass2\\sacred_tree.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 1242,
+        "materials": 2,
+        "bytes": 77224,
+        "sha256": "598d21dbe03825efd438cad30919db437f51e040405d9d00d1e3b73e477d1a16",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "medium": {
+        "triangles": 1878,
+        "materials": 2,
+        "bytes": 113876,
+        "sha256": "a16278ec6ea3091147e74379dd05b9249f9348e0bc6487590fcf04a65aabc757",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "high": {
+        "triangles": 1998,
+        "materials": 2,
+        "bytes": 122348,
+        "sha256": "894329be0850a6174dd6294b3484e5e9a0113cf20589475033762df2a4fec8b5",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      }
+    },
+    "source_sha256": "267d65273e01bc3a8cae80d863214e555489184eed09eb6f9465caa9b9c3257f",
+    "source_bytes": 5140772
+  },
+  "bamboo": {
+    "source": "art_sources\\blender_work\\maps_pass2\\bamboo.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 680,
+        "materials": 3,
+        "bytes": 47660,
+        "sha256": "51ec129626056d885ff8524941db64e060a93b2ac7c92bcfd82a1bf51aae8b48",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "medium": {
+        "triangles": 1020,
+        "materials": 3,
+        "bytes": 66436,
+        "sha256": "32c7bf5e61c77205941d185b60d4a2a74df708973bd09f4a10e47645216110cd",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "high": {
+        "triangles": 1060,
+        "materials": 3,
+        "bytes": 69232,
+        "sha256": "9d623d82b9b1d4593102bb3cfc6b41d0051a1dcc099b7342577797ff8127a4bb",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      }
+    },
+    "source_sha256": "519e0b15dd5ac84d53e111a7693cf3f6cef7708747224930205302bea0ab153b",
+    "source_bytes": 4512656
+  },
+  "temple_hall": {
+    "source": "art_sources\\blender_work\\maps_pass2\\temple_hall.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 2852,
+        "materials": 6,
+        "bytes": 246268,
+        "sha256": "a6f4ba9ad781c3fa3e2df01a80901dc9b593e00918997e747828956638ecbfbb",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "medium": {
+        "triangles": 15132,
+        "materials": 6,
+        "bytes": 1129052,
+        "sha256": "bace93675e29ee99243059fe30fb01450acbf41391a37367bbee28ec4d21b690",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "high": {
+        "triangles": 16756,
+        "materials": 6,
+        "bytes": 1208240,
+        "sha256": "4c0ec2b3a9ea4fb5d798aa48f0a5b680eb3766f2c8725cfc6947b527e6dc1b25",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      }
+    },
+    "source_sha256": "4fe577cb6c097cd8d77dafffcdcca154217ee1a3968bbf0fcbe6934a2c715764",
+    "source_bytes": 8823512
+  },
+  "village_house": {
+    "source": "art_sources\\blender_work\\maps_pass2\\village_house.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 718,
+        "materials": 5,
+        "bytes": 64396,
+        "sha256": "7ea9876b7d983e672081d943f34610186a7deb17801f0a1fab0a94cfda8fc94a",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "medium": {
+        "triangles": 3286,
+        "materials": 5,
+        "bytes": 244404,
+        "sha256": "e9bb01a990b3a05e7046f0ae6bfec1bffe9d9637cc604d580ebc13eb357b1cd0",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "high": {
+        "triangles": 3310,
+        "materials": 5,
+        "bytes": 234868,
+        "sha256": "c83276a93d0a3f67d1d8d16dd42d83eee9e946cbef839b53214bdfbfa89fbbba",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      }
+    },
+    "source_sha256": "ff8376f49c3fccca061c668752de66e71023f653963cf00c8e59c9cf20dba8a5",
+    "source_bytes": 6887172
+  },
+  "ruined_house": {
+    "source": "art_sources\\blender_work\\maps_pass2\\ruined_house.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 654,
+        "materials": 5,
+        "bytes": 59920,
+        "sha256": "55a9a899db6b1f967945dcd504aba35bca07a15b5423c3803acd558860f583ba",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "medium": {
+        "triangles": 3030,
+        "materials": 5,
+        "bytes": 227020,
+        "sha256": "f053148ea435d43efc1a5d1e8f9fd0e1b873b86bdf939b954f35ce379a8eef8c",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "high": {
+        "triangles": 3054,
+        "materials": 5,
+        "bytes": 217800,
+        "sha256": "08e4e6a6f9334356d00ae25f5a22e4a850a4fd3ab25df90db785db24d3efae5a",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      }
+    },
+    "source_sha256": "7b45394e4d49d4ded3d6ff6b82734cb9035e7aea2a26a7f9eff2ec1cc1f49928",
+    "source_bytes": 6841132
+  },
+  "castle_keep": {
+    "source": "art_sources\\blender_work\\maps_pass2\\castle_keep.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 3880,
+        "materials": 6,
+        "bytes": 327128,
+        "sha256": "f3e87a554aaa7d7215d6e5550c5d409a01c24929b00e84bb247c16fce8916bc8",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "medium": {
+        "triangles": 20784,
+        "materials": 6,
+        "bytes": 1540812,
+        "sha256": "3a8f79f8cf1a0aa72331f490b9fe0f9e17f7dd5814611da82030b106422ccf96",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "high": {
+        "triangles": 23672,
+        "materials": 6,
+        "bytes": 1686860,
+        "sha256": "94d21f858a8391e1dcd6d4c7031413f6cc08cdaec7b4736a9b0660589d5d6d59",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      }
+    },
+    "source_sha256": "3b27ee97b4e48b7b4d83b6fd1861ce5dbf0ce4902239a5969bf870e12014448a",
+    "source_bytes": 10182752
+  },
+  "covered_walk": {
+    "source": "art_sources\\blender_work\\maps_pass2\\covered_walk.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 968,
+        "materials": 4,
+        "bytes": 82200,
+        "sha256": "d38c9a7080dcd0df16f90854471afa29b9ab71228ae01905c0e9f3e72791d44a",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "medium": {
+        "triangles": 5112,
+        "materials": 4,
+        "bytes": 373836,
+        "sha256": "b3c864457cb3430037ee358175031403936ca4602e016dad196e635ff7c6b1bf",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "high": {
+        "triangles": 6016,
+        "materials": 4,
+        "bytes": 420936,
+        "sha256": "0531cf6767d4a9922fbbaae64a050c5f4a7749d4aa9c885bf1195ee4058a7e33",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      }
+    },
+    "source_sha256": "56135c76afceec79d8eb3b421b1b7908f9d97ea44948b5936fe0a65427151054",
+    "source_bytes": 6705436
+  },
+  "shrine_hall": {
+    "source": "art_sources\\blender_work\\maps_pass2\\shrine_hall.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 2888,
+        "materials": 8,
+        "bytes": 251740,
+        "sha256": "d934e31905980f1924c6302197ca14dc508f6fe2b79ea90f357ebecb676eab26",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "medium": {
+        "triangles": 15312,
+        "materials": 8,
+        "bytes": 1144052,
+        "sha256": "d8d0861e21ffc37547a7499a04498735bb31bff2929c554f804e5cd6ab858b11",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "high": {
+        "triangles": 16936,
+        "materials": 8,
+        "bytes": 1223232,
+        "sha256": "2d7616ba8df13996e0215020465d014a71e6f57090a59472cb52dd90165bd6cf",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      }
+    },
+    "source_sha256": "128cfee8b7109bac38ad97e348b24972884381128e96bf0c6f1c624860562bd6",
+    "source_bytes": 8949672
+  },
+  "gorge": {
+    "source": "art_sources\\blender_work\\maps_pass2\\gorge.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 3456,
+        "materials": 2,
+        "bytes": 85920,
+        "sha256": "96e750086c7b0334a061ca607fbdc54785083dbaa99cc5bf967bf22a72153415",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "medium": {
+        "triangles": 5760,
+        "materials": 2,
+        "bytes": 139824,
+        "sha256": "d3f191be84116aac67ffab4b96b4b91e4624edd00803d5f484953a89d45df530",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "high": {
+        "triangles": 8448,
+        "materials": 2,
+        "bytes": 202160,
+        "sha256": "1e73f562e1fbb190d0be7a60207dc4751709181c2594fa6b869f3baa39c6f2a1",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      }
+    },
+    "source_sha256": "68ae81dac56fc80c2d1eabbd1abb01ffecaea4457acd510b36bf59746b3daafe",
+    "source_bytes": 8207832
+  },
+  "waystone": {
+    "source": "art_sources\\blender_work\\maps_pass2\\waystone.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 108,
+        "materials": 2,
+        "bytes": 12076,
+        "sha256": "10fa3a5991d22adf83ce459849db062b71cb843fa308bb4383f71297564d013a",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "medium": {
+        "triangles": 540,
+        "materials": 2,
+        "bytes": 40688,
+        "sha256": "6ef9bbb9fb5f0594c2091665e6affa46822b2316fc9d106c65ff3c0a3fef2513",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "high": {
+        "triangles": 540,
+        "materials": 2,
+        "bytes": 43172,
+        "sha256": "dd6ea13ea111b29ecb50c77299813440fd6d42f01c19a528750fb3eb25439106",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      }
+    },
+    "source_sha256": "1c8067c77c61a4b5eb19e1bf5cf6892a8c729f2c255a4b0a314c53fa2b69b0fc",
+    "source_bytes": 4021988
+  },
+  "lantern": {
+    "source": "art_sources\\blender_work\\maps_pass2\\lantern.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 108,
+        "materials": 3,
+        "bytes": 12856,
+        "sha256": "34c28eba6c372f414c602fe123c98c0357833d6255c177be2684228d2b4b7a1b",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "medium": {
+        "triangles": 540,
+        "materials": 3,
+        "bytes": 40248,
+        "sha256": "36d1edf5eae84f9f08f8868950022b4fce529c179d72f91dd4eabe5a488efa59",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "high": {
+        "triangles": 540,
+        "materials": 3,
+        "bytes": 40244,
+        "sha256": "7560794355f047f3c789b193e16c94bc5dc5743e145edab91dbfaeb4b646f306",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      }
+    },
+    "source_sha256": "087d64e9f2498dae6921707e04174efb7fb44c2eb0b71c6d27daa88ed2f32015",
+    "source_bytes": 5632696
+  },
+  "island": {
+    "source": "art_sources\\blender_work\\maps_pass2\\island.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 288,
+        "materials": 1,
+        "bytes": 12152,
+        "sha256": "1126bf09f0f98eb9b751399e3e3f40b4120f73fb2f913dc8ea9568c70cf8a317",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "medium": {
+        "triangles": 432,
+        "materials": 1,
+        "bytes": 16728,
+        "sha256": "e78664de97a42da9abdfae9991592aa33206ab9ede422a4da46d77d9a7e4eb94",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "high": {
+        "triangles": 576,
+        "materials": 1,
+        "bytes": 20920,
+        "sha256": "0dfcf06bb80e302d8ad9ab98ffc0786a53c4e3cf8d68c7630b60031721cdbe46",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      }
+    },
+    "source_sha256": "83eef872fe1f33324dfc84f6213db4c9c5a3c01c721c9647f0b1522a5fe70e85",
+    "source_bytes": 3969484
+  },
+  "broken_fence": {
+    "source": "art_sources\\blender_work\\maps_pass2\\broken_fence.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 120,
+        "materials": 3,
+        "bytes": 11952,
+        "sha256": "4ea400db8efdceaa6788bc3847406230573d08be07f47ab916558fbd12e32f79",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "medium": {
+        "triangles": 600,
+        "materials": 3,
+        "bytes": 41804,
+        "sha256": "63761ec4dbaffc840d8adb02c4dcd2054b5ef1fdd95818155ab92be6d137b789",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      },
+      "high": {
+        "triangles": 600,
+        "materials": 3,
+        "bytes": 39636,
+        "sha256": "9b45e764aa1f9a0c0a5c97c1857dfee209fffad2f234bf0e59df43e56710fe2f",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": false
+      }
+    },
+    "source_sha256": "7fe8bb8f260252cf4559f66be4de613472718e07fffd65c97719811f881cf329",
+    "source_bytes": 3827604
+  },
+  "pedestal": {
+    "source": "art_sources\\blender_work\\maps_pass2\\pedestal.blend",
+    "rig": "unrigged static environment module",
+    "animations": "none; runtime shader wind/water only",
+    "variants": {
+      "low": {
+        "triangles": 108,
+        "materials": 2,
+        "bytes": 12008,
+        "sha256": "168432c50a54f5dcac1054ab8800bd98553e3ad5ace2570277e0a1bed2aa5235",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "medium": {
+        "triangles": 540,
+        "materials": 2,
+        "bytes": 44388,
+        "sha256": "5e80a244d6e83c0cb54d4aa65232ac74a937c7288e0040b59009cdde47a801e2",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      },
+      "high": {
+        "triangles": 540,
+        "materials": 2,
+        "bytes": 44384,
+        "sha256": "b3b7ddfe42b3c98e67a4a7ef5772bed565100916e465e6fa1de133c1719ba2a6",
+        "format": "glTF 2.0 binary",
+        "vertex_ao": true
+      }
+    },
+    "source_sha256": "2f3c85b9e57684d1e9c52d9dfe373c5e09fa6dadb8959b446d482988360d9f98",
+    "source_bytes": 4023604
+  }
+}

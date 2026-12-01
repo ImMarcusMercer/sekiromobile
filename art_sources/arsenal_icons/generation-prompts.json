@@ -1,0 +1,35 @@
+{
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-27",
+  "style": "Use case: stylized-concept. Square transparent painted skill icon for Mortal Blade, original Japanese fantasy action game. Restrained antique gold, ivory, charcoal palette, subject accent described below. One centered bold readable silhouette with clean margins, dynamic brushstroke motion, finely crafted weathered weapons. Readable at 48 pixels. No letters, no text, no frame, no borrowed game emblems or characters. Transparent background.",
+  "icons": [
+    [
+      "spear_pierce",
+      "One long dark wooden yari spear thrusting diagonally upwards, silver triangular blade, pale teal straight wind streak, antique gold fittings."
+    ],
+    [
+      "spear_reaping",
+      "A long silver-tipped spear sweeping in a broad low horizontal ivory-gold crescent, dark wooden shaft, distinctive sweeping circular composition."
+    ],
+    [
+      "spear_drive",
+      "A tiny faceless original armored spearman lunging forwards behind a spear, two sharp parallel ivory motion trails, muted blue accent."
+    ],
+    [
+      "hammer_crash",
+      "An iron war hammer with aged gold bands descending vertically, dark wooden handle, ivory downward brushstroke and ochre stone impact fragments."
+    ],
+    [
+      "hammer_wheel",
+      "An iron war hammer swinging across a broad circular gold and ivory arc, compact heavy head with aged brass bands, clear spinning attack silhouette."
+    ],
+    [
+      "hammer_quake",
+      "A heavy iron hammer striking stone, broken ochre stone fragments and two expanding ivory shock rings beneath the head, dark wooden shaft."
+    ],
+    [
+      "one_mind",
+      "Original faceless swordsman in low drawing stance with katana and waist sheath, single silver diagonal draw cut surrounded by five fine ivory rapid-cut arcs, restrained crimson accent. Original painted emblem, no recognizable existing game character."
+    ]
+  ]
+}

@@ -1,6 +1,8 @@
 class_name PlayerProgress
 extends Node
 
+signal changed
+
 const FLASK_PRICE := 10 # Provisional prototype economy, not final balance.
 var save_path := "user://player_profile.json"
 var data: Dictionary
@@ -10,19 +12,30 @@ static func current() -> PlayerProgress:
 	return (Engine.get_main_loop() as SceneTree).root.get_node("Progress") as PlayerProgress
 
 func defaults() -> Dictionary:
-	return {"version": 1, "cleared_stages": [], "credits": 0, "skill_points": 0, "inventory": {"vitality_flask": 0, "steadfast_charm": 0, "crimson_sugar": 0, "blood_oath_sugar": 0}, "xp": 0, "upgrades": {"vitality": 0, "posture": 0}, "owned_arts": ["whirlwind"], "art_slots": ["whirlwind", "", ""], "item_slots": ["vitality_flask", "steadfast_charm"], "loadouts": {}, "receipts": {}}
+	return {"version": 2, "cleared_stages": [], "credits": 0, "skill_points": 0, "inventory": {"vitality_flask": 0, "steadfast_charm": 0, "crimson_sugar": 0, "blood_oath_sugar": 0}, "xp": 0, "upgrades": {"vitality": 0, "posture": 0}, "owned_arts": ["whirlwind"], "art_slots": ["whirlwind", "", ""], "item_slots": ["vitality_flask", "steadfast_charm"], "loadouts": {}, "receipts": {}, "owned_characters":["original"],"equipped_character":"original"}
 
 func _ready() -> void:
 	load_profile()
 
 func validated(value: Variant) -> Dictionary:
-	if not value is Dictionary or value.get("version", 0) != 1: return {}
+	if not value is Dictionary: return {}
+	if value.get("version",0) != 1 and value.get("version",0) != 2: return {}
 	if not value.get("cleared_stages") is Array or not value.get("inventory") is Dictionary: return {}
 	for key in ["credits", "skill_points"]:
 		if not valid_integer(value.get(key)): return {}
 	var count: Variant = value.inventory.get("vitality_flask", 0)
 	if not valid_integer(count): return {}
 	var clean := defaults()
+	if int(value.version) == 2:
+		var characters: Variant = value.get("owned_characters")
+		var equipped: Variant = value.get("equipped_character")
+		if not characters is Array or not characters.has("original") or not equipped is String: return {}
+		clean.owned_characters = []
+		for id in characters:
+			if not id is String or not StoreCatalog.CHARACTERS.has(id) or clean.owned_characters.has(id): return {}
+			clean.owned_characters.append(id)
+		if not clean.owned_characters.has(equipped): return {}
+		clean.equipped_character = equipped
 	clean.credits = int(value.credits)
 	clean.skill_points = int(value.skill_points)
 	clean.inventory.vitality_flask = int(count)
@@ -98,6 +111,7 @@ func load_profile() -> void:
 		var parsed := read_save(candidate)
 		if not parsed.is_empty():
 			data = parsed
+			changed.emit()
 			return
 	# Do not silently overwrite a corrupt profile with free stock or new rewards.
 	load_error = ERR_FILE_CORRUPT
@@ -126,7 +140,9 @@ func commit(next: Dictionary) -> Error:
 			error = DirAccess.copy_absolute(ProjectSettings.globalize_path(save_path), ProjectSettings.globalize_path(save_path + ".bak"))
 			if error != OK: return error
 	error = DirAccess.rename_absolute(ProjectSettings.globalize_path(temp), ProjectSettings.globalize_path(save_path))
-	if error == OK: data = clean
+	if error == OK:
+		data = clean
+		changed.emit()
 	return error
 
 func stage_unlocked(id: int) -> bool:
@@ -164,13 +180,39 @@ func item_count(id: String) -> int:
 func purchase_flask() -> Error:
 	return purchase_item("vitality_flask")
 
-func purchase_item(id: String) -> Error:
+func purchase_item(id: String, quantity: Variant = 1) -> Error:
 	if not SkillCatalog.ITEMS.has(id): return ERR_INVALID_PARAMETER
-	var price: int = SkillCatalog.ITEMS[id].price
+	if not valid_integer(quantity) or quantity < 1 or quantity > 99: return ERR_INVALID_PARAMETER
+	var price: int = SkillCatalog.ITEMS[id].price * int(quantity)
 	if data.credits < price: return ERR_UNAVAILABLE
 	var next := data.duplicate(true)
 	next.credits -= price
-	next.inventory[id] += 1
+	next.inventory[id] += int(quantity)
+	return commit(next)
+
+func owns_character(id: String) -> bool:
+	return StoreCatalog.CHARACTERS.has(id) and data.get("owned_characters",["original"]).has(id)
+
+func selected_character() -> String:
+	var id: String = data.get("equipped_character","original")
+	return id if owns_character(id) else "original"
+
+func purchase_character(id: String, equip_now := true) -> Error:
+	if not StoreCatalog.CHARACTERS.has(id): return ERR_INVALID_PARAMETER
+	if owns_character(id): return ERR_ALREADY_EXISTS
+	var price: int = StoreCatalog.CHARACTERS[id].price
+	if data.credits < price: return ERR_UNAVAILABLE
+	var next := data.duplicate(true)
+	next.credits -= price
+	next.owned_characters.append(id)
+	if equip_now: next.equipped_character = id
+	return commit(next)
+
+func equip_character(id: String) -> Error:
+	if not owns_character(id): return ERR_UNAUTHORIZED
+	if selected_character() == id: return OK
+	var next := data.duplicate(true)
+	next.equipped_character = id
 	return commit(next)
 
 func consume_item(id: String) -> Error:

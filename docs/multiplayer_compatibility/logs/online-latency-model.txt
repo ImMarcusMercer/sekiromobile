@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MODEL ONLY: streaming input, not a routed internet benchmark
+{"guard_server_applied_ms":33.3,"modeled_rtt_ms":33.3,"requested_rtt_ms":20}
+{"guard_server_applied_ms":50.0,"modeled_rtt_ms":66.7,"requested_rtt_ms":50}
+{"guard_server_applied_ms":66.7,"modeled_rtt_ms":100.0,"requested_rtt_ms":100}
+{"guard_server_applied_ms":100.0,"modeled_rtt_ms":166.7,"requested_rtt_ms":150}
+{"guard_server_applied_ms":116.7,"modeled_rtt_ms":200.0,"requested_rtt_ms":200}
+PASS: action edges advance without a round trip between press/release/guard

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-29",
+  "checked_logs": [
+    "arsenal.log",
+    "arts.log",
+    "boss-moves.log",
+    "guard.log",
+    "network-arts.log",
+    "network-rules.log",
+    "original-capture.log",
+    "pose-clearance.log",
+    "samurai-capture.log",
+    "store-capture.log",
+    "store.log"
+  ],
+  "guard_samples": 1320,
+  "motion_pose_samples": 488,
+  "gallery_local_links": "PASS",
+  "render_method": "Godot 4.7.2 GL Compatibility",
+  "network_contract": "mortal-blade-reference-arts-18",
+  "fingerprint": "451dfbfb41a080782ab852c75fb96875fe0dff955f3b7f9b62818c4dae6d0449",
+  "android_device": "NOT TESTED",
+  "apk_rebuilt": false
+}

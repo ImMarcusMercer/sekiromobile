@@ -1,0 +1,449 @@
+{
+  "scope": "Isolated Bridge Guardian Low-only pipeline integration; production promotion false",
+  "measured_date": "2026-11-27",
+  "source_file": "Downloads\\new assets\\bridge_guardian_low.glb",
+  "source_sha256": "bb8b74da1d404093623f4365fab13a167b26d76f2793d4a409ce1756377a8719",
+  "low_glb_sha256": "02db95969e87e54ebc48d55b5d783ea4101f88d24f8516de40b6442fe9fff0fd",
+  "toolchain": {
+    "blender": "4.2.3 LTS",
+    "godot": "4.7.2-stable",
+    "mcp_for_blender": "2.3.3",
+    "tripo_cli": "0.11.4",
+    "uv": "0.13.10",
+    "node": "v26.7.0",
+    "blender_addon_sha256": "8f94e20bce81ca83a0b422d931cc4271cc0740f60eeac6bc812ed2b85ce9dda4",
+    "sources": [
+      "https://github.com/ahujasid/mcp-for-blender",
+      "https://developers.tripo3d.com/en/mcp",
+      "https://github.com/vast-enterprise/Tripo-API-CLI"
+    ],
+    "mcp_policy": {
+      "blender_cloud_generation_disabled": true,
+      "tripo_read_only_allowlist": true,
+      "approval_mode": "prompt"
+    },
+    "generation_tasks_created": 0,
+    "uploaded_assets": 0
+  },
+  "blender": {
+    "blender": "4.2.3 LTS",
+    "source_file": "Downloads\\new assets\\bridge_guardian_low.glb",
+    "source_sha256": "bb8b74da1d404093623f4365fab13a167b26d76f2793d4a409ce1756377a8719",
+    "source": {
+      "triangles": 21976,
+      "vertices": 18402,
+      "mesh_objects": 4,
+      "material_slots": 4,
+      "unique_materials": 4,
+      "armatures": {
+        "GLTF_created_0": 76
+      },
+      "max_nonzero_weights": 4,
+      "unweighted_skinned_vertices": 0,
+      "images": [
+        {
+          "name": "Image_0",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Image_1",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Image_2",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Image_3",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Image_4",
+          "size": [
+            256,
+            256
+          ],
+          "packed": true
+        },
+        {
+          "name": "Image_5",
+          "size": [
+            256,
+            256
+          ],
+          "packed": true
+        },
+        {
+          "name": "Image_6",
+          "size": [
+            256,
+            256
+          ],
+          "packed": true
+        }
+      ]
+    },
+    "low": {
+      "triangles": 20690,
+      "vertices": 17251,
+      "mesh_objects": 3,
+      "material_slots": 3,
+      "unique_materials": 3,
+      "armatures": {
+        "GLTF_created_0": 76
+      },
+      "max_nonzero_weights": 4,
+      "unweighted_skinned_vertices": 0,
+      "images": [
+        {
+          "name": "Image_0",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Image_1",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Image_2",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Image_3",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true
+        },
+        {
+          "name": "Image_4",
+          "size": [
+            256,
+            256
+          ],
+          "packed": true
+        },
+        {
+          "name": "Image_5",
+          "size": [
+            256,
+            256
+          ],
+          "packed": true
+        },
+        {
+          "name": "Image_6",
+          "size": [
+            256,
+            256
+          ],
+          "packed": true
+        }
+      ]
+    },
+    "removed_meshes": [
+      "Object_10"
+    ],
+    "low_glb_bytes": 3836392,
+    "low_glb_sha256": "02db95969e87e54ebc48d55b5d783ea4101f88d24f8516de40b6442fe9fff0fd",
+    "high": "NOT CREATED; Medium/High use the same Low-only pilot",
+    "modifications": "Removed unused original weapon; preserved body geometry, native rig, weights, original PBR materials and <=1024px images; no decimation or invented animation clips.",
+    "deformation_stress_bones": [
+      "Bip001-L-Forearm_31",
+      "Bip001-R-Forearm_43",
+      "Bip001-L-Calf_67",
+      "Bip001-R-Calf_70"
+    ],
+    "source_animations": 0,
+    "runtime_animation": "Existing Fighter controls + BridgeGuardian adapter; validated separately in Godot",
+    "godot": "PENDING",
+    "android": "UNTESTED",
+    "production_promotion": false
+  },
+  "godot": {
+    "android": "UNTESTED",
+    "desktop_scene_counters": {
+      "baseline-front": {
+        "draw_calls": 21.0,
+        "godot_static_allocation_bytes": 70277400.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 335930932.0
+      },
+      "deathblow": {
+        "draw_calls": 253.0,
+        "godot_static_allocation_bytes": 69475572.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      },
+      "guardian_bridge_lantern_dance": {
+        "draw_calls": 335.0,
+        "godot_static_allocation_bytes": 68776528.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      },
+      "guardian_ferrying_reversal": {
+        "draw_calls": 314.0,
+        "godot_static_allocation_bytes": 68928747.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      },
+      "guardian_railing_spear": {
+        "draw_calls": 329.0,
+        "godot_static_allocation_bytes": 68878403.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      },
+      "guardian_river_moon_sweep": {
+        "draw_calls": 254.0,
+        "godot_static_allocation_bytes": 68898183.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      },
+      "guardian_rotten_current": {
+        "draw_calls": 254.0,
+        "godot_static_allocation_bytes": 68999728.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      },
+      "guardian_shade_of_the_span": {
+        "draw_calls": 254.0,
+        "godot_static_allocation_bytes": 69032075.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      },
+      "pilot-back": {
+        "draw_calls": 30.0,
+        "godot_static_allocation_bytes": 68319008.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      },
+      "pilot-front": {
+        "draw_calls": 23.0,
+        "godot_static_allocation_bytes": 68332424.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      },
+      "pilot-side": {
+        "draw_calls": 21.0,
+        "godot_static_allocation_bytes": 68315260.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      },
+      "posture-break": {
+        "draw_calls": 262.0,
+        "godot_static_allocation_bytes": 69516199.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      },
+      "preset-high": {
+        "draw_calls": 22.0,
+        "godot_static_allocation_bytes": 68218757.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      },
+      "preset-low": {
+        "draw_calls": 10.0,
+        "godot_static_allocation_bytes": 68216517.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 315500094.0
+      },
+      "preset-medium": {
+        "draw_calls": 22.0,
+        "godot_static_allocation_bytes": 68218197.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 321693246.0
+      },
+      "spear-contact": {
+        "draw_calls": 359.0,
+        "godot_static_allocation_bytes": 69448384.0,
+        "scope": "Entire captured desktop test scene; not isolated asset cost or Android performance",
+        "texture_memory_bytes": 322283070.0
+      }
+    },
+    "engine": "4.7.2-stable (official)",
+    "fixed_frame_recording": true,
+    "gpu": "Intel(R) Iris(R) Xe Graphics",
+    "grip_metric_note": "Proxy measurement; shoulders/fingers/cloth still need visual review. No art approval is inferred.",
+    "guard_contacts": 10,
+    "guardian_moves": [
+      {
+        "catalog_estimate_seconds": 3.60000000178814,
+        "id": "guardian_bridge_lantern_dance",
+        "simulated_seconds": 3.63333333333333
+      },
+      {
+        "catalog_estimate_seconds": 1.74999998807907,
+        "id": "guardian_railing_spear",
+        "simulated_seconds": 1.75
+      },
+      {
+        "catalog_estimate_seconds": 1.91999998092651,
+        "id": "guardian_river_moon_sweep",
+        "simulated_seconds": 1.91666666666666
+      },
+      {
+        "catalog_estimate_seconds": 1.76000002324581,
+        "id": "guardian_ferrying_reversal",
+        "simulated_seconds": 1.76666666666667
+      },
+      {
+        "catalog_estimate_seconds": 2.50000000298023,
+        "id": "guardian_shade_of_the_span",
+        "simulated_seconds": 2.0
+      },
+      {
+        "catalog_estimate_seconds": 2.35000002384186,
+        "id": "guardian_rotten_current",
+        "simulated_seconds": 2.33333333333333
+      }
+    ],
+    "heart_phase_logic": "PASS",
+    "hurt_volume_unchanged": true,
+    "idle_simulated_seconds": 30,
+    "maximum_palm_proxy_error_m": 7.34855404971313e-07,
+    "maximum_round_trip_joint_delta_m": 3.84905979444738e-06,
+    "network_rules_after": "6541a920140d0bee41a7246ae7aabfff2e18f4b620c32555fb7a8d8dd7cc6bd5",
+    "network_rules_before": "6541a920140d0bee41a7246ae7aabfff2e18f4b620c32555fb7a8d8dd7cc6bd5",
+    "perfect_deflect": true,
+    "pose_samples": 60,
+    "processor": "12th Gen Intel(R) Core(TM) i5-1235U",
+    "production_promotion": false,
+    "real_user_save_files_unchanged": true,
+    "rendering_method": "gl_compatibility",
+    "source_bones": 65,
+    "status": "technical_test; needs visual owner review and named-phone evidence",
+    "target_bones": 76,
+    "thrust_and_sweep_counters": true,
+    "variant_policy": "Low only; Medium and High resolve to same candidate; selection at scene creation, no hot mesh swap"
+  },
+  "correction": "Early hand comparison was a test synchronization error: BoneAttachment sockets lagged manually sampled input. Fixed by sampling identical 65-bone input and synchronizing attachments. Blender round-trip itself passes.",
+  "warnings": [
+    "Blender exporter reports repeated image samplers; original 1K PBR maps remain embedded.",
+    "Godot MovieWriter warned about low available disk space; recording completed.",
+    "No physical Android device connected; fixed-frame capture is not a performance benchmark."
+  ],
+  "gates": {
+    "rights": "Publisher CC BY 4.0 listing refreshed; component provenance/owner production review remain applicable",
+    "geometry": "PASS local measured audit",
+    "rig": "PASS technical skin/weights and 60-pose adapter check; visual review pending",
+    "animation": "PASS six Guardian move sequences, block/deflect, counters and deathblow pose/heart phase checks; no source animation clips",
+    "godot": "PASS GL Compatibility import and captures",
+    "combat": "PASS unchanged rules fingerprint, hit volume and protected saves",
+    "visuals": "NEEDS_REFINEMENT: fingers/grip close-up; owner review and phone evidence pending",
+    "graphics": "PASS Low-only Medium/High fallback; no hot visual swaps",
+    "android": "PENDING named physical device"
+  },
+  "status": "technical_test",
+  "production_promotion": false,
+  "headless_checks": {
+    "android": "UNTESTED",
+    "engine": "4.7.2-stable (official)",
+    "fixed_frame_recording": false,
+    "gpu": "",
+    "grip_metric_note": "Proxy measurement; shoulders/fingers/cloth still need visual review. No art approval is inferred.",
+    "guard_contacts": 10,
+    "guardian_moves": [
+      {
+        "catalog_estimate_seconds": 3.60000000178814,
+        "id": "guardian_bridge_lantern_dance",
+        "simulated_seconds": 3.63333333333333
+      },
+      {
+        "catalog_estimate_seconds": 1.74999998807907,
+        "id": "guardian_railing_spear",
+        "simulated_seconds": 1.75
+      },
+      {
+        "catalog_estimate_seconds": 1.91999998092651,
+        "id": "guardian_river_moon_sweep",
+        "simulated_seconds": 1.91666666666666
+      },
+      {
+        "catalog_estimate_seconds": 1.76000002324581,
+        "id": "guardian_ferrying_reversal",
+        "simulated_seconds": 1.76666666666667
+      },
+      {
+        "catalog_estimate_seconds": 2.50000000298023,
+        "id": "guardian_shade_of_the_span",
+        "simulated_seconds": 2.0
+      },
+      {
+        "catalog_estimate_seconds": 2.35000002384186,
+        "id": "guardian_rotten_current",
+        "simulated_seconds": 2.33333333333333
+      }
+    ],
+    "heart_phase_logic": "PASS",
+    "hurt_volume_unchanged": true,
+    "idle_simulated_seconds": 30,
+    "maximum_palm_proxy_error_m": 7.34855404971313e-07,
+    "maximum_round_trip_joint_delta_m": 3.84905979444738e-06,
+    "network_rules_after": "6541a920140d0bee41a7246ae7aabfff2e18f4b620c32555fb7a8d8dd7cc6bd5",
+    "network_rules_before": "6541a920140d0bee41a7246ae7aabfff2e18f4b620c32555fb7a8d8dd7cc6bd5",
+    "perfect_deflect": true,
+    "pose_samples": 60,
+    "processor": "12th Gen Intel(R) Core(TM) i5-1235U",
+    "production_promotion": false,
+    "quality_switch_during_attack_preserves_actor": true,
+    "real_user_save_files_unchanged": true,
+    "rendering_method": "gl_compatibility",
+    "source_bones": 65,
+    "status": "technical_test; needs visual owner review and named-phone evidence",
+    "target_bones": 76,
+    "thrust_and_sweep_counters": true,
+    "variant_policy": "Low only; Medium and High resolve to same candidate; selection at scene creation, no hot mesh swap"
+  },
+  "original_hashes_unchanged": true,
+  "source_files_rehashed_unchanged": 27,
+  "git_head": "ed93301ae310c94566513671e95de7561e66fb52",
+  "git_worktree_dirty": true,
+  "git_note": "HEAD is the baseline; file hashes identify the tested working tree.",
+  "runtime_file_sha256": {
+    "scripts/fighter.gd": "c80a9edb14fd1fdb4b4c43199c9b1b1aa0c454d7b9ca996065280b0c187feed6",
+    "scripts/combat_rules.gd": "6a76d8d7bbbdd60012f2067bc3f49cb93b6d0444aa94cbb4e530acb6ac803396",
+    "scripts/combat_authority.gd": "9598707daa11b4ac06eda29f8fd402b500d62cbcd0e8109ec9cbb5727f54d8b6",
+    "scripts/enemy_brain.gd": "ace22a69a7fde44fc359558602d96ff759ac31148b12eb224962ab0334b70bc2",
+    "scripts/ai/enemy_controller.gd": "ef8c4fa03ad10e644de3f9b39f9232d9fd01493b081ec35375eb2b2878d8483c",
+    "scripts/boss_move_catalog.gd": "6718b35ffd8a7241c52b13489da6384ba9e7f9a60aa54fbe5572417268050239",
+    "scripts/boss_move_sequence.gd": "e76948d4236c38d0ab0a8ecc276e89acc5666459bad29b39f869765227a176dc",
+    "scripts/game_session.gd": "608d91d629fcbee0c447dcc5060b07af73f05f1c98e260ab0c1e63d2d3607090",
+    "scripts/player_progress.gd": "0ec86b34895202e03e09c2f49a86642312f43303104bf12f52a6f77952884a64",
+    "scripts/network_manager.gd": "449bab036a0931b9be0ac054d81adb2d386177efc2471cdeaa5b7d0bcf8b1c0e",
+    "scripts/boss_models/bridge_skin.gd": "a41043d2c9b1c127018ae92aff9cf7797293b3a3b77f515a454271b450acde57"
+  },
+  "visual_findings": [
+    "Close-up finger curl still does not wrap naturally around the polearm shaft. Bone/palm proxy alignment passes, but hand-art polish is not approved.",
+    "Foot planting and cloth need owner visual and named-phone review."
+  ],
+  "existing_runtime_wolf_source_animation_count": 0,
+  "service_start_stop_helpers": "PASS; disposable loopback service restarted and read-only scene connection rechecked"
+}

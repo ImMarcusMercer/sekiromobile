@@ -1,0 +1,6 @@
+{
+	"native_finger_relative_error": 0.0000183752526936587,
+	"note": "Proxy and bone checks, not exhaustive mesh self-collision",
+	"samples": 648,
+	"thrust_forearm_torso_proxy_min": 1.01368999481201
+}

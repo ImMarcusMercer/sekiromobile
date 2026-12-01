@@ -6,11 +6,14 @@ import time
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--godot', required=True)
+parser.add_argument('--port-base', type=int, default=17810)
 parser.add_argument('--graphical', action='store_true')
 parser.add_argument('--controls', action='store_true')
 parser.add_argument('--results', action='store_true')
 parser.add_argument('--deathblow', action='store_true')
 parser.add_argument('--menu', action='store_true')
+parser.add_argument('--load-delay-ms',type=int,default=0)
+parser.add_argument('--host-load-delay-ms',type=int,default=0)
 parser.add_argument('--dedicated-start', action='store_true')
 args = parser.parse_args()
 if args.deathblow:
@@ -25,6 +28,14 @@ elif args.controls:
     output = output / 'controls'
 elif args.results:
     output = output / 'results'
+elif args.menu:
+    output = output / 'menu'
+elif args.dedicated_start:
+    output = output / 'dedicated_auto'
+elif args.graphical:
+    output = output / 'graphical'
+if args.load_delay_ms:output=output/('slow_'+str(args.load_delay_ms))
+if args.host_load_delay_ms:output=output/('host_slow_'+str(args.host_load_delay_ms))
 output.mkdir(parents=True, exist_ok=True)
 owned = []
 
@@ -45,7 +56,7 @@ try:
             continue
         if args.results and not world:
             continue
-        port = 17810 + index
+        port = args.port_base + index
         flags = (['--dedicated-test'] if dedicated else []) + (['--stall'] if stall else [])
         if world:
             flags.append('--world-test')
@@ -57,6 +68,10 @@ try:
             flags.append('--deathblow-test')
         if args.menu:
             flags.append('--menu-test')
+        if args.load_delay_ms:
+            flags.extend(['--load-delay-ms',str(args.load_delay_ms)])
+        if args.host_load_delay_ms:
+            flags.extend(['--host-load-delay-ms',str(args.host_load_delay_ms)])
         if args.dedicated_start:
             flags.append('--auto-start-test')
         server, log = launch(f'{index}-server', port, ['--host-test', *flags])

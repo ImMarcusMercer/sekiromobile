@@ -1,0 +1,14 @@
+{
+	"android": "UNTESTED",
+	"combat_fingerprint": "328159fdc442213d7a080ab55e2c5f7ddd77500e5967b34535a3c6a5a39c175a",
+	"hitboxes_unchanged": true,
+	"maximum_leg_segment_length_error_m": 0.00000095367431640625,
+	"minimum_forward_knee_projection_m": 0.0245645940303802,
+	"models": [
+		"original",
+		"samurai"
+	],
+	"samurai_idle_ankle_width_m": 0.301532745361328,
+	"samurai_idle_stagger_m": 0.0000000521540641784668,
+	"simulation": "Real physics ticks with presentation sampling; no gameplay mutation"
+}

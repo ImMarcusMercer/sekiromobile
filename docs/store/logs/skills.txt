@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: input remap/mouse ownership, save migration/store/loadouts/upgrades, replay-safe stock/caps/reconnect, volumes/aerial/sweeps/grabs/jump counter, five Arts/resource checks, buffs/casts/expiry, posture-heart finishers, equipment UI

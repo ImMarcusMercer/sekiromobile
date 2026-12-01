@@ -1,6 +1,17 @@
 class_name CombatCamera
 extends RefCounted
 
+static func obstruction(space: PhysicsDirectSpaceState3D, ray: PhysicsRayQueryParameters3D) -> Dictionary:
+	# Safety volumes stop fighters, but have no visible surface for the camera.
+	# Continue the query so real scenery behind a safety volume still blocks it.
+	while true:
+		var hit := space.intersect_ray(ray)
+		if hit.is_empty() or not hit.collider.get_meta("fall_protection", false): return hit
+		var excluded := ray.exclude
+		excluded.append(hit.rid)
+		ray.exclude = excluded
+	return {}
+
 static func update(scene: Node3D, delta: float) -> void:
 	var forward: Vector3 = scene.enemy.global_position - scene.player.global_position
 	forward.y = 0.0
@@ -21,10 +32,10 @@ static func update(scene: Node3D, delta: float) -> void:
 		focus = scene.player.global_position + Vector3.UP * 1.5
 		var orbit: Vector3 = Vector3(sin(scene.camera_yaw) * cos(scene.camera_pitch), sin(scene.camera_pitch), cos(scene.camera_yaw) * cos(scene.camera_pitch))
 		desired = focus + orbit * float(GamePreferences.current().data.camera_distance)
-	# Pull in at the arena walls rather than looking through their collision.
+	# Pull in at visible scenery while allowing invisible safety walls through.
 	var ray := PhysicsRayQueryParameters3D.create(scene.player.global_position + Vector3.UP * 1.8, desired)
 	ray.exclude = [scene.player.get_rid(), scene.enemy.get_rid()]
-	var hit := scene.get_world_3d().direct_space_state.intersect_ray(ray)
+	var hit := obstruction(scene.get_world_3d().direct_space_state, ray)
 	if not hit.is_empty(): desired = hit.position + hit.normal * 0.25
 	scene.camera.global_position = desired if delta == 0.0 else scene.camera.global_position.lerp(desired, 1.0 - exp(-8.0 * delta))
 	scene.camera.look_at(focus)

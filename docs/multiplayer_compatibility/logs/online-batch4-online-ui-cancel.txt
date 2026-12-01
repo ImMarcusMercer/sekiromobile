@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS ONLINE CANCEL: Back during real login/create/join, late responses cannot resurrect login/room, backend account locks released, waiting-room restore, old allocation can be left without reconnect, callbacks safe after widget removal, logout and offline-save isolation

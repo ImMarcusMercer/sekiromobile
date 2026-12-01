@@ -17,6 +17,7 @@ Records="*res://scripts/offline_records.gd"
 Progress="*res://scripts/player_progress.gd"
 Session="*res://scripts/game_session.gd"
 Network="*res://scripts/network_manager.gd"
+Online="*res://scripts/online_session.gd"
 ResponsiveUI="*res://scripts/responsive_ui.gd"
 
 [rendering]

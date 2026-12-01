@@ -1,0 +1,41 @@
+name: Reusable game checks
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Test CI failure detection
+        run: python -m unittest discover -s tools/ci -p 'test_*.py'
+      - name: Check backend JavaScript syntax
+        run: node --check backend/modules/main.js
+      - name: Install verified Godot editor
+        run: python tools/ci/install_godot.py
+      - name: Import and test combat, saves, authority and DTLS
+        run: python tools/ci/run.py
+      - name: Test actual ENet clients and server
+        run: python tools/test_lan_transport.py --godot "$(command -v godot)" --output builds/ci/lan
+      - name: Retain diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: checks-${{ github.sha }}-${{ github.run_attempt }}
+          retention-days: 7
+          path: |
+            builds/ci/checks/*.log
+            builds/ci/checks/results.json
+            builds/ci/lan/*.txt
+          if-no-files-found: warn

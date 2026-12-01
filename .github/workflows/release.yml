@@ -1,0 +1,67 @@
+name: Production Play bundle
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mortal-blade-production-build
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/checks.yml
+
+  bundle:
+    needs: checks
+    environment: android-production
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false, lfs: true}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: '3.14'}
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: {distribution: temurin, java-version: '23'}
+      - name: Install Android platform and build tools
+        shell: pwsh
+        run: |
+          & "$env:ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat" 'platform-tools' 'platforms;android-36' 'build-tools;36.1.0'
+          if ($LASTEXITCODE -ne 0) { throw 'Android SDK installation failed' }
+      - run: python tools/ci/install_godot.py --templates
+      - run: python tools/ci/export.py configure-android
+      - run: python tools/ci/run.py --import-only
+      - name: Build with existing upload identity
+        shell: pwsh
+        env:
+          MB_UPLOAD_KEY_BASE64: ${{ secrets.MB_UPLOAD_KEY_BASE64 }}
+          MB_UPLOAD_PASSWORD: ${{ secrets.MB_UPLOAD_PASSWORD }}
+        run: |
+          if (-not $env:MB_UPLOAD_KEY_BASE64 -or -not $env:MB_UPLOAD_PASSWORD) { throw 'Configure the existing upload key and password in android-production secrets' }
+          $signingDir = Join-Path $env:RUNNER_TEMP 'mb-signing'
+          New-Item -ItemType Directory -Force $signingDir | Out-Null
+          try {
+            [IO.File]::WriteAllBytes((Join-Path $signingDir 'mortalblade-upload.keystore'), [Convert]::FromBase64String($env:MB_UPLOAD_KEY_BASE64))
+            [IO.File]::WriteAllText((Join-Path $signingDir 'upload-password.txt'), $env:MB_UPLOAD_PASSWORD)
+            & tools/export_android_bundle.ps1 -GodotPath $env:GODOT_BIN -JavaSdk $env:JAVA_HOME -AndroidSdk $env:ANDROID_HOME -SigningDirectory $signingDir
+          } finally {
+            Remove-Item -LiteralPath (Join-Path $signingDir 'mortalblade-upload.keystore') -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath (Join-Path $signingDir 'upload-password.txt') -Force -ErrorAction SilentlyContinue
+          }
+      - name: Verify package, version and pinned upload certificate
+        env:
+          MB_UPLOAD_CERT_SHA256: ${{ vars.MB_UPLOAD_CERT_SHA256 }}
+        run: python tools/ci/verify_bundle.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MortalBlade-Play-${{ github.sha }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            builds/android/MortalBlade-*.aab
+            builds/android/MortalBlade-*.aab.sha256
+            builds/android/MortalBlade-*-build-info.json
+            builds/android/MortalBlade-*-ci-verification.json

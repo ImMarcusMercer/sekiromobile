@@ -1,0 +1,20 @@
+{
+  "scripts/fighter.gd": "d5a4a197b8a1aabe3af8f0702e9ffef1fdabe662865f3e1f41ee23cde56589a1",
+  "scripts/fighter_animations.gd": "996dbcc53efcafee38912e2263b48102c938f2468451a2088b7e2514e236428a",
+  "scripts/reference_combat_motion.gd": "524f2d0641f97be1ca6bce59a7a66f69d73476fffcfeec892cd6a6a870577682",
+  "scripts/player_arsenal.gd": "c48dbe6bd92d1ab47ce5d8c93c18f7aca9210e3c6fb19c4cf5bf3511a9f859cc",
+  "scripts/base_character_pose.gd": "e0cc6f67c7e6752dc3674bd34146f1d363daf281a9f77ead7c625e3830ea321f",
+  "scripts/boss_move_catalog.gd": "9ecd0079dbbb762dc50342e9f78c3724284b2ef931505c9d2698e3b614884110",
+  "scripts/boss_move_sequence.gd": "9d89aa133d8df1f87f95f299ceb57c01f75e943953254100fe120b9f3c398030",
+  "scripts/boss_move_effects.gd": "43789cfae3abf7ec3ab072d98e7a1c4df634e0dc711e834e1a1a5f2263d4eda7",
+  "scripts/combat_rules.gd": "16aefcf4cd8766e8d645a8cdfc65c094325a5b632f8c5eccfe6d07b9c557e48e",
+  "scripts/combat_effects.gd": "7067ecc3cc6658a9b90df9b69ea316919a208f7a827ca28425385068f449d327",
+  "scripts/network_manager.gd": "d51c2b4246003e964464e13ef90899e309db4b1420efdbfff656b935b336db23",
+  "scripts/network_practice_world.gd": "b2b609134aadd7e67375c9129328baa286db647fcd68732aa19f7e1a0c3eab34",
+  "scripts/ai/boss_read_counter.gd": "bc7b60dde474c1b80d8997d153c2646b4f4da01a03effd596d975e0a460f7bea",
+  "scripts/skill_catalog.gd": "421c0962c01acd73ca22f1282b9f693d6d7162fb2933bdf744511ad88f3c3e06",
+  "scripts/main.gd": "00f282d5afe75da0be29408168b51c2da2c369d79761ef27d613fced4382cd23",
+  "assets/shaders/wind_wave.gdshader": "b8327f59b200908392a1fc26c1e7d12631234fec706898ba18ef826592dd14fb",
+  "tools/review_combat_followup.gd": "16208480142b7aebde863e101cba1232eb3c94df083138db5f195e434574e9b6",
+  "tests/combat_followup_smoke.gd": "db3bc7a0e01c0a7d9f1ae25e483a545cc1886db78a0a8d066a28a8479d7a6175"
+}

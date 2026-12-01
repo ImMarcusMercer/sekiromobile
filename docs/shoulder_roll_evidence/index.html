@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mortal Blade directional roll and shoulder repair</title><style>body{font:17px/1.5 system-ui;background:#151e24;color:#eee;max-width:1280px;margin:auto;padding:28px}a{color:#ebcf96}img,video{width:100%;border-radius:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}figure{margin:0}figcaption{padding:8px;color:#cad5df}section{margin:36px 0}</style><h1>Directional recovery and Samurai shoulder repair</h1><p>Actual Godot GL Compatibility evidence, 28 November 2026. <a href="../DIRECTIONAL_ROLL_SHOULDER_REPAIR.md">Implementation, validation and limitations</a>.</p><section><h2>Both players: eight-direction recovery</h2><video controls preload="metadata" src="directional-roll.mp4" poster="roll-0-32.png"></video><p>Hold movement and press ROLL while down. Cardinal and diagonal travel use an aligned shoulder roll, then restore combat facing. Fixed 60 Hz capture, normal-speed playback; not a physical-phone benchmark. <a href="roll-checks.json">32-case physics receipt</a> / <a href="video.json">Video SHA-256</a>.</p></section>
+<section><h2>Idle</h2><div class="grid">
+<figure><img loading="lazy" src="samurai-before-idle-front.png"><figcaption>Before: matched camera and pose.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-idle-front.png"><figcaption>After: matched camera and pose.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-idle-shoulder.png"><figcaption>Current shoulder detail.</figcaption></figure></div></section>
+<section><h2>Guard Right</h2><div class="grid">
+<figure><img loading="lazy" src="samurai-before-guard_right-front.png"><figcaption>Before: matched camera and pose.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-guard_right-front.png"><figcaption>After: matched camera and pose.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-guard_right-shoulder.png"><figcaption>Current shoulder detail.</figcaption></figure></div></section>
+<section><h2>Guard Left</h2><div class="grid">
+<figure><img loading="lazy" src="samurai-before-guard_left-front.png"><figcaption>Before: matched camera and pose.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-guard_left-front.png"><figcaption>After: matched camera and pose.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-guard_left-shoulder.png"><figcaption>Current shoulder detail.</figcaption></figure></div></section>
+<section><h2>Charge</h2><div class="grid">
+<figure><img loading="lazy" src="samurai-before-charge-front.png"><figcaption>Before: matched camera and pose.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-charge-front.png"><figcaption>After: matched camera and pose.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-charge-shoulder.png"><figcaption>Current shoulder detail.</figcaption></figure></div></section>
+<section><h2>Thrust</h2><div class="grid">
+<figure><img loading="lazy" src="samurai-before-thrust-front.png"><figcaption>Before: matched camera and pose.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-thrust-front.png"><figcaption>After: matched camera and pose.</figcaption></figure>
+<figure><img loading="lazy" src="samurai-after-thrust-shoulder.png"><figcaption>Current shoulder detail.</figcaption></figure></div></section>
+<section><h2>Technical checks</h2><p>225 sampled animation poses retain native clavicle and sleeve-hinge attachment. The broad suite has up to 3.11 cm palm error; the sampled combat sequence remains within 0.000001 m. These are rig/attachment checks, not exhaustive triangle self-collision.</p><p><a href="rig-checks.json">648 hand/thrust samples</a> / <a href="combat-checks.json">Combat sequence checks</a></p><ul>
+<li><a href="logs/directional-roll-final.log">directional-roll-final.log</a></li>
+<li><a href="logs/shoulder-samurai-final.log">shoulder-samurai-final.log</a></li>
+<li><a href="logs/shoulder-rig-check.log">shoulder-rig-check.log</a></li>
+<li><a href="logs/directional-roll-network-final.log">directional-roll-network-final.log</a></li>
+<li><a href="logs/shoulder-roll-combat.log">shoulder-roll-combat.log</a></li>
+<li><a href="logs/shoulder-final-review.log">shoulder-final-review.log</a></li>
+<li><a href="logs/directional-roll-movie.log">directional-roll-movie.log</a></li>
+</ul><p>Network build: mortal-blade-arsenal-17. No APK rebuild, server deployment or phone benchmark.</p></section></html>

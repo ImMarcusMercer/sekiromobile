@@ -59,8 +59,8 @@ static func step(actor: Fighter, delta: float) -> void:
 		if actor.ai_planned_move == "":
 			# Keep this decision's budget slot while waiting for a contextual
 			# cooldown/range. Never fall through to a sword-shaped polearm hit.
-			if distance > 4 and actor.dash_cooldown <= 0: actor.start_dash(Vector2(offset.x,offset.z).normalized())
-			else: actor.ai_clock = .15
+			actor.move_axis = BossPressureDirector.waiting_entry(actor,offset,not CombatRules.warning_type(actor.ai_planned_attack).is_empty())
+			actor.ai_clock = .15
 			return
 	var reach := BossMoveCatalog.reach(actor.ai_planned_move, actor.ai_planned_attack)
 	if distance <= reach and absf(actor.opponent.global_position.y - actor.global_position.y) < 1.7:

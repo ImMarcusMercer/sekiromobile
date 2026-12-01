@@ -1,0 +1,91 @@
+name: mortal-blade
+services:
+  postgres:
+    image: postgres:17.7
+    environment:
+      POSTGRES_DB: nakama
+      POSTGRES_USER: mortalblade
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configure external deployment secrets}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U mortalblade -d nakama"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  nakama:
+    image: mortal-blade-nakama:${APP_VERSION:?Deployment requires a commit ID}
+    build:
+      context: ..
+      dockerfile: deploy/nakama.Dockerfile
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      MB_DB_PASSWORD: ${POSTGRES_PASSWORD:?Required}
+      MB_SESSION_KEY: ${NAKAMA_SESSION_KEY:?Required}
+      MB_REFRESH_KEY: ${NAKAMA_REFRESH_KEY:?Required}
+      MB_CONSOLE_PASSWORD: ${NAKAMA_CONSOLE_PASSWORD:?Required}
+      MB_RUNTIME_KEY: ${NAKAMA_RUNTIME_KEY:?Required}
+      MB_JOIN_KEY: ${MB_JOIN_SIGNING_KEY:?Required}
+      MB_SERVER_IDS: ${MB_SERVER_ID:?Required}
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - >-
+        /nakama/nakama migrate up --database.address "mortalblade:$$MB_DB_PASSWORD@postgres:5432/nakama" &&
+        exec /nakama/nakama --name mortal-blade-staging --config /nakama/data/deploy.yml
+        --database.address "mortalblade:$$MB_DB_PASSWORD@postgres:5432/nakama"
+        --session.encryption_key "$$MB_SESSION_KEY"
+        --session.refresh_encryption_key "$$MB_REFRESH_KEY"
+        --console.password "$$MB_CONSOLE_PASSWORD"
+        --runtime.http_key "$$MB_RUNTIME_KEY"
+        --runtime.env "MB_JOIN_SIGNING_KEY=$$MB_JOIN_KEY"
+        --runtime.env "MB_SERVER_IDS=$$MB_SERVER_IDS"
+    healthcheck:
+      test: [CMD, /nakama/nakama, healthcheck]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  api:
+    image: caddy:2.10.2-alpine
+    environment:
+      MB_API_DOMAIN: ${MB_API_DOMAIN:?Set a real domain}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ports: ["80:80", "443:443"]
+    networks:
+      default:
+        aliases: ["${MB_API_DOMAIN:?Required}"]
+    depends_on:
+      nakama: {condition: service_healthy}
+    restart: unless-stopped
+  game:
+    image: mortal-blade-game:${APP_VERSION:?Required}
+    build:
+      context: ..
+      dockerfile: deploy/game.Dockerfile
+    environment:
+      MB_BACKEND_URL: https://${MB_API_DOMAIN:?Required}
+      MB_BACKEND_RUNTIME_KEY: ${NAKAMA_RUNTIME_KEY:?Required}
+      MB_LOCAL_DEVELOPMENT: '0'
+      MB_SERVER_ID: ${MB_SERVER_ID:?Required}
+      MB_SERVER_REGION: ${MB_SERVER_REGION:?Required}
+      MB_SERVER_PUBLIC_IPV4: ${MB_SERVER_PUBLIC_IPV4:?Required}
+      MB_DTLS_NAME: ${MB_DTLS_NAME:?Required}
+      MB_DTLS_CERT_PATH: /run/mb-dtls/game.crt
+      MB_DTLS_KEY_PATH: /run/mb-dtls/game.key
+    volumes:
+      - ${MB_DTLS_DIRECTORY:?Required}:/run/mb-dtls:ro
+    ports: ["7777:7777/udp", "127.0.0.1:18080:8080"]
+    depends_on:
+      nakama: {condition: service_healthy}
+      api: {condition: service_started}
+    stop_grace_period: 20s
+    restart: unless-stopped
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:

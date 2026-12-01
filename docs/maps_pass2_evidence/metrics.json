@@ -1,0 +1,430 @@
+{
+  "scope": "Godot GL Compatibility, stationary full-scene counters including characters/UI; geometry only visual adapter including chapter props/atmosphere. Safety siblings and actors excluded from environment triangles. No Android benchmark.",
+  "maps": {
+    "ember_rooftop": {
+      "low": {
+        "geometry": {
+          "batches": 44,
+          "texture_resolution": 512,
+          "triangles": 48278
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 307.0,
+          "primitives": 152766.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 309199461.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 306.0,
+          "primitives": 239222.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 307102109.0
+        }
+      },
+      "medium": {
+        "geometry": {
+          "batches": 57,
+          "texture_resolution": 1024,
+          "triangles": 112136
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 512.0,
+          "primitives": 390102.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 329810533.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 512.0,
+          "primitives": 452748.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 321421725.0
+        }
+      },
+      "high": {
+        "geometry": {
+          "batches": 63,
+          "texture_resolution": 1024,
+          "triangles": 179664
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 512.0,
+          "primitives": 498014.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 330400357.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 516.0,
+          "primitives": 466452.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 322011549.0
+        }
+      },
+      "offline_recording_times_ms": {
+        "cpu": 3.6,
+        "gpu": 14.2,
+        "scope": "MovieWriter render timings, not real-time frame pacing or device performance"
+      }
+    },
+    "reed_field": {
+      "low": {
+        "geometry": {
+          "batches": 55,
+          "texture_resolution": 512,
+          "triangles": 30278
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 264.0,
+          "primitives": 139653.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 510704962.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 268.0,
+          "primitives": 170759.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 509306674.0
+        }
+      },
+      "medium": {
+        "geometry": {
+          "batches": 59,
+          "texture_resolution": 1024,
+          "triangles": 90342
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 398.0,
+          "primitives": 319754.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 531840322.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 441.0,
+          "primitives": 352298.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 526247730.0
+        }
+      },
+      "high": {
+        "geometry": {
+          "batches": 62,
+          "texture_resolution": 1024,
+          "triangles": 142636
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 400.0,
+          "primitives": 362364.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 532430146.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 452.0,
+          "primitives": 404066.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 526837554.0
+        }
+      },
+      "offline_recording_times_ms": {
+        "cpu": 3.14,
+        "gpu": 13.35,
+        "scope": "MovieWriter render timings, not real-time frame pacing or device performance"
+      }
+    },
+    "celestial_court": {
+      "low": {
+        "geometry": {
+          "batches": 35,
+          "texture_resolution": 512,
+          "triangles": 48404
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 270.0,
+          "primitives": 139817.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 435207316.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 265.0,
+          "primitives": 174019.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 434333396.0
+        }
+      },
+      "medium": {
+        "geometry": {
+          "batches": 36,
+          "texture_resolution": 1024,
+          "triangles": 84482
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 420.0,
+          "primitives": 325990.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 452148372.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 423.0,
+          "primitives": 323268.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 448653012.0
+        }
+      },
+      "high": {
+        "geometry": {
+          "batches": 37,
+          "texture_resolution": 1024,
+          "triangles": 112036
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 421.0,
+          "primitives": 373728.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 452738196.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 428.0,
+          "primitives": 335894.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 449242836.0
+        }
+      },
+      "offline_recording_times_ms": {
+        "cpu": 3.28,
+        "gpu": 13.94,
+        "scope": "MovieWriter render timings, not real-time frame pacing or device performance"
+      }
+    },
+    "ravine_bridge": {
+      "low": {
+        "geometry": {
+          "batches": 62,
+          "texture_resolution": 512,
+          "triangles": 60820
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 264.0,
+          "primitives": 141093.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 322922487.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 249.0,
+          "primitives": 217839.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 320475543.0
+        }
+      },
+      "medium": {
+        "geometry": {
+          "batches": 83,
+          "texture_resolution": 1024,
+          "triangles": 119066
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 405.0,
+          "primitives": 306188.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 344582135.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 392.0,
+          "primitives": 436094.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 334795159.0
+        }
+      },
+      "high": {
+        "geometry": {
+          "batches": 88,
+          "texture_resolution": 1024,
+          "triangles": 160832
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 407.0,
+          "primitives": 331138.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 345171959.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 395.0,
+          "primitives": 439072.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 335384983.0
+        }
+      },
+      "offline_recording_times_ms": {
+        "cpu": 3.02,
+        "gpu": 13.8,
+        "scope": "MovieWriter render timings, not real-time frame pacing or device performance"
+      }
+    },
+    "echo_monastery": {
+      "low": {
+        "geometry": {
+          "batches": 46,
+          "texture_resolution": 512,
+          "triangles": 61558
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 304.0,
+          "primitives": 215722.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 359535203.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 296.0,
+          "primitives": 264070.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 358836019.0
+        }
+      },
+      "medium": {
+        "geometry": {
+          "batches": 54,
+          "texture_resolution": 1024,
+          "triangles": 128658
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 486.0,
+          "primitives": 501192.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 378573411.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 490.0,
+          "primitives": 561794.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 375777075.0
+        }
+      },
+      "high": {
+        "geometry": {
+          "batches": 60,
+          "texture_resolution": 1024,
+          "triangles": 192770
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 489.0,
+          "primitives": 589174.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 379163235.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 494.0,
+          "primitives": 582338.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 376366899.0
+        }
+      },
+      "offline_recording_times_ms": {
+        "cpu": 3.67,
+        "gpu": 14.41,
+        "scope": "MovieWriter render timings, not real-time frame pacing or device performance"
+      }
+    },
+    "hunt_ground": {
+      "low": {
+        "geometry": {
+          "batches": 66,
+          "texture_resolution": 512,
+          "triangles": 35484
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 250.0,
+          "primitives": 143262.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 317941795.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 250.0,
+          "primitives": 179720.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 316368691.0
+        }
+      },
+      "medium": {
+        "geometry": {
+          "batches": 75,
+          "texture_resolution": 1024,
+          "triangles": 107912
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 376.0,
+          "primitives": 335652.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 339601443.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 407.0,
+          "primitives": 374422.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 333309747.0
+        }
+      },
+      "high": {
+        "geometry": {
+          "batches": 84,
+          "texture_resolution": 1024,
+          "triangles": 169592
+        },
+        "scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 380.0,
+          "primitives": 385586.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 339929123.0
+        },
+        "baseline_scene": {
+          "adapter": "Intel(R) Iris(R) Xe Graphics",
+          "draw_calls": 418.0,
+          "primitives": 434182.0,
+          "scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+          "texture_bytes_whole_process": 333899571.0
+        }
+      },
+      "offline_recording_times_ms": {
+        "cpu": 2.86,
+        "gpu": 14.42,
+        "scope": "MovieWriter render timings, not real-time frame pacing or device performance"
+      }
+    }
+  },
+  "kit_raw_bytes": 17972057,
+  "editable_source_bytes": 114574728,
+  "android": "NOT TESTED",
+  "apk": "NOT REBUILT",
+  "fingerprint": "b43056751c0013a1d547a29d514c50fae9dcfa7ae039e544937fa394e24a9e45"
+}

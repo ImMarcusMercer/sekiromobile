@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LISTENING
+STARTED ef7112ca2a5c06ac4e50b31601a24e5a
+PASS startup: ready barrier/countdown/start/cancel

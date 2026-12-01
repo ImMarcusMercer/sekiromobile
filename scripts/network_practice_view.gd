@@ -2,7 +2,7 @@ class_name NetworkPracticeView
 extends Node3D
 
 var world: NetworkPracticeWorld
-var driver := NetworkInputDriver.new()
+var driver := NetworkInputStream.new()
 var camera: Camera3D
 var joystick: DuelJoystick
 var status: Label
@@ -13,6 +13,7 @@ var foe_posture: ProgressBar
 var local_id := 0
 var focused := true
 var input_enabled := true
+var releasing_controls := false
 var mouse_attack := false
 var mouse_guard := false
 var previous_camera: Camera3D
@@ -25,6 +26,7 @@ var focus_bar: ProgressBar
 var equipment_status: Label
 var art_buttons: Array[CombatButton] = []
 var item_buttons: Array[CombatButton] = []
+var recovery_dash_button: CombatButton
 var combat_notice: Label
 var hud: Control
 var practice_menu: PanelContainer
@@ -34,6 +36,8 @@ var player_posture_caption: Label
 var opponent_posture_caption: Label
 var attack_control: CombatButton
 var deathblow_control: CombatButton
+var held_sources := {"attack":{},"guard":{}}
+var help_label: Label
 
 func _ready() -> void:
 	world = get_parent()
@@ -81,6 +85,9 @@ func _ready() -> void:
 	hud = root
 	layer.add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var screen_blood := preload("res://scripts/screen_blood.gd").new()
+	root.add_child(screen_blood)
+	screen_blood.bind(world.fighters[local_id])
 	peril_symbol = Label.new()
 	peril_symbol.name = "OpponentPeril"
 	peril_symbol.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -117,7 +124,10 @@ func _ready() -> void:
 		var art_button := equipment_button(root, "ART %d" % (slot + 1), Vector2(24 + slot * 86, -286))
 		art_button.set_meta("layout_id", "art_%d" % (slot + 1))
 		art_button.icon = UIIcons.get_icon(local_actor.combatant_state.art_slots[slot])
-		art_button.pressed.connect(func(): driver.action("art", slot))
+		art_button.button_down.connect(func(): driver.action("art",slot))
+		art_button.button_up.connect(func():
+			if not releasing_controls: driver.action("art_release",slot))
+		art_button.cancelled.connect(func(): driver.action("art_cancel"))
 		art_buttons.append(art_button)
 	for slot in range(2):
 		var id: String = local_actor.combatant_state.item_slots[slot]
@@ -136,15 +146,16 @@ func _ready() -> void:
 	joystick.offset_bottom = -30
 	var attack_button := button(root, "ATTACK", Vector2(-124, -140))
 	attack_control = attack_button
-	attack_button.button_down.connect(func(): driver.held("attack", true))
-	attack_button.button_up.connect(func(): driver.held("attack", false))
-	attack_button.cancelled.connect(func(): driver.held("attack", false))
+	attack_button.button_down.connect(func(): set_held_source("attack", "touch", true))
+	attack_button.button_up.connect(func(): set_held_source("attack", "touch", false))
+	attack_button.cancelled.connect(func(): set_held_source("attack", "touch", false))
 	var guard_button := button(root, "DEFLECT", Vector2(-234, -140))
-	guard_button.button_down.connect(func(): driver.held("guard", true))
-	guard_button.button_up.connect(func(): driver.held("guard", false))
-	guard_button.cancelled.connect(func(): driver.held("guard", false))
+	guard_button.button_down.connect(func(): set_held_source("guard", "touch", true))
+	guard_button.button_up.connect(func(): set_held_source("guard", "touch", false))
+	guard_button.cancelled.connect(func(): set_held_source("guard", "touch", false))
 	button(root, "JUMP", Vector2(-124, -250)).pressed.connect(func(): driver.action("jump"))
-	button(root, "DASH", Vector2(-234, -250)).pressed.connect(func(): driver.action("dash", driver.movement))
+	recovery_dash_button = button(root, "DASH", Vector2(-234, -250))
+	recovery_dash_button.pressed.connect(func(): driver.action("dash", driver.movement))
 	deathblow_control = button(root, "DEATHBLOW", Vector2(-344, -140))
 	deathblow_control.pressed.connect(func(): driver.action("deathblow"))
 	var leave := Button.new()
@@ -163,6 +174,7 @@ func _ready() -> void:
 	opponent_posture_caption = hud_label("Opponent posture", foe_posture)
 	build_practice_menu(root)
 	get_viewport().size_changed.connect(layout_hud)
+	GamePreferences.current().changed.connect(refresh_preferences)
 	layout_hud()
 
 func bar(parent: Control, at: Vector2, maximum: float, color: Color) -> ProgressBar:
@@ -216,16 +228,21 @@ func _physics_process(delta: float) -> void:
 	var sign_ := 1.0 if world.config.participants[local_id].slot == 0 else -1.0
 	var keyboard := Vector2.ZERO
 	if focused and not practice_menu.visible:
-		keyboard = Vector2(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
-			float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W)))
+		var prefs := GamePreferences.current()
+		keyboard = Vector2(float(Input.is_physical_key_pressed(prefs.key("move_right"))) - float(Input.is_physical_key_pressed(prefs.key("move_left"))),
+			float(Input.is_physical_key_pressed(prefs.key("move_back"))) - float(Input.is_physical_key_pressed(prefs.key("move_forward"))))
 	var axis := (keyboard + joystick.value).limit_length(1) if focused and not practice_menu.visible else Vector2.ZERO
 	var right := Vector3(camera.global_basis.x.x, 0, camera.global_basis.x.z).normalized()
 	var back := Vector3(camera.global_basis.z.x, 0, camera.global_basis.z.z).normalized()
 	var travel := right * axis.x + back * axis.y
 	driver.movement = Vector2(travel.x, travel.z).limit_length(1)
 	if input_enabled and world.network.state == "running":
-		var ack: int = world.authority.participants[local_id].ack if world.authority != null else world.acknowledgments.get(local_id, 0)
-		world.network.submit_match_input(driver.next_frame(world.config.id, world.config.epoch, ack))
+		var ack: int = world.authority.participants[local_id].event_ack if world.authority != null else world.event_acknowledgments.get(local_id, 0)
+		var packet := driver.next_packet(world.config.id, world.config.epoch, ack)
+		if packet.is_empty():
+			world.network.leave("Input connection stalled. Rejoin the room to continue.")
+			return
+		world.network.submit_match_input(packet)
 	var displayed := world.displayed_position(local_id)
 	var foe_actor: Fighter = actor.opponent
 	var toward := (foe_actor.global_position - actor.global_position).normalized()
@@ -239,11 +256,13 @@ func _physics_process(delta: float) -> void:
 	health.max_value = actor.health_cap()
 	focus_bar.value = actor.focus
 	equipment_status.text = "Focus"
+	recovery_dash_button.text = "ROLL" if actor.prone_waiting or actor.roll_recovery_left > 0 else "DASH"
+	recovery_dash_button.queue_redraw()
 	if actor.buff_left > 0: equipment_status.text += "  %s %.1fs" % [str(SkillCatalog.ITEMS.get(actor.buff_id, {}).get("short", actor.buff_id)), actor.buff_left]
 	for slot in range(art_buttons.size()):
 		var id: String = actor.combatant_state.art_slots[slot]
 		var art: Dictionary = SkillCatalog.ARTS.get(id, {})
-		art_buttons[slot].text = {"whirlwind": "WHIRLWIND", "piercing_gale": "GALE", "iron_descent": "DESCENT", "flowing_edge": "FLOW", "ash_reversal": "REVERSAL"}.get(id, "EMPTY")
+		art_buttons[slot].text = "RELEASE" if id == "one_mind" and actor.art_preparing else SkillCatalog.short_art_name(id)
 		art_buttons[slot].tooltip_text = str(art.get("name", "Empty slot"))
 		art_buttons[slot].cooldown = float(actor.art_cooldowns.get(id, 0)) / maxf(1, float(art.get("cooldown", 1)))
 		art_buttons[slot].modulate.a = (1.0 if not art.is_empty() and actor.focus >= float(art.get("focus", 0)) else 0.45) * float(GamePreferences.current().data.touch_opacity)
@@ -308,34 +327,61 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.device != InputEvent.DEVICE_ID_EMULATION:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			mouse_attack = event.pressed
-			driver.held("attack", event.pressed)
+			set_held_source("attack", "mouse", event.pressed)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			mouse_guard = event.pressed
-			driver.held("guard", event.pressed)
+			set_held_source("guard", "mouse", event.pressed)
 	if event is InputEventKey and event.pressed and not event.echo:
-		match event.physical_keycode:
-			KEY_SPACE: driver.action("jump")
-			KEY_K: driver.action("heavy")
-			KEY_F: driver.action("deathblow")
-			KEY_SHIFT: driver.action("dash", driver.movement)
-			KEY_1, KEY_2, KEY_3: driver.action("art", event.physical_keycode - KEY_1)
-			KEY_E: driver.action("item", world.fighters[local_id].combatant_state.item_slots[0])
-			KEY_Q: driver.action("item", world.fighters[local_id].combatant_state.item_slots[1])
+		var prefs := GamePreferences.current()
+		for action in ["attack","guard","jump","heavy","deathblow","dash","art_1","art_2","art_3","item_1","item_2"]:
+			if event.keycode != prefs.key(action): continue
+			match action:
+				"attack", "guard": set_held_source(action,"key:%d" % event.keycode,true)
+				"jump", "heavy", "deathblow": driver.action(action)
+				"dash": driver.action("dash",driver.movement)
+				"art_1", "art_2", "art_3": driver.action("art",int(action.right(1))-1)
+				"item_1", "item_2": driver.action("item",world.fighters[local_id].combatant_state.item_slots[int(action.right(1))-1])
 
 func _input(event: InputEvent) -> void:
 	# Releases over UI must still release a mouse press begun in the viewport.
 	if event is InputEventMouseButton and not event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT and mouse_attack:
 			mouse_attack = false
-			driver.held("attack", false)
+			set_held_source("attack", "mouse", false)
 		if event.button_index == MOUSE_BUTTON_RIGHT and mouse_guard:
 			mouse_guard = false
-			driver.held("guard", false)
+			set_held_source("guard", "mouse", false)
+	if event is InputEventKey and not event.pressed:
+		for slot in range(3):
+			if event.keycode == GamePreferences.current().key("art_%d"%(slot+1)): driver.action("art_release",slot)
+		for action in ["attack","guard"]: set_held_source(action,"key:%d" % event.keycode,false)
+
+func set_held_source(action: String, source: String, down: bool) -> void:
+	var was_held: bool = not held_sources[action].is_empty()
+	if down: held_sources[action][source] = true
+	else: held_sources[action].erase(source)
+	var now_held: bool = not held_sources[action].is_empty()
+	if was_held != now_held: driver.held(action,now_held)
+
+func release_controls() -> void:
+	releasing_controls = true
+	# Keep touch visuals/ownership in sync with the released input stream when
+	# a menu opens or focus is lost. A later press must emit a fresh down edge.
+	if is_instance_valid(hud):
+		for button in hud.find_children("*","Control",true,false):
+			if button is CombatButton:
+				button.pointer = -1
+				button.set_held(false)
+	for sources in held_sources.values(): sources.clear()
+	mouse_attack = false
+	mouse_guard = false
+	driver.release_all()
+	releasing_controls = false
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		focused = false
-		driver.release_all()
+		release_controls()
 		if joystick != null: joystick.release()
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN: focused = true
 
@@ -392,6 +438,7 @@ The match continues while this menu is open."
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
 	var help := Label.new()
+	help_label = help
 	help.text = "Move: joystick / WASD   Jump: Space   Dash: Shift
 Attack: tap / LMB   Thrust: hold attack
 Deflect: tap / RMB   Block: hold deflect
@@ -409,9 +456,19 @@ PvP deathblows deal damage. Supplies reset each match."
 		if caption == "Resume": control.pressed.connect(toggle_menu)
 		else: control.pressed.connect(func(): world.network.leave())
 	practice_menu.hide()
+	refresh_preferences()
+
+func refresh_preferences() -> void:
+	if not is_instance_valid(help_label): return
+	var prefs := GamePreferences.current()
+	var bindings := []
+	for action in ["move_forward","move_left","move_back","move_right","jump","dash","attack","guard","heavy","art_1","art_2","art_3","item_1","item_2","deathblow"]:
+		bindings.append(OS.get_keycode_string(prefs.key(action)))
+	help_label.text = "Move: joystick / %s %s %s %s   Jump: %s   Dash: %s\nAttack: tap / LMB / %s   Thrust: hold attack\nDeflect: tap / RMB / %s   Heavy: %s\nArts: %s / %s / %s   Items: %s / %s\nDeathblow: red marker / %s\nThe match continues while this menu is open." % bindings
+	layout_hud()
 
 func toggle_menu() -> void:
-	driver.release_all()
+	release_controls()
 	joystick.release()
 	mouse_attack = false
 	mouse_guard = false

@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PREP WALK original at=(0.0, 0.00083, -1.190555) preparing=true speed=(0.0, 0.0, -1.2)
+PHYSICS ticks=60 actor_scale=(1.15, 1.15, 1.15) real_velocity=(0.0, 0.003664, -1.199999) external=false
+REFERENCE COUNTER original [{ "seq": 33, "tick": 678, "time": 11.3, "action": "father_thrust_read", "data": { "sample_at": 11.1166666666668 } }, { "seq": 36, "tick": 702, "time": 11.7, "action": "father_vault_begin", "data": {  } }, { "seq": 38, "tick": 759, "time": 12.65, "action": "father_backstab_commit", "data": {  } }]
+PREP WALK samurai at=(0.0, 0.00083, -1.190555) preparing=true speed=(0.0, 0.0, -1.2)
+PHYSICS ticks=60 actor_scale=(1.15, 1.15, 1.15) real_velocity=(0.0, 0.003664, -1.199999) external=false
+REFERENCE COUNTER samurai [{ "seq": 75, "tick": 1836, "time": 30.6, "action": "father_thrust_read", "data": { "sample_at": 30.4166666666662 } }, { "seq": 78, "tick": 1860, "time": 31.0, "action": "father_vault_begin", "data": {  } }, { "seq": 80, "tick": 1917, "time": 31.95, "action": "father_backstab_commit", "data": {  } }]
+PASS revised One Mind / Father counter / manual recovery for both players; native grip error=0.00000212580608

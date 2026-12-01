@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mortal Blade — Ravine Bridge evidence</title>
+<style>
+:root{color-scheme:dark}body{margin:auto;padding:26px;max-width:1500px;background:#141e25;color:#e9edef;font:17px/1.55 system-ui}h1{font-size:32px;margin-bottom:8px}h2{font-size:23px;margin-top:32px}a{color:#c3d8e7}p{max-width:1100px}.muted{color:#b7c6cc}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}figure{margin:0;padding:12px;background:#23323c;border:1px solid #43545a;border-radius:10px}figcaption{padding:8px 0;color:#e2d1ac}img,video{display:block;width:100%;border-radius:6px}.comparison{position:relative;aspect-ratio:16/9;overflow:hidden}.comparison img{position:absolute;inset:0;height:100%;object-fit:contain}.comparison .after{clip-path:inset(0 50% 0 0)}input[type=range]{width:100%;accent-color:#d1bb8c}.tag{position:absolute;top:12px;background:#101a22dc;padding:4px 10px;border-radius:4px;z-index:2}.left{left:12px}.right{right:12px}select{font:inherit;background:#23343e;color:#f0e3c7;padding:9px;border-radius:5px}table{border-collapse:collapse;width:100%;max-width:1000px}td,th{text-align:left;padding:9px 13px;border-bottom:1px solid #42535c}code{color:#d5c4a0}
+</style>
+<h1>Ravine Bridge: Mountain Temple Pass</h1>
+<p>Original environment kit implemented around the existing bridge collisions. These are actual Godot 4.7.2 GL Compatibility captures. This iteration is ready for visual review; Android performance and production-art acceptance remain pending.</p>
+<p><a href="../RAVINE_BRIDGE_UPDATE.md">Implementation, sources and limitations</a> · <a href="regression.json">Collision / preset checks</a> · <a href="asset-inspection.json">Inspected GLB</a></p>
+<h2>Matched gameplay camera — drag to compare</h2>
+<figure><div class="comparison"><img src="before-gameplay.png" alt="Original Ravine Bridge from the normal gameplay camera"><img class="after" src="after-gameplay.png" alt="Upgraded Ravine Bridge from the same gameplay camera"><span class="tag left">AFTER</span><span class="tag right">BEFORE</span></div><input id="split" type="range" min="0" max="100" value="50" aria-label="Reveal the upgraded bridge"><figcaption>Same player/boss setup, camera and High preset. The characters are the existing fallback presentation; this comparison changes environment art.</figcaption></figure>
+<h2>Normal-speed combat and camera movement</h2>
+<video controls muted playsinline preload="metadata" poster="after-gameplay.png" src="ravine-combat.mp4"></video>
+<p class="muted">About 21 seconds, including a short camera-view prelude and 20 seconds of active play. Silent fixed-60-Hz MovieWriter capture, played at normal speed; not an Android or real-time FPS benchmark. Invulnerability keeps this review active. <a href="combat-recording.json">Recorded actions and limits</a>.</p>
+<h2>Bridge, valley and architecture</h2><div class="grid">
+<figure><img src="before-wide.png" alt="Original bridge wide view"><figcaption>Before — wide</figcaption></figure>
+<figure><img src="after-wide.png" alt="Upgraded bridge, cliffs, temple gate and watch house"><figcaption>After — matched wide view</figcaption></figure>
+<figure><img src="before-ravine.png" alt="Original bridge viewed from the ravine"><figcaption>Before — valley view</figcaption></figure>
+<figure><img src="after-ravine.png" alt="Under-deck trusses, support timbers and deep cliff walls"><figcaption>After — retained deck above a constructed ravine</figcaption></figure>
+<figure><img src="after-gate.png" alt="Original tiled temple gate with rafters and brackets"><figcaption>Temple gate and curved tile roof</figcaption></figure>
+<figure><img src="after-timber.png" alt="Weathered PBR timber and rail joinery"><figcaption>Weathered timber, collars and joinery</figcaption></figure>
+<figure><img src="before-reverse.png" alt="Original reverse bridge view"><figcaption>Before — reverse</figcaption></figure>
+<figure><img src="after-reverse.png" alt="Monastery watch house across the bridge"><figcaption>After — south watch house and roofline</figcaption></figure>
+</div>
+<h2>Actual graphics presets</h2>
+<p><label for="preset">Preset </label><select id="preset"><option value="low">Low — 57,488 triangles</option><option value="medium">Medium — 156,984 triangles</option><option value="high" selected>High — 157,944 triangles</option></select></p>
+<img id="quality" src="after-gameplay.png" alt="Bridge at the selected graphics preset">
+<p class="muted">Environment-only visible triangle counts, including banners. Low preserves the main landmarks and mountain layers. Materials use the same bounded 1K maps across presets; texture residency does not fall when trim is hidden.</p>
+<h2>Checks and measurements</h2>
+<table><tr><th>Check</th><th>Result</th></tr><tr><td>Original collision bodies</td><td>All 5 unchanged</td></tr><tr><td>Floor / edge queries</td><td>15 + 4 passed</td></tr><tr><td>Movement / jump / dash / steering</td><td>Passed</td></tr><tr><td>Spawns / initial camera / other arenas</td><td>Unchanged</td></tr><tr><td>Thrust / sweep regression</td><td>Passed</td></tr><tr><td>Android phone session</td><td>Not tested — no attached device</td></tr></table>
+<p><a href="before-desktop-render.json">Before desktop render sample</a> · <a href="after-desktop-render.json">After desktop render sample</a>. These stationary-camera measurements on Intel Iris Xe include the characters/HUD, and other applications could share the GPU. They do not establish sustained phone performance.</p>
+<p class="muted">Known limits: procedural pine/rock silhouettes, simplified ornaments, remaining close-up repetition and unchanged solid collision behind open decorative slats. This is not a declaration of 8/10 production quality. Review the actual result before applying it to another arena.</p>
+<p><a href="../../assets/environments/ravine_bridge/LICENSES.md">Asset licenses</a> · <a href="texture-receipts.json">Direct texture URLs and hashes</a>. Materials: <a href="https://polyhaven.com/">Powered by Poly Haven</a>.</p>
+<script>document.querySelector('#split').oninput=e=>document.querySelector('.after').style.clipPath=`inset(0 ${100-e.target.value}% 0 0)`;document.querySelector('#preset').onchange=e=>document.querySelector('#quality').src=e.target.value==='high'?'after-gameplay.png':`after-${e.target.value}-gameplay.png`;</script></html>

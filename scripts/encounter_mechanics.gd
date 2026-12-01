@@ -106,7 +106,8 @@ func _process(delta: float) -> void:
 				enemy.ai_clock = 1.0
 				match_scene.objective_label.text = "SEAL BROKEN / Defeat the keeper."
 		return
-	if not match_scene.encounter.get("boss", "").is_empty() and enemy.hearts == 1 and not enemy.combat_locked and not match_scene.deathblow_active and not second_phase:
+	if enemy.ai_style=="oath": second_phase = BossMovesets.phase(enemy)==2
+	if enemy.ai_style!="oath" and not match_scene.encounter.get("boss", "").is_empty() and enemy.hearts == 1 and not enemy.combat_locked and not match_scene.deathblow_active and not second_phase:
 		second_phase = true
 		enemy.clear_actions()
 		enemy.phase_transition_left = float({"colossus":1.7,"storm":1.4,"memory":1.4,"demon":1.5,"oath":1.75}.get(enemy.ai_style,1.2))
@@ -150,7 +151,8 @@ func _process(delta: float) -> void:
 		if hazard.time > 0: continue
 		var offset: Vector3 = player.global_position - hazard.mesh.global_position
 		if Vector2(offset.x, offset.z).length() < 1.9 and offset.y < 1.0:
-			player.receive_attack({"hp": 85.0, "posture": 90.0}, "lightning", enemy)
+			var damage := CombatRules.roll_damage({"hp_min":85.0,"hp_max":85.0,"posture_min":90.0,"posture_max":90.0},enemy.rng,"lightning",not enemy.is_player)
+			player.receive_attack(damage, "lightning", enemy)
 		CombatEffects.lightning_strike(self, hazard.mesh.global_position)
 		CombatEffects.burst(self, hazard.mesh.global_position + Vector3.UP, "DEFLECT")
 		hazard.mesh.queue_free()

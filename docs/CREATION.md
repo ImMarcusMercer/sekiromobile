@@ -59,6 +59,11 @@ Recovery varies with remaining HP. Values below are posture damage removed per s
 - These are provisional playtest values, **kept for now**; do not silently alter them.
 
 ## Usable items — approved inventory and consumption behavior
+
+Store update (2026-11-23): supplies, Arts and cosmetic characters use earned credits
+through Main Menu > Store. Original is the default; Samurai is a permanent unlock
+for a provisional 300 credits. See [STORE.md](STORE.md) for implementation details.
+
 - Usable items are separate from the three Combat Art slots. **Two equip slots** is an initial UI proposal, not a final confirmed limit.
 - Each player has a **persistent actual inventory count** per item, shared across **offline single-player and ranked PvP**. Private rooms do not alter this inventory.
 - **Offline and ranked PvP:** each successfully confirmed combat use subtracts exactly **1** from actual persistent inventory. No automatic refill on heart loss, level start/end, match start/end, or mode change. Zero owned stock prevents activation in these modes.

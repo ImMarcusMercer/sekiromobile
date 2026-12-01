@@ -1,0 +1,63 @@
+{
+	"arena": "flat isolated duel; no objective hazards or adds",
+	"duration": 300.0,
+	"phase": "reference-extended-oath",
+	"physics_hz": 60,
+	"player_stats": {
+		"hearts": 3,
+		"hp": 1000,
+		"posture": 800,
+		"upgrades": 0
+	},
+	"rows": [
+		{
+			"attacks": {
+				"cross_cut": 50,
+				"heavy": 3,
+				"light_reverse": 15,
+				"lightning": 4,
+				"overhead_cut": 14,
+				"retreat": 9,
+				"rising_cut": 1,
+				"thrust": 1,
+				"wind_bolt": 7
+			},
+			"behavior": "balanced",
+			"boss": "last_oath",
+			"encounter": 54,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 3,
+				"counter_attempts": 33,
+				"counter_outcomes": {
+					"BLOCK": 9,
+					"DEFLECT": 18,
+					"HIT": 4
+				},
+				"counters": 23,
+				"dealt": 1290.06096465141,
+				"enemy_BLOCK": 33,
+				"enemy_DEFLECT": 34,
+				"enemy_HIT": 36,
+				"enemy_posture": 800.0,
+				"hit_stun": 43.1499999999988,
+				"interruptions": 16,
+				"opportunities": 1613,
+				"player_": 7,
+				"player_BLOCK": 118,
+				"player_DEFLECT": 34,
+				"player_HIT": 66,
+				"player_posture": 800.0,
+				"received": 2739.45392298698
+			},
+			"player_hearts": 1,
+			"seconds": 163.700000000022,
+			"seed": 3,
+			"style": "oath",
+			"win": true
+		}
+	],
+	"scope": "representative",
+	"seeds": 1
+}

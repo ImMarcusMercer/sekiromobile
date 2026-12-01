@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Asia/Manila",
+  "profile_schema": 2,
+  "legacy_schema_accepted": 1,
+  "starter_character": "original",
+  "samurai_price_credits": 300,
+  "real_money_billing": false,
+  "contract": "mortal-blade-store-characters-12",
+  "fingerprint": "48f6e8ac323b32992d7e9db792d84617eff10c354ed9fe2cb353433e076b08f9",
+  "checks": [
+    {
+      "name": "store",
+      "passed": true,
+      "log": "logs/store.txt"
+    },
+    {
+      "name": "samurai",
+      "passed": true,
+      "log": "logs/samurai.txt"
+    },
+    {
+      "name": "skills",
+      "passed": true,
+      "log": "logs/skills.txt"
+    },
+    {
+      "name": "offline",
+      "passed": true,
+      "log": "logs/offline.txt"
+    },
+    {
+      "name": "menu",
+      "passed": true,
+      "log": "logs/menu.txt"
+    },
+    {
+      "name": "network-compatibility",
+      "passed": true,
+      "log": "logs/network-compatibility.txt"
+    },
+    {
+      "name": "network-godot.log",
+      "passed": true,
+      "log": "logs/network-godot.log.txt"
+    },
+    {
+      "name": "network-rooms.log",
+      "passed": true,
+      "log": "logs/network-rooms.log.txt"
+    },
+    {
+      "name": "network-online-enet-server.log",
+      "passed": true,
+      "log": "logs/network-online-enet-server.log.txt"
+    },
+    {
+      "name": "network-online-enet-no-ticket.log",
+      "passed": true,
+      "log": "logs/network-online-enet-no-ticket.log.txt"
+    },
+    {
+      "name": "network-online-enet-client0.log",
+      "passed": true,
+      "log": "logs/network-online-enet-client0.log.txt"
+    },
+    {
+      "name": "network-online-enet-client1.log",
+      "passed": true,
+      "log": "logs/network-online-enet-client1.log.txt"
+    },
+    {
+      "name": "network-online-ui-server.log",
+      "passed": true,
+      "log": "logs/network-online-ui-server.log.txt"
+    },
+    {
+      "name": "network-online-ui-client0.log",
+      "passed": true,
+      "log": "logs/network-online-ui-client0.log.txt"
+    },
+    {
+      "name": "network-online-ui-client1.log",
+      "passed": true,
+      "log": "logs/network-online-ui-client1.log.txt"
+    },
+    {
+      "name": "network-online-ui-cancel.log",
+      "passed": true,
+      "log": "logs/network-online-ui-cancel.log.txt"
+    }
+  ],
+  "check_count": 16,
+  "backend": {
+    "passed": true,
+    "backend_passed": true,
+    "nakama": "3.42.0",
+    "postgres": "postgres (PostgreSQL) 17.5",
+    "archive_sha256": "79384b422fd1991d3d83985684579ad046d904c143ebda784f35dfe3e14068ae",
+    "topology": "loopback isolated native services",
+    "internet_test": false,
+    "godot_log": "builds\\online\\run-18ff0d7500\\godot.log",
+    "rooms_tested": true,
+    "menu_tested": true,
+    "rooms_passed": true,
+    "rooms_log": "builds\\online\\run-18ff0d7500\\rooms.log"
+  },
+  "mixed_private_characters_tested": true,
+  "android_tested_this_batch": false,
+  "wan_tested": false,
+  "apk_rebuilt": false,
+  "trusted_online_store": false
+}

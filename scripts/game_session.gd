@@ -27,9 +27,10 @@ var pending_resume := {}
 var restoring_checkpoint := false
 var controls_tutorial_shown := false
 var mode := "test"
-var base_character_choice := "samurai"
+var base_character_choice := "original"
 var dev_boss_test := false
 var dev_art_candidates := false # Editor review only; never persisted or enabled by exports.
+var sandbox_config := {"player":"original","opponent":"dummy","behavior":"idle","arena":2,"unlimited":true,"invulnerable":true,"arts":["one_mind","spear_pierce","hammer_crash"],"items":["vitality_flask","steadfast_charm"]}
 var arena_index := 0
 var boss_id := ""
 var stage_id := 0
@@ -56,6 +57,7 @@ static func current() -> GameSession:
 func _ready() -> void:
 	sync_base_character()
 	GamePreferences.current().changed.connect(sync_base_character)
+	PlayerProgress.current().changed.connect(sync_base_character)
 	load_memories()
 	# Repair a memory unlock if a previous profile save completed before its unlock save.
 	if save_path == "user://boss_memories.cfg":
@@ -64,9 +66,12 @@ func _ready() -> void:
 			if not str(encounter.get("boss", "")).is_empty(): record_boss_defeat(encounter.boss, "campaign")
 
 func sync_base_character() -> void:
-	base_character_choice = str(GamePreferences.current().data.get("base_character_model", "samurai"))
-	if "--samurai-once" in OS.get_cmdline_user_args(): base_character_choice = "samurai"
-	if "--original-once" in OS.get_cmdline_user_args(): base_character_choice = "original"
+	# Ownership and equipment share the profile's atomic transaction. Old free
+	# preferences cannot unlock Samurai or override the original starter.
+	base_character_choice = PlayerProgress.current().selected_character()
+	if OS.is_debug_build():
+		if "--samurai-once" in OS.get_cmdline_user_args(): base_character_choice = "samurai"
+		if "--original-once" in OS.get_cmdline_user_args(): base_character_choice = "original"
 
 func known_boss(id: String) -> bool:
 	for boss in BOSSES:
@@ -144,6 +149,19 @@ func start_duel(arena: int, development_test := false) -> Error:
 	CombatAudio.stop_effects()
 	return get_tree().change_scene_to_file(ARENA_SCENE)
 
+func start_sandbox() -> Error:
+	if not dev_mode_available(): return ERR_UNAUTHORIZED
+	mode = "sandbox"
+	dev_boss_test = false
+	boss_id = ""
+	stage_id = 0
+	practice_attack = ""
+	pending_resume.clear()
+	trial_carry.clear()
+	arena_index = clampi(int(sandbox_config.arena),0,4)
+	CombatAudio.stop_effects()
+	return get_tree().change_scene_to_file("res://scenes/FreeTraining.tscn")
+
 func open_menu() -> Error:
 	dev_boss_test = false
 	get_tree().paused = false
@@ -197,6 +215,10 @@ func prepare_attempt() -> void:
 		if not uses_persistent_inventory(): temporary_allowances[id] = PRACTICE_FLASKS
 	art_slots = PlayerProgress.current().data.art_slots.duplicate()
 	item_slots = PlayerProgress.current().data.item_slots.duplicate()
+	if mode == "sandbox":
+		art_slots = sandbox_config.arts.duplicate()
+		item_slots = sandbox_config.items.duplicate()
+		for id in temporary_allowances: temporary_allowances[id] = 99
 	if mode == "tutorial":
 		art_slots = ["whirlwind", "piercing_gale", "iron_descent"]
 		item_slots = ["vitality_flask", "steadfast_charm"]

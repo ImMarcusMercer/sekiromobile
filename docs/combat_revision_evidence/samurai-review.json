@@ -1,0 +1,22 @@
+{
+	"capture": "Fixed 60 Hz Godot MovieWriter; not a device benchmark",
+	"captures": [
+		"hold-walk",
+		"upward-slash",
+		"pause",
+		"rapid-cuts",
+		"finisher",
+		"vault-apex",
+		"windup",
+		"backstab",
+		"collapse",
+		"down",
+		"roll",
+		"standing"
+	],
+	"counter_backstab_connected": true,
+	"father_native_role": "father",
+	"fingerprint": "158590dac16cf78516eccd4bdb9f742c5b374cce56eb038641fdee5a6525b976",
+	"manual_roll_completed": true,
+	"model": "samurai"
+}

@@ -5,6 +5,9 @@ func _initialize() -> void:
 	call_deferred("check")
 
 func check() -> void:
+	# This suite measures the legacy authored 55/10 rhythm. Do not inherit a
+	# real user's advanced-AI preference or touch their save paths on test boot.
+	preload("res://tests/oath_test_fixture.gd").isolate("legacy_rhythm")
 	root.get_node("CombatSound").effects_enabled = false
 	ThemeAudio.current().enabled = false
 	ThemeAudio.current().apply_settings()

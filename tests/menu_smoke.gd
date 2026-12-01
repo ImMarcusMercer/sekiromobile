@@ -24,7 +24,7 @@ func check() -> void:
 	await settle()
 	var menu = current_scene
 	assert(menu.page == "main")
-	var expected: Array[String] = ["Single Player", "Multiplayer", "Reflection Of Strength", "Options"]
+	var expected: Array[String] = ["Single Player", "Multiplayer", "Store", "Reflection Of Strength", "Options"]
 	if GameSession.dev_mode_available(): expected.append("Dev Mode")
 	expected.append("Quit")
 	assert(buttons(menu) == expected)
@@ -45,7 +45,7 @@ func check() -> void:
 	assert(menu.hero.is_player and menu.hero.combat_locked)
 	assert(not menu.hero.is_physics_processing())
 	menu.show_multiplayer()
-	assert(buttons(menu) == ["Practice PvP", "Classic", "Ranked", "Back"])
+	assert(buttons(menu) == ["Practice PvP", "Private Online", "Classic", "Ranked", "Back"])
 	for mode in ["practice", "classic", "ranked"]:
 		menu.show_online_mode(mode)
 		assert(menu.page == ("lan" if mode == "practice" else "online_" + mode))
@@ -107,7 +107,10 @@ func check() -> void:
 	await settle()
 	menu = current_scene
 	menu.show_single_player()
-	assert(buttons(menu).filter(func(title): return title != "Resume saved run") == ["Campaign", "Guided Training", "Optional Challenges", "Focused Practice", "Offline Duels", "Back"])
+	var single_player: Array[String] = ["Campaign", "Guided Training"]
+	if GameSession.dev_mode_available(): single_player.append("Training / Free Mode")
+	single_player.append_array(["Optional Challenges", "Focused Practice", "Offline Duels", "Back"])
+	assert(buttons(menu).filter(func(title): return title != "Resume saved run") == single_player)
 	menu.show_offline_duels()
 	assert(buttons(menu) == ["Ember Rooftop", "Windswept Reed Field", "Celestial Court", "Ravine Bridge", "Echo Monastery", "Back"])
 	assert(GameSession.current().start_duel(1) == OK)

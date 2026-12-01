@@ -1,0 +1,18 @@
+{
+  "mortal-blade-icon-512.png": {
+    "width": 512,
+    "height": 512,
+    "bits_per_channel": 8,
+    "color": "RGBA",
+    "bytes": 32403,
+    "sha256": "2beab37bdbce811fc9d5455868e0496c1d014b96b702d50f3810f5b6a96b97f4"
+  },
+  "mortal-blade-feature-1024x500.png": {
+    "width": 1024,
+    "height": 500,
+    "bits_per_channel": 8,
+    "color": "RGB",
+    "bytes": 170846,
+    "sha256": "037790ab24885ef9ad83282071728f50fff9005b142f0b62b3d5535b6156af57"
+  }
+}

@@ -1,0 +1,442 @@
+{
+	"arena": "flat isolated duel; no objective hazards or adds",
+	"duration": 200.0,
+	"phase": "heavy-probe",
+	"physics_hz": 60,
+	"player_stats": {
+		"hearts": 3,
+		"hp": 1000,
+		"posture": 800,
+		"upgrades": 0
+	},
+	"rows": [
+		{
+			"attacks": {
+				"cross_cut": 6,
+				"double_cut": 5,
+				"grab": 6,
+				"heavy": 11,
+				"light_reverse": 3,
+				"overhead_cut": 3,
+				"rising_cut": 3,
+				"sweep": 4,
+				"wind_bolt": 11
+			},
+			"behavior": "spam",
+			"boss": "marsh_colossus",
+			"encounter": 24,
+			"enemy_hearts": 1,
+			"lost": true,
+			"metrics": {
+				"breaks": 2,
+				"counter_attempts": 12,
+				"counter_outcomes": {
+					"HIT": 6
+				},
+				"counters": 5,
+				"dealt": 2423.46765944362,
+				"enemy_HIT": 21,
+				"enemy_posture": 800.0,
+				"hit_stun": 41.5499999999989,
+				"interruptions": 31,
+				"opportunities": 1334,
+				"player_BLOCK": 99,
+				"player_DEFLECT": 12,
+				"player_HIT": 126,
+				"player_posture": 541.397531821092,
+				"received": 3000.0
+			},
+			"player_hearts": 0,
+			"seconds": 101.066666666662,
+			"seed": 0,
+			"style": "colossus",
+			"win": false
+		},
+		{
+			"attacks": {
+				"cross_cut": 2,
+				"double_cut": 3,
+				"grab": 3,
+				"heavy": 15,
+				"light_reverse": 4,
+				"overhead_cut": 3,
+				"rising_cut": 5,
+				"sweep": 6,
+				"wind_bolt": 8
+			},
+			"behavior": "spam",
+			"boss": "marsh_colossus",
+			"encounter": 24,
+			"enemy_hearts": 2,
+			"lost": true,
+			"metrics": {
+				"breaks": 0,
+				"counter_attempts": 11,
+				"counter_outcomes": {
+					"HIT": 7
+				},
+				"counters": 7,
+				"dealt": 1642.68228310347,
+				"enemy_HIT": 18,
+				"enemy_posture": 800.0,
+				"hit_stun": 41.2999999999989,
+				"interruptions": 30,
+				"opportunities": 1263,
+				"player_BLOCK": 109,
+				"player_DEFLECT": 13,
+				"player_HIT": 86,
+				"player_posture": 487.331374479443,
+				"received": 3000.0
+			},
+			"player_hearts": 0,
+			"seconds": 90.5333333333295,
+			"seed": 1,
+			"style": "colossus",
+			"win": false
+		},
+		{
+			"attacks": {
+				"cross_cut": 3,
+				"double_cut": 1,
+				"grab": 4,
+				"heavy": 9,
+				"light_reverse": 3,
+				"overhead_cut": 5,
+				"rising_cut": 6,
+				"sweep": 5,
+				"wind_bolt": 9
+			},
+			"behavior": "spam",
+			"boss": "marsh_colossus",
+			"encounter": 24,
+			"enemy_hearts": 1,
+			"lost": true,
+			"metrics": {
+				"breaks": 3,
+				"counter_attempts": 14,
+				"counter_outcomes": {
+					"HIT": 10
+				},
+				"counters": 8,
+				"dealt": 2163.76491349936,
+				"enemy_HIT": 17,
+				"enemy_posture": 800.0,
+				"hit_stun": 37.1999999999992,
+				"interruptions": 28,
+				"opportunities": 1189,
+				"player_BLOCK": 97,
+				"player_DEFLECT": 13,
+				"player_HIT": 111,
+				"player_posture": 469.582056294932,
+				"received": 3000.0
+			},
+			"player_hearts": 0,
+			"seconds": 92.4833333333294,
+			"seed": 2,
+			"style": "colossus",
+			"win": false
+		},
+		{
+			"attacks": {
+				"cross_cut": 6,
+				"double_cut": 3,
+				"grab": 2,
+				"heavy": 14,
+				"light_reverse": 2,
+				"overhead_cut": 3,
+				"rising_cut": 3,
+				"sweep": 6,
+				"wind_bolt": 13
+			},
+			"behavior": "spam",
+			"boss": "marsh_colossus",
+			"encounter": 24,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 6,
+				"counter_attempts": 13,
+				"counter_outcomes": {
+					"HIT": 5
+				},
+				"counters": 6,
+				"dealt": 3000.0,
+				"enemy_HIT": 14,
+				"enemy_posture": 800.0,
+				"hit_stun": 50.7999999999984,
+				"interruptions": 37,
+				"opportunities": 1447,
+				"player_BLOCK": 124,
+				"player_DEFLECT": 15,
+				"player_HIT": 155,
+				"player_posture": 618.38756368037,
+				"received": 2819.53855144978
+			},
+			"player_hearts": 1,
+			"seconds": 119.749999999994,
+			"seed": 3,
+			"style": "colossus",
+			"win": true
+		},
+		{
+			"attacks": {
+				"cross_cut": 5,
+				"double_cut": 2,
+				"grab": 5,
+				"heavy": 15,
+				"light_reverse": 3,
+				"overhead_cut": 1,
+				"rising_cut": 4,
+				"sweep": 5,
+				"wind_bolt": 14
+			},
+			"behavior": "spam",
+			"boss": "marsh_colossus",
+			"encounter": 24,
+			"enemy_hearts": 1,
+			"lost": true,
+			"metrics": {
+				"breaks": 4,
+				"counter_attempts": 20,
+				"counter_outcomes": {
+					"HIT": 11
+				},
+				"counters": 12,
+				"dealt": 2469.68836967647,
+				"enemy_HIT": 19,
+				"enemy_posture": 800.0,
+				"hit_stun": 54.1499999999982,
+				"interruptions": 35,
+				"opportunities": 1453,
+				"player_BLOCK": 144,
+				"player_DEFLECT": 23,
+				"player_HIT": 129,
+				"player_posture": 624.538765422496,
+				"received": 3000.0
+			},
+			"player_hearts": 0,
+			"seconds": 120.999999999994,
+			"seed": 4,
+			"style": "colossus",
+			"win": false
+		},
+		{
+			"attacks": {
+				"cross_cut": 5,
+				"double_cut": 2,
+				"grab": 3,
+				"heavy": 10,
+				"light_reverse": 4,
+				"overhead_cut": 1,
+				"rising_cut": 2,
+				"sweep": 4,
+				"wind_bolt": 8
+			},
+			"behavior": "balanced",
+			"boss": "marsh_colossus",
+			"encounter": 24,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 3,
+				"counter_attempts": 2,
+				"counter_outcomes": {
+					"HIT": 2
+				},
+				"counters": 2,
+				"dealt": 1260.15908113867,
+				"enemy_DEFLECT": 1,
+				"enemy_HIT": 2,
+				"enemy_posture": 800.0,
+				"hit_stun": 32.7999999999994,
+				"interruptions": 30,
+				"opportunities": 989,
+				"player_BLOCK": 86,
+				"player_DEFLECT": 3,
+				"player_HIT": 64,
+				"player_posture": 163.499722647222,
+				"received": 28.1291722655296
+			},
+			"player_hearts": 3,
+			"seconds": 71.2333333333306,
+			"seed": 0,
+			"style": "colossus",
+			"win": true
+		},
+		{
+			"attacks": {
+				"cross_cut": 7,
+				"double_cut": 3,
+				"grab": 3,
+				"heavy": 7,
+				"light_reverse": 2,
+				"overhead_cut": 1,
+				"rising_cut": 2,
+				"sweep": 4,
+				"wind_bolt": 8
+			},
+			"behavior": "balanced",
+			"boss": "marsh_colossus",
+			"encounter": 24,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 3,
+				"counter_attempts": 6,
+				"counter_outcomes": {
+					"DEFLECT": 1
+				},
+				"counters": 6,
+				"dealt": 1182.57798257843,
+				"enemy_DEFLECT": 2,
+				"enemy_HIT": 2,
+				"enemy_posture": 800.0,
+				"hit_stun": 32.9499999999994,
+				"interruptions": 27,
+				"opportunities": 1079,
+				"player_BLOCK": 86,
+				"player_DEFLECT": 7,
+				"player_HIT": 61,
+				"player_posture": 320.547325522123,
+				"received": 25.550265327096
+			},
+			"player_hearts": 3,
+			"seconds": 73.1166666666638,
+			"seed": 1,
+			"style": "colossus",
+			"win": true
+		},
+		{
+			"attacks": {
+				"cross_cut": 4,
+				"double_cut": 1,
+				"grab": 2,
+				"heavy": 8,
+				"light_reverse": 3,
+				"overhead_cut": 2,
+				"rising_cut": 2,
+				"sweep": 4,
+				"wind_bolt": 8
+			},
+			"behavior": "balanced",
+			"boss": "marsh_colossus",
+			"encounter": 24,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 3,
+				"counter_attempts": 7,
+				"counter_outcomes": {
+					"DEFLECT": 2,
+					"HIT": 2
+				},
+				"counters": 6,
+				"dealt": 1177.77410410752,
+				"enemy_DEFLECT": 3,
+				"enemy_HIT": 2,
+				"enemy_posture": 800.0,
+				"hit_stun": 31.5999999999995,
+				"interruptions": 23,
+				"opportunities": 1116,
+				"player_BLOCK": 84,
+				"player_DEFLECT": 7,
+				"player_HIT": 58,
+				"player_posture": 351.749515380661,
+				"received": 50.8044520914555
+			},
+			"player_hearts": 3,
+			"seconds": 71.5166666666639,
+			"seed": 2,
+			"style": "colossus",
+			"win": true
+		},
+		{
+			"attacks": {
+				"cross_cut": 4,
+				"double_cut": 3,
+				"grab": 3,
+				"heavy": 8,
+				"light_reverse": 5,
+				"overhead_cut": 1,
+				"rising_cut": 3,
+				"sweep": 3,
+				"wind_bolt": 6
+			},
+			"behavior": "balanced",
+			"boss": "marsh_colossus",
+			"encounter": 24,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 3,
+				"counter_attempts": 7,
+				"counter_outcomes": {
+					"DEFLECT": 3
+				},
+				"counters": 3,
+				"dealt": 1181.06423506141,
+				"enemy_DEFLECT": 5,
+				"enemy_posture": 800.0,
+				"hit_stun": 30.3999999999996,
+				"interruptions": 25,
+				"opportunities": 997,
+				"player_BLOCK": 75,
+				"player_DEFLECT": 8,
+				"player_HIT": 60,
+				"player_posture": 349.047986911121,
+				"received": 0.0
+			},
+			"player_hearts": 3,
+			"seconds": 70.1833333333306,
+			"seed": 3,
+			"style": "colossus",
+			"win": true
+		},
+		{
+			"attacks": {
+				"cross_cut": 5,
+				"double_cut": 1,
+				"grab": 4,
+				"heavy": 10,
+				"light_reverse": 4,
+				"overhead_cut": 3,
+				"rising_cut": 4,
+				"sweep": 5,
+				"wind_bolt": 10
+			},
+			"behavior": "balanced",
+			"boss": "marsh_colossus",
+			"encounter": 24,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 3,
+				"counter_attempts": 9,
+				"counter_outcomes": {
+					"DEFLECT": 3,
+					"HIT": 3
+				},
+				"counters": 8,
+				"dealt": 1511.00775863975,
+				"enemy_DEFLECT": 4,
+				"enemy_HIT": 3,
+				"enemy_posture": 800.0,
+				"hit_stun": 41.3499999999989,
+				"interruptions": 31,
+				"opportunities": 1382,
+				"player_BLOCK": 106,
+				"player_DEFLECT": 10,
+				"player_HIT": 76,
+				"player_posture": 487.171438764828,
+				"received": 42.7912940718234
+			},
+			"player_hearts": 3,
+			"seconds": 93.549999999996,
+			"seed": 4,
+			"style": "colossus",
+			"win": true
+		}
+	],
+	"scope": "representative",
+	"seeds": 5
+}

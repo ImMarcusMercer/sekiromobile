@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LISTENING 17779
+READY_CONFIRMED host 078bb84d8caeb087987c2d812dd6e8b8
+PASS LAN host: correct slots, readiness and guest-disconnect cleanup

@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FATHER EVENTS [{ "seq": 34, "tick": 942, "time": 15.7, "action": "father_thrust_read", "data": { "sample_at": 15.516666666667 } }, { "seq": 37, "tick": 966, "time": 16.1, "action": "father_vault_begin", "data": {  } }, { "seq": 39, "tick": 1023, "time": 17.05, "action": "father_backstab_commit", "data": {  } }] positions (0.0, 0.0006, -1.332778) / (0.0, 0.0006, -0.032778)
+OATH defense contacts ["DODGE", "BLOCK", "BLOCK", "BLOCK", "BLOCK", "BLOCK", "BLOCK"]
+PASS arsenal: seven purchased Arts/icons, original carry meshes, weapon contact retiming, One Mind hold/release/cancel and eight-hit sequence, delayed Father Mikiri/vault/backstab/prone and Oath dodge/guard

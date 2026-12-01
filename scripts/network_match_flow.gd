@@ -5,7 +5,7 @@ signal preparation_requested(config: Dictionary)
 signal started(match_id: String)
 signal cancelled(reason: String)
 
-const LOAD_TIMEOUT := 15.0
+const LOAD_TIMEOUT := 60.0
 const COUNTDOWN_TICKS := 60
 var config: Dictionary = {}
 var loaded: Dictionary = {}
@@ -25,13 +25,17 @@ func begin(arena := 0, with_world := false) -> bool:
 	if network.peer == null or not multiplayer.is_server() or network.state != "lobby" or not network.all_ready(): return false
 	if arena < 0 or arena > 4: return false
 	reset()
-	config = {"id": Crypto.new().generate_random_bytes(16).hex_encode(), "epoch": network.epoch,
+	config = {"id": network.online_match_id if not network.online_match_id.is_empty() else Crypto.new().generate_random_bytes(16).hex_encode(), "epoch": network.epoch,
 		"arena": arena, "mode": "private_room", "rules": network.local_fingerprint,
 		"participants": network.members.duplicate(true), "world": with_world}
 	network.state = "loading"
+	network.set_loading_transport(true)
 	deadline = network.now() + LOAD_TIMEOUT
 	for id in network.members:
 		if id != 1: _prepare.rpc_id(id, config)
+	# A phone host can block its main thread in model/shader initialization.
+	# Send prepare now so the guest enters its loading timeout before that stall.
+	network.flush_transport()
 	network.status = "Preparing match..."
 	network.changed.emit()
 	preparation_requested.emit(config.duplicate(true))
@@ -51,6 +55,7 @@ func _prepare(value: Dictionary) -> void:
 	reset()
 	config = value.duplicate(true)
 	network.state = "loading"
+	network.set_loading_transport(true)
 	network.status = "Preparing match..."
 	deadline = network.now() + LOAD_TIMEOUT + 5.0
 	network.changed.emit()
@@ -114,6 +119,7 @@ func _start(room_epoch: String, id: String) -> void:
 func enter_running() -> void:
 	var network = get_parent()
 	network.state = "running"
+	network.set_loading_transport(false)
 	deadline = 0
 	network.status = "Match running."
 	network.changed.emit()
@@ -136,6 +142,7 @@ func return_to_lobby(reason: String) -> void:
 	var network = get_parent()
 	reset()
 	network.state = "lobby"
+	network.set_loading_transport(false)
 	for member in network.members.values(): member.ready = false
 	network.status = reason
 	cancelled.emit(reason)

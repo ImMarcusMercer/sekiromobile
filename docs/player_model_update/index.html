@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mortal Blade — player movement repair</title>
+<style>body{margin:0;background:#151d27;color:#e9edf3;font:17px/1.5 system-ui;padding:24px;max-width:1500px;margin:auto}h1{font-size:28px}a{color:#accfff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}video,img{width:100%;display:block;border-radius:8px}figure{margin:0;background:#202b37;padding:12px;border-radius:12px}figcaption{padding:8px 0}button{background:#cfaa71;border:0;padding:12px 20px;border-radius:6px;font:inherit;cursor:pointer}.muted{color:#b7c6d7}</style>
+<h1>Mortal Blade: both player gaits</h1>
+<p>Samurai foot alignment and knee direction repaired; both players share distance-driven steps, body movement and arm swing. Existing meshes and textures retained.</p>
+<p class="muted">Actual Godot 4.7.2 GL Compatibility captures. Normal-speed fixed-frame playback, not an Android FPS benchmark. Rear view: Original left, Samurai right. Front view: Samurai left, Original right.</p>
+<button id="sync">Restart both recordings together</button>
+<div class="grid"><figure><figcaption>Before</figcaption><video controls muted playsinline preload="metadata" src="before.mp4"></video></figure><figure><figcaption>After</figcaption><video controls muted playsinline preload="metadata" src="after.mp4"></video></figure></div>
+<h2>Stance and motion frames</h2><div class="grid">
+<figure><figcaption>Before — idle</figcaption><img src="before/frame-030.png" alt="Both player characters before repair, rear idle view"></figure>
+<figure><figcaption>After — idle</figcaption><img src="after/frame-030.png" alt="Both player characters after repair, rear idle view"></figure>
+<figure><figcaption>Before — run</figcaption><img src="before/frame-195.png" alt="Both player characters running before repair"></figure>
+<figure><figcaption>After — run</figcaption><img src="after/frame-195.png" alt="Both player characters running after repair"></figure>
+<figure><figcaption>Before — front strafe</figcaption><img src="before/frame-500.png" alt="Front view before repair, Samurai on left"></figure>
+<figure><figcaption>After — front strafe</figcaption><img src="after/frame-500.png" alt="Front view after repair, Samurai on left"></figure>
+</div><p class="muted">Original capture footers on front-view still images have reversed left/right labels; the identities above are correct. Videos omit those footers.</p>
+<p><a href="../PLAYER_MODEL_REPAIR.md">Implementation, validation and remaining limitations</a> · <a href="gait-checks.json">Rig measurements</a></p>
+<script>document.querySelector('#sync').onclick=()=>{for(const v of document.querySelectorAll('video')){v.currentTime=0;v.play().catch(()=>{});}};</script></html>

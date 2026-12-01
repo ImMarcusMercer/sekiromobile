@@ -38,10 +38,15 @@ func _process(delta: float) -> void:
 	var special := fighter.attack_kind.begins_with("art_") or not CombatRules.warning_type(fighter.attack_kind).is_empty() or fighter.attack_kind == "heavy"
 	if not fighter.boss_strike_profile.is_empty(): special = true
 	var striking := fighter.attack_left > 0 and special and fighter.attack_impact_left < 0.20 and fighter.attack_impact_left > -0.20 and not fighter.combat_locked
+	if fighter.attack_left > 0 and fighter.attack_kind in ["art_one_mind","art_mortal_draw"]:
+		var at := fighter.anim_player.current_animation_position
+		striking = (at>=.22 and at<=.48) or (at>=1.59 and at<=2.22) if fighter.attack_kind=="art_one_mind" else (at>=.43 and at<=.78) or (at>=1.08 and at<=1.42)
+	if fighter.attack_left > 0 and fighter.attack_kind in ["light","light_reverse","heavy","thrust"]:
+		striking = fighter.attack_impact_left < .09 and fighter.attack_impact_left > -.11
 	if fighter.reversal_left > 0 and fighter.anim_player.assigned_animation == "art_reversal": striking = true
 	if fighter.attack_kind == "art_flow" and fighter.followup_left > 0 and fighter.followup_left < 0.20: striking = true
 	var equipment := fighter.get_node_or_null("OathEquipment")
-	if equipment != null and equipment.mode == "sheathed": striking = false
+	if equipment != null and equipment.mode in ["sheathed","gun"]: striking = false
 	if striking and fighter.presentation_weapon().is_visible_in_tree() and fighter.base_character.is_visible_in_tree():
 		var segment := fighter.blade_segment()
 		var tip := segment[1]

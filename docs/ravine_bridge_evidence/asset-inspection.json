@@ -1,0 +1,154 @@
+{
+  "meshes": {
+    "Near_WeatheredTimber": {
+      "triangles": 20760,
+      "materials": 1
+    },
+    "MediumTrim_DullForgedIron": {
+      "triangles": 2688,
+      "materials": 1
+    },
+    "Near_RavineStone": {
+      "triangles": 2040,
+      "materials": 1
+    },
+    "Near_DullForgedIron": {
+      "triangles": 1920,
+      "materials": 1
+    },
+    "MediumTrim_WeatheredTimber": {
+      "triangles": 10320,
+      "materials": 1
+    },
+    "Near_CharcoalRoofTile": {
+      "triangles": 820,
+      "materials": 1
+    },
+    "MediumTrim_CharcoalRoofTile": {
+      "triangles": 19568,
+      "materials": 1
+    },
+    "HighTrim_CharcoalRoofTile": {
+      "triangles": 960,
+      "materials": 1
+    },
+    "Near_AgedWarmPlaster": {
+      "triangles": 60,
+      "materials": 1
+    },
+    "Near_DarkWindowPaper": {
+      "triangles": 720,
+      "materials": 1
+    },
+    "MediumLandscape_RavineStone": {
+      "triangles": 240,
+      "materials": 1
+    },
+    "MediumLandscape_AgedWarmPlaster": {
+      "triangles": 240,
+      "materials": 1
+    },
+    "MediumLandscape_WeatheredTimber": {
+      "triangles": 28080,
+      "materials": 1
+    },
+    "MediumLandscape_DarkWindowPaper": {
+      "triangles": 1920,
+      "materials": 1
+    },
+    "MediumLandscape_CharcoalRoofTile": {
+      "triangles": 24752,
+      "materials": 1
+    },
+    "Landscape_RavineStone": {
+      "triangles": 4240,
+      "materials": 1
+    },
+    "MediumLandscape_MossOnLedges": {
+      "triangles": 144,
+      "materials": 1
+    },
+    "Landscape_WeatheredTimber": {
+      "triangles": 12240,
+      "materials": 1
+    },
+    "Landscape_PineNeedles": {
+      "triangles": 11520,
+      "materials": 1
+    },
+    "MediumLandscape_PineNeedles": {
+      "triangles": 11520,
+      "materials": 1
+    },
+    "Landscape_MountainLayer0": {
+      "triangles": 1048,
+      "materials": 1
+    },
+    "Landscape_MountainLayer1": {
+      "triangles": 1048,
+      "materials": 1
+    },
+    "Landscape_MountainLayer2": {
+      "triangles": 1048,
+      "materials": 1
+    }
+  },
+  "triangles": 157896,
+  "materials": 11,
+  "source": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\ravine_bridge\\mountain_pass.blend",
+  "export": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\asset_staging\\ravine_bridge\\ravine_bridge.glb",
+  "sha256": "ff0497859d4416ee2a9c81ecdf5e3e58042d291d67b7a89a5aab566e8668bf1d",
+  "bytes": 17278452,
+  "textures_embedded": [
+    {
+      "name": "wood_planks_nor_gl_1k",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "JPEG"
+    },
+    {
+      "name": "wood_planks_diff_1k",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "JPEG"
+    },
+    {
+      "name": "wood_planks_rough_1k",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "name": "rock_face_03_nor_gl_1k",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "JPEG"
+    },
+    {
+      "name": "rock_face_03_diff_1k",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "JPEG"
+    },
+    {
+      "name": "rock_face_03_rough_1k",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    }
+  ],
+  "glb_materials": 11,
+  "source_blend_bytes": 37573348
+}

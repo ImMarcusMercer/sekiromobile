@@ -1,0 +1,16 @@
+{
+  "engine": "Godot 4.7.2 GL Compatibility / actual ENet loopback peers",
+  "before": "Reproduced disconnect with 7-second blocking guest load",
+  "after": [
+    "7s guest",
+    "20s guest",
+    "7s host",
+    "full startup matrix",
+    "graphical controls",
+    "compatibility"
+  ],
+  "physical_android": "not connected; needs phone retest",
+  "apk_rebuilt": false,
+  "fingerprint": "b43056751c0013a1d547a29d514c50fae9dcfa7ae039e544937fa394e24a9e45",
+  "accepted_maps_default": "PASS campaign/settings with approved art enabled"
+}

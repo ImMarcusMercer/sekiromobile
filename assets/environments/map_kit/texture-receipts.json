@@ -1,0 +1,114 @@
+[
+  {
+    "file": "assets\\environments\\map_kit\\512\\wood_planks_diff.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\wood_planks_diff_1k.jpg",
+    "source_sha256": "3b0669f683e4bf10f5a55a381cfa9669a7b8dfd921901829daa3b35acc2bbdec",
+    "resolution": 512,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\512\\wood_planks_nor_gl.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\wood_planks_nor_gl_1k.jpg",
+    "source_sha256": "d02abf113e17a8abe97e1be3e9d6d88add242e8c2291e2200d37aa8c68909f25",
+    "resolution": 512,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\512\\wood_planks_rough.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\wood_planks_rough_1k.jpg",
+    "source_sha256": "1b7f115bfa25619b0a2db554eb1ab88a6fc5ef0b74ba4890611eae04d00b9829",
+    "resolution": 512,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\512\\wood_planks_ao.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\wood_planks_ao_1k.jpg",
+    "source_sha256": "9ab36d73298d789b7bf9c6a873db79e09fbd3fc987217e3ec4cc6110786f05b5",
+    "resolution": 512,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\512\\rock_face_03_diff.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\rock_face_03_diff_1k.jpg",
+    "source_sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d",
+    "resolution": 512,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\512\\rock_face_03_nor_gl.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\rock_face_03_nor_gl_1k.jpg",
+    "source_sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+    "resolution": 512,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\512\\rock_face_03_rough.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\rock_face_03_rough_1k.jpg",
+    "source_sha256": "9e3d9a2fd75244892e7acb6bab2eaed1279299510a7970672c0ee27ff1c19fea",
+    "resolution": 512,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\512\\rock_face_03_ao.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\rock_face_03_ao_1k.jpg",
+    "source_sha256": "be3536db0cf69c950fff97a196310f486cef8b23d16e6eb48743a58fadef0917",
+    "resolution": 512,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\1024\\wood_planks_diff.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\wood_planks_diff_1k.jpg",
+    "source_sha256": "3b0669f683e4bf10f5a55a381cfa9669a7b8dfd921901829daa3b35acc2bbdec",
+    "resolution": 1024,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\1024\\wood_planks_nor_gl.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\wood_planks_nor_gl_1k.jpg",
+    "source_sha256": "d02abf113e17a8abe97e1be3e9d6d88add242e8c2291e2200d37aa8c68909f25",
+    "resolution": 1024,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\1024\\wood_planks_rough.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\wood_planks_rough_1k.jpg",
+    "source_sha256": "1b7f115bfa25619b0a2db554eb1ab88a6fc5ef0b74ba4890611eae04d00b9829",
+    "resolution": 1024,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\1024\\wood_planks_ao.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\wood_planks_ao_1k.jpg",
+    "source_sha256": "9ab36d73298d789b7bf9c6a873db79e09fbd3fc987217e3ec4cc6110786f05b5",
+    "resolution": 1024,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\1024\\rock_face_03_diff.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\rock_face_03_diff_1k.jpg",
+    "source_sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d",
+    "resolution": 1024,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\1024\\rock_face_03_nor_gl.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\rock_face_03_nor_gl_1k.jpg",
+    "source_sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+    "resolution": 1024,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\1024\\rock_face_03_rough.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\rock_face_03_rough_1k.jpg",
+    "source_sha256": "9e3d9a2fd75244892e7acb6bab2eaed1279299510a7970672c0ee27ff1c19fea",
+    "resolution": 1024,
+    "modification": "Resampled JPEG, no external processing"
+  },
+  {
+    "file": "assets\\environments\\map_kit\\1024\\rock_face_03_ao.jpg",
+    "source": "asset_staging\\ravine_bridge\\textures\\rock_face_03_ao_1k.jpg",
+    "source_sha256": "be3536db0cf69c950fff97a196310f486cef8b23d16e6eb48743a58fadef0917",
+    "resolution": 1024,
+    "modification": "Resampled JPEG, no external processing"
+  }
+]

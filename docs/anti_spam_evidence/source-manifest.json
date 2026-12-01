@@ -1,0 +1,32 @@
+[
+  {
+    "path": "scripts/combat_rules.gd",
+    "before_sha256": "f31a100ec3373dfe605df96b4df3f62cbc1b5566d76e42df1d1e6f9f145cada0",
+    "after_sha256": "f31a100ec3373dfe605df96b4df3f62cbc1b5566d76e42df1d1e6f9f145cada0",
+    "unchanged": true
+  },
+  {
+    "path": "scripts/boss_move_catalog.gd",
+    "before_sha256": "9ecd0079dbbb762dc50342e9f78c3724284b2ef931505c9d2698e3b614884110",
+    "after_sha256": "9ecd0079dbbb762dc50342e9f78c3724284b2ef931505c9d2698e3b614884110",
+    "unchanged": true
+  },
+  {
+    "path": "scripts/boss_movesets.gd",
+    "before_sha256": "2430a972396b73ebc6d0046aacd157b09f44e653cbbab9f46f5dddacdf0de988",
+    "after_sha256": "2430a972396b73ebc6d0046aacd157b09f44e653cbbab9f46f5dddacdf0de988",
+    "unchanged": true
+  },
+  {
+    "path": "scripts/oath_move_data.gd",
+    "before_sha256": "5d9fa84ad6242b580fd313c53900ab72ee26f65dd468cd2d503950a76285a9b0",
+    "after_sha256": "5d9fa84ad6242b580fd313c53900ab72ee26f65dd468cd2d503950a76285a9b0",
+    "unchanged": true
+  },
+  {
+    "path": "scripts/ai/weapon_definitions.gd",
+    "before_sha256": "d826d4a8f66c29549de48f160aad3175102b9d53c0af3959301bd1445d88979b",
+    "after_sha256": "d826d4a8f66c29549de48f160aad3175102b9d53c0af3959301bd1445d88979b",
+    "unchanged": true
+  }
+]

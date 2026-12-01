@@ -1,0 +1,8 @@
+<en-US>
+Refined Dusk Father and The Last Oath with improved pressure, footwork and combat animations.
+The Last Oath now uses a sidearm and more frequent lightning attacks.
+Jump into lightning, then attack before landing to return it. Missed returns cause a three-second shock.
+Enemy blocks now allow 2% chip damage.
+Improved arenas, combat effects, touch controls and menu readability.
+Fixed LAN Practice PvP match-start issues.
+</en-US>

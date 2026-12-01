@@ -1,0 +1,58 @@
+[
+  {
+    "map": "ember_rooftop",
+    "path": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\ember_rooftop.blend",
+    "packed_images": 18,
+    "editable_mesh_objects": 3154,
+    "status": "PBR packed; Godot lighting/water/wind remain authoritative presentation"
+  },
+  {
+    "map": "reed_field",
+    "path": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\reed_field.blend",
+    "packed_images": 19,
+    "editable_mesh_objects": 3019,
+    "status": "PBR packed; Godot lighting/water/wind remain authoritative presentation"
+  },
+  {
+    "map": "celestial_court",
+    "path": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\celestial_court.blend",
+    "packed_images": 15,
+    "editable_mesh_objects": 2069,
+    "status": "PBR packed; Godot lighting/water/wind remain authoritative presentation"
+  },
+  {
+    "map": "ravine_bridge",
+    "path": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\ravine_bridge.blend",
+    "packed_images": 15,
+    "editable_mesh_objects": 3589,
+    "status": "PBR packed; Godot lighting/water/wind remain authoritative presentation"
+  },
+  {
+    "map": "echo_monastery",
+    "path": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\echo_monastery.blend",
+    "packed_images": 19,
+    "editable_mesh_objects": 3385,
+    "status": "PBR packed; Godot lighting/water/wind remain authoritative presentation"
+  },
+  {
+    "map": "hunt_ground",
+    "path": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\hunt_ground.blend",
+    "packed_images": 19,
+    "editable_mesh_objects": 3434,
+    "status": "PBR packed; Godot lighting/water/wind remain authoritative presentation"
+  },
+  {
+    "map": "chapter_lantern",
+    "path": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\chapter_lantern.blend",
+    "packed_images": 12,
+    "editable_mesh_objects": 50,
+    "status": "PBR packed; Godot lighting/water/wind remain authoritative presentation"
+  },
+  {
+    "map": "chapter_pier",
+    "path": "C:\\Users\\USER\\Desktop\\Sekiro Mobile\\art_sources\\blender_work\\maps_revision\\chapter_pier.blend",
+    "packed_images": 8,
+    "editable_mesh_objects": 10,
+    "status": "PBR packed; Godot lighting/water/wind remain authoritative presentation"
+  }
+]

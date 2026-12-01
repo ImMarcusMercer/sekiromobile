@@ -1,0 +1,8 @@
+{
+	"forearm_proxy_intersections": [],
+	"maximum_arm_length_drift_m": 0.000000596046447753906,
+	"minimum_proxy_distance": 1.02282428741455,
+	"physical_android": "PENDING",
+	"sampled_poses": 488,
+	"scope": "Original and Samurai, held draw/One Mind/Mortal Draw/Dragon Flash; conservative torso proxy, not exhaustive mesh self-collision"
+}

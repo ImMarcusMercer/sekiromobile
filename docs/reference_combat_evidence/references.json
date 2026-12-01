@@ -1,0 +1,86 @@
+[
+  {
+    "file": "docs\\Video References\\ashina_cross.mp4",
+    "sha256": "ffd1cef02f9b8cbfcd4956b3848d82e12a04cc2d3fb62075047c69618c2150e2",
+    "metadata": {
+      "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "audio_codec": "aac",
+      "fps": 28.55,
+      "source_size": [
+        1920,
+        1200
+      ],
+      "size": [
+        1920,
+        1200
+      ],
+      "rotate": 0,
+      "duration": 21.45
+    }
+  },
+  {
+    "file": "docs\\Video References\\block_defense_stance.mp4",
+    "sha256": "85c31611b5eb672aa8e1a4b0d95c244f3d50d7460e05c987b93767d2394eef97",
+    "metadata": {
+      "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "audio_codec": "aac",
+      "fps": 28.49,
+      "source_size": [
+        1920,
+        1200
+      ],
+      "size": [
+        1920,
+        1200
+      ],
+      "rotate": 0,
+      "duration": 25.6
+    }
+  },
+  {
+    "file": "docs\\Video References\\dragon_flash.mp4",
+    "sha256": "e9a1a752e0b08368a4246184d088e0515a9aa8d3c6f0d616eb5ef1eeeb1bca1c",
+    "metadata": {
+      "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "audio_codec": "aac",
+      "fps": 28.04,
+      "source_size": [
+        1920,
+        1200
+      ],
+      "size": [
+        1920,
+        1200
+      ],
+      "rotate": 0,
+      "duration": 24.85
+    }
+  },
+  {
+    "file": "docs\\Video References\\mortal_draw.mp4",
+    "sha256": "0beb276f91f25a2d17cce7ab76cd2638ca678e6fc405a7f9f107b7e71e768a45",
+    "metadata": {
+      "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "audio_codec": "aac",
+      "fps": 28.37,
+      "source_size": [
+        1920,
+        1200
+      ],
+      "size": [
+        1920,
+        1200
+      ],
+      "rotate": 0,
+      "duration": 26.72
+    }
+  }
+]

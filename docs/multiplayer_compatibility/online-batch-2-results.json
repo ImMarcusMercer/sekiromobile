@@ -1,0 +1,178 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Asia/Manila",
+  "contract": "mortal-blade-online-admission-11",
+  "fingerprint": "02fdaaedf448abb28865fb313f3d86c18273da4a2f9c2255d734800273601c0c",
+  "backend": {
+    "passed": true,
+    "nakama": "3.42.0",
+    "postgres": "postgres (PostgreSQL) 17.5",
+    "archive_sha256": "79384b422fd1991d3d83985684579ad046d904c143ebda784f35dfe3e14068ae",
+    "topology": "loopback isolated native services",
+    "internet_test": false,
+    "godot_log": "builds\\online\\run-1a5e8c1ca1\\godot.log",
+    "rooms_tested": true,
+    "rooms_log": "builds\\online\\run-1a5e8c1ca1\\rooms.log"
+  },
+  "checks": [
+    {
+      "name": "backend-godot.log",
+      "passed": true,
+      "log": "logs/online-batch2-backend-godot.log.txt"
+    },
+    {
+      "name": "backend-rooms.log",
+      "passed": true,
+      "log": "logs/online-batch2-backend-rooms.log.txt"
+    },
+    {
+      "name": "backend-online-enet-server.log",
+      "passed": true,
+      "log": "logs/online-batch2-backend-online-enet-server.log.txt"
+    },
+    {
+      "name": "backend-online-enet-no-ticket.log",
+      "passed": true,
+      "log": "logs/online-batch2-backend-online-enet-no-ticket.log.txt"
+    },
+    {
+      "name": "backend-online-enet-client0.log",
+      "passed": true,
+      "log": "logs/online-batch2-backend-online-enet-client0.log.txt"
+    },
+    {
+      "name": "backend-online-enet-client1.log",
+      "passed": true,
+      "log": "logs/online-batch2-backend-online-enet-client1.log.txt"
+    },
+    {
+      "name": "stream",
+      "passed": true,
+      "log": "logs/online-batch2-stream.txt"
+    },
+    {
+      "name": "compatibility",
+      "passed": true,
+      "log": "logs/online-batch2-compatibility.txt"
+    },
+    {
+      "name": "transport-dedicated_full.txt",
+      "passed": true,
+      "log": "logs/online-batch2-transport-dedicated_full.txt.txt"
+    },
+    {
+      "name": "transport-dedicated_guest1.txt",
+      "passed": true,
+      "log": "logs/online-batch2-transport-dedicated_guest1.txt.txt"
+    },
+    {
+      "name": "transport-dedicated_guest2.txt",
+      "passed": true,
+      "log": "logs/online-batch2-transport-dedicated_guest2.txt.txt"
+    },
+    {
+      "name": "transport-dedicated_host.txt",
+      "passed": true,
+      "log": "logs/online-batch2-transport-dedicated_host.txt.txt"
+    },
+    {
+      "name": "transport-dedicated_mismatch.txt",
+      "passed": true,
+      "log": "logs/online-batch2-transport-dedicated_mismatch.txt.txt"
+    },
+    {
+      "name": "transport-host_disconnect.txt",
+      "passed": true,
+      "log": "logs/online-batch2-transport-host_disconnect.txt.txt"
+    },
+    {
+      "name": "transport-phone_host_topology_full.txt",
+      "passed": true,
+      "log": "logs/online-batch2-transport-phone_host_topology_full.txt.txt"
+    },
+    {
+      "name": "transport-phone_host_topology_guest1.txt",
+      "passed": true,
+      "log": "logs/online-batch2-transport-phone_host_topology_guest1.txt.txt"
+    },
+    {
+      "name": "transport-phone_host_topology_host.txt",
+      "passed": true,
+      "log": "logs/online-batch2-transport-phone_host_topology_host.txt.txt"
+    },
+    {
+      "name": "transport-phone_host_topology_mismatch.txt",
+      "passed": true,
+      "log": "logs/online-batch2-transport-phone_host_topology_mismatch.txt.txt"
+    },
+    {
+      "name": "transport-unit.txt",
+      "passed": true,
+      "log": "logs/online-batch2-transport-unit.txt.txt"
+    },
+    {
+      "name": "transport-unreachable.txt",
+      "passed": true,
+      "log": "logs/online-batch2-transport-unreachable.txt.txt"
+    },
+    {
+      "name": "controls-3-client0.log",
+      "passed": true,
+      "log": "logs/online-batch2-controls-3-client0.log.txt"
+    },
+    {
+      "name": "controls-3-server.log",
+      "passed": true,
+      "log": "logs/online-batch2-controls-3-server.log.txt"
+    },
+    {
+      "name": "deathblow-3-client0.log",
+      "passed": true,
+      "log": "logs/online-batch2-deathblow-3-client0.log.txt"
+    },
+    {
+      "name": "deathblow-3-server.log",
+      "passed": true,
+      "log": "logs/online-batch2-deathblow-3-server.log.txt"
+    },
+    {
+      "name": "deathblow-4-client0.log",
+      "passed": true,
+      "log": "logs/online-batch2-deathblow-4-client0.log.txt"
+    },
+    {
+      "name": "deathblow-4-client1.log",
+      "passed": true,
+      "log": "logs/online-batch2-deathblow-4-client1.log.txt"
+    },
+    {
+      "name": "deathblow-4-server.log",
+      "passed": true,
+      "log": "logs/online-batch2-deathblow-4-server.log.txt"
+    },
+    {
+      "name": "dedicated-4-client0.log",
+      "passed": true,
+      "log": "logs/online-batch2-dedicated-4-client0.log.txt"
+    },
+    {
+      "name": "dedicated-4-client1.log",
+      "passed": true,
+      "log": "logs/online-batch2-dedicated-4-client1.log.txt"
+    },
+    {
+      "name": "dedicated-4-server.log",
+      "passed": true,
+      "log": "logs/online-batch2-dedicated-4-server.log.txt"
+    }
+  ],
+  "check_count": 30,
+  "scope": "Real local Nakama/PostgreSQL, concurrent HTTP room operations, separate Godot ENet processes; deterministic stream impairment",
+  "wan_tested": false,
+  "android_tested_this_batch": false,
+  "docker_execution_tested": false,
+  "apk_rebuilt": false,
+  "public_modes_enabled": false,
+  "online_menu_enabled": false,
+  "known_validation_issue": "One concurrent dedicated LAN deathblow startup returned to lobby before running; isolated rerun passed. Cause not established; fixture now records status."
+}

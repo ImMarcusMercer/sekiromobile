@@ -1,0 +1,274 @@
+{
+	"arena": "flat isolated duel; no objective hazards or adds",
+	"duration": 240.0,
+	"phase": "oath-combo-probe",
+	"physics_hz": 60,
+	"player_stats": {
+		"hearts": 3,
+		"hp": 1000,
+		"posture": 800,
+		"upgrades": 0
+	},
+	"rows": [
+		{
+			"attacks": {
+				"cross_cut": 40,
+				"heavy": 2,
+				"light_reverse": 6,
+				"lightning": 4,
+				"overhead_cut": 4,
+				"retreat": 4,
+				"thrust": 5,
+				"wind_bolt": 13
+			},
+			"behavior": "spam",
+			"boss": "last_oath",
+			"encounter": 54,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 5,
+				"counter_attempts": 23,
+				"counter_outcomes": {
+					"HIT": 13
+				},
+				"counters": 4,
+				"dealt": 3000.0,
+				"enemy_HIT": 25,
+				"enemy_posture": 800.0,
+				"hit_stun": 60.5999999999978,
+				"interruptions": 49,
+				"opportunities": 1196,
+				"player_BLOCK": 103,
+				"player_DEFLECT": 48,
+				"player_HIT": 156,
+				"player_posture": 800.0,
+				"received": 2856.69434732199
+			},
+			"player_hearts": 1,
+			"seconds": 134.866666666666,
+			"seed": 0,
+			"style": "oath",
+			"win": true
+		},
+		{
+			"attacks": {
+				"cross_cut": 32,
+				"heavy": 1,
+				"light": 1,
+				"light_reverse": 2,
+				"lightning": 3,
+				"overhead_cut": 3,
+				"retreat": 4,
+				"rising_cut": 1,
+				"sweep": 1,
+				"thrust": 2,
+				"wind_bolt": 12
+			},
+			"behavior": "spam",
+			"boss": "last_oath",
+			"encounter": 54,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 5,
+				"counter_attempts": 10,
+				"counter_outcomes": {
+					"HIT": 3
+				},
+				"counters": 2,
+				"dealt": 3000.0,
+				"enemy_HIT": 17,
+				"enemy_posture": 800.0,
+				"hit_stun": 47.1499999999986,
+				"interruptions": 44,
+				"opportunities": 1080,
+				"player_BLOCK": 63,
+				"player_DEFLECT": 34,
+				"player_HIT": 154,
+				"player_posture": 800.0,
+				"received": 2415.18147057295
+			},
+			"player_hearts": 1,
+			"seconds": 112.333333333328,
+			"seed": 1,
+			"style": "oath",
+			"win": true
+		},
+		{
+			"attacks": {
+				"cross_cut": 29,
+				"light_reverse": 1,
+				"lightning": 3,
+				"overhead_cut": 2,
+				"retreat": 3,
+				"thrust": 4,
+				"wind_bolt": 10
+			},
+			"behavior": "spam",
+			"boss": "last_oath",
+			"encounter": 54,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 5,
+				"counter_attempts": 16,
+				"counter_outcomes": {
+					"HIT": 3
+				},
+				"counters": 4,
+				"dealt": 3000.0,
+				"enemy_HIT": 14,
+				"enemy_posture": 800.0,
+				"hit_stun": 47.6999999999986,
+				"interruptions": 42,
+				"opportunities": 993,
+				"player_BLOCK": 75,
+				"player_DEFLECT": 35,
+				"player_HIT": 155,
+				"player_posture": 800.0,
+				"received": 2019.46384835243
+			},
+			"player_hearts": 1,
+			"seconds": 110.233333333328,
+			"seed": 2,
+			"style": "oath",
+			"win": true
+		},
+		{
+			"attacks": {
+				"cross_cut": 18,
+				"heavy": 1,
+				"light_reverse": 2,
+				"lightning": 1,
+				"overhead_cut": 2,
+				"retreat": 2,
+				"thrust": 1,
+				"wind_bolt": 6
+			},
+			"behavior": "balanced",
+			"boss": "last_oath",
+			"encounter": 54,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 3,
+				"counter_attempts": 6,
+				"counter_outcomes": {
+					"BLOCK": 1,
+					"DEFLECT": 2
+				},
+				"counters": 2,
+				"dealt": 1369.22450250201,
+				"enemy_BLOCK": 3,
+				"enemy_DEFLECT": 4,
+				"enemy_HIT": 1,
+				"enemy_MIKIRI": 1,
+				"enemy_posture": 800.0,
+				"hit_stun": 27.5499999999997,
+				"interruptions": 24,
+				"opportunities": 691,
+				"player_BLOCK": 34,
+				"player_DEFLECT": 15,
+				"player_HIT": 70,
+				"player_posture": 720.038424162855,
+				"received": 388.563144207001
+			},
+			"player_hearts": 3,
+			"seconds": 56.1166666666648,
+			"seed": 0,
+			"style": "oath",
+			"win": true
+		},
+		{
+			"attacks": {
+				"cross_cut": 26,
+				"light_reverse": 1,
+				"lightning": 3,
+				"overhead_cut": 6,
+				"retreat": 5,
+				"rising_cut": 2,
+				"thrust": 1,
+				"wind_bolt": 11
+			},
+			"behavior": "balanced",
+			"boss": "last_oath",
+			"encounter": 54,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 3,
+				"counter_attempts": 8,
+				"counter_outcomes": {
+					"HIT": 1
+				},
+				"counters": 1,
+				"dealt": 1997.96869704872,
+				"enemy_BLOCK": 1,
+				"enemy_DEFLECT": 1,
+				"enemy_HIT": 8,
+				"enemy_MIKIRI": 1,
+				"enemy_posture": 800.0,
+				"hit_stun": 40.699999999999,
+				"interruptions": 40,
+				"opportunities": 1150,
+				"player_BLOCK": 54,
+				"player_DEFLECT": 20,
+				"player_HIT": 101,
+				"player_posture": 800.0,
+				"received": 1181.72955736506
+			},
+			"player_hearts": 3,
+			"seconds": 90.5499999999961,
+			"seed": 1,
+			"style": "oath",
+			"win": true
+		},
+		{
+			"attacks": {
+				"cross_cut": 27,
+				"light_reverse": 2,
+				"lightning": 4,
+				"overhead_cut": 6,
+				"retreat": 4,
+				"rising_cut": 2,
+				"thrust": 1,
+				"wind_bolt": 10
+			},
+			"behavior": "balanced",
+			"boss": "last_oath",
+			"encounter": 54,
+			"enemy_hearts": 0,
+			"lost": false,
+			"metrics": {
+				"breaks": 2,
+				"counter_attempts": 5,
+				"counter_outcomes": {
+					"HIT": 2
+				},
+				"counters": 1,
+				"dealt": 1971.08238020015,
+				"enemy_BLOCK": 2,
+				"enemy_DEFLECT": 1,
+				"enemy_HIT": 17,
+				"enemy_MIKIRI": 1,
+				"enemy_posture": 800.0,
+				"hit_stun": 37.4999999999992,
+				"interruptions": 32,
+				"opportunities": 1015,
+				"player_BLOCK": 49,
+				"player_DEFLECT": 17,
+				"player_HIT": 100,
+				"player_posture": 800.0,
+				"received": 1774.2173268795
+			},
+			"player_hearts": 2,
+			"seconds": 92.549999999996,
+			"seed": 2,
+			"style": "oath",
+			"win": true
+		}
+	],
+	"scope": "representative",
+	"seeds": 3
+}

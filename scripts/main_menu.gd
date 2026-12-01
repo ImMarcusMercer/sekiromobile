@@ -6,6 +6,10 @@ const IVORY := Color("#ede6d5")
 var hero: Fighter
 var camera: Camera3D
 var menu_column: VBoxContainer
+var menu_scroll: MenuScroll
+var menu_divider: ColorRect
+var menu_footer: Label
+var brand_controls: Array[Control] = []
 var detail: Label
 var breadcrumb: Label
 var page := "main"
@@ -18,10 +22,16 @@ var showcase_camera_origin := Vector3(0.20, 2.45, 3.9)
 var showcase_focus := Vector3(0.20, 1.85, 0)
 var showcase_fov := 34.0
 var showcase_torso_y := 0.30
+# -1: idle, -2: mouse, nonnegative: the owning touch index.
+var showcase_pointer := -1
 var selected_stage_id := 0
 var pending_stage_id := 0
 var stage_confirmation: ConfirmationDialog
 var settings_panel: SettingsPanel
+var store_category := "items"
+var store_quantity := 1
+var character_purchase: ConfirmationDialog
+var store_entries: VBoxContainer
 
 func _ready() -> void:
 	if NetworkManager.current().cli_server:
@@ -35,8 +45,9 @@ func _ready() -> void:
 	build_stage()
 	build_ui()
 	show_main()
-	for hud in [menu_column, profile_status, detail, breadcrumb, showcase_caption]: hud.set_meta("safe_hud", true)
+	for hud in [menu_scroll, profile_status, detail, breadcrumb, showcase_caption]: hud.set_meta("safe_hud", true)
 	GamePreferences.current().changed.connect(apply_safe_hud)
+	PlayerProgress.current().changed.connect(refresh_player_model)
 	get_viewport().size_changed.connect(apply_safe_hud)
 	apply_safe_hud.call_deferred()
 
@@ -132,6 +143,7 @@ func build_stage() -> void:
 	add_child(embers)
 
 func create_showcase(entry: Dictionary) -> void:
+	showcase_pointer = -1
 	if is_instance_valid(hero):
 		remove_child(hero)
 		hero.queue_free()
@@ -219,7 +231,7 @@ func confirm_stage_start() -> void:
 func text_label(parent: Node, text: String, font_size: int, color: Color = IVORY) -> Label:
 	var label := Label.new()
 	label.text = text
-	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_font_size_override("font_size", maxi(16,font_size))
 	label.add_theme_color_override("font_color", color)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(label)
@@ -229,11 +241,13 @@ func build_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	var root := Control.new()
+	root.theme = Theme.new()
+	root.theme.default_font_size = 20
 	layer.add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, 0.35, 0.64, 1.0])
+	gradient.offsets = PackedFloat32Array([0.0, 0.46, 0.72, 1.0])
 	gradient.colors = PackedColorArray([Color(0.025, 0.035, 0.04, 0.99), Color(0.025, 0.035, 0.04, 0.97), Color(0.025, 0.035, 0.04, 0.25), Color(0.025, 0.035, 0.04, 0.02)])
 	var texture := GradientTexture2D.new()
 	texture.gradient = gradient
@@ -262,7 +276,7 @@ func build_ui() -> void:
 	portrait_frame.name = "PortraitFrame"
 	root.add_child(portrait_frame)
 	portrait_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var portrait_title := text_label(root, "T H E   W A Y   O F   T H E   S W O R D", 12, GOLD)
+	var portrait_title := text_label(root, "T H E   W A Y   O F   T H E   S W O R D", 16, GOLD)
 	portrait_title.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	portrait_title.offset_left = -530
 	portrait_title.offset_top = -72
@@ -270,7 +284,14 @@ func build_ui() -> void:
 	portrait_title.offset_bottom = -48
 	portrait_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	showcase_caption = portrait_title
-	var eyebrow := text_label(root, "S W O R D   /   P O S T U R E   /   R E S O L V E", 11, GOLD)
+	var rotate_hint := text_label(root, "DRAG TO ROTATE", 16, Color("#b4c0c3"))
+	rotate_hint.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	rotate_hint.offset_left = -530
+	rotate_hint.offset_top = -42
+	rotate_hint.offset_right = -65
+	rotate_hint.offset_bottom = -18
+	rotate_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var eyebrow := text_label(root, "S W O R D   /   P O S T U R E   /   R E S O L V E", 14, GOLD)
 	eyebrow.position = Vector2(78, 48)
 	var blade_mark := TextureRect.new()
 	blade_mark.texture = preload("res://assets/ui/mortal_blade_mark.svg")
@@ -280,39 +301,47 @@ func build_ui() -> void:
 	blade_mark.size = Vector2(430, 133)
 	blade_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(blade_mark)
-	var title := text_label(root, "MORTAL BLADE", 42)
+	var title := text_label(root, "MORTAL BLADE", 48)
 	title.add_theme_font_override("font", TITLE_FONT)
-	title.position = Vector2(72, 102)
-	var subtitle := text_label(root, "T H E   L A S T   O A T H", 15, GOLD)
+	title.position = Vector2(72, 98)
+	var subtitle := text_label(root, "T H E   L A S T   O A T H", 18, GOLD)
 	subtitle.add_theme_font_override("font", TITLE_FONT)
-	subtitle.position = Vector2(79, 158)
+	subtitle.position = Vector2(79, 165)
 	var divider := ColorRect.new()
+	menu_divider = divider
 	divider.color = Color(0.79, 0.68, 0.45, 0.45)
 	divider.position = Vector2(80, 210)
 	divider.size = Vector2(402, 1)
 	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(divider)
-	breadcrumb = text_label(root, "", 10, Color("#8d999a"))
+	breadcrumb = text_label(root, "", 14, Color("#bbc5c6"))
 	breadcrumb.position = Vector2(80, 217)
+	menu_scroll = MenuScroll.new()
+	menu_scroll.name = "MainMenuScroll"
+	menu_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	root.add_child(menu_scroll)
 	menu_column = VBoxContainer.new()
 	menu_column.name = "MenuChoices"
-	menu_column.position = Vector2(78, 237)
-	menu_column.size = Vector2(440, 360)
+	menu_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	menu_column.add_theme_constant_override("separation", 6)
-	root.add_child(menu_column)
-	detail = text_label(root, "", 13, Color("#8d999a"))
+	menu_scroll.add_child(menu_column)
+	detail = text_label(root, "", 16, Color("#c6d0d0"))
 	detail.position = Vector2(94, 620)
 	detail.size = Vector2(420, 45)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var footer := text_label(root, "ARROWS / ENTER   SELECT     ESC   BACK", 10, Color("#6e7e82"))
+	detail.max_lines_visible = 2
+	var footer := text_label(root, "ARROWS / ENTER   SELECT     ESC   BACK", 14, Color("#b4c0c3"))
+	menu_footer = footer
 	footer.position = Vector2(80, 686)
 	profile_status = ProfileStatus.new()
 	root.add_child(profile_status)
 	profile_status.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	profile_status.offset_left = -282
+	profile_status.offset_left = -324
 	profile_status.offset_right = -24
 	profile_status.offset_top = 18
-	profile_status.offset_bottom = 104
+	profile_status.offset_bottom = 118
+	brand_controls = [eyebrow,blade_mark,title,subtitle]
+	layout_menu()
 	stage_confirmation = ConfirmationDialog.new()
 	stage_confirmation.theme = UITheme.dialog()
 	stage_confirmation.ok_button_text = "Start Match"
@@ -340,17 +369,18 @@ func menu_button(title: String, action: Callable, hint := "", parent: Node = nul
 	button.text = title
 	button.icon = UIIcons.for_label(title)
 	button.expand_icon = true
-	button.add_theme_constant_override("icon_max_width", 22)
+	var painted := UIIcons.is_painted(button.icon)
+	button.add_theme_constant_override("icon_max_width", 48 if painted else 22)
 	button.add_theme_constant_override("h_separation", 14)
 	button.clip_text = true
 	button.tooltip_text = title + "\n" + hint
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.custom_minimum_size = Vector2(420, 35 if compact else 46)
-	button.add_theme_font_size_override("font_size", 14 if compact else 22)
+	button.custom_minimum_size = Vector2(0, 60 if painted else (46 if compact else 48))
+	button.add_theme_font_size_override("font_size", 20 if compact else 28)
 	button.add_theme_color_override("font_color", IVORY)
 	button.add_theme_color_override("font_hover_color", Color("#ffe1a8"))
 	button.add_theme_color_override("font_focus_color", Color("#ffe1a8"))
-	button.add_theme_color_override("font_disabled_color", Color("#6b7778"))
+	button.add_theme_color_override("font_disabled_color", Color("#9aa5a7"))
 	button.add_theme_stylebox_override("normal", button_style(false))
 	button.add_theme_stylebox_override("hover", button_style(true))
 	button.add_theme_stylebox_override("focus", button_style(true))
@@ -363,23 +393,30 @@ func menu_button(title: String, action: Callable, hint := "", parent: Node = nul
 	return button
 
 func begin_page(id: String, heading: String) -> void:
+	showcase_pointer = -1
 	if page == "lan" and id != "lan": NetworkManager.current().leave()
+	if page == "online_private" and id != "online_private": OnlineSessionController.current().leave_room()
 	page = id
 	if id != "stage_preview" and showcase_enemy: create_showcase({})
 	profile_status.visible = id != "options"
 	profile_status.rank_context = id == "online_ranked"
 	var trail: String = {"main": "", "single_player": "SINGLE PLAYER", "campaign": "SINGLE PLAYER  /  CAMPAIGN", "supplies": "CAMPAIGN  /  SUPPLIES", "equipment": "SUPPLIES  /  EQUIPMENT", "offline_duels": "SINGLE PLAYER  /  DUELS", "multiplayer": "MULTIPLAYER", "reflections": "REFLECTION OF STRENGTH", "trials": "REFLECTIONS  /  TRIALS", "records": "TRIALS  /  RECORDS", "stage_preview": "CAMPAIGN  /  STAGE PREVIEW", "options": "OPTIONS"}.get(id, "MULTIPLAYER")
+	if id == "store": trail = "STORE"
 	breadcrumb.text = "HOME  /  " + trail if not trail.is_empty() else ""
 	if page_tween != null and page_tween.is_valid(): page_tween.kill()
 	for child in menu_column.get_children():
 		menu_column.remove_child(child)
 		child.queue_free()
 	detail.text = ""
-	var label := text_label(menu_column, heading.to_upper(), 12, GOLD)
+	menu_scroll.scroll_vertical = 0
+	var label := text_label(menu_column, heading.to_upper(), 16, GOLD)
 	label.custom_minimum_size.y = 26
 	menu_column.modulate.a = 0
 	page_tween = create_tween()
 	page_tween.tween_property(menu_column, "modulate:a", 1.0, 0.16)
+	# Reflow after the caller has added all page entries. Reflowing here
+	# caches the heading-only content height in the scroll container.
+	layout_menu.call_deferred()
 
 func focus_first() -> void:
 	for child in menu_column.find_children("*", "Button", true, false):
@@ -388,8 +425,8 @@ func focus_first() -> void:
 			return
 
 func paragraph(text: String) -> Label:
-	var label := text_label(menu_column, text, 15, Color("#b1babc"))
-	label.custom_minimum_size.x = 420
+	var label := text_label(menu_column, text, 20, Color("#d1d9d7"))
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return label
 
@@ -397,6 +434,7 @@ func show_main() -> void:
 	begin_page("main", "Main Menu")
 	menu_button("Single Player", show_single_player, "Offline sword combat. Choose your battleground.")
 	menu_button("Multiplayer", show_multiplayer, "Practice PvP, Classic, and Ranked.")
+	menu_button("Store",show_store,"Spend earned credits on supplies, Combat Arts and cosmetic characters.")
 	menu_button("Reflection Of Strength", show_reflections, "Revisit defeated bosses. Free attempts, no rewards.")
 	menu_button("Options", show_options, "Game settings.")
 	if GameSession.dev_mode_available():
@@ -410,6 +448,8 @@ func show_single_player() -> void:
 		menu_button("Resume saved run", func(): GameSession.current().resume_checkpoint(), "Resume from the last wave or boss checkpoint.")
 	menu_button("Campaign", show_campaign, "Clear stages, earn first-clear rewards, and unlock boss memories.")
 	menu_button("Guided Training", func(): GameSession.current().start_tutorial(), "Practice each core mechanic with free temporary supplies.")
+	if GameSession.dev_mode_available():
+		menu_button("Training / Free Mode", func(): GameSession.current().start_sandbox(), "Control player and enemy models; test Arts, moves and items without saving.")
 	menu_button("Optional Challenges", show_optional, "Permanent offline bosses, unlocked after Stage 6.")
 	menu_button("Focused Practice", show_move_practice, "Repeat a chosen enemy move with free supplies.")
 	menu_button("Offline Duels", show_offline_duels, "Choose from five battlegrounds.")
@@ -462,12 +502,139 @@ func show_supplies() -> void:
 		var buy := menu_button(str(art.name) + (" / OWNED" if owned else " / %d credits" % art.price), func(): shop_art(id), "%s  /  %d Focus / %ds cooldown" % [art.description, art.focus, art.cooldown], list, true)
 		buy.disabled = owned or progress.data.credits < art.price or progress.load_error != OK
 	menu_button("Equipment / Training", show_equipment, "Three Art slots, two item slots, saved sets and stat upgrades.", null, true)
+	menu_button("Store / Characters",func(): show_store("characters"),"Unlock and select player appearances.",null,true)
 	menu_button("Back", show_campaign, "", null, true)
 	focus_first()
 
-func equipment_list() -> VBoxContainer:
+func refresh_player_model() -> void:
+	if not is_inside_tree() or showcase_enemy or not is_instance_valid(hero): return
+	if hero.base_character_model != GameSession.current().base_character_choice: create_showcase({})
+
+func show_store(category := "") -> void:
+	if category in ["items","arts","characters"]: store_category = category
+	begin_page("store","Store / "+str({"items":"Supplies","arts":"Combat Arts","characters":"Characters"}[store_category]))
+	var progress := PlayerProgress.current()
+	if store_category != "items": paragraph("%d credits available" % int(progress.data.credits))
+	else:
+		var balance_row := HBoxContainer.new()
+		menu_column.add_child(balance_row)
+		text_label(balance_row,"%d credits / Quantity" % int(progress.data.credits),16)
+		var quantity := SpinBox.new()
+		quantity.name = "StoreQuantity"
+		quantity.min_value = 1
+		quantity.max_value = 99
+		quantity.value = store_quantity
+		quantity.custom_minimum_size = Vector2(150,44)
+		balance_row.add_child(quantity)
+		quantity.value_changed.connect(func(value): store_quantity = int(value); refresh_store_totals())
+	var tabs := HBoxContainer.new()
+	menu_column.add_child(tabs)
+	var group := ButtonGroup.new()
+	for id in ["items","arts","characters"]:
+		var title: String = {"items":"Items","arts":"Arts","characters":"Characters"}[id]
+		var tab := menu_button(title,func():
+			if store_category != id: show_store(id)
+		,"",tabs,true)
+		tab.custom_minimum_size = Vector2(140,44)
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tab.toggle_mode = true
+		tab.button_group = group
+		tab.set_pressed_no_signal(store_category == id)
+		var neutral := button_style(false)
+		neutral.border_width_left = 0
+		var selected := button_style(false)
+		selected.bg_color = Color(0.58,0.48,0.28,0.22)
+		selected.border_width_left = 0
+		selected.border_width_bottom = 3
+		selected.border_color = GOLD
+		var focus := StyleBoxFlat.new()
+		focus.bg_color = Color.TRANSPARENT
+		focus.border_color = Color(1,1,1,.4)
+		focus.set_border_width_all(1)
+		tab.add_theme_stylebox_override("normal",neutral)
+		tab.add_theme_stylebox_override("hover",neutral)
+		tab.add_theme_stylebox_override("focus",focus)
+		tab.add_theme_stylebox_override("pressed",selected)
+		tab.add_theme_stylebox_override("hover_pressed",selected)
+		tab.add_theme_color_override("font_pressed_color",Color("#ffe1a8"))
+		tab.add_theme_color_override("font_hover_pressed_color",Color("#ffe1a8"))
+	var list := equipment_list(150 if store_category == "items" else 180)
+	list.name = "StoreEntries"
+	store_entries = list
+	if store_category == "items":
+		for id in SkillCatalog.ITEMS:
+			var entry: Dictionary = SkillCatalog.ITEMS[id]
+			var total: int = entry.price*store_quantity
+			var buy := menu_button("%s ×%d / %d credits / owned %d" % [entry.name,store_quantity,total,progress.item_count(id)],func(): buy_store_item(id),entry.description,list,true)
+			buy.set_meta("store_id",id)
+			buy.disabled = progress.load_error != OK or progress.data.credits < total
+	elif store_category == "arts":
+		for id in SkillCatalog.ARTS:
+			var entry: Dictionary = SkillCatalog.ARTS[id]
+			var owned: bool = progress.data.owned_arts.has(id)
+			var buy := menu_button(str(entry.name)+(" / OWNED" if owned else " / %d credits" % entry.price),func(): buy_store_art(id),entry.description,list,true)
+			buy.set_meta("store_id",id)
+			buy.disabled = owned or progress.load_error != OK or progress.data.credits < entry.price
+	else:
+		for id in StoreCatalog.CHARACTERS:
+			var entry: Dictionary = StoreCatalog.CHARACTERS[id]
+			var owned: bool = progress.owns_character(id)
+			var equipped: bool = progress.selected_character() == id
+			var caption := str(entry.name)+(" / EQUIPPED" if equipped else (" / EQUIP" if owned else " / %d credits" % entry.price))
+			var buy := menu_button(caption,func(): choose_store_character(id),entry.description,list,true)
+			buy.set_meta("store_id",id)
+			buy.disabled = equipped or progress.load_error != OK or (not owned and progress.data.credits < entry.price)
+	menu_button("Equipment / Training",show_equipment,"Equip supplies and Combat Arts.",null,true)
+	menu_button("Back",show_main,"",null,true)
+	focus_first()
+
+func refresh_store_totals() -> void:
+	if page != "store" or store_category != "items" or not is_instance_valid(store_entries): return
+	var progress := PlayerProgress.current()
+	for buy in store_entries.get_children():
+		if not buy is Button or not buy.has_meta("store_id"): continue
+		var id: String = buy.get_meta("store_id")
+		var entry: Dictionary = SkillCatalog.ITEMS[id]
+		var total: int = entry.price*store_quantity
+		buy.text = "%s ×%d / %d credits / owned %d" % [entry.name,store_quantity,total,progress.item_count(id)]
+		buy.disabled = progress.load_error != OK or progress.data.credits < total
+
+func store_error(error: Error) -> String:
+	if error == ERR_UNAVAILABLE: return "Not enough credits."
+	if error == ERR_ALREADY_EXISTS: return "Already owned. Nothing was charged."
+	return "The purchase could not be saved. Nothing was charged."
+
+func buy_store_item(id: String) -> void:
+	var error := PlayerProgress.current().purchase_item(id,store_quantity)
+	show_store()
+	detail.text = "Supplies added to your inventory." if error == OK else store_error(error)
+
+func buy_store_art(id: String) -> void:
+	var error := PlayerProgress.current().purchase_art(id)
+	show_store()
+	detail.text = "Combat Art learned. Equip it in Equipment / Training." if error == OK else store_error(error)
+
+func choose_store_character(id: String) -> void:
+	var progress := PlayerProgress.current()
+	if progress.owns_character(id):
+		var error := progress.equip_character(id)
+		show_store("characters")
+		detail.text = "Character equipped. Applies to your next match." if error == OK else "Character selection could not be saved."
+		return
+	if character_purchase != null and is_instance_valid(character_purchase): character_purchase.queue_free()
+	character_purchase = ConfirmationDialog.new()
+	character_purchase.title = "Unlock character"
+	character_purchase.dialog_text = "Unlock and equip %s for %d credits?\nAppearance only; no stat advantage." % [StoreCatalog.CHARACTERS[id].name,StoreCatalog.CHARACTERS[id].price]
+	character_purchase.confirmed.connect(func():
+		var error := progress.purchase_character(id)
+		show_store("characters")
+		detail.text = "Character unlocked and equipped." if error == OK else store_error(error))
+	add_child(character_purchase)
+	character_purchase.popup_centered(Vector2i(440,180))
+
+func equipment_list(height := 180) -> VBoxContainer:
 	var scroll := MenuScroll.new()
-	scroll.custom_minimum_size = Vector2(450, 180)
+	scroll.custom_minimum_size = Vector2(450, height)
 	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	menu_column.add_child(scroll)
@@ -499,7 +666,10 @@ func show_equipment() -> void:
 			list.add_child(row)
 			text_label(row, ("ART %d" if arts else "ITEM %d") % (slot + 1), 15)
 			var select := OptionButton.new()
-			select.custom_minimum_size = Vector2(300, 38)
+			select.custom_minimum_size = Vector2(300, 48)
+			select.expand_icon = true
+			select.add_theme_constant_override("icon_max_width", 36)
+			select.get_popup().add_theme_constant_override("icon_max_width", 36)
 			row.add_child(select)
 			for id in ids:
 				select.add_icon_item(UIIcons.get_icon("bag" if id == "" else id), "Empty" if id == "" else str((SkillCatalog.ARTS if arts else SkillCatalog.ITEMS)[id].name))
@@ -545,6 +715,7 @@ func purchase_flask() -> void:
 func show_multiplayer() -> void:
 	begin_page("multiplayer", "Multiplayer")
 	menu_button("Practice PvP", func(): show_online_mode("practice"), "Private practice. No ranked results or progression rewards.")
+	menu_button("Private Online",show_private_online,"Private-server account and invitation rooms. Development preview.")
 	menu_button("Classic", func(): show_online_mode("classic"), "Online PvP without rank-based results.")
 	menu_button("Ranked", func(): show_online_mode("ranked"), "Competitive online duels against players at your level.")
 	menu_button("Back", show_main)
@@ -572,15 +743,32 @@ func show_online_mode(id: String) -> void:
 	menu_button("Back", show_multiplayer)
 	focus_first()
 
+func show_private_online() -> void:
+	begin_page("online_private","Private Online — Preview")
+	paragraph("Use your private server account and an invitation code. Practice uses temporary supplies and gives no rewards.")
+	var scroll := MenuScroll.new()
+	scroll.name = "OnlineRoomScroll"
+	scroll.custom_minimum_size = Vector2(0,280)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	menu_column.add_child(scroll)
+	var lobby := OnlineLobby.new()
+	lobby.name = "OnlineRoom"
+	lobby.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(lobby)
+	menu_button("Back",show_multiplayer)
+	focus_first()
+
 func show_dev_mode() -> void:
 	if not GameSession.dev_mode_available():
 		show_main()
 		return
 	begin_page("dev_mode", "Dev Mode")
 	breadcrumb.text = "DEV MODE  /  BOSS TESTING"
-	paragraph("Jump directly into any boss. Temporary supplies, no rewards or saved records. Available in editor and the dedicated debug phone-test APK; hidden in normal exports.")
+	paragraph("Test any boss. Free supplies; no rewards or saved results.")
+	menu_button("Training / Free Mode",func(): GameSession.current().start_sandbox(),"Control every available model in the testing courtyard.",null,true)
 	var candidate := CheckButton.new()
-	candidate.text = "Inspect rejected art candidates (not production approved)"
+	candidate.text = "Preview unfinished art (Dev only)"
+	candidate.clip_text = true
 	candidate.button_pressed = GameSession.current().dev_art_candidates
 	candidate.toggled.connect(func(enabled: bool): GameSession.current().dev_art_candidates = enabled)
 	menu_column.add_child(candidate)
@@ -589,17 +777,12 @@ func show_dev_mode() -> void:
 	base_choice.add_item("Player base 2 — Samurai")
 	base_choice.select(1 if GameSession.current().base_character_choice == "samurai" else 0)
 	base_choice.item_selected.connect(func(index: int):
-		if GamePreferences.current().set_option("base_character_model", "samurai" if index == 1 else "original") != OK:
-			base_choice.select(1 if GameSession.current().base_character_choice == "samurai" else 0))
+		# Dev-only visual inspection does not grant ownership or persist selection.
+		GameSession.current().base_character_choice = "samurai" if index == 1 else "original")
 	menu_column.add_child(base_choice)
 	modifier_choice()
-	var scroll := MenuScroll.new()
-	scroll.custom_minimum_size = Vector2(440, 200)
-	scroll.follow_focus = true
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	menu_column.add_child(scroll)
-	var list := VBoxContainer.new()
-	scroll.add_child(list)
+	# Keep the complete page in one scroll, rather than collapsing a nested one.
+	var list := menu_column
 	for boss in GameSession.BOSSES:
 		var id: String = boss.id
 		var button := menu_button(boss.name, func(): GameSession.current().open_dev_boss(id), "Start boss test without a campaign unlock.", list, true)
@@ -698,11 +881,46 @@ func navigate_back() -> void:
 			"campaign", "offline_duels": show_single_player()
 			"supplies": show_campaign()
 			"equipment": show_supplies()
+			"store": show_main()
 			"trials": show_reflections()
 			"records": show_trials()
 			_: show_main()
 
+func showcase_hit(point: Vector2) -> bool:
+	var available := get_viewport().get_visible_rect().size
+	return Rect2(Vector2(available.x * .5, 128), Vector2(available.x * .5, maxf(0, available.y * .86 - 128))).has_point(point)
+
+func rotate_showcase(distance: float) -> void:
+	if is_instance_valid(hero):
+		hero.rotation.y = wrapf(hero.rotation.y + distance / (get_viewport().get_visible_rect().size.x * .5) * TAU, -PI, PI)
+
+func _input(event: InputEvent) -> void:
+	# Only captured drags run before the GUI. Starting a gesture is left to
+	# unhandled input so menu widgets and modal dialogs get first refusal.
+	if showcase_pointer == -1 or event.device == InputEvent.DEVICE_ID_EMULATION: return
+	if event is InputEventScreenTouch and event.index == showcase_pointer and not event.pressed:
+		showcase_pointer = -1
+	elif event is InputEventScreenDrag and event.index == showcase_pointer:
+		rotate_showcase(event.relative.x)
+	elif showcase_pointer == -2 and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		showcase_pointer = -1
+	elif showcase_pointer == -2 and event is InputEventMouseMotion:
+		if event.button_mask & MOUSE_BUTTON_MASK_LEFT: rotate_showcase(event.relative.x)
+		else: showcase_pointer = -1
+	else: return
+	get_viewport().set_input_as_handled()
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_PAUSED]: showcase_pointer = -1
+
 func _unhandled_input(event: InputEvent) -> void:
+	if event.device != InputEvent.DEVICE_ID_EMULATION and showcase_pointer == -1:
+		if event is InputEventScreenTouch and event.pressed and showcase_hit(event.position):
+			showcase_pointer = event.index
+			get_viewport().set_input_as_handled()
+		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and showcase_hit(event.position):
+			showcase_pointer = -2
+			get_viewport().set_input_as_handled()
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 		if page == "options":
 			if not is_instance_valid(settings_panel) or not settings_panel.navigate_back(): navigate_back()
@@ -711,6 +929,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _exit_tree() -> void:
 	if page == "lan": NetworkManager.current().leave()
+	if page == "online_private": OnlineSessionController.current().leave_room()
 
 func _process(delta: float) -> void:
 	elapsed += delta
@@ -726,7 +945,32 @@ func _process(delta: float) -> void:
 
 
 func apply_safe_hud() -> void:
+	showcase_pointer = -1
+	layout_menu()
+	for control in [menu_scroll,detail,breadcrumb]:
+		if is_instance_valid(control) and control.has_meta("safe_offsets"): control.remove_meta("safe_offsets")
 	ControlLayout.apply_hud(self)
+
+func layout_menu() -> void:
+	if not is_inside_tree() or not is_instance_valid(menu_scroll): return
+	var available := get_viewport().get_visible_rect().size
+	var left := available.x * .05
+	var width := minf(available.x*.9,maxf(300,available.x*(.72 if page == "dev_mode" else .43)))
+	var header_scale := clampf(available.y/720.0,.55,1.0)
+	var top := 232*header_scale
+	menu_scroll.position = Vector2(left,top)
+	menu_scroll.size = Vector2(width,maxf(80,available.y-top-80))
+	menu_column.custom_minimum_size.x = 0
+	menu_divider.position = Vector2(left+2,198*header_scale)
+	menu_divider.size.x = width-2
+	breadcrumb.position = Vector2(left+2,204*header_scale)
+	detail.position = Vector2(left+16,available.y-68)
+	detail.size = Vector2(width-32,40)
+	menu_footer.position = Vector2(left+2,available.y-24)
+	for index in range(brand_controls.size()):
+		brand_controls[index].position.x = left+(-12 if index == 1 else 0)
+		brand_controls[index].scale = Vector2.ONE*header_scale
+		brand_controls[index].position.y = [48.0,66.0,98.0,165.0][index]*header_scale
 
 func show_move_practice() -> void:
 	begin_page("move_practice", "Focused Practice")

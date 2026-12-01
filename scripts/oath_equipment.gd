@@ -8,6 +8,9 @@ var mode := "sword"
 var hip: BoneAttachment3D
 var transition_elapsed := -1.0
 var electrified := false
+var storm_transition := false
+var gun: Node3D
+var stowed_gun: Node3D
 
 static func ensure(fighter: Fighter) -> Node:
 	if fighter.has_node("OathEquipment"): return fighter.get_node("OathEquipment")
@@ -31,6 +34,15 @@ func setup() -> void:
 	polearm.scale = Vector3.ONE*1.25
 	mount.add_child(polearm)
 	polearm.hide()
+	gun = load("res://assets/weapons/oath/stormlock_sidearm.glb").instantiate()
+	gun.rotation.y = PI; gun.position = Vector3(0,.02,.10)
+	gun.name = "StormlockSidearm"; mount.add_child(gun); gun.hide()
+	var gun_socket := actor.base_character.socket("OathSidearmHip","pelvis")
+	stowed_gun = load("res://assets/weapons/oath/stormlock_sidearm.glb").instantiate()
+	gun_socket.add_child(stowed_gun)
+	var pelvis_rest := rig.global_transform*rig.get_bone_global_rest(rig.find_bone("pelvis"))
+	stowed_gun.transform = pelvis_rest.affine_inverse()*actor.visual.global_transform*Transform3D(Basis(Vector3.RIGHT,PI)*Basis(Vector3.UP,PI),Vector3(.42,1.18,.15))
+	stowed_gun.hide()
 	var back := actor.base_character.socket("OathPolearmBack","spine_03")
 	stowed_polearm = load("res://assets/weapons/oath/last_oath_polearm.glb").instantiate()
 	back.add_child(stowed_polearm)
@@ -81,18 +93,29 @@ func select_weapon(value: String) -> void:
 	mode = value
 	actor.katana_model.visible = value == "sword"
 	polearm.visible = value == "polearm"
-	stowed_polearm.visible = actor.hearts == 1 and value != "polearm"
-	if is_instance_valid(sheathed_sword): sheathed_sword.visible = value in ["sheathed","polearm","equip_reach"]
+	gun.visible = value == "gun"
+	stowed_gun.visible = BossMovesets.phase(actor)==2 and value!="gun"
+	stowed_polearm.visible = BossMovesets.phase(actor)==2 and value != "polearm"
+	if is_instance_valid(sheathed_sword): sheathed_sword.visible = value in ["sheathed","polearm","gun","equip_reach"]
 
-func start_transition() -> void:
+func gun_muzzle() -> Vector3:
+	return gun.to_global(Vector3(0,.66,0))
+
+func start_transition(storm := false) -> void:
 	preload("res://scripts/oath_animations.gd").install(actor)
 	transition_elapsed = 0.0
-	select_weapon("sword")
-	actor.anim_player.play("oath/equip", .10)
+	storm_transition = storm
+	select_weapon("polearm" if storm else "sword")
+	set_electric(storm)
+	actor.anim_player.play("oath/storm_awaken" if storm else "oath/equip", .10)
 
 func step_transition() -> void:
 	if transition_elapsed < 0: return
 	transition_elapsed = 1.75-actor.phase_transition_left
+	if storm_transition:
+		select_weapon("polearm")
+		if transition_elapsed>=1.75: transition_elapsed = -1
+		return
 	select_weapon("sword" if transition_elapsed < .35 else ("equip_reach" if transition_elapsed < .80 else "polearm"))
 	if transition_elapsed >= 1.75: transition_elapsed = -1
 

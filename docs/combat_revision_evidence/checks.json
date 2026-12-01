@@ -1,0 +1,28 @@
+{
+	"android": "UNTESTED",
+	"fingerprint": "b43056751c0013a1d547a29d514c50fae9dcfa7ae039e544937fa394e24a9e45",
+	"max_native_hand_error_m": 0.000000759228441893356,
+	"models": [
+		{
+			"father_counter": "PASS",
+			"interruption": "PASS",
+			"manual_roll_recovery": "PASS",
+			"model": "original",
+			"opening_to_burst_delay": 1.3,
+			"optional_finisher": "PASS",
+			"prepare_walk_speed_multiplier": 0.3,
+			"rapid_cuts": 6
+		},
+		{
+			"father_counter": "PASS",
+			"interruption": "PASS",
+			"manual_roll_recovery": "PASS",
+			"model": "samurai",
+			"opening_to_burst_delay": 1.3,
+			"optional_finisher": "PASS",
+			"prepare_walk_speed_multiplier": 0.3,
+			"rapid_cuts": 6
+		}
+	],
+	"profile_unchanged": true
+}

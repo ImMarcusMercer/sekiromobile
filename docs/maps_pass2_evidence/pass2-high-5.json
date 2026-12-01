@@ -1,0 +1,79 @@
+{
+	"hunt_ground": {
+		"camera": "[X: (0.970299, 0.0, 0.241909), Y: (0.067368, 0.96044, -0.270214), Z: (-0.232339, 0.278486, 0.931914), O: (-2.729501, 3.543487, 9.30434)]",
+		"collision": [
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(-20.5, 4.0, 0.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(1.0, 8.0, 42.0)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, -0.42, 0.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(42.0, 0.8, 42.0)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, 4.0, -20.5)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(42.0, 8.0, 1.0)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(0.0, 4.0, 20.5)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(42.0, 8.0, 1.0)"
+			},
+			{
+				"layer": 1,
+				"mask": 1,
+				"offset": "(0.0, 0.0, 0.0)",
+				"position": "(20.5, 4.0, 0.0)",
+				"rotation": "(0.0, 0.0, 0.0)",
+				"shape": "(1.0, 8.0, 42.0)"
+			}
+		],
+		"combat": {
+			"capture": "Fixed 60 Hz; normal-speed playback, not a benchmark",
+			"enemy_attacks": [
+				"bite",
+				"aerial",
+				"wind_bolt"
+			],
+			"movement_m": 6.92439202964306,
+			"perfect_deflects": 0,
+			"player_attacks": [
+				"heavy",
+				"spin",
+				"advancing"
+			]
+		},
+		"fingerprint": "b43056751c0013a1d547a29d514c50fae9dcfa7ae039e544937fa394e24a9e45",
+		"render": {
+			"adapter": "Intel(R) Iris(R) Xe Graphics",
+			"draw_calls": 380.0,
+			"primitives": 385586.0,
+			"scope": "Stationary scene counters, not an FPS benchmark. Includes characters and UI.",
+			"texture_bytes_whole_process": 339929123.0
+		},
+		"spawns": [
+			"[X: (1.15, 0.0, 0.0), Y: (0.0, 1.15, 0.0), Z: (0.0, 0.0, 1.15), O: (-1.8, 0.166667, 4.0)]",
+			"[X: (1.15, 0.0, 0.0), Y: (0.0, 1.15, 0.0), Z: (0.0, 0.0, 1.15), O: (0.974644, 0.166667, -1.953189)]"
+		],
+		"staged_wave_transition": {
+			"frame": 360,
+			"model_role": "twin_beasts",
+			"wave": 1
+		}
+	}
+}

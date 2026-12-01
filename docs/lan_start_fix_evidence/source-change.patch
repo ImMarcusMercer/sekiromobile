@@ -1,0 +1,183 @@
+--- before/network_manager.gd
++++ scripts\network_manager.gd
+@@ -7,6 +7,8 @@
+ const DEFAULT_PORT := 7777
+ const CONNECT_TIMEOUT := 8.0
+ const HANDSHAKE_TIMEOUT := 5.0
++const LOADING_TIMEOUT_MIN_MS := 60000
++const LOADING_TIMEOUT_MAX_MS := 90000
+ const BUILD_COMPATIBILITY := "mortal-blade-arsenal-17"
+ 
+ var state := "idle"
+@@ -436,6 +438,14 @@
+ 	practice_world.config = config.duplicate(true)
+ 	add_child(practice_world)
+ 
++func set_loading_transport(loading: bool) -> void:
++	if peer == null: return
++	for id in multiplayer.get_peers():
++		peer.get_peer(id).set_timeout(8,LOADING_TIMEOUT_MIN_MS if loading else 1500,LOADING_TIMEOUT_MAX_MS if loading else 5000)
++
++func flush_transport() -> void:
++	if peer != null:peer.host.flush()
++
+ func clear_world() -> void:
+ 	input_rates.clear()
+ 	last_input_send = -1000
+--- before/network_match_flow.gd
++++ scripts\network_match_flow.gd
+@@ -5,7 +5,7 @@
+ signal started(match_id: String)
+ signal cancelled(reason: String)
+ 
+-const LOAD_TIMEOUT := 15.0
++const LOAD_TIMEOUT := 60.0
+ const COUNTDOWN_TICKS := 60
+ var config: Dictionary = {}
+ var loaded: Dictionary = {}
+@@ -29,9 +29,13 @@
+ 		"arena": arena, "mode": "private_room", "rules": network.local_fingerprint,
+ 		"participants": network.members.duplicate(true), "world": with_world}
+ 	network.state = "loading"
++	network.set_loading_transport(true)
+ 	deadline = network.now() + LOAD_TIMEOUT
+ 	for id in network.members:
+ 		if id != 1: _prepare.rpc_id(id, config)
++	# A phone host can block its main thread in model/shader initialization.
++	# Send prepare now so the guest enters its loading timeout before that stall.
++	network.flush_transport()
+ 	network.status = "Preparing match..."
+ 	network.changed.emit()
+ 	preparation_requested.emit(config.duplicate(true))
+@@ -51,6 +55,7 @@
+ 	reset()
+ 	config = value.duplicate(true)
+ 	network.state = "loading"
++	network.set_loading_transport(true)
+ 	network.status = "Preparing match..."
+ 	deadline = network.now() + LOAD_TIMEOUT + 5.0
+ 	network.changed.emit()
+@@ -114,6 +119,7 @@
+ func enter_running() -> void:
+ 	var network = get_parent()
+ 	network.state = "running"
++	network.set_loading_transport(false)
+ 	deadline = 0
+ 	network.status = "Match running."
+ 	network.changed.emit()
+@@ -136,6 +142,7 @@
+ 	var network = get_parent()
+ 	reset()
+ 	network.state = "lobby"
++	network.set_loading_transport(false)
+ 	for member in network.members.values(): member.ready = false
+ 	network.status = reason
+ 	cancelled.emit(reason)
+--- before/network_practice_world.gd
++++ scripts\network_practice_world.gd
+@@ -18,6 +18,9 @@
+ var motion_buffer := NetworkMotionBuffer.new()
+ var presentation_roots: Dictionary = {}
+ var authoritative_poses: Dictionary = {}
++var content_ready := false
++var initial_snapshot_received := false
++var ready_reported := false
+ 
+ func _ready() -> void:
+ 	network = get_parent()
+@@ -75,8 +78,20 @@
+ 	# Wait for collision objects to enter the physics world before acknowledging.
+ 	await get_tree().physics_frame
+ 	if not is_inside_tree(): return
++	# Upload the visible models/HUD and finish their first shader frame while
++	# both ENet peers still use the loading grace, before starting countdown.
++	if DisplayServer.get_name() != "headless":
++		await RenderingServer.frame_post_draw
++		if not is_inside_tree(): return
++	content_ready = true
+ 	if authority != null: publish(true)
+-	else: return # Client readiness requires its first server snapshot.
++	report_loading_ready()
++
++func report_loading_ready() -> void:
++	if ready_reported or not content_ready or not is_inside_tree(): return
++	if authority == null and not initial_snapshot_received: return
++	if network.state != "loading": return
++	ready_reported = true
+ 	network.match_flow.scene_ready(config.id)
+ 
+ func _physics_process(delta: float) -> void:
+@@ -249,7 +264,8 @@
+ 	motion_buffer.push(state.tick, authoritative_poses, Time.get_ticks_msec() / 1000.0, snap)
+ 	if snap:
+ 		for root in presentation_roots.values(): root.position = Vector3.ZERO
+-	if network.state == "loading": network.match_flow.scene_ready(config.id)
++	initial_snapshot_received = true
++	report_loading_ready()
+ 
+ func _exit_tree() -> void:
+ 	if authority != null: authority.stop()
+--- before/lan_startup_smoke.gd
++++ tests\lan_startup_smoke.gd
+@@ -27,6 +27,20 @@
+ 		if network.practice_world != null:
+ 			var view := network.practice_world.get_node_or_null("PracticeView")
+ 			if view != null: view.input_enabled = controls_test)
++	var load_delay:=0
++	if args.has("--load-delay-ms"):load_delay=int(args[args.find("--load-delay-ms")+1])
++	var host_delay:=0
++	if args.has("--host-load-delay-ms"):host_delay=int(args[args.find("--host-load-delay-ms")+1])
++	var local_load_delay:=host_delay if host else load_delay
++	if local_load_delay>0:
++		flow.preparation_requested.disconnect(network.prepare_world)
++		flow.preparation_requested.connect(func(value):
++			print("SIMULATED_ANDROID_LOAD_BEGIN ",local_load_delay," host=",host)
++			OS.delay_msec(local_load_delay)
++			print("SIMULATED_ANDROID_LOAD_END")
++			network.prepare_world(value)
++			var view:=network.practice_world.get_node_or_null("PracticeView")
++			if view!=null:view.input_enabled=controls_test)
+ 	var before := JSON.stringify(PlayerProgress.current().data)
+ 	var prepared := false
+ 	var begun := false
+@@ -81,6 +95,9 @@
+ 				network.submit_match_input({"match": match_id, "epoch": network.epoch, "seq": 2,
+ 					"move": Vector2.ZERO, "attack": false, "guard": false,
+ 					"actions": [{"name": "deathblow", "value": null}]})
++		if begun and not saw_running and (load_delay>0 or host_delay>0) and (network.state=="idle" or (network.state=="lobby" and flow.config.is_empty())):
++			print("FAIL startup during slow model load: ",network.status)
++			quit(1);return
+ 		if network.state == "lobby" and not begun:
+ 			if menu_test and network.members.has(network.multiplayer.get_unique_id()):
+ 				if not loadout_requested:
+--- before/test_lan_startup.py
++++ tools\test_lan_startup.py
+@@ -12,6 +12,8 @@
+ parser.add_argument('--results', action='store_true')
+ parser.add_argument('--deathblow', action='store_true')
+ parser.add_argument('--menu', action='store_true')
++parser.add_argument('--load-delay-ms',type=int,default=0)
++parser.add_argument('--host-load-delay-ms',type=int,default=0)
+ parser.add_argument('--dedicated-start', action='store_true')
+ args = parser.parse_args()
+ if args.deathblow:
+@@ -32,6 +34,8 @@
+     output = output / 'dedicated_auto'
+ elif args.graphical:
+     output = output / 'graphical'
++if args.load_delay_ms:output=output/('slow_'+str(args.load_delay_ms))
++if args.host_load_delay_ms:output=output/('host_slow_'+str(args.host_load_delay_ms))
+ output.mkdir(parents=True, exist_ok=True)
+ owned = []
+ 
+@@ -64,6 +68,10 @@
+             flags.append('--deathblow-test')
+         if args.menu:
+             flags.append('--menu-test')
++        if args.load_delay_ms:
++            flags.extend(['--load-delay-ms',str(args.load_delay_ms)])
++        if args.host_load_delay_ms:
++            flags.extend(['--host-load-delay-ms',str(args.host_load_delay_ms)])
+         if args.dedicated_start:
+             flags.append('--auto-start-test')
+         server, log = launch(f'{index}-server', port, ['--host-test', *flags])

@@ -88,7 +88,7 @@ func build_original_clips() -> void:
 	model.add_child(animator)
 	animator.root_node = animator.get_path_to(model)
 	var library := AnimationLibrary.new()
-	for label in ["idle","walk","attack","hit","death"]:
+	for label in ["idle","walk","attack","hit","death","recovery"]:
 		var clip := Animation.new()
 		clip.length = 1.0
 		clip.loop_mode = Animation.LOOP_LINEAR if label in ["idle","walk"] else Animation.LOOP_NONE
@@ -103,11 +103,14 @@ func build_original_clips() -> void:
 				var angle: float = key[1] if label == "attack" else sin(key[0]*TAU)*(.025 if label == "idle" else .06)
 				if label == "hit": angle = sin(key[0]*PI)*-.22
 				if label == "death": angle = key[0]*.30
+				if label == "recovery": angle = -sin(key[0]*PI)*(.16 if part in ["spine","chest"] else .10)
 				clip.track_insert_key(track,key[0],rig.get_bone_rest(bone).basis.get_rotation_quaternion()*Quaternion(axis.normalized(),angle))
 		library.add_animation(label,clip)
+	var recovery := library.get_animation("recovery")
 	var path := "res://assets/characters/boss_models/"+role+"/original_motion.tres"
 	if ResourceLoader.exists(path) and not bool(actor.get_meta("regenerate_creature_clips",false)):
 		library = load(path).duplicate(true) as AnimationLibrary
+	if not library.has_animation("recovery"): library.add_animation("recovery",recovery)
 	animator.add_animation_library("original",library)
 	# Editable native-rig clips, generated from this implementation, not supplied
 	# wolf tracks. Keep one resource per role for inspection/re-authoring.
@@ -122,6 +125,9 @@ func _process(delta: float) -> void:
 		if animator != null and selected != "": animator.seek(fposmod(clock,animator.get_animation(selected).length),true)
 		# Root travel is controlled only by the gameplay proxy, never the clip.
 		for bone in roots: rig.set_bone_pose_position(bone,rig.get_bone_rest(bone).origin)
+		if actor.boss_recovery_left > 0:
+			var channel := sin((1.0-actor.boss_recovery_left/CombatRules.BOSS_RECOVERY_DURATION)*PI)
+			for bone in range(1,mini(12,rig.get_bone_count())): rig.set_bone_pose_rotation(bone,rig.get_bone_pose_rotation(bone)*Quaternion(Vector3.RIGHT,channel*.12))
 		if actor.attack_left > 0:
 			var strike := exp(-pow(actor.attack_impact_left/.24,2))
 			for bone in range(1,mini(12,rig.get_bone_count())):
@@ -130,7 +136,9 @@ func _process(delta: float) -> void:
 	var clip := actor.anim_player.assigned_animation
 	var label := "walk" if Vector2(actor.velocity.x,actor.velocity.z).length() > .2 else "idle"
 	var sample := fposmod(clock,1.0)
-	if actor.attack_left > 0:
+	if actor.boss_recovery_left > 0:
+		label = "recovery"; sample = clampf(1.0-actor.boss_recovery_left/CombatRules.BOSS_RECOVERY_DURATION,0,1)
+	elif actor.attack_left > 0:
 		label = "attack"
 		var duration := maxf(actor.anim_player.current_animation_length,.01)
 		sample = clampf(.5-actor.attack_impact_left/duration,0,1)

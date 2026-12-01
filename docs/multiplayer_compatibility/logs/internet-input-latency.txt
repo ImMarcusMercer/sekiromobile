@@ -1,0 +1,9 @@
+﻿Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MODEL ONLY: actual NetworkInputDriver with simulated RTT and snapshot acknowledgments
+{"guard_queue_ms":100.0,"guard_server_arrival_ms":116.7,"modeled_rtt_ms":33.3,"requested_rtt_ms":20}
+{"guard_queue_ms":166.7,"guard_server_arrival_ms":200.0,"modeled_rtt_ms":66.7,"requested_rtt_ms":50}
+{"guard_queue_ms":183.3,"guard_server_arrival_ms":233.3,"modeled_rtt_ms":100.0,"requested_rtt_ms":100}
+{"guard_queue_ms":366.7,"guard_server_arrival_ms":450.0,"modeled_rtt_ms":166.7,"requested_rtt_ms":150}
+{"guard_queue_ms":383.3,"guard_server_arrival_ms":483.3,"modeled_rtt_ms":200.0,"requested_rtt_ms":200}
+PASS: reproduced queued guard delay with the current production input driver

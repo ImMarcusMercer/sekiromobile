@@ -1,0 +1,21 @@
+﻿{
+    "passed":  true,
+    "backend_passed":  true,
+    "nakama":  "3.42.0",
+    "postgres":  "postgres (PostgreSQL) 17.5",
+    "archive_sha256":  "79384b422fd1991d3d83985684579ad046d904c143ebda784f35dfe3e14068ae",
+    "topology":  "loopback isolated native services",
+    "internet_test":  false,
+    "godot_log":  "builds\\online\\run-9c86aca5c9\\godot.log",
+    "rooms_tested":  true,
+    "menu_tested":  true,
+    "rooms_passed":  true,
+    "rooms_log":  "builds\\online\\run-9c86aca5c9\\rooms.log",
+    "source_contract":  "mortal-blade-online-dtls-13",
+    "fingerprint":  "b740c2d88e2b0b1cf567d081a0385887214ae76bc69c9154d2d6a5cf451953f5",
+    "transport_checks_passed":  true,
+    "missing_identity_startup_rejected":  true,
+    "test_private_key_deleted":  true,
+    "production_apk_rebuilt":  false,
+    "authenticated_reconnect":  false
+}

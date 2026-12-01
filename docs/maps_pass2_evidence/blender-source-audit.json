@@ -1,0 +1,222 @@
+{
+  "bamboo": {
+    "visible_meshes": 3,
+    "triangles": 1060,
+    "packed_images": 7,
+    "baked_ao_meshes": 0,
+    "ambient_bake_range": [
+      1,
+      1
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "blossom": {
+    "visible_meshes": 2,
+    "triangles": 1134,
+    "packed_images": 7,
+    "baked_ao_meshes": 0,
+    "ambient_bake_range": [
+      1,
+      1
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "broken_fence": {
+    "visible_meshes": 3,
+    "triangles": 600,
+    "packed_images": 6,
+    "baked_ao_meshes": 0,
+    "ambient_bake_range": [
+      1,
+      1
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "castle_keep": {
+    "visible_meshes": 6,
+    "triangles": 23672,
+    "packed_images": 6,
+    "baked_ao_meshes": 6,
+    "ambient_bake_range": [
+      0.6583749651908875,
+      1.0
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "covered_walk": {
+    "visible_meshes": 4,
+    "triangles": 6016,
+    "packed_images": 6,
+    "baked_ao_meshes": 4,
+    "ambient_bake_range": [
+      0.6583749651908875,
+      1.0
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "gorge": {
+    "visible_meshes": 2,
+    "triangles": 8448,
+    "packed_images": 16,
+    "baked_ao_meshes": 0,
+    "ambient_bake_range": [
+      1,
+      1
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "island": {
+    "visible_meshes": 1,
+    "triangles": 576,
+    "packed_images": 3,
+    "baked_ao_meshes": 0,
+    "ambient_bake_range": [
+      1,
+      1
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "lantern": {
+    "visible_meshes": 3,
+    "triangles": 540,
+    "packed_images": 6,
+    "baked_ao_meshes": 3,
+    "ambient_bake_range": [
+      0.6583749651908875,
+      1.0
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "maple": {
+    "visible_meshes": 2,
+    "triangles": 1134,
+    "packed_images": 7,
+    "baked_ao_meshes": 0,
+    "ambient_bake_range": [
+      1,
+      1
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "mountain_rings": {
+    "visible_meshes": 3,
+    "triangles": 10752,
+    "packed_images": 3,
+    "baked_ao_meshes": 0,
+    "ambient_bake_range": [
+      1,
+      1
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "pedestal": {
+    "visible_meshes": 2,
+    "triangles": 540,
+    "packed_images": 3,
+    "baked_ao_meshes": 2,
+    "ambient_bake_range": [
+      0.6583749651908875,
+      1.0
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "pine": {
+    "visible_meshes": 2,
+    "triangles": 1152,
+    "packed_images": 7,
+    "baked_ao_meshes": 0,
+    "ambient_bake_range": [
+      1,
+      1
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "ruined_house": {
+    "visible_meshes": 5,
+    "triangles": 3054,
+    "packed_images": 9,
+    "baked_ao_meshes": 5,
+    "ambient_bake_range": [
+      0.6583749651908875,
+      1.0
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "sacred_tree": {
+    "visible_meshes": 2,
+    "triangles": 1998,
+    "packed_images": 7,
+    "baked_ao_meshes": 0,
+    "ambient_bake_range": [
+      1,
+      1
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "shrine_hall": {
+    "visible_meshes": 8,
+    "triangles": 16936,
+    "packed_images": 6,
+    "baked_ao_meshes": 8,
+    "ambient_bake_range": [
+      0.6583749651908875,
+      1.0
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "susuki": {
+    "visible_meshes": 1,
+    "triangles": 10,
+    "packed_images": 1,
+    "baked_ao_meshes": 0,
+    "ambient_bake_range": [
+      1,
+      1
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "temple_hall": {
+    "visible_meshes": 6,
+    "triangles": 16756,
+    "packed_images": 6,
+    "baked_ao_meshes": 6,
+    "ambient_bake_range": [
+      0.6583749651908875,
+      1.0
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "terrain": {
+    "visible_meshes": 1,
+    "triangles": 15488,
+    "packed_images": 3,
+    "baked_ao_meshes": 0,
+    "ambient_bake_range": [
+      1,
+      1
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "village_house": {
+    "visible_meshes": 5,
+    "triangles": 3310,
+    "packed_images": 9,
+    "baked_ao_meshes": 5,
+    "ambient_bake_range": [
+      0.6583749651908875,
+      1.0
+    ],
+    "rig": "N/A: static scenery"
+  },
+  "waystone": {
+    "visible_meshes": 2,
+    "triangles": 540,
+    "packed_images": 3,
+    "baked_ao_meshes": 2,
+    "ambient_bake_range": [
+      0.6583749651908875,
+      1.0
+    ],
+    "rig": "N/A: static scenery"
+  }
+}

@@ -1,0 +1,19 @@
+[
+	{
+		"clips": 11,
+		"finite_transforms": true,
+		"native_adapter": true,
+		"native_hand_error_max_m": 0.00000046766862737968,
+		"samples": 231,
+		"style": "father",
+		"support_foot_drift_m": 0.0339830592274666
+	},
+	{
+		"clips": 33,
+		"finite_transforms": true,
+		"native_adapter": false,
+		"native_hand_error_max_m": null,
+		"samples": 693,
+		"style": "oath"
+	}
+]

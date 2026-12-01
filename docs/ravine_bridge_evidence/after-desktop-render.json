@@ -1,0 +1,14 @@
+{
+	"average_frame_ms": 5.03071666666667,
+	"average_render_cpu_ms": 3.15319166208307,
+	"average_render_gpu_ms": 4.29992084304492,
+	"draw_calls": 383.0,
+	"frame_ms_p50": 4.298,
+	"frame_ms_p99": 14.243,
+	"preset": "high",
+	"primitives": 379492.0,
+	"renderer": "Intel(R) Iris(R) Xe Graphics",
+	"scope": "Desktop real wall-clock render test; stationary actors, fixed gameplay camera; 120 warmup + 480 sampled frames; other desktop apps may share GPU. Not an Android or combat benchmark.",
+	"texture_bytes": 341235218.0,
+	"viewport": "1280x720"
+}

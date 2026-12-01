@@ -13,7 +13,7 @@ static func current() -> GamePreferences:
 	return (Engine.get_main_loop() as SceneTree).root.get_node("Preferences") as GamePreferences
 
 func defaults() -> Dictionary:
-	return {"ai_debug": false, "advanced_enemy_ai": true, "expanded_boss_weapons": true, "downloaded_boss_models": true, "warden_model": "orc", "base_character_model": "samurai", "outfit": "default", "practice_feedback": true, "subtitles": true, "music_volume": 1.0, "touch_scale": 1.0, "touch_opacity": 1.0, "joystick_deadzone": 0.12, "safe_margin": 16.0, "graphics_preset": "high", "render_scale": 1.0, "shadow_quality": 2, "particle_density": 1.0, "fps_limit": 60, "enable_sound": true, "sfx_volume": 1.0, "muted": false, "camera_distance": 5.2, "reduced_motion": false, "high_contrast": false, "show_hints": false, "controls_tutorial_dismissed": false, "button_layout": {}, "button_scales": {}, "camera_sensitivity": 1.0, "invert_camera_y": false, "pause_unfocused": true, "bindings": KEYS.duplicate()}
+	return {"ai_debug": false, "advanced_enemy_ai": true, "expanded_boss_weapons": true, "downloaded_boss_models": true, "warden_model": "orc", "base_character_model": "original", "outfit": "default", "practice_feedback": true, "subtitles": true, "music_volume": 1.0, "touch_scale": 1.0, "touch_opacity": 1.0, "joystick_deadzone": 0.12, "safe_margin": 16.0, "environment_detail": 2, "vegetation_density": 1.0, "effects_quality": 2, "graphics_preset": "high", "render_scale": 1.0, "shadow_quality": 2, "particle_density": 1.0, "fps_limit": 60, "enable_sound": true, "sfx_volume": 1.0, "muted": false, "camera_distance": 5.2, "reduced_motion": false, "high_contrast": false, "show_hints": false, "controls_tutorial_dismissed": false, "button_layout": {}, "button_scales": {}, "camera_sensitivity": 1.0, "invert_camera_y": false, "pause_unfocused": true, "bindings": KEYS.duplicate()}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -64,11 +64,17 @@ func load_settings() -> void:
 			elif key in ["sfx_volume", "camera_distance"]:
 				if (value is int or value is float) and is_finite(value): data[key] = clampf(value, 0, 1) if key == "sfx_volume" else clampf(value, 3.5, 8)
 			elif value is bool: data[key] = value
+	# Migrate newly introduced detail fields consistently with a named preset.
+	# Old Custom profiles get a safe Medium environment instead of implicit High.
+	var detail_defaults:Dictionary=GraphicsQuality.PRESETS.get(data.graphics_preset,{"environment_detail":1,"vegetation_density":.65,"effects_quality":1})
+	for detail_key in ["environment_detail","vegetation_density","effects_quality"]:
+		if not file.has_section_key("settings",detail_key):data[detail_key]=detail_defaults[detail_key]
 	apply_audio()
 
 func set_option(key: String, value: Variant) -> Error:
 	if not data.has(key): return ERR_INVALID_PARAMETER
 	if key == "base_character_model" and value not in ["samurai", "original"]: return ERR_INVALID_PARAMETER
+	if key == "base_character_model": return PlayerProgress.current().equip_character(str(value))
 	if key == "warden_model" and value not in ["orc", "giant"]: return ERR_INVALID_PARAMETER
 	if key == "downloaded_boss_models" and not value is bool: return ERR_INVALID_PARAMETER
 	if key == "button_scales":

@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Samurai samples=111; max palm error=0.00000060803313; unreachable=[]
+PASS Original default migration, purchased Samurai selection, 96-bone presentation compatibility and unchanged combat state

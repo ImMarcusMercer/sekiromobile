@@ -1,0 +1,182 @@
+{
+  "date": "2026-11-29",
+  "new_motion": "Original locally authored full-body controls and baked review actions; no third-party animation extraction",
+  "review_rig": "Quaternius Universal Base Characters Standard; existing local CC0 license and source_manifest.json; no supplied animation clips",
+  "game_models": "Existing approved runtime models retained; no geometry/texture/rig replacement",
+  "cloud_processing": "None; Tripo and asset-library integrations disabled",
+  "files": {
+    "art_sources\\combat_polish\\combat_choreography.blend": {
+      "sha256": "8c315be681fcb1a0039a83618e9e02f6642dde231591a6d4ea9eedcb7bf00782",
+      "bytes": 36878353
+    },
+    "asset_staging\\combat_polish\\combat_choreography_preview.glb": {
+      "sha256": "38a15a1e5db305f785b18e705628a9346fef01732e9a4f190ef312409211cfae",
+      "bytes": 1600452
+    },
+    "assets\\characters\\animations\\combat_polish.json": {
+      "sha256": "510a2b727d1b7204fd3e7933bf2f9e904c323d695f96bad9efa11c60080e05af",
+      "bytes": 20669
+    },
+    "assets\\characters\\animations\\combat_polish.tres": {
+      "sha256": "4c1cceedb6312a1ecdcaaeb2312a8ff80cf1470506a70558a5cc28259739d15e",
+      "bytes": 63242
+    },
+    "scripts\\combat_choreography.gd": {
+      "sha256": "6065114f728bcf4379b447a7fb3d75c945d0980eb4e27871ec09a4dfea825277",
+      "bytes": 2522
+    },
+    "scripts\\combat_contact_pool.gd": {
+      "sha256": "315dc16b409223441d96da2701c4f1881ed7c5ced07fd96f5650764d857de160",
+      "bytes": 3470
+    },
+    "scripts\\combat_stroke.gd": {
+      "sha256": "ffbf98229cab0e8061c72bc971f60dbcfa651ee1acfa1b5e8208cc1928f572c7",
+      "bytes": 2787
+    },
+    "scripts\\base_character_pose.gd": {
+      "sha256": "8ad3a41b70d3c9c5c317c5e221a5e3ae7fb2215a33aa827d6c3a6878739940b5",
+      "bytes": 54371
+    },
+    "scripts\\fighter.gd": {
+      "sha256": "9334bc7ada81946632222cded109f5846c114b796a2f40c4bc2dbe24ef984135",
+      "bytes": 62988
+    },
+    "scripts\\network_manager.gd": {
+      "sha256": "032b4f82343337da83f5c7815d87c0eb95e05f48444eb4cc02f517d45f092aa3",
+      "bytes": 27382
+    },
+    "scripts\\boss_move_effects.gd": {
+      "sha256": "955cb6f27ad73ded800503cf93341db156efc6f3a476d96571cd93594f55ce58",
+      "bytes": 13570
+    },
+    "scripts\\combat_effects.gd": {
+      "sha256": "b4df78d082a4998f50fb8548d7ed2e50b8544e78e31c17da599021cd573acb48",
+      "bytes": 12575
+    },
+    "scripts\\weapon_trail.gd": {
+      "sha256": "ac527678ed04ed84e98c75d30156574b979e39691df12fd05654956221c9183a",
+      "bytes": 3932
+    },
+    "scripts\\combat_rules.gd": {
+      "sha256": "b3f799bc84da19103fb0c9c68ddec58a10ef18331310b57cb54d0bf1cb7aa98b",
+      "bytes": 8331
+    },
+    "assets\\shaders\\contact_flash.gdshader": {
+      "sha256": "9e68061d6fa21983d6f66ff586ca60479a4618f80fb36def7aca4528ad4440ac",
+      "bytes": 819
+    },
+    "assets\\shaders\\contact_sparks.gdshader": {
+      "sha256": "0a59f93be23d5c40e0b2dde4fc8567777b3c9360dc54a0a96e20c32ee9867bd9",
+      "bytes": 745
+    },
+    "assets\\shaders\\combat_energy.gdshader": {
+      "sha256": "a168a41c5599baec86d0c47f3c268ad1c974dad5d5eb4686ef90646f3716b083",
+      "bytes": 1203
+    },
+    "tools\\review_combat_polish.gd": {
+      "sha256": "cb37ad6edee300d3e5540a576bb1e7084983a1eadca6f5420e07e250231f6422",
+      "bytes": 5845
+    },
+    "tools\\review_combat_polish_gameplay.gd": {
+      "sha256": "4ab203807aa314b3ec2f57f090e93492e49a7d38f9ebd9323ee419cc325ad88c",
+      "bytes": 4436
+    },
+    "tools\\asset_pipeline\\author_combat_polish.py": {
+      "sha256": "4a0665192de42b66e59b3f506568328f7ba2b7a8b76158b508d2f0f280879fb6",
+      "bytes": 14036
+    },
+    "tools\\asset_pipeline\\export_combat_controls.py": {
+      "sha256": "a8120d1c6f355f33c13c8ce8ad100046fc5046a4b6d9d52f55a5196f4767347b",
+      "bytes": 2368
+    },
+    "tests\\reference_pose_clearance_smoke.gd": {
+      "sha256": "277c381c3e8120e071ab5e143e9eb705f3d1272121749b8d38ed09d08e9b84aa",
+      "bytes": 4995
+    },
+    "tests\\player_guard_clearance_smoke.gd": {
+      "sha256": "ee448065f6e88d1c0accc6cdbc286faa09681c67d12fb9306f82498cd3aa062b",
+      "bytes": 5991
+    },
+    "tests\\combat_followup_smoke.gd": {
+      "sha256": "10e428a30ec9439cb2a172b0119861bf7aadf4ff4133ead8f86f75ba1bf587f3",
+      "bytes": 7013
+    },
+    "tests\\arsenal_network_smoke.gd": {
+      "sha256": "6dc444092fff21aaa15c0ca550d10bd11ad4c12377c8ae32498fee67250abc22",
+      "bytes": 8366
+    },
+    "tests\\boss_move_sequence_smoke.gd": {
+      "sha256": "7614b0810658eee7139bde97c6ed95909751a4d6fd99a862a686f30dfb2ca51a",
+      "bytes": 13524
+    },
+    "tests\\special_skills_smoke.gd": {
+      "sha256": "97a4db227c12f822dbeacd6d2ef1a89288724f803e0609cfbda629af10b5c8f4",
+      "bytes": 15817
+    },
+    "tests\\network_compatibility_smoke.gd": {
+      "sha256": "e26aa52825a3ca96fb6e5eff21360907df7568a59f990d3efd0fbc61a6246491",
+      "bytes": 4512
+    },
+    "tests\\reference_arts_smoke.gd": {
+      "sha256": "13b3ad54862eac3bcd410aff52585774dbaff02ada4e464d7c643248b2e33dfc",
+      "bytes": 3500
+    },
+    "tests\\peril_windup_smoke.gd": {
+      "sha256": "b9b7b069ea80d5844bda9235b33f9b2fc632b550a716e63c0177dad1027b4652",
+      "bytes": 6165
+    },
+    "tests\\combat_polish_smoke.gd": {
+      "sha256": "22425cb0fb9e0363a098b7331e5972f3d845a7d66fa77b2e19ec515ddb8598f7",
+      "bytes": 4002
+    },
+    "tests\\combat_choreography_export_smoke.gd": {
+      "sha256": "a5d306e4ad18fc8cfef340dc45e134883fe6edca3e52a665e7134289b0cc9ccb",
+      "bytes": 1545
+    },
+    "tests\\player_rig_repair_smoke.gd": {
+      "sha256": "72f890d442843210fc0ee9ec533668cf3ae03206bb5fe12f561e958f4f15d18f",
+      "bytes": 4455
+    },
+    "tests\\player_gait_smoke.gd": {
+      "sha256": "97965a2f0aec73f7360ce56d76bd7f5711d5e409637968161f26c26a197b6b00",
+      "bytes": 4765
+    },
+    "tests\\oath_test_fixture.gd": {
+      "sha256": "7842230e7f08c9f0e61f2e26f7b72ad1f3b57709d5536afdd2fb600de8dbcdc0",
+      "bytes": 1484
+    },
+    "tools\\build_combat_polish.gd": {
+      "sha256": "3c420825acc9e345efc90bcafafa940c6ca5f9d7caca6a0ce9ae976b06ff0995",
+      "bytes": 1168
+    },
+    "tools\\package_combat_polish.py": {
+      "sha256": "2b4d38aeb0c502b6ab07f5b94a4f6635505b101d9001834edcb9d1858c0e0b1f",
+      "bytes": 15087
+    },
+    "tools\\prepare_combat_baseline.py": {
+      "sha256": "bdf6e353c9b5c0cb6cb94960c0c646075df2ec86a54330505f39fbdfef6a0442",
+      "bytes": 1425
+    },
+    "tools\\dump_combat_polish_rules.gd": {
+      "sha256": "a34081fe1cf7394980cca2d7b40ca231f549c2042539537777e0c21586511c72",
+      "bytes": 457
+    },
+    "tools\\check_combat_gallery.mjs": {
+      "sha256": "a7fa1e07eacfac8e3bb087cc9b313fe7c3e454f54035000d9c17ac27fc840f57",
+      "bytes": 2611
+    }
+  },
+  "baseline_archive_sha256": "d80e3c165485597b324b59b383488764f1ce0bc898575efdf1f5a7b1c30ff578",
+  "capture_parameters": {
+    "rng_seeds": [
+      2345,
+      5432
+    ],
+    "resolution": [
+      1280,
+      720
+    ],
+    "simulation_hz": 60,
+    "camera_and_input_frames": "identical matched harness; source hash recorded above"
+  }
+}

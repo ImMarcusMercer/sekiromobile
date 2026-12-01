@@ -1,0 +1,88 @@
+name: Mortal Blade CI-CD
+on:
+  push:
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mortal-blade-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  test-apk:
+    needs: checks
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false, lfs: true}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: '3.14'}
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: {distribution: temurin, java-version: '23'}
+      - name: Install Android platform and build tools
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-36" "build-tools;36.1.0"'
+      - name: Install verified engine and export templates
+        run: python tools/ci/install_godot.py --templates
+      - name: Configure isolated Android debug signing
+        run: python tools/ci/export.py configure-android
+      - run: python tools/ci/run.py --import-only
+      - run: python tools/ci/export.py test-apk
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MortalBlade-CI-Test-${{ github.sha }}
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            builds/ci/android/*.apk
+            builds/ci/android/*.sha256
+            builds/ci/android/build-info.json
+
+  server-build:
+    needs: checks
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false, lfs: true}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: '3.14'}
+      - run: python tools/ci/install_godot.py --templates
+      - run: python tools/ci/run.py --import-only
+      - run: python tools/ci/export.py server
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MortalBlade-Server-${{ github.sha }}
+          retention-days: 14
+          if-no-files-found: error
+          path: builds/ci/server/
+
+  deploy:
+    needs: server-build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && vars.MB_ENABLE_DEPLOY == 'true'
+    environment: multiplayer-staging
+    runs-on: [self-hosted, linux, x64, mortal-blade-deploy]
+    timeout-minutes: 25
+    concurrency:
+      group: mortal-blade-staging
+      cancel-in-progress: false
+    steps:
+      # No repository checkout or PR code runs on this dedicated deployment VM.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: MortalBlade-Server-${{ github.sha }}
+          path: ${{ runner.temp }}/mortal-blade-${{ github.sha }}
+      - name: Deploy verified commit and check readiness
+        env:
+          MB_ARTIFACT: ${{ runner.temp }}/mortal-blade-${{ github.sha }}
+          MB_COMMIT: ${{ github.sha }}
+        run: bash "$MB_ARTIFACT/deploy/deploy.sh" "$MB_ARTIFACT" "$MB_COMMIT"

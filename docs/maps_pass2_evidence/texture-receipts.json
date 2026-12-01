@@ -1,0 +1,194 @@
+{
+  "textures\\1024\\bark_ao.jpg": {
+    "sha256": "db85200687e56e1ef88b038621d60a3b0cd1355b49fed6836307eb1928c0301f",
+    "bytes": 307640
+  },
+  "textures\\1024\\bark_diff.jpg": {
+    "sha256": "ead99d69cb7d9ba8606163e8284f5bd327af9f448c06cf97f27557c9ec8ba16c",
+    "bytes": 280654
+  },
+  "textures\\1024\\bark_nor_gl.jpg": {
+    "sha256": "9c21ecb5a1d18a8c5d5adf25411adee6a686ee23a33ac57cac3ef23e8015a412",
+    "bytes": 366337
+  },
+  "textures\\1024\\bark_rough.jpg": {
+    "sha256": "b055842e9a9d94cd308092bd1fa0b54adc0f20608532c76f277a40d2aaca8332",
+    "bytes": 238327
+  },
+  "textures\\1024\\sky_cool.jpg": {
+    "sha256": "cb603d4994e43b048af4aa6bbf0915545889eaabfd1c34236209d3279d840067",
+    "bytes": 42029
+  },
+  "textures\\1024\\sky_puresky.jpg": {
+    "sha256": "d0277fa3a18f2fe3c72154a11493c6caaa157640f40fa7a5d7d6521c91e55c2b",
+    "bytes": 70509
+  },
+  "textures\\1024\\sky_warm.jpg": {
+    "sha256": "d8a579e1e01216582bbb7cc3734d0369e3b2bc000b465fcd924f18ef3f2ec62f",
+    "bytes": 41560
+  },
+  "textures\\1024\\thatch_ao.jpg": {
+    "sha256": "f945e24f6b5dfcc768f98122fc6276e70106c9177fc7485d7f7ada14cdf1f6e2",
+    "bytes": 216580
+  },
+  "textures\\1024\\thatch_diff.jpg": {
+    "sha256": "a81662e0d7b4cb66f526e29b3a11c350d4eca6fd8271479bcce4a6eed26de9ec",
+    "bytes": 206624
+  },
+  "textures\\1024\\thatch_nor_gl.jpg": {
+    "sha256": "1e6aec76180f5ef5152322313aec89247c791a0b008ef1f3acaa8614e0a33e30",
+    "bytes": 324288
+  },
+  "textures\\1024\\thatch_rough.jpg": {
+    "sha256": "d232ab329e0d01e03de9deeb2070362823515018a6050dd5b3bc952acefd424d",
+    "bytes": 133011
+  },
+  "textures\\1024\\water_nor.jpg": {
+    "sha256": "a6c74247b6577ab6a8a2e58d21898e07e69aac258951cbbd426ef9ca3efe6bdc",
+    "bytes": 117777
+  },
+  "textures\\256\\blossom_diff.png": {
+    "sha256": "b0801760d31d4b3c5b4a45ca2bf85b526146a986b8f171254433a9a2c298b817",
+    "bytes": 39414
+  },
+  "textures\\256\\blossom_nor.png": {
+    "sha256": "1f512d718e2e134cd93ffad0371df7b869dc3db963d23d4621a6e507320d3e0b",
+    "bytes": 759
+  },
+  "textures\\256\\blossom_rough.png": {
+    "sha256": "953d4f0562ec725b0c43e85605fe6df09c91402cf1cd27221a9e7fdadcd49e86",
+    "bytes": 6918
+  },
+  "textures\\256\\maple_diff.png": {
+    "sha256": "e9c7e3cf1562a72ad0cc0aaaab789ae1b59bbfc3a28da0725ef16bee9de86d76",
+    "bytes": 50749
+  },
+  "textures\\256\\maple_nor.png": {
+    "sha256": "1f512d718e2e134cd93ffad0371df7b869dc3db963d23d4621a6e507320d3e0b",
+    "bytes": 759
+  },
+  "textures\\256\\maple_rough.png": {
+    "sha256": "1dc7217bf06ffde8448b1383bd5610990d8406cdcd255463311e3f2f4105490a",
+    "bytes": 9934
+  },
+  "textures\\256\\pine_diff.png": {
+    "sha256": "97d76b62aeab95324c817de8956febab422daf7f886166b20195bbe4792aa5d6",
+    "bytes": 70258
+  },
+  "textures\\256\\pine_nor.png": {
+    "sha256": "4cdbb5d53fa3daf6e9bac324a943baab0d3fe89c3cb15bfff827a98da66bd10c",
+    "bytes": 108614
+  },
+  "textures\\256\\pine_rough.png": {
+    "sha256": "869e8371066874e4cc18ab6dd7497527f4aa64aa7d13ae7146931e20fea38b3b",
+    "bytes": 40640
+  },
+  "textures\\256\\susuki_diff.png": {
+    "sha256": "6e066ea5cd7ea3362f2959887798c3529aa321d1d0f40844b3f4490399868846",
+    "bytes": 62238
+  },
+  "textures\\256\\susuki_nor.png": {
+    "sha256": "1f512d718e2e134cd93ffad0371df7b869dc3db963d23d4621a6e507320d3e0b",
+    "bytes": 759
+  },
+  "textures\\256\\susuki_rough.png": {
+    "sha256": "a0e606060b859a251f04ab8a55792e2f729895d3493c8ad6e45828a7ae3b727c",
+    "bytes": 15287
+  },
+  "textures\\512\\bark_ao.jpg": {
+    "sha256": "bc4097a8fec022532925511c338296c322a9ddd33eb2f0e4b304896f04800884",
+    "bytes": 90419
+  },
+  "textures\\512\\bark_diff.jpg": {
+    "sha256": "9e761135b87fdc97774a97fc2b43d1263146328cebe0a2b98d213120088a6450",
+    "bytes": 63445
+  },
+  "textures\\512\\bark_nor_gl.jpg": {
+    "sha256": "f693c38549eb37fbfe535587e920cc9b935d89427198442a6280b0ce43167977",
+    "bytes": 108486
+  },
+  "textures\\512\\bark_rough.jpg": {
+    "sha256": "8eaee3f86db89076817827e5105b188b57a27ca572f8466ad0ad8091b50eda20",
+    "bytes": 53916
+  },
+  "textures\\512\\blossom_diff.png": {
+    "sha256": "71bb8b499422c59b02368d99f73e3d24bbf921ea46dc29ee78fb6ee6a52c3d20",
+    "bytes": 12616
+  },
+  "textures\\512\\blossom_nor.png": {
+    "sha256": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+    "bytes": 1879
+  },
+  "textures\\512\\blossom_rough.png": {
+    "sha256": "a63677be395d17e37a23b9517de12a3eba092165e193f2e7f7e80d2b262c06ce",
+    "bytes": 5757
+  },
+  "textures\\512\\maple_diff.png": {
+    "sha256": "6f7b7d918b4db2f6b9c08720dd7a095cbe6ec9f8cf9e51fa41702b2482f745ab",
+    "bytes": 16359
+  },
+  "textures\\512\\maple_nor.png": {
+    "sha256": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+    "bytes": 1879
+  },
+  "textures\\512\\maple_rough.png": {
+    "sha256": "783bf9be111e2974ee4d0914fdcc8e9b4e5c2588523e3c6e49c03a275cca9744",
+    "bytes": 8619
+  },
+  "textures\\512\\pine_diff.png": {
+    "sha256": "286cb76b08b81b6ce2c68e69c2ff39b8bfe4a5815e3ef2d117680aa10c6b61df",
+    "bytes": 234410
+  },
+  "textures\\512\\pine_nor.png": {
+    "sha256": "fd4bbe6f2f70be7968395696b5a83cdb487cac2216cbe06943ef425eebb12fef",
+    "bytes": 355923
+  },
+  "textures\\512\\pine_rough.png": {
+    "sha256": "3f0dd06f6b1e8269d7fa22d77e63cbd26ceb369c5810678e19181d18ec41aca1",
+    "bytes": 115970
+  },
+  "textures\\512\\sky_cool.jpg": {
+    "sha256": "880e2f29c64bb055cf0f7f05a6ba963d48df3346e562d8ed6409767809ac1134",
+    "bytes": 16298
+  },
+  "textures\\512\\sky_puresky.jpg": {
+    "sha256": "9cd567c27ddb8dfcd7b65bb2a1580c5d30d3b22502914a59dc569f6c32645757",
+    "bytes": 24617
+  },
+  "textures\\512\\sky_warm.jpg": {
+    "sha256": "81d16797a7a20dad805c43a3f17f34e2067172f652e1b1bb97e0acefc94c7e24",
+    "bytes": 15931
+  },
+  "textures\\512\\susuki_diff.png": {
+    "sha256": "dc4595649a961fb52f1ddd668c0bd56c7a6158df82477b340e39f537645de766",
+    "bytes": 35925
+  },
+  "textures\\512\\susuki_nor.png": {
+    "sha256": "76944f0bc81a92b281cd35587ae86667b41849efc89093db9fa79cc271e8edfd",
+    "bytes": 1879
+  },
+  "textures\\512\\susuki_rough.png": {
+    "sha256": "c20f1a6f7430199b488dbb2fc188d9c9a76116e4bfd7200029267cc8be5b6e9a",
+    "bytes": 11884
+  },
+  "textures\\512\\thatch_ao.jpg": {
+    "sha256": "79496f1d764c405d33e8856f731a17a14f7a6b101aba2cefb64eef55ac618ab7",
+    "bytes": 44797
+  },
+  "textures\\512\\thatch_diff.jpg": {
+    "sha256": "287d8c8e416b7311f58b1af4c35becf102bd4cf23be713a923a5a61b5a7055dc",
+    "bytes": 45014
+  },
+  "textures\\512\\thatch_nor_gl.jpg": {
+    "sha256": "002ac97dbc99e0e584670476e00c66487a3dc60cca4e92243e3e90af5a63fe75",
+    "bytes": 48641
+  },
+  "textures\\512\\thatch_rough.jpg": {
+    "sha256": "671933bd74933feb30d0984062e28495345d1f094a0e9fefa5c71ed11b78b8e8",
+    "bytes": 31161
+  },
+  "textures\\512\\water_nor.jpg": {
+    "sha256": "2515fe36139ecd2abf11465c96460a00defdadd6ec9e86bc345c2c36bbf665c8",
+    "bytes": 42467
+  }
+}

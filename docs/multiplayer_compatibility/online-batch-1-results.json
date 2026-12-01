@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Asia/Manila",
+  "contract": "mortal-blade-online-stream-10",
+  "fingerprint": "73ff0317ac84f71f2858d9dfe3e7e2762e53ebaf71e46e857c207f4e283095cb",
+  "backend": {
+    "passed": true,
+    "nakama": "3.42.0",
+    "postgres": "postgres (PostgreSQL) 17.5",
+    "archive_sha256": "79384b422fd1991d3d83985684579ad046d904c143ebda784f35dfe3e14068ae",
+    "topology": "loopback isolated native services",
+    "internet_test": false,
+    "godot_log": "builds\\online\\run-b264b90a31\\godot.log"
+  },
+  "checks": [
+    {
+      "name": "online-stream",
+      "passed": true,
+      "log": "logs/online-stream.txt"
+    },
+    {
+      "name": "online-latency-model",
+      "passed": true,
+      "log": "logs/online-latency-model.txt"
+    },
+    {
+      "name": "online-authority",
+      "passed": true,
+      "log": "logs/online-authority.txt"
+    },
+    {
+      "name": "online-compatibility",
+      "passed": true,
+      "log": "logs/online-compatibility.txt"
+    },
+    {
+      "name": "online-persistent-server",
+      "passed": true,
+      "log": "logs/online-persistent-server.txt"
+    },
+    {
+      "name": "online-backend",
+      "passed": true,
+      "log": "logs/online-backend.txt"
+    },
+    {
+      "name": "online-transport-dedicated_full.txt",
+      "passed": true,
+      "log": "logs/online-transport-dedicated_full.txt.txt"
+    },
+    {
+      "name": "online-transport-dedicated_guest1.txt",
+      "passed": true,
+      "log": "logs/online-transport-dedicated_guest1.txt.txt"
+    },
+    {
+      "name": "online-transport-dedicated_guest2.txt",
+      "passed": true,
+      "log": "logs/online-transport-dedicated_guest2.txt.txt"
+    },
+    {
+      "name": "online-transport-dedicated_host.txt",
+      "passed": true,
+      "log": "logs/online-transport-dedicated_host.txt.txt"
+    },
+    {
+      "name": "online-transport-dedicated_mismatch.txt",
+      "passed": true,
+      "log": "logs/online-transport-dedicated_mismatch.txt.txt"
+    },
+    {
+      "name": "online-transport-host_disconnect.txt",
+      "passed": true,
+      "log": "logs/online-transport-host_disconnect.txt.txt"
+    },
+    {
+      "name": "online-transport-phone_host_topology_full.txt",
+      "passed": true,
+      "log": "logs/online-transport-phone_host_topology_full.txt.txt"
+    },
+    {
+      "name": "online-transport-phone_host_topology_guest1.txt",
+      "passed": true,
+      "log": "logs/online-transport-phone_host_topology_guest1.txt.txt"
+    },
+    {
+      "name": "online-transport-phone_host_topology_host.txt",
+      "passed": true,
+      "log": "logs/online-transport-phone_host_topology_host.txt.txt"
+    },
+    {
+      "name": "online-transport-phone_host_topology_mismatch.txt",
+      "passed": true,
+      "log": "logs/online-transport-phone_host_topology_mismatch.txt.txt"
+    },
+    {
+      "name": "online-transport-unit.txt",
+      "passed": true,
+      "log": "logs/online-transport-unit.txt.txt"
+    },
+    {
+      "name": "online-transport-unreachable.txt",
+      "passed": true,
+      "log": "logs/online-transport-unreachable.txt.txt"
+    },
+    {
+      "name": "online-controls-3-client0.log",
+      "passed": true,
+      "log": "logs/online-controls-3-client0.log.txt"
+    },
+    {
+      "name": "online-controls-3-server.log",
+      "passed": true,
+      "log": "logs/online-controls-3-server.log.txt"
+    },
+    {
+      "name": "online-deathblow-3-client0.log",
+      "passed": true,
+      "log": "logs/online-deathblow-3-client0.log.txt"
+    },
+    {
+      "name": "online-deathblow-3-server.log",
+      "passed": true,
+      "log": "logs/online-deathblow-3-server.log.txt"
+    },
+    {
+      "name": "online-deathblow-4-client0.log",
+      "passed": true,
+      "log": "logs/online-deathblow-4-client0.log.txt"
+    },
+    {
+      "name": "online-deathblow-4-client1.log",
+      "passed": true,
+      "log": "logs/online-deathblow-4-client1.log.txt"
+    },
+    {
+      "name": "online-deathblow-4-server.log",
+      "passed": true,
+      "log": "logs/online-deathblow-4-server.log.txt"
+    },
+    {
+      "name": "online-menu-3-client0.log",
+      "passed": true,
+      "log": "logs/online-menu-3-client0.log.txt"
+    },
+    {
+      "name": "online-menu-3-server.log",
+      "passed": true,
+      "log": "logs/online-menu-3-server.log.txt"
+    },
+    {
+      "name": "online-dedicated-4-client0.log",
+      "passed": true,
+      "log": "logs/online-dedicated-4-client0.log.txt"
+    },
+    {
+      "name": "online-dedicated-4-client1.log",
+      "passed": true,
+      "log": "logs/online-dedicated-4-client1.log.txt"
+    },
+    {
+      "name": "online-dedicated-4-server.log",
+      "passed": true,
+      "log": "logs/online-dedicated-4-server.log.txt"
+    }
+  ],
+  "check_count": 30,
+  "scope": "Native local backend, loopback ENet, deterministic in-process impairment and latency models",
+  "wan_tested": false,
+  "android_tested_this_batch": false,
+  "docker_execution_tested": false,
+  "apk_rebuilt": false,
+  "public_modes_enabled": false
+}
