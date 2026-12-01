@@ -32,3 +32,9 @@ The AAB verifier uses preset-derived version information and an independently su
 * Lab screenshots, five measured merge-to-live deployments, rollback timings, final report and release tag.
 
 Repository implementation is ready for review and setup following [CI_CD.md](CI_CD.md). Deployment remains opt-in and no external service or repository setting was modified.
+
+## 2 December 2026: first hosted run and export-path correction
+
+GitHub run `46687628813`, merge commit `fc9ef2a7bef1d2c8d4a2b833570de0c1a961f46c`, passed `checks / test`. Both build jobs reached export after successful tool installation and import, then failed because templates were installed under capitalized `Godot/` while Linux Godot requested lowercase `godot/`. The Android settings helper had the same capitalization error in its config path.
+
+The installer and Android configuration now share platform-aware path resolution: Linux uses lowercase `godot` and respects XDG overrides; Windows retains `Godot`. Required template presence is checked after extraction. Four new cross-platform path regressions pass locally; the full infrastructure suite has 10 passed and 3 Linux-only skips on Windows. Actions lint and diff checks pass. Export logs are retained even after a build failure. The corrected exports still need a new hosted run; the first run is not successful deployment evidence.
