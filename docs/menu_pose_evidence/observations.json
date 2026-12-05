@@ -1,0 +1,120 @@
+{
+  "capture": "Godot GL Compatibility desktop; static allocator only, not GPU/RSS or phone performance",
+  "observations": [
+    {
+      "character": "original",
+      "grip_errors": {
+        "r": 4.9712742e-07,
+        "l": 3.0392525e-07
+      },
+      "foot_errors": {
+        "l": 9.1493615e-07,
+        "r": 6.3149992e-07
+      },
+      "memory_static_bytes": 78749093
+    },
+    {
+      "character": "original",
+      "preset": "low",
+      "static_pose": true,
+      "grip_errors": {
+        "r": 4.1295309e-07,
+        "l": 2.4257332e-07
+      },
+      "foot_errors": {
+        "l": 6.6171896e-07,
+        "r": 7.8454298e-07
+      },
+      "preview_pixels": "(343, 219)",
+      "memory_static_bytes": 78751093
+    },
+    {
+      "character": "original",
+      "preset": "medium",
+      "static_pose": false,
+      "grip_errors": {
+        "r": 4.1295309e-07,
+        "l": 2.4257332e-07
+      },
+      "foot_errors": {
+        "l": 6.6171896e-07,
+        "r": 7.8454298e-07
+      },
+      "preview_pixels": "(686, 439)",
+      "memory_static_bytes": 78753089
+    },
+    {
+      "character": "original",
+      "preset": "high",
+      "static_pose": false,
+      "grip_errors": {
+        "r": 2.6656008e-07,
+        "l": 5.960464e-08
+      },
+      "foot_errors": {
+        "l": 9.7086524e-07,
+        "r": 6.1960884e-07
+      },
+      "preview_pixels": "(686, 439)",
+      "memory_static_bytes": 78755109
+    },
+    {
+      "character": "samurai",
+      "grip_errors": {
+        "r": 1.2287812e-07,
+        "l": 2.5680197e-07
+      },
+      "foot_errors": {
+        "l": 6.4489501e-07,
+        "r": 8.1071084e-07
+      },
+      "memory_static_bytes": 79118415
+    },
+    {
+      "character": "samurai",
+      "preset": "low",
+      "static_pose": true,
+      "grip_errors": {
+        "r": 6.664002e-08,
+        "l": 1.2731557e-07
+      },
+      "foot_errors": {
+        "l": 6.6171896e-07,
+        "r": 7.8454298e-07
+      },
+      "preview_pixels": "(343, 219)",
+      "memory_static_bytes": 79120147
+    },
+    {
+      "character": "samurai",
+      "preset": "medium",
+      "static_pose": false,
+      "grip_errors": {
+        "r": 2.3276358e-07,
+        "l": 3.2098083e-07
+      },
+      "foot_errors": {
+        "l": 7.5629816e-07,
+        "r": 7.7313911e-07
+      },
+      "preview_pixels": "(686, 439)",
+      "memory_static_bytes": 79122239
+    },
+    {
+      "character": "samurai",
+      "preset": "high",
+      "static_pose": false,
+      "grip_errors": {
+        "r": 2.9200194e-07,
+        "l": 1.0430813e-07
+      },
+      "foot_errors": {
+        "l": 9.4865527e-07,
+        "r": 5.0576216e-07
+      },
+      "preview_pixels": "(686, 439)",
+      "memory_static_bytes": 79124235
+    }
+  ],
+  "physical_android": "PENDING"
+}

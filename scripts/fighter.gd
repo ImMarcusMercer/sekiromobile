@@ -43,6 +43,8 @@ var art_preparing := false
 var prone_left := 0.0
 var prone_waiting := false
 var roll_recovery_left := 0.0
+var roll_clock_manual := false
+var roll_previous_clock := AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
 var roll_elapsed := 0.0
 var roll_direction := Vector3.ZERO
 var roll_start_heading := 0.0
@@ -844,6 +846,10 @@ func step_boss_posture_recovery(delta: float) -> void:
 		journal.record("boss_posture_recovery_complete",{"recovered":previous-posture})
 
 func think(delta: float) -> void:
+	if bool(get_meta("guided_training",false)):
+		if move_sequence != null: move_sequence.step(delta)
+		move_axis = Vector2.ZERO
+		return
 	if try_boss_posture_recovery(): return
 	if GamePreferences.current().data.get("advanced_enemy_ai", true):
 		if enemy_ai == null:
@@ -857,6 +863,7 @@ func think(delta: float) -> void:
 	EnemyBrain.step(self, delta)
 
 func clear_actions() -> void:
+	restore_roll_clock()
 	oath_hovering = false
 	initiative.committed_serial = -1
 	initiative.committed_generation = -1
@@ -1119,9 +1126,17 @@ func start_floor_roll(input_direction: Vector2) -> bool:
 	visual.rotation = Vector3(starting.x,roll_start_heading,starting.z)
 	var roll_clip := "arsenal/prone_roll_"+variant if floor_variant.is_empty() else "arsenal/peril_roll_"+floor_variant+"_"+variant
 	anim_player.play(roll_clip,.02)
+	roll_previous_clock = anim_player.callback_mode_process
+	roll_clock_manual = true
+	anim_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	anim_player.advance(0)
 	dash_cooldown = CombatRules.DASH_COOLDOWN
 	journal.record("prone_roll_begin",{"direction":roll_direction,"variant":variant})
 	return true
+
+func restore_roll_clock() -> void:
+	if roll_clock_manual and is_instance_valid(anim_player): anim_player.callback_mode_process = roll_previous_clock
+	roll_clock_manual = false
 
 func step_floor_recovery(delta: float) -> void:
 	combat_quiet_time = 0
@@ -1133,6 +1148,9 @@ func step_floor_recovery(delta: float) -> void:
 		roll_elapsed += delta
 		roll_recovery_left = maxf(0,roll_recovery_left-delta)
 		reaction_left = roll_recovery_left
+		# One physics clock owns both recovery and the displayed clip. Render
+		# cadence must not truncate the final stand-up frames.
+		anim_player.seek(minf(roll_elapsed,PlayerArsenal.ROLL_DURATION),true)
 		var align := smoothstep(0.0,.12,roll_elapsed)
 		var return_facing := smoothstep(.60,PlayerArsenal.ROLL_DURATION,roll_elapsed)
 		visual.rotation.y = lerp_angle(lerp_angle(roll_start_heading,roll_body_heading,align),roll_start_heading,return_facing)
@@ -1140,6 +1158,7 @@ func step_floor_recovery(delta: float) -> void:
 			velocity.x = roll_direction.x*3.0; velocity.z = roll_direction.z*3.0
 		move_and_slide()
 		if roll_recovery_left <= 0:
+			restore_roll_clock()
 			if posture_reset_pending: finish_posture_recovery()
 			visual.rotation.x = 0; visual.rotation.z = 0; visual.position.y = 0
 			visual.rotation_order = EULER_ORDER_YXZ
@@ -1147,6 +1166,8 @@ func step_floor_recovery(delta: float) -> void:
 			# The completed roll stores a full turn (2 PI). Blending that scalar
 			# into idle would twist the newly upright character another half turn.
 			anim_player.play("idle",0.0)
+			anim_player.advance(0)
+			base_character.pose_driver.reset_blend()
 			journal.record("prone_roll_end",{})
 		return
 	prone_left = maxf(0,prone_left-delta)
@@ -1319,16 +1340,33 @@ func finish_posture_recovery() -> void:
 	journal.record("posture_recovery_reset",{})
 
 func receive_attack(damage: Dictionary, kind: String = "light", attacker: Fighter = null) -> String:
+	var hearts_before := hearts
+	var rolling := roll_recovery_left > 0
+	var saved_roll := {"left":roll_recovery_left,"elapsed":roll_elapsed,"direction":roll_direction,"heading":roll_start_heading,"body_heading":roll_body_heading,"clock":roll_previous_clock,"rotation":visual.rotation} if rolling else {}
 	var was_down := prone_waiting or prone_left > 0 or roll_recovery_left > 0
 	var fallen_variant := floor_variant
 	var falling := prone_left
 	var clip := str(anim_player.current_animation)
 	var clip_time := anim_player.current_animation_position
 	var result := receive_attack_internal(damage,kind,attacker)
+	var new_knockdown: bool = kind in ["father_backstab","lightning"] or (is_instance_valid(attacker) and not attacker.is_player and damage.hp > 0 and CombatRules.enemy_peril_health(kind) != Vector2.ZERO)
+	if rolling and hearts == hearts_before and hp > 0 and not combat_locked and result == "HIT" and not new_knockdown:
+		# Ordinary damage still lands, but must not replace a half-finished roll
+		# with a fresh prone hold. A new perilous knockdown can interrupt it.
+		floor_variant = fallen_variant; prone_left = 0; prone_waiting = false
+		roll_recovery_left = saved_roll.left; roll_elapsed = saved_roll.elapsed
+		roll_direction = saved_roll.direction; roll_start_heading = saved_roll.heading; roll_body_heading = saved_roll.body_heading
+		stagger_left = 0; special_hit_left = 0; reaction_left = roll_recovery_left
+		roll_previous_clock = saved_roll.clock; roll_clock_manual = true
+		anim_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+		visual.rotation_order = EULER_ORDER_YZX; visual.rotation = saved_roll.rotation
+		anim_player.play(clip,0); anim_player.seek(roll_elapsed,true)
+		if posture >= max_posture: posture_reset_pending = true
+		return result
 	if not is_player and ai_style!="training": initiative.defended(result)
 	# Further hits deal their normal damage, but must not reset a downed player
-	# upright through the generic hit/stagger animation. A hit interrupts a roll.
-	if was_down and hp > 0 and hearts > 0 and not combat_locked and result not in ["DODGE","SEALED"]:
+	# upright through the generic hit/stagger animation.
+	if was_down and hp > 0 and hearts == hearts_before and hearts > 0 and not combat_locked and result not in ["DODGE","SEALED"]:
 		floor_variant = fallen_variant
 		prone_waiting = true; prone_left = falling; roll_recovery_left = 0
 		reaction_left = maxf(.10,falling)
@@ -1505,6 +1543,10 @@ func deathblow_available() -> bool:
 
 func lose_heart() -> void:
 	if combat_locked or hearts <= 0: return
+	if hp > 0:
+		journal.record("heart_loss_rejected",{"reason":"vitality_remaining","hp":hp,"posture":posture})
+		return
+	journal.record("heart_lost",{"reason":"vitality_depleted","hearts_before":hearts})
 	if lightning!=null: lightning.reset()
 	posture_reset_pending = false
 	clear_actions()

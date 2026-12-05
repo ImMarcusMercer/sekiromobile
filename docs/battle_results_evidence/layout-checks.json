@@ -1,0 +1,87 @@
+[
+	{
+		"capture": "campaign-victory",
+		"passed": true,
+		"viewport": "(1280, 720)"
+	},
+	{
+		"capture": "battle-details",
+		"passed": true,
+		"viewport": "(1280, 720)"
+	},
+	{
+		"capture": "campaign-defeat",
+		"passed": true,
+		"viewport": "(1280, 720)"
+	},
+	{
+		"capture": "reflection-victory",
+		"passed": true,
+		"viewport": "(1280, 720)"
+	},
+	{
+		"capture": "reflection-defeat",
+		"passed": true,
+		"viewport": "(1280, 720)"
+	},
+	{
+		"capture": "demo-defeat",
+		"passed": true,
+		"viewport": "(1280, 720)"
+	},
+	{
+		"capture": "mobile-960x540",
+		"passed": true,
+		"viewport": "(960, 540)"
+	},
+	{
+		"capture": "mobile-1280x720",
+		"passed": true,
+		"viewport": "(1280, 720)"
+	},
+	{
+		"capture": "mobile-1920x1080",
+		"passed": true,
+		"viewport": "(1920, 1080)"
+	},
+	{
+		"capture": "mobile-1920x1200",
+		"passed": true,
+		"viewport": "(1920, 1200)"
+	},
+	{
+		"capture": "mobile-2400x1080",
+		"passed": true,
+		"viewport": "(2400, 1080)"
+	},
+	{
+		"capture": "mobile-2340x1080",
+		"passed": true,
+		"viewport": "(2340, 1080)"
+	},
+	{
+		"capture": "quality-low",
+		"passed": true,
+		"viewport": "(1280, 720)"
+	},
+	{
+		"capture": "quality-medium",
+		"passed": true,
+		"viewport": "(1280, 720)"
+	},
+	{
+		"capture": "quality-high",
+		"passed": true,
+		"viewport": "(1280, 720)"
+	},
+	{
+		"capture": "campaign-complete",
+		"passed": true,
+		"viewport": "(1280, 720)"
+	},
+	{
+		"capture": "trial-round",
+		"passed": true,
+		"viewport": "(1280, 720)"
+	}
+]

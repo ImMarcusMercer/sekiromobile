@@ -21,7 +21,7 @@ func tick(delta: float) -> void:
 	if foe.deathblow_available() and distance<2.8 and actor.journal.can_act(actor):
 		# Headless harness converts an earned execution opportunity through the
 		# same heart owner; cinematic staging is outside this duel evaluation.
-		foe.journal.record("evaluation_deathblow",{}); foe.lose_heart(); return
+		foe.journal.record("evaluation_deathblow",{}); foe.hp = 0; foe.lose_heart(); return
 	history.append({"at":now,"attacking":foe.attack_left>0,"done":foe.attack_done,"impact":foe.attack_impact_left,"kind":foe.attack_kind,"serial":foe.attack_serial})
 	while history.size()>20: history.pop_front()
 	var seen := {}

@@ -185,6 +185,18 @@ func check() -> void:
 			if deathblow_test: assert(paired_seen, "Paired execution locks must replicate before result")
 			var world := network.practice_world
 			assert(not world.result.is_empty())
+			if DisplayServer.get_name() != "headless":
+				var result_view = world.get_node_or_null("PracticeView")
+				assert(result_view != null)
+				if not result_view.battle_results.visible: result_view.show_battle_result()
+				assert(result_view.battle_results.snapshot.title in ["VICTORY","DEFEATED","DRAW"])
+				assert(result_view.battle_results.snapshot.stats.size() == 1)
+				assert(result_view.battle_results.snapshot.get("rewards",[]).is_empty())
+				assert(not result_view.input_enabled)
+				if OS.has_environment("MB_TEST_SCREENSHOTS"):
+					await create_timer(1.0).timeout
+					await process_frame; await RenderingServer.frame_post_draw
+					root.get_texture().get_image().save_png(OS.get_environment("MB_TEST_SCREENSHOTS")+"/pvp-"+("defeat" if host else "victory")+".png")
 			for presentation in world.presentation_roots.values():
 				assert(presentation.position == Vector3.ZERO, "Final state clears interpolation offsets")
 			assert(world.motion_buffer.frames.is_empty())

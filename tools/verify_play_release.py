@@ -25,8 +25,8 @@ def main():
     manifest=run('manifest.xml',str(JAVA),'-jar',str(jar),'dump','manifest','--bundle='+str(bundle),'--module=base')
     xml=ET.fromstring(manifest)
     assert xml.attrib['package']==info['package']=='com.marcus.mortalblade'
-    assert int(xml.attrib[ANDROID+'versionCode'])==info['version_code']==14
-    assert xml.attrib[ANDROID+'versionName']==info['version']=='1.9.0'
+    assert int(xml.attrib[ANDROID+'versionCode'])==info['version_code']
+    assert xml.attrib[ANDROID+'versionName']==info['version']
     app=xml.find('application');sdk=xml.find('uses-sdk')
     assert app is not None and app.get(ANDROID+'debuggable','false')!='true'
     assert sdk.get(ANDROID+'minSdkVersion')=='24' and sdk.get(ANDROID+'targetSdkVersion')=='36'
@@ -69,7 +69,8 @@ def main():
             'lightning_state':['lightning_caught','lightning_return','lightning_landed_unreturned','lightning_shock'],
             'fighter':['ENEMY_BLOCK_PROTECTION','oath_hovering','lightning'],
             'oath_equipment':['StormlockSidearm','gun_muzzle'],
-            'game_session':['is_debug_build','boss_asset_testing','start_sandbox'],
+            'game_session':['is_debug_build','boss_asset_testing','start_sandbox','demo_mode_available','start_demo','ERR_UNAUTHORIZED'],
+            'ui/results/battle_results':['BATTLE ANALYSIS','Battle Details','REWARDS EARNED'],
         }.items():
             data=tokens(script)
             for literal in literals:assert includes(data,literal),(script,literal)
@@ -105,7 +106,7 @@ def main():
     report={**info,'bundletool_validation':'PASS','archive_crc':'PASS','manifest_release':'PASS','upload_certificate_sha256':signer,
             'certificate_continuity':'MATCH previous Play bundle','release_engine_libraries':'MATCH official release template',
             'native_libs':libs,'compiled_latest_combat':'PASS','latest_sidearm_and_audio':'PRESENT',
-            'dev_and_free_mode':'UNAVAILABLE by release engine and no test feature; code gate retained',
+            'dev_demo_and_free_mode':'UNAVAILABLE by release engine and no test feature; guarded entry points and menu gates retained',
             'excluded_source_research_keys_and_black_wolf':'ABSENT','device_boot':'NOT TESTED','play_upload':'NOT PERFORMED'}
     (OUT/(prefix+'-verification.json')).write_text(json.dumps(report,indent=2),encoding='utf-8')
     paths=[ROOT/'project.godot',ROOT/'export_presets.cfg']+list((ROOT/'scripts').rglob('*.gd'))

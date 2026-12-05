@@ -1,0 +1,100 @@
+[
+  {
+    "name": "combat_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 7.314
+  },
+  {
+    "name": "campaign_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 20.595
+  },
+  {
+    "name": "combat_authority_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 3.941
+  },
+  {
+    "name": "arsenal_network_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 10.442
+  },
+  {
+    "name": "sweep_counter_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 4.051
+  },
+  {
+    "name": "boss_reference_pressure_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 3.685
+  },
+  {
+    "name": "oath_storm_gun_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 26.495
+  },
+  {
+    "name": "enemy_block_protection_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 3.309
+  },
+  {
+    "name": "online_transport_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 5.15
+  },
+  {
+    "name": "menu_overhaul_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 7.849
+  },
+  {
+    "name": "menu_layout_overhaul",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 14.354
+  },
+  {
+    "name": "store_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 2.841
+  },
+  {
+    "name": "menu_rotation_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 4.595
+  },
+  {
+    "name": "online_menu_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 3.483
+  }
+]

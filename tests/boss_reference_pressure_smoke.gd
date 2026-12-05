@@ -39,7 +39,7 @@ func run() -> void:
 		reset(); var dt: float = 1.0/hz
 		assert(BossMovesets.encounter_phase(enemy)==1 and BossMovesets.phase(enemy)==1)
 		assert(not enemy.move_sequence.available("oath_standard_of_ruin"))
-		enemy.lose_heart(); enemy.clear_actions() # Execution cleanup must not lose the queued transition.
+		enemy.hp = 0; enemy.lose_heart(); enemy.clear_actions() # Execution cleanup must not lose the queued transition.
 		enemy.combat_locked = true; enemy.simulate_step(dt); assert(enemy.oath_phase_pending==2)
 		enemy.combat_locked = false; enemy.simulate_step(dt)
 		assert(BossMovesets.encounter_phase(enemy)==2 and enemy.phase_transition_left>0)
@@ -47,7 +47,7 @@ func run() -> void:
 		assert(not enemy.move_sequence.available("oath_storm_spear_verdict"))
 		for tick in range(hz*2): enemy.simulate_step(dt)
 		assert(enemy.phase_transition_left==0 and enemy.get_node("OathEquipment").mode=="polearm")
-		enemy.lose_heart(); enemy.clear_actions(); enemy.simulate_step(dt)
+		enemy.hp = 0; enemy.lose_heart(); enemy.clear_actions(); enemy.simulate_step(dt)
 		assert(BossMovesets.encounter_phase(enemy)==3 and enemy.anim_player.current_animation=="oath/storm_awaken")
 		for tick in range(hz*2): enemy.simulate_step(dt)
 		player.position.z = -5

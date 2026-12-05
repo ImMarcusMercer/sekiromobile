@@ -1,0 +1,12 @@
+[
+  {
+    "role": "host",
+    "passed": true,
+    "exit_code": 0
+  },
+  {
+    "role": "client",
+    "passed": true,
+    "exit_code": 0
+  }
+]

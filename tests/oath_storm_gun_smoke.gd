@@ -71,7 +71,7 @@ func run() -> void:
 		assert(player.is_on_floor() and not player.lightning.charged and player.hp==400 and player.lightning.shock_left>0)
 		for tick in range(hz*3+1): player.lightning.step(1.0/hz)
 		assert(player.posture==0 and player.stagger_left==0 and player.lightning.shock_left==0)
-		await reset_pair(); await jump_and_catch(); player.lose_heart()
+		await reset_pair(); await jump_and_catch(); player.hp = 0; player.lose_heart()
 		assert(not player.lightning.charged and player.lightning.shock_left==0 and player.hp==1000)
 		print("PASS ",hz,"Hz ground damage, guard/dash bypass, airborne capture, one attack return, exact shock lock, landing punishment, posture recovery and heart cleanup")
 		await reset_pair(); enemy.hearts = 1; enemy.ai_attack_step = 5; enemy.move_sequence.special_ticket = 5

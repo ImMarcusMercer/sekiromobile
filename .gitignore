@@ -19,6 +19,9 @@
 
 # Downloaded originals and duplicate asset staging files.
 /Downloads/
+# Downloaded GitHub Actions artifacts and unfinished browser transfers.
+/github cicd/
+*.crdownload
 
 # Local raw/research models; keep only game-used GLBs under assets tracked.
 /samurai.glb
@@ -150,3 +153,5 @@ Desktop.ini
 
 /docs/combat_revision_evidence/*.avi
 /docs/combat_revision_evidence/*.wav
+# Editable cinematic sources and inspection bakes are delivered separately.
+/art_sources/menu_cinematic/

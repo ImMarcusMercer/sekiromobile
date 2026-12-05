@@ -3,9 +3,10 @@ extends VBoxContainer
 
 var section := ""
 var list: VBoxContainer
+var full_screen := false
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(420, 240)
+	custom_minimum_size = Vector2.ZERO if full_screen else Vector2(420, 240)
 	if not GamePreferences.current().binding_finished.is_connected(build): GamePreferences.current().binding_finished.connect(build)
 	build()
 
@@ -17,7 +18,7 @@ func button(text: String, action: Callable, icon := "settings") -> Button:
 	control.add_theme_constant_override("icon_max_width", 22)
 	control.add_theme_constant_override("h_separation", 12)
 	control.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	control.custom_minimum_size = Vector2(390, 46)
+	control.custom_minimum_size = Vector2(0 if full_screen else 390, 48)
 	list.add_child(control)
 	control.pressed.connect(action)
 	return control
@@ -26,7 +27,7 @@ func label(text: String) -> Label:
 	var control := Label.new()
 	control.text = text
 	control.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	control.custom_minimum_size.x = 390
+	control.custom_minimum_size.x = 0 if full_screen else 390
 	control.add_theme_font_size_override("font_size", 18)
 	list.add_child(control)
 	return control
@@ -43,7 +44,7 @@ func toggle(key: String, caption: String) -> void:
 func slider(key: String, caption: String, minimum: float, maximum: float, step: float) -> void:
 	var title := label("%s: %.2f" % [caption, float(GamePreferences.current().data[key])])
 	var control := HSlider.new()
-	control.custom_minimum_size = Vector2(390, 28)
+	control.custom_minimum_size = Vector2(0 if full_screen else 390, 44)
 	control.min_value = minimum
 	control.max_value = maximum
 	control.step = step
@@ -57,7 +58,7 @@ func slider(key: String, caption: String, minimum: float, maximum: float, step: 
 	)
 
 func open_section(id: String) -> void:
-	section = id
+	section = "controls" if id == "bindings" else id
 	build()
 
 func navigate_back() -> bool:
@@ -69,17 +70,37 @@ func open_mapping() -> void:
 	get_tree().root.add_child(ButtonMappingEditor.new())
 
 func build() -> void:
+	if full_screen:
+		var focused := get_viewport().gui_get_focus_owner()
+		if focused is BaseButton and is_ancestor_of(focused): restore_setting_focus.call_deferred(str(focused.get("text")))
 	for child in get_children(): remove_child(child); child.queue_free()
+	var host: Node = self
+	if full_screen:
+		var row := HBoxContainer.new(); row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		row.add_theme_constant_override("separation",28); add_child(row)
+		var rail := VBoxContainer.new(); rail.custom_minimum_size.x = 200; row.add_child(rail)
+		for item in [["Graphics","graphics"],["Audio","sound"],["Touch Controls","touch"],["Controls","controls"],["Camera","camera"],["Gameplay","accessibility"],["About & Credits","credits"]]:
+			var category := Button.new(); category.text = item[0]; category.custom_minimum_size.y = 48
+			category.toggle_mode = true; category.set_pressed_no_signal(section == item[1])
+			category.pressed.connect(func(): open_section(item[1]))
+			rail.add_child(category)
+		host = row
 	var scroll := MenuScroll.new()
-	scroll.custom_minimum_size = Vector2(420, 224 if section.is_empty() else 200)
+	scroll.custom_minimum_size = Vector2.ZERO if full_screen else Vector2(420, 224 if section.is_empty() else 200)
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.follow_focus = true
-	add_child(scroll)
+	host.add_child(scroll)
 	list = VBoxContainer.new()
 	list.add_theme_constant_override("separation", 8)
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
 	if section.is_empty():
+		if full_screen:
+			label("MAKE THE JOURNEY YOUR OWN")
+			label("Choose a category. Changes save immediately and carry into your next encounter.")
+			label("Only implemented graphics, audio, touch, camera and gameplay options are shown.")
+			return
 		for data in [["Touch Controls", "touch"], ["Graphics", "graphics"], ["Sound", "sound"], ["Controls", "controls"], ["Button Mapping", "mapping"], ["Camera", "camera"], ["Accessibility", "accessibility"], ["Asset Credits", "credits"]]:
 			if data[1] == "mapping": button(data[0], open_mapping, data[1])
 			else: button(data[0], func(): open_section(data[1]), data[1])
@@ -87,6 +108,13 @@ func build() -> void:
 	label(section.replace("_", " ").to_upper())
 	match section:
 		"credits":
+			label("Mortal Blade: The Last Oath")
+			var version := str(ProjectSettings.get_setting("application/config/version",""))
+			label("Version "+version if not version.is_empty() else ("Development build" if OS.is_debug_build() else "Release build"))
+			label("Godot "+Engine.get_version_info().string+" · "+NetworkManager.BUILD_COMPATIBILITY)
+			label("Base character rig: Quaternius Universal Base Characters, CC0 1.0.")
+			label("Environment textures: Poly Haven, CC0 1.0. Wood Planks by Amal Kumar; Rock Face 03 by Dario Barresi and Rico Cilliers; Pine Tree 01 texture maps by Rico Cilliers and Rob Tuytel; Kloofendal sky by Greg Zaal and Jarod Guest.")
+			label("Particle Pack: Kenney Vleugels (Kenney.nl), CC0. Cinzel and the Noto Serif JP peril-glyph subset: SIL Open Font License 1.1; original notices retained in assets/fonts.")
 			label("Samurai player: samurai by 小玉耀 (Xiaoyuyao), CC BY 4.0.")
 			label("Katana included in Samurai: original model credits Glennosaurus. Adapted for this game: ground and duplicate sword removed, katana remounted, textures resized, and a compatibility pose adapter added. No creator endorsement implied.")
 			var source_link := LinkButton.new()
@@ -145,30 +173,38 @@ func build() -> void:
 		"controls":
 			button("Resize / move touch buttons", open_mapping, "mapping")
 			list.add_child(ControlsReference.new())
-			button("Keyboard bindings", func(): open_section("bindings"), "controls")
 			button("Show controls tutorial next time", func():
 				if GamePreferences.current().set_option("controls_tutorial_dismissed", false) == OK: GameSession.current().controls_tutorial_shown = false
 			, "controls")
-		"bindings":
-			label("Choose an action, then press a key. Esc cancels. Duplicate keys swap places.")
-			for action in GamePreferences.KEYS:
-				var control := button("%s: %s" % [str(action).replace("_", " ").capitalize(), OS.get_keycode_string(GamePreferences.current().key(action))], func(): GamePreferences.current().capture_action = action, "controls")
-				control.pressed.connect(func(): control.text = "Press a key / Esc cancels")
 		"accessibility":
 			toggle("show_hints", "Show extra combat help text")
 			if OS.is_debug_build(): toggle("ai_debug", "Show AI testing overlay")
 			toggle("high_contrast", "High contrast combat bars")
 			toggle("practice_feedback", "Practice counter feedback")
-			toggle("pause_unfocused", "Pause when window loses focus")
+			toggle("pause_unfocused", "Pause when app loses focus")
 			button("Restore default settings", func():
 				if GamePreferences.current().commit(GamePreferences.current().defaults()) == OK: build()
 			)
-	var back := button("Back to settings", func(): open_section(""), "back")
-	list.remove_child(back)
-	add_child(back)
+	if not full_screen:
+		var back := button("Back to settings", func(): open_section(""), "back")
+		list.remove_child(back)
+		add_child(back)
 
 func choice(key: String, caption: String, titles: Array, values: Array) -> void:
 	var title := label(caption)
+	if full_screen:
+		var row := HBoxContainer.new(); list.add_child(row)
+		var group := ButtonGroup.new()
+		for index in titles.size():
+			var option := Button.new(); option.text = str(titles[index]); option.custom_minimum_size.y = 48
+			option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			option.toggle_mode = true; option.button_group = group
+			option.set_pressed_no_signal(GamePreferences.current().data[key] == values[index])
+			option.pressed.connect(func():
+				if GamePreferences.current().set_option(key,values[index]) != OK: title.text = "Could not save this setting."
+				update_preset_title())
+			row.add_child(option)
+		return
 	var control := OptionButton.new()
 	for text in titles: control.add_item(text)
 	control.select(values.find(GamePreferences.current().data[key]))
@@ -179,6 +215,11 @@ func choice(key: String, caption: String, titles: Array, values: Array) -> void:
 			control.select(values.find(GamePreferences.current().data[key]))
 		update_preset_title()
 	)
+
+func restore_setting_focus(caption: String) -> void:
+	if not is_inside_tree(): return
+	for b in find_children("*","BaseButton",true,false):
+		if str(b.get("text")) == caption: b.grab_focus(); return
 
 func update_preset_title() -> void:
 	for child in list.get_children():

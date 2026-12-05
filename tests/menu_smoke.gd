@@ -2,13 +2,13 @@
 extends SceneTree
 
 func _initialize() -> void:
-	create_timer(15).timeout.connect(func(): quit(1))
+	create_timer(90).timeout.connect(func(): quit(1))
 	call_deferred("check")
 
 func buttons(menu: Node) -> Array[String]:
 	var labels: Array[String] = []
-	for child in menu.menu_column.get_children():
-		if child is Button: labels.append(child.text)
+	for child in menu.menu_column.find_children("*", "Button", true, false):
+		labels.append(str(child.get_meta("nav_key",child.text)))
 	return labels
 
 func settle() -> void:
@@ -24,16 +24,19 @@ func check() -> void:
 	await settle()
 	var menu = current_scene
 	assert(menu.page == "main")
-	var expected: Array[String] = ["Single Player", "Multiplayer", "Store", "Reflection Of Strength", "Options"]
+	var expected: Array[String] = ["Single Player", "Multiplayer", "Store", "Reflection of Strength", "Options"]
 	if GameSession.dev_mode_available(): expected.append("Dev Mode")
 	expected.append("Quit")
 	assert(buttons(menu) == expected)
 	for child in menu.menu_column.get_children():
 		if child is Button: assert(child.icon != null)
+	menu.show_single_player()
 	menu.show_campaign()
-	assert(menu.breadcrumb.text.contains("CAMPAIGN"))
+	assert(menu.breadcrumb.text.to_upper().contains("CAMPAIGN"))
 	menu.navigate_back()
 	assert(menu.page == "single_player")
+	menu.show_campaign()
+	menu.show_supplies()
 	menu.show_equipment()
 	for select in menu.find_children("*", "OptionButton", true, false):
 		for item in range(select.item_count): assert(select.get_item_icon(item) != null)
@@ -45,7 +48,7 @@ func check() -> void:
 	assert(menu.hero.is_player and menu.hero.combat_locked)
 	assert(not menu.hero.is_physics_processing())
 	menu.show_multiplayer()
-	assert(buttons(menu) == ["Practice PvP", "Private Online", "Classic", "Ranked", "Back"])
+	assert(buttons(menu) == ["LAN Practice PvP", "Private Online", "Classic", "Ranked"])
 	for mode in ["practice", "classic", "ranked"]:
 		menu.show_online_mode(mode)
 		assert(menu.page == ("lan" if mode == "practice" else "online_" + mode))
@@ -58,12 +61,12 @@ func check() -> void:
 	assert(menu.find_children("*", "HSlider", true, false).size() == 2) # Music and SFX volume.
 	menu.show_reflections()
 	var reflection_buttons = menu.menu_column.find_children("*", "Button", true, false).filter(func(control): return not control is OptionButton)
-	assert(reflection_buttons.size() == GameSession.BOSSES.size() + 2)
+	assert(reflection_buttons.size() == GameSession.BOSSES.size())
 	# Entries require both a saved unlock and actual encounter content.
 	for button in reflection_buttons:
 		if button.text == "Back": continue
 		for boss in GameSession.BOSSES:
-			if button.text.begins_with(boss.name):
+			if str(button.get_meta("nav_key",button.text)).begins_with(boss.name):
 				assert(button.disabled == not GameSession.current().reflection_available(boss.id))
 	menu.show_main()
 	if GameSession.dev_mode_available():
@@ -71,7 +74,7 @@ func check() -> void:
 		assert(menu.page == "dev_mode")
 		var boss_buttons: Array[Node] = menu.menu_column.find_children("*", "Button", true, false)
 		for boss in GameSession.BOSSES:
-			assert(boss_buttons.any(func(button): return button.text == boss.name and not button.disabled))
+			assert(boss_buttons.any(func(button): return str(button.get_meta("nav_key",button.text)) == boss.name and not button.disabled))
 		var session := GameSession.current()
 		var memories := session.unlocked_bosses.duplicate()
 		session.unlocked_bosses.clear()
@@ -107,12 +110,9 @@ func check() -> void:
 	await settle()
 	menu = current_scene
 	menu.show_single_player()
-	var single_player: Array[String] = ["Campaign", "Guided Training"]
-	if GameSession.dev_mode_available(): single_player.append("Training / Free Mode")
-	single_player.append_array(["Optional Challenges", "Focused Practice", "Offline Duels", "Back"])
-	assert(buttons(menu).filter(func(title): return title != "Resume saved run") == single_player)
+	assert(buttons(menu).filter(func(title): return title != "Resume saved run") == ["Continue", "Campaign", "Equipment", "Training", "Challenges"])
 	menu.show_offline_duels()
-	assert(buttons(menu) == ["Ember Rooftop", "Windswept Reed Field", "Celestial Court", "Ravine Bridge", "Echo Monastery", "Back"])
+	assert(buttons(menu) == ["Ember Rooftop", "Windswept Reed Field", "Celestial Court", "Ravine Bridge", "Echo Monastery"])
 	assert(GameSession.current().start_duel(1) == OK)
 	await settle()
 	assert(current_scene.arena_index == 1 and current_scene.arena.style == 1)

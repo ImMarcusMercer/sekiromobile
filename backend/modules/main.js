@@ -1,5 +1,5 @@
 // Nakama private-practice services. No rewards, rating or owned inventory.
-var MB_CONTRACT = "mortal-blade-arsenal-14";
+var MB_CONTRACT = "mortal-blade-enemy-block-25";
 var MB_SYSTEM = "00000000-0000-0000-0000-000000000000";
 var MB_ROOM_TTL = 600;
 var MB_LEASE_TTL = 30;

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-05",
+  "checks": [
+    {
+      "name": "menu-art-preview-smoke",
+      "passed": true,
+      "result": [
+        "PASS in-game Art previews: 26 model/Art cases, actual weapon clips, One Mind hold/release/finisher, dash/lunge, temporary state, Replay/Back, orbit, six layouts and cleanup"
+      ]
+    },
+    {
+      "name": "art-preview-menu",
+      "passed": true,
+      "result": [
+        "PASS menu overhaul: chapter gates, explicit stage confirmation, inspect-before-buy, duplicate purchase guard, character confirmation/preview/ownership, 3+2 equipment slots, loadouts, full-width settings, no forced High, unchanged lobby adapters/inventory, real touch rotation and save reload"
+      ]
+    },
+    {
+      "name": "art-preview-background",
+      "passed": true,
+      "result": [
+        "PASS full-screen menu background, removed labels, preview navigation, automatic native pose at 30/144 FPS; max palm residual 0.00000086169433"
+      ]
+    }
+  ],
+  "cases": 26,
+  "layouts": 6,
+  "physical_android": "PENDING",
+  "sources": [
+    {
+      "file": "scripts/ui/menu_art_preview.gd",
+      "sha256": "14717d8d7408cc2e1e2ddd77484ce8f0467853b559bbfd0378018d8da92aaa8d"
+    },
+    {
+      "file": "scripts/ui/menu_controller.gd",
+      "sha256": "ccd092b7df09730235c4b332064a23ca613724dbd7f5c501ff67ade34c6a5762"
+    },
+    {
+      "file": "scripts/ui/menu_screens.gd",
+      "sha256": "f8ffc4c1827f16f5014b99c3ce978ff22a6d8f548f5c505f51a373c088f76e53"
+    }
+  ]
+}

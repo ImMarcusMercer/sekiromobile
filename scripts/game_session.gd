@@ -26,6 +26,7 @@ var checkpoint := {}
 var pending_resume := {}
 var restoring_checkpoint := false
 var controls_tutorial_shown := false
+var menu_destination := ""
 var mode := "test"
 var base_character_choice := "original"
 var dev_boss_test := false
@@ -262,6 +263,26 @@ func start_tutorial() -> Error:
 	arena_index = 2
 	CombatAudio.stop_effects()
 	return get_tree().change_scene_to_file(ARENA_SCENE)
+
+static func demo_mode_available() -> bool:
+	return dev_mode_available()
+
+func start_demo(selection := "both") -> Error:
+	if not demo_mode_available(): return ERR_UNAUTHORIZED
+	if selection not in ["both","dusk_father","last_oath"]: return ERR_INVALID_PARAMETER
+	get_tree().paused = false
+	trial_bosses.clear()
+	if selection == "both": trial_bosses.assign(["dusk_father","last_oath"])
+	else: trial_bosses.append(selection)
+	trial_index = 0; trial_carry.clear(); temporary_allowances.clear(); pending_resume.clear()
+	dev_boss_test = false; practice_attack = ""; mode = "demo"; stage_id = 0
+	challenge_modifier = "standard"
+	return enter_trial_round()
+
+func next_demo_round() -> Error:
+	if mode != "demo" or trial_index+1 >= trial_bosses.size(): return ERR_UNAVAILABLE
+	trial_index += 1; trial_carry.clear(); temporary_allowances.clear()
+	return enter_trial_round()
 
 func start_gauntlet(ids: Array) -> Error:
 	if ids.size() < 2 or ids.size() > 13: return ERR_INVALID_PARAMETER

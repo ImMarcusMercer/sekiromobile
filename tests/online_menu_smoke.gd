@@ -19,11 +19,11 @@ func check() -> void:
 	menu.show_multiplayer()
 	var entry: Button
 	for button in menu.menu_column.find_children("*","Button",true,false):
-		if button.text == "Private Online": entry = button
+		if str(button.get_meta("nav_key",button.text)) == "Private Online": entry = button
 	assert(entry != null)
 	entry.pressed.emit()
 	assert(menu.page == "online_private")
-	var lobby := menu.menu_column.get_node("OnlineRoomScroll/OnlineRoom") as OnlineLobby
+	var lobby := menu.find_child("OnlineRoom",true,false) as OnlineLobby
 	assert(lobby.login_button.disabled and lobby.connection_form.visible)
 	lobby.endpoint.text = "http://example.com"
 	lobby.save_connection.pressed.emit()

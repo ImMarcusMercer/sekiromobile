@@ -1,0 +1,30 @@
+{
+	"capture": "Godot GL Compatibility desktop; static allocator only, not GPU/RSS or phone performance",
+	"observations": [
+		{
+			"character": "original",
+			"foot_errors": {
+				"l": 0.00000085872585486868,
+				"r": 0.000000844121530008124
+			},
+			"grip_errors": {
+				"l": 0.000000178813934326172,
+				"r": 0.000000430847165944215
+			},
+			"memory_static_bytes": 78512108
+		},
+		{
+			"character": "samurai",
+			"foot_errors": {
+				"l": 0.000000717734963018302,
+				"r": 0.000000928188057969237
+			},
+			"grip_errors": {
+				"l": 0.000000242573321429518,
+				"r": 0.000000245756240246919
+			},
+			"memory_static_bytes": 78875822
+		}
+	],
+	"physical_android": "PENDING"
+}

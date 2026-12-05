@@ -154,6 +154,7 @@ func set_paused(value: bool) -> void:
 	get_tree().paused = value
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(match_scene) and bool(match_scene.get("results_started")): return
 	if not GamePreferences.current().capture_action.is_empty(): return
 	var pause_key: bool = event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE
 	var pause_pad: bool = event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_START

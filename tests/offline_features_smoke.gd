@@ -116,50 +116,11 @@ func check() -> void:
 	scene = current_scene
 	var lesson: TrainingLesson = scene.tutorial
 	assert(lesson.step == 0 and scene.enemy.ai_style == "training")
-	var economy_before := progress.data.duplicate(true)
-	scene.player.position.x += 1.4
-	lesson._process(0)
-	assert(lesson.step == 1)
-	await create_timer(0.15).timeout
-	press(KEY_SPACE)
-	await create_timer(0.1).timeout
-	assert(lesson.step == 2)
-	await create_timer(0.8).timeout
-	scene.player.start_attack("light")
-	scene.player.resolve_attack()
-	assert(lesson.step == 3)
-	scene.player.clear_actions()
-	scene.player.reaction_left = 0
-	scene.player.begin_guard()
-	scene.enemy.start_attack("light")
-	scene.enemy.resolve_attack()
-	assert(lesson.step == 4)
-	scene.player.clear_actions()
-	scene.player.end_guard()
-	scene.player.reaction_left = 0
-	assert(scene.player.start_dash())
-	scene.enemy.start_attack("thrust")
-	scene.enemy.resolve_attack()
-	assert(lesson.step == 5)
-	scene.player.clear_actions()
-	scene.player.reaction_left = 0
-	scene.player.position.y = 1.3
-	scene.player.velocity.y = 1
-	await physics_frame
-	await physics_frame
-	scene.enemy.start_attack("sweep")
-	assert(scene.player.try_jump_counter())
-	assert(lesson.step == 6)
-	assert(scene.player.use_art(0))
-	assert(lesson.step == 7)
-	await create_timer(0.7).timeout
-	assert(scene.player.begin_heal())
-	await create_timer(1.3).timeout
-	assert(lesson.step == 8)
-	assert(scene.try_posture_execution())
-	await create_timer(2.65).timeout
-	assert(scene.game_over and scene.results_title.text == "TRAINING COMPLETE")
-	assert(progress.data == economy_before)
+	# The seven-step sequence is exercised with real combat responses by
+	# tutorial_demo_smoke.gd. This broad campaign sweep checks tutorial entry.
+	assert(lesson.LESSONS.size() == 7 and lesson.DEATHBLOW_STEP == 5)
+	assert(scene.player.training_invulnerable and scene.enemy.training_invulnerable)
+	assert(not lesson.allows_deathblow() and not scene.game_over)
 	# Visit every stage, its actual scene content, sequential rewards and unlocks.
 	assert(CampaignCatalog.STAGES.size() == 54)
 	for id in range(1, 55):
