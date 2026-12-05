@@ -30,8 +30,8 @@ func check() -> void:
 	current_scene = menu
 	menu.show_multiplayer()
 	for button in menu.menu_column.find_children("*","Button",true,false):
-		if button.text == "Private Online": button.pressed.emit(); break
-	var lobby := menu.menu_column.get_node("OnlineRoomScroll/OnlineRoom") as OnlineLobby
+		if str(button.get_meta("nav_key",button.text)) == "Private Online": button.pressed.emit(); break
+	var lobby := menu.find_child("OnlineRoom",true,false) as OnlineLobby
 	lobby.endpoint.text = OS.get_environment("MB_BACKEND_URL")
 	lobby.client_key.text = "mortal-blade-dev-client"
 	lobby.region.text = "local"
@@ -55,13 +55,16 @@ func check() -> void:
 		funded.credits = StoreCatalog.CHARACTERS.samurai.price
 		assert(PlayerProgress.current().commit(funded) == OK)
 		menu.show_store("characters")
-		for button in menu.store_entries.get_children():
+		for button in menu.find_children("*","Button",true,false):
 			if button.get_meta("store_id","") == "samurai": button.pressed.emit(); break
+		for button in menu.find_children("*","Button",true,false):
+			if button.text == "Purchase Character": button.pressed.emit(); break
 		menu.character_purchase.confirmed.emit()
 		menu.character_purchase.hide()
 		assert(PlayerProgress.current().selected_character() == "samurai")
+		menu.show_multiplayer()
 		menu.show_private_online()
-		lobby = menu.menu_column.get_node("OnlineRoomScroll/OnlineRoom")
+		lobby = menu.find_child("OnlineRoom",true,false)
 		# Cosmetic fixture purchase is the only intended profile change here.
 		before = JSON.stringify(PlayerProgress.current().data)
 	var exchange := OS.get_environment("MB_TEST_ROOM_EXCHANGE")

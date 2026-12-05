@@ -1,0 +1,142 @@
+[
+  {
+    "name": "combat_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 8.788
+  },
+  {
+    "name": "campaign_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 25.469
+  },
+  {
+    "name": "combat_authority_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 3.94
+  },
+  {
+    "name": "arsenal_network_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 10.429
+  },
+  {
+    "name": "sweep_counter_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 4.98
+  },
+  {
+    "name": "boss_reference_pressure_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 4.323
+  },
+  {
+    "name": "oath_storm_gun_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 27.121
+  },
+  {
+    "name": "enemy_block_protection_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 3.203
+  },
+  {
+    "name": "online_transport_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 5.424
+  },
+  {
+    "name": "menu_overhaul_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 7.933
+  },
+  {
+    "name": "menu_layout_overhaul",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 15.068
+  },
+  {
+    "name": "store_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 3.056
+  },
+  {
+    "name": "menu_rotation_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 4.712
+  },
+  {
+    "name": "online_menu_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 3.577
+  },
+  {
+    "name": "menu_cinematic_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 8.117
+  },
+  {
+    "name": "menu_background_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 11.457
+  },
+  {
+    "name": "menu_art_preview_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 31.751
+  },
+  {
+    "name": "tutorial_demo_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 17.833
+  },
+  {
+    "name": "posture_roll_recovery_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 4.527
+  },
+  {
+    "name": "battle_results_smoke",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 8.102
+  }
+]

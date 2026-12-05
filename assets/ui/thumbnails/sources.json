@@ -1,0 +1,42 @@
+[
+  {
+    "modification": "Resized to 640x360; no generated/concept imagery",
+    "provenance": "Actual Godot GL Compatibility map pass 2 screenshot",
+    "source": "res://docs/maps_pass2_evidence/ember_rooftop-pass2-high-wide.png",
+    "thumbnail": "ember_rooftop.png"
+  },
+  {
+    "modification": "Resized to 640x360; no generated/concept imagery",
+    "provenance": "Actual Godot GL Compatibility map pass 2 screenshot",
+    "source": "res://docs/maps_pass2_evidence/reed_field-pass2-high-wide.png",
+    "thumbnail": "reed_field.png"
+  },
+  {
+    "modification": "Resized to 640x360; no generated/concept imagery",
+    "provenance": "Actual Godot GL Compatibility map pass 2 screenshot",
+    "source": "res://docs/maps_pass2_evidence/celestial_court-pass2-high-wide.png",
+    "thumbnail": "celestial_court.png"
+  },
+  {
+    "modification": "Resized to 640x360; no generated/concept imagery",
+    "provenance": "Actual Godot GL Compatibility map pass 2 screenshot",
+    "source": "res://docs/maps_pass2_evidence/ravine_bridge-pass2-high-wide.png",
+    "thumbnail": "ravine_bridge.png"
+  },
+  {
+    "modification": "Resized to 640x360; no generated/concept imagery",
+    "provenance": "Actual Godot GL Compatibility map pass 2 screenshot",
+    "source": "res://docs/maps_pass2_evidence/echo_monastery-pass2-high-wide.png",
+    "thumbnail": "echo_monastery.png"
+  },
+  {
+    "thumbnail": "original.png",
+    "source": "Actual Godot GL Compatibility menu SubViewport capture of existing original character",
+    "modification": "Resized to width 512; no concept or generated image"
+  },
+  {
+    "thumbnail": "samurai.png",
+    "source": "Actual Godot GL Compatibility menu SubViewport capture of existing samurai character",
+    "modification": "Resized to width 512; no concept or generated image"
+  }
+]

@@ -16,8 +16,9 @@ func check() -> void:
 	var menu = load(GameSession.MENU_SCENE).instantiate()
 	root.add_child(menu)
 	current_scene = menu
+	menu.show_multiplayer()
 	menu.show_private_online()
-	var lobby := menu.menu_column.get_node("OnlineRoomScroll/OnlineRoom") as OnlineLobby
+	var lobby := menu.find_child("OnlineRoom",true,false) as OnlineLobby
 	lobby.endpoint.text = OS.get_environment("MB_BACKEND_URL")
 	lobby.client_key.text = "mortal-blade-dev-client"
 	lobby.region.text = "local"
@@ -30,8 +31,9 @@ func check() -> void:
 	menu.navigate_back() # HTTP sign-in is in flight.
 	await settle(session)
 	assert(session.account.is_empty() and session.backend.token.is_empty())
+	menu.show_multiplayer()
 	menu.show_private_online()
-	lobby = menu.menu_column.get_node("OnlineRoomScroll/OnlineRoom")
+	lobby = menu.find_child("OnlineRoom",true,false)
 	lobby.email.text = OS.get_environment("MB_TEST_EMAIL")
 	lobby.password.text = OS.get_environment("MB_TEST_PASSWORD")
 	lobby.login_button.pressed.emit()
@@ -45,8 +47,9 @@ func check() -> void:
 	var probe := await session.backend.create_private_room()
 	assert(probe.ok,"Cancelled create must release the backend account lock")
 	assert((await session.backend.leave_private_room(probe.data.code)).ok)
+	menu.show_multiplayer()
 	menu.show_private_online()
-	lobby = menu.menu_column.get_node("OnlineRoomScroll/OnlineRoom")
+	lobby = menu.find_child("OnlineRoom",true,false)
 	lobby.join_code.text = OS.get_environment("MB_TEST_INVITE_CODE")
 	lobby.join_button.pressed.emit()
 	assert(session.busy)
@@ -61,8 +64,9 @@ func check() -> void:
 	assert(probe.ok)
 	session.backend.clear_session()
 	session.account.clear()
+	menu.show_multiplayer()
 	menu.show_private_online()
-	lobby = menu.menu_column.get_node("OnlineRoomScroll/OnlineRoom")
+	lobby = menu.find_child("OnlineRoom",true,false)
 	lobby.email.text = OS.get_environment("MB_TEST_EMAIL")
 	lobby.password.text = OS.get_environment("MB_TEST_PASSWORD")
 	lobby.login_button.pressed.emit()
@@ -83,8 +87,9 @@ func check() -> void:
 		allocated = FileAccess.get_file_as_string(exchange)
 	session.backend.clear_session()
 	session.account.clear()
+	menu.show_multiplayer()
 	menu.show_private_online()
-	lobby = menu.menu_column.get_node("OnlineRoomScroll/OnlineRoom")
+	lobby = menu.find_child("OnlineRoom",true,false)
 	lobby.email.text = OS.get_environment("MB_TEST_EMAIL")
 	lobby.password.text = OS.get_environment("MB_TEST_PASSWORD")
 	lobby.login_button.pressed.emit()

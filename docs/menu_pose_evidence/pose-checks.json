@@ -1,0 +1,24 @@
+{
+	"geometry_self_collision": "Not exhaustive; inspect screenshots",
+	"loop_endpoints": "PASS",
+	"menu_only": "PASS",
+	"passed": true,
+	"presets": "PASS",
+	"reset_view": "PASS",
+	"results": [
+		{
+			"max_native_palm_error_m": 0.0,
+			"max_source_foot_error_m": 0.00000106467723526293,
+			"max_source_grip_error_m": 0.000000526624830854416,
+			"model": "original",
+			"samples": 81
+		},
+		{
+			"max_native_palm_error_m": 0.000000519834884471493,
+			"max_source_foot_error_m": 0.00000106467723526293,
+			"max_source_grip_error_m": 0.000000536441802978516,
+			"model": "samurai",
+			"samples": 81
+		}
+	]
+}

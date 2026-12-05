@@ -1,0 +1,61 @@
+{
+  "file": "MortalBlade-1.10.0.aab",
+  "package": "com.marcus.mortalblade",
+  "version": "1.10.0",
+  "version_code": 15,
+  "bytes": 518125491,
+  "sha256": "2cdc7b3427a8a87cc090af09f205e2b98342b353b65c4c0fd89d52a0f5766e70",
+  "signing": "Dedicated RSA-4096 upload key; private key outside repository",
+  "alias": "mortalblade-upload",
+  "network_contract": "mortal-blade-enemy-block-25",
+  "built_utc": "2026-12-04T17:35:27.1576682Z",
+  "dev_mode": "Disabled",
+  "demo_mode": "Disabled",
+  "free_mode": "Disabled",
+  "private_signing_directory": "C:\\Users\\USER\\.android\\mortal-blade-upload",
+  "device_test": "UNTESTED",
+  "play_upload": "NOT PERFORMED",
+  "bundletool_validation": "PASS",
+  "archive_crc": "PASS",
+  "manifest_release": "PASS",
+  "upload_certificate_sha256": "77d40598327572dbbb4142038f3d4857e6b2c6879b5e799863c51f58c4aaf84f",
+  "certificate_continuity": "MATCH previous Play bundle",
+  "release_engine_libraries": "MATCH official release template",
+  "native_libs": {
+    "base/lib/arm64-v8a/libc++_shared.so": {
+      "sha256": "c4c2fe5cbcb1fba0003a31fc7ab29a9bb12df6cc187ec45a806462540e83d93b",
+      "minimum_load_alignment": 16384,
+      "64_bit": true
+    },
+    "base/lib/arm64-v8a/libgodot_android.so": {
+      "sha256": "6b1cbfa830c7f6addec89bb5a4a444be53b3527472668fede03ca8637e040198",
+      "minimum_load_alignment": 16384,
+      "64_bit": true
+    },
+    "base/lib/armeabi-v7a/libc++_shared.so": {
+      "sha256": "af383654daf4cf0829615460419a180f84edd9d8bf51aa0f81ed0db811bf8491",
+      "minimum_load_alignment": 4096,
+      "64_bit": false
+    },
+    "base/lib/armeabi-v7a/libgodot_android.so": {
+      "sha256": "c69d58bc3087791fa1841c535e2a5789c893c5db0a592598054ce68a1e6fd896",
+      "minimum_load_alignment": 4096,
+      "64_bit": false
+    },
+    "base/lib/x86_64/libc++_shared.so": {
+      "sha256": "683a1c7cd2f6829fd40bf805739166c5fce35235bf60d2c4e4a95e9f65a342ef",
+      "minimum_load_alignment": 16384,
+      "64_bit": true
+    },
+    "base/lib/x86_64/libgodot_android.so": {
+      "sha256": "7ce311ee6319c21d11740c29d636720ab219db13c7d17de4847fb6dd778e860f",
+      "minimum_load_alignment": 16384,
+      "64_bit": true
+    }
+  },
+  "compiled_latest_combat": "PASS",
+  "latest_sidearm_and_audio": "PRESENT",
+  "dev_demo_and_free_mode": "UNAVAILABLE by release engine and no test feature; guarded entry points and menu gates retained",
+  "excluded_source_research_keys_and_black_wolf": "ABSENT",
+  "device_boot": "NOT TESTED"
+}

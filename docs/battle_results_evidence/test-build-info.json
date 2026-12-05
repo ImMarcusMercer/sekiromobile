@@ -1,0 +1,19 @@
+﻿{
+    "file":  "MortalBlade-BossTest.apk",
+    "package":  "org.sekiromobile.bosstest",
+    "version":  "1.10.0",
+    "version_code":  15,
+    "bytes":  517883041,
+    "sha256":  "81800353ee7c7ead1773cd0d536296c593f110acd868a0acf4750afde84c9ad2",
+    "built_utc":  "2026-12-04T17:33:34.9037410Z",
+    "network_contract":  "mortal-blade-enemy-block-25",
+    "dev_mode":  "Enabled",
+    "demo_mode":  "Enabled",
+    "free_mode":  "Enabled",
+    "architectures":  [
+                          "armeabi-v7a",
+                          "arm64-v8a"
+                      ],
+    "signing":  "Existing Godot debug key; debug engine",
+    "android_device_boot":  "Not tested"
+}

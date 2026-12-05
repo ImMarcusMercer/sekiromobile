@@ -30,7 +30,7 @@ var dash_button: CombatButton
 var light_button: CombatButton
 var heal_button: CombatButton
 var objective_label: Label
-var results_panel: PanelContainer
+var results_panel: BattleResults
 var results_title: Label
 var results_detail: Label
 var results_next: Button
@@ -65,6 +65,9 @@ var damage_sources := {}
 var successful_counters := 0
 var perfect_deflects := 0
 var record_attempted := false
+var result_counts := {}
+var result_damage_dealt := 0.0
+var results_started := false
 var control_guide: Label
 var combat_notices: CombatNotices
 var tutorial: TrainingLesson
@@ -84,7 +87,7 @@ func _ready() -> void:
 	arena_index = session.arena_index
 	if session.mode == "campaign": encounter = CampaignCatalog.stage(session.stage_id)
 	elif not encounter_id.is_empty(): encounter = CampaignCatalog.boss(encounter_id)
-	elif session.mode in ["reflection", "gauntlet"]: encounter = CampaignCatalog.boss(session.boss_id)
+	elif session.mode in ["reflection", "gauntlet", "demo"]: encounter = CampaignCatalog.boss(session.boss_id)
 	if not encounter.is_empty(): arena_index = encounter.arena
 	ThemeAudio.current().set_context("boss" if not str(encounter.get("boss", "")).is_empty() else "duel")
 	build_arena()
@@ -132,7 +135,7 @@ func _ready() -> void:
 	call_deferred("maybe_show_controls_tutorial")
 
 func maybe_show_controls_tutorial() -> void:
-	if DisplayServer.get_name() == "headless" or get_tree().current_scene != self or GameSession.current().mode == "tutorial": return
+	if DisplayServer.get_name() == "headless" or get_tree().current_scene != self or GameSession.current().mode in ["tutorial","demo"]: return
 	if not GamePreferences.current().data.controls_tutorial_dismissed and not GameSession.current().controls_tutorial_shown: pause_layer.show_intro()
 
 func apply_control_layout() -> void:
@@ -147,7 +150,7 @@ func build_arena() -> void:
 	if not encounter.is_empty(): arena.decorate_chapter(int(encounter.get("chapter", 1)))
 
 func switch_arena() -> void:
-	if GameSession.current().mode in ["campaign", "reflection", "gauntlet", "tutorial"]: return
+	if GameSession.current().mode in ["campaign", "reflection", "gauntlet", "tutorial", "demo"]: return
 	GameSession.current().prepare_attempt()
 	CombatAudio.stop_effects()
 	hide_peril_warning()
@@ -299,7 +302,7 @@ func build_ui() -> void:
 	root.add_child(arena_label)
 	var guide := Label.new()
 	control_guide = guide
-	guide.text = "WASD move / Space jump / Shift dash\nLMB attack / hold thrust / RMB deflect / K heavy\n1/2/3 Arts / E/Q items / F deathblow"
+	guide.text = "Drag joystick to move | Tap action buttons to fight"
 	guide.hide()
 	guide.position = Vector2(24, 260)
 	guide.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -557,7 +560,7 @@ func make_button(root: Control, title_: String, offset: Vector2, action: String,
 	button.offset_bottom = offset.y + diameter
 	if action == "lock_on":
 		lock_button = button
-		button.tooltip_text = "Toggle lock-on (Tab). Free camera: middle-mouse drag, right-side touch drag, or right stick."
+		button.tooltip_text = "Tap to toggle lock-on. When unlocked, drag the right side of the screen to move the camera."
 		button.button_down.connect(toggle_lock_on)
 	elif action == "guard":
 		button.button_down.connect(func(): set_guard_source("touch", true))
@@ -580,6 +583,7 @@ func make_button(root: Control, title_: String, offset: Vector2, action: String,
 	else: button.button_down.connect(func(): player.command(action))
 
 func _input(event: InputEvent) -> void:
+	if results_started: return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_MIDDLE and not event.pressed: camera_dragging = false
 	if event is InputEventMouseMotion and camera_dragging and not lock_on:
 		orbit_camera(event.relative)
@@ -634,6 +638,7 @@ func dispatch_action(action: String, pressed: bool, source: String) -> void:
 			"art_1", "art_2", "art_3": player.command("art", {"slot": int(action.right(1)) - 1})
 
 func _unhandled_input(event: InputEvent) -> void:
+	if results_started: return
 	if not lock_on and event is InputEventScreenTouch and event.pressed and look_pointer == -1 and event.position.x > get_viewport().get_visible_rect().size.x * 0.45:
 		look_pointer = event.index
 		get_viewport().set_input_as_handled()
@@ -756,14 +761,14 @@ func execution_target_in_reach() -> bool:
 	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 func request_posture_execution() -> bool:
-	if GameSession.current().mode == "tutorial" and is_instance_valid(tutorial) and tutorial.step != 8: return false
+	if GameSession.current().mode == "tutorial" and is_instance_valid(tutorial) and not tutorial.allows_deathblow(): return false
 	if game_over or get_tree().paused or not execution_target_in_reach(): return false
 	execution_buffer = EXECUTION_BUFFER
 	try_posture_execution()
 	return true
 
 func try_posture_execution() -> bool:
-	if GameSession.current().mode == "tutorial" and is_instance_valid(tutorial) and tutorial.step != 8: return false
+	if GameSession.current().mode == "tutorial" and is_instance_valid(tutorial) and not tutorial.allows_deathblow(): return false
 	if game_over or get_tree().paused or not execution_target_in_reach(): return false
 	if player.hearts <= 0 or player.combat_locked or player.stagger_left > 0 or player.special_hit_left > 0 or player.reaction_left > 0 or player.healing_left > 0 or player.dash_left > 0: return false
 	# The posture-breaking blow may finish directly from its recovery frames.
@@ -813,7 +818,7 @@ func release_player_light(source := "touch") -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(player):
 		release_combat_inputs()
-		if is_instance_valid(pause_layer) and GamePreferences.current().data.pause_unfocused: pause_layer.set_paused(true)
+		if not results_started and is_instance_valid(pause_layer) and GamePreferences.current().data.pause_unfocused: pause_layer.set_paused(true)
 
 func release_combat_inputs() -> void:
 	execution_buffer = 0.0
@@ -837,6 +842,7 @@ func restart_attempt() -> void:
 	GameSession.current().retry_attempt()
 
 func _process(delta: float) -> void:
+	if results_started: return
 	if GameSession.current().mode == "test" and not GameSession.current().practice_attack.is_empty() and not game_over:
 		practice_clock -= delta
 		if practice_clock <= 0 and enemy.attack_left <= 0:
@@ -872,10 +878,11 @@ func _process(delta: float) -> void:
 		status.modulate.a = minf(1.0, status_left * 3.0)
 
 func update_control_guide() -> void:
-	var prefs := GamePreferences.current()
-	control_guide.text = "Move: %s%s%s%s / Jump: %s / Dash: %s\nLMB attack / hold thrust / RMB deflect / Heavy: %s\nArts: %s/%s/%s / Items: %s/%s / Deathblow: %s" % [OS.get_keycode_string(prefs.key("move_forward")), OS.get_keycode_string(prefs.key("move_left")), OS.get_keycode_string(prefs.key("move_back")), OS.get_keycode_string(prefs.key("move_right")), OS.get_keycode_string(prefs.key("jump")), OS.get_keycode_string(prefs.key("dash")), OS.get_keycode_string(prefs.key("heavy")), OS.get_keycode_string(prefs.key("art_1")), OS.get_keycode_string(prefs.key("art_2")), OS.get_keycode_string(prefs.key("art_3")), OS.get_keycode_string(prefs.key("item_1")), OS.get_keycode_string(prefs.key("item_2")), OS.get_keycode_string(prefs.key("deathblow"))]
+	control_guide.text = "Drag joystick to move | Tap Attack to slash; hold to thrust\nTap Defend to deflect; hold to block | Tap Jump or Dash to evade"
 
 func show_damage_notice(victim: Fighter, amount: float) -> void:
+	if results_started: return
+	if victim == enemy: result_damage_dealt += amount
 	if victim == player:
 		damage_taken += amount
 		var source := enemy.attack_kind if not enemy.attack_kind.is_empty() else "hazard"
@@ -884,11 +891,15 @@ func show_damage_notice(victim: Fighter, amount: float) -> void:
 	if is_instance_valid(combat_notices): combat_notices.show_notice(victim, "-%d" % roundi(amount), victim == player)
 
 func _on_struck(victim: Fighter, result: String) -> void:
+	if results_started: return
+	if victim == player and result in ["DEFLECT","BLOCK","MIKIRI","DODGE"]:
+		result_counts[result] = int(result_counts.get(result,0))+1
 	if victim == player and GameSession.current().mode == "test" and not GameSession.current().practice_attack.is_empty() and GamePreferences.current().data.practice_feedback:
 		var help: String = {"sweep": "Jump at the white glint; jump again nearby to counter.", "thrust": "Neutral dash near impact for Mikiri, or time a deflect.", "grab": "Dodge out of the grab; blocking cannot stop it."}.get(GameSession.current().practice_attack, "Tap deflect near impact. Holding guard blocks instead.")
 		objective_label.text = ("COUNTER SUCCESS / " + result) if result in ["DEFLECT", "MIKIRI", "DODGE"] else (result + " / " + help)
 	if victim == player and result in ["DEFLECT", "MIKIRI", "DODGE"]: successful_counters += 1
 	if victim == player and result == "DEFLECT": perfect_deflects += 1
+	if victim == enemy and result == "LIGHTNING RETURN": result_counts["LIGHTNING RETURN"] = int(result_counts.get("LIGHTNING RETURN",0))+1
 	if game_over or result.is_empty() or result == "HIT": return
 	if result.begins_with("SEALED"):
 		_on_item_feedback(result)
@@ -911,7 +922,7 @@ func _on_eliminated(victim: Fighter) -> void:
 		enemy.clear_actions()
 		enemy.combat_locked = true
 		enemy.anim_player.play("idle", 0.1)
-		status.text = "DEFEAT - R TO RESTART"
+		status.text = "DEFEAT"
 		show_results(false)
 
 func begin_deathblow() -> void:
@@ -985,6 +996,8 @@ func apply_execution_outcome() -> void:
 	execution_took_heart = true
 	enemy.hearts = maxi(0, enemy.hearts - 1)
 	enemy.hp = 0.0
+	if enemy.ai_style == "oath" and enemy.hearts > 0:
+		enemy.oath_phase_pending = BossMovesets.encounter_phase(enemy)
 	enemy.lost_heart.emit(enemy)
 	if enemy.hearts <= 0: enemy.eliminated.emit(enemy)
 
@@ -1024,7 +1037,7 @@ func finish_deathblow() -> void:
 	# Retain the collapsed enemy pose until the match is reset.
 	enemy.anim_player.seek(DEATHBLOW_DURATION, true)
 	enemy.anim_player.pause()
-	status.text = "VICTORY - R TO RESTART"
+	status.text = "VICTORY"
 	status.add_theme_color_override("font_color", Color("#ffe4a1"))
 	var session := GameSession.current()
 	if not session.boss_id.is_empty() and session.mode == "seasonal":
@@ -1037,65 +1050,64 @@ func _on_staggered(victim: Fighter) -> void:
 	combat_notices.show_notice(victim, "STAGGER", victim == player)
 
 func _on_item_feedback(message: String) -> void:
+	if not results_started and message == "HEAD STOMP": result_counts["HEAD STOMP"] = int(result_counts.get("HEAD STOMP",0))+1
 	if game_over: return
 	status.text = message
 	status_left = 1.5
 	status.add_theme_color_override("font_color", Color("#b3e6bf"))
 
 func build_results_ui(root: Control) -> void:
-	results_panel = PanelContainer.new()
-	results_panel.name = "MatchResults"
+	results_panel = preload("res://scenes/ui/results/BattleResults.tscn").instantiate()
 	root.add_child(results_panel)
-	results_panel.set_anchors_preset(Control.PRESET_CENTER)
-	results_panel.offset_left = -220
-	results_panel.offset_right = 220
-	results_panel.offset_top = -145
-	results_panel.offset_bottom = 150
-	var style := panel_style(Color(0.035, 0.045, 0.05, 0.97), Color("#a18d65"))
-	style.set_content_margin_all(20)
-	results_panel.add_theme_stylebox_override("panel", style)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 12)
-	results_panel.add_child(column)
-	results_title = Label.new()
-	results_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	results_title.add_theme_font_size_override("font_size", 25)
-	column.add_child(results_title)
-	results_detail = Label.new()
-	results_detail.custom_minimum_size = Vector2(390, 60)
-	results_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	results_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(results_detail)
-	var retry := Button.new()
-	retry.text = "Retry"
-	retry.pressed.connect(restart_attempt)
-	column.add_child(retry)
-	results_next = Button.new()
-	results_next.text = "Next Stage"
-	results_next.pressed.connect(func():
-		var session := GameSession.current()
-		if session.mode == "gauntlet": session.next_trial_round(capture_carry(), fight_seconds, perfect_deflects)
-		else: session.start_campaign_stage(session.stage_id + 1)
-	)
-	column.add_child(results_next)
-	results_retry_save = Button.new()
-	results_retry_save.text = "Retry Save"
-	results_retry_save.pressed.connect(func(): show_results(true))
-	column.add_child(results_retry_save)
-	var back := Button.new()
-	back.text = "Main Menu"
-	back.pressed.connect(func(): GameSession.current().open_menu())
-	column.add_child(back)
-	results_panel.hide()
+	results_title = results_panel.title_label
+	results_detail = results_panel.detail_label
+	results_next = results_panel.next_button
+	results_retry_save = results_panel.retry_save
+	results_panel.action_requested.connect(result_action)
+
+func result_action(id: String) -> void:
+	var session := GameSession.current()
+	match id:
+		"retry": restart_attempt()
+		"save": show_results(true)
+		"next":
+			if session.mode == "demo": session.next_demo_round()
+			elif session.mode == "gauntlet": session.next_trial_round(capture_carry(), fight_seconds, perfect_deflects)
+			else: session.start_campaign_stage(session.stage_id + 1)
+		"selection":
+			session.menu_destination = "campaign" if session.mode == "campaign" else ("demo" if session.mode == "demo" else "reflections")
+			session.open_menu()
+		"menu": session.open_menu()
 
 func show_results(won: bool) -> void:
+	game_over = true
+	release_combat_inputs()
+	for actor in [player,enemy]:
+		actor.combat_locked = true
+		actor.move_axis = Vector2.ZERO
+		actor.velocity = Vector3.ZERO
+	if is_instance_valid(encounter_mechanics): encounter_mechanics.set_process(false)
+	if is_instance_valid(dialogue):
+		dialogue.set_process(false)
+		dialogue.hide()
+		dialogue.voice.stop()
+	results_panel.set_meta("won",won)
 	call_deferred("append_combat_summary")
 	var session := GameSession.current()
-	if session.mode not in ["campaign", "reflection", "gauntlet", "tutorial", "challenge"]: return
+	if session.mode not in ["campaign", "reflection", "gauntlet", "tutorial", "challenge", "demo", "single_player", "test"]: return
 	results_panel.show()
-	results_title.text = "VICTORY" if won else "DEFEAT"
+	results_title.text = "VICTORY" if won else "DEFEATED"
 	results_next.hide()
 	results_retry_save.hide()
+	if session.mode == "demo":
+		results_title.text = "VICTORY" if won else "DEFEATED"
+		results_detail.text = "Presentation fight. No rewards, unlocks, records or saved supplies spent."
+		if won and session.trial_index+1 < session.trial_bosses.size():
+			results_next.text = "Fight The Last Oath"; results_next.show()
+		return
+	if session.mode in ["single_player","test"]:
+		results_detail.text = "Practice encounter. No progression rewards."
+		return
 	if not won:
 		session.clear_checkpoint()
 		results_detail.text = "The trial restarts from its first boss." if session.mode == "gauntlet" else "Try again when you are ready."
@@ -1218,10 +1230,70 @@ func performance_score() -> float:
 	return survival * 0.65 + technique * 0.35
 
 func append_combat_summary() -> void:
-	if not results_panel.visible: return
-	var summary := "\nTime %.1fs / Deflects %d / Counters %d / Damage taken %d" % [fight_seconds, perfect_deflects, successful_counters, roundi(damage_taken)]
+	if not is_inside_tree() or not results_panel.is_inside_tree() or not results_panel.visible: return
+	var session := GameSession.current()
+	var won := bool(results_panel.get_meta("won",false))
+	var mode_name: String = {"campaign":"Campaign - Stage %02d" % session.stage_id,"reflection":"Reflection of Strength","demo":"Presentation Fight","gauntlet":"Trial - Boss %d of %d" % [session.trial_index+1,session.trial_bosses.size()],"tutorial":"Guided Training","challenge":"Seasonal Challenge"}.get(session.mode,"Practice Encounter")
+	if session.dev_boss_test: mode_name = "Dev Practice Encounter"
+	var opponent_name := str(encounter.get("title",encounter.get("enemy","Swordsman")))
+	var counters := int(result_counts.get("MIKIRI",0))+int(result_counts.get("DODGE",0))+int(result_counts.get("HEAD STOMP",0))+int(result_counts.get("LIGHTNING RETURN",0))
+	var data := {"won":won,"title":results_title.text,"identity":opponent_name+" - "+mode_name,
+		"stats":[{"label":"Battle duration","value":BattleResults.duration(fight_seconds)},{"label":"Perfect deflects","value":perfect_deflects},{"label":"Successful counters","value":counters},{"label":"Damage received","value":roundi(damage_taken)}],
+		"details":["Damage dealt: %d" % roundi(result_damage_dealt),"Normal blocks: %d" % int(result_counts.get("BLOCK",0)),"Mikiri counters: %d" % int(result_counts.get("MIKIRI",0)),"Sweep head stomps: %d" % int(result_counts.get("HEAD STOMP",0)),"Lightning returns: %d" % int(result_counts.get("LIGHTNING RETURN",0)),"Hearts remaining: %d" % player.hearts],
+		"next":results_next.visible,"next_label":results_next.text,"save_failed":results_retry_save.visible}
 	var largest := ""
 	for kind in damage_sources:
+		data.details.append("%s: %d damage" % [str(kind).replace("_"," ").capitalize(),roundi(damage_sources[kind])])
 		if largest.is_empty() or float(damage_sources[kind]) > float(damage_sources[largest]): largest = kind
-	if not largest.is_empty(): summary += "\nLargest damage source: " + largest.replace("_", " ").capitalize()
-	if not results_detail.text.contains("Damage taken"): results_detail.text += summary
+	if not largest.is_empty():
+		data.analysis = "Largest damage source: "+largest.replace("_"," ").capitalize()
+		data.coaching = result_coaching(largest)
+	data.rewards = []
+	if session.mode == "campaign":
+		data.selection = "Campaign Menu"
+		if won and int(campaign_result.get("error",FAILED)) == OK:
+			if bool(campaign_result.get("first_clear",false)):
+				for entry in [["credits","Credits","rank"],["xp","Experience","memory"],["skill_points","Skill points","sword"]]:
+					if int(campaign_result.get(entry[0],0)) > 0: data.rewards.append({"label":entry[1],"value":"+%d" % campaign_result[entry[0]],"icon":entry[2]})
+				var art := str(campaign_result.get("art",""))
+				if not art.is_empty(): data.details.append("Combat Art learned: "+str(SkillCatalog.ARTS[art].name))
+			data.progress = "Progress saved - Next stage unlocked" if session.stage_id < CampaignCatalog.STAGES.size() else "Progress saved - Campaign complete"
+			if not bool(campaign_result.get("first_clear",false)): data.progress += " - First-clear rewards already collected"
+			if int(campaign_result.get("memory_error",OK)) != OK: data.progress += " - Reflection unlock save pending"
+		else: data.notice = "Owned supplies used during this attempt remain consumed."
+		if results_retry_save.visible: data.notice = "Save incomplete. Retry saving before continuing."
+	elif session.mode == "demo":
+		data.selection = "Demo Selection"; data.retry_label = "Rematch"
+		data.notice = "Presentation fight - no permanent rewards, records, unlocks or saved supplies affected."
+	elif session.mode in ["reflection","gauntlet","challenge"]:
+		data.selection = "Boss Selection"; data.retry_label = "Restart Trial" if session.mode == "gauntlet" else "Rematch"
+		data.notice = "Practice encounter - No permanent rewards or owned supplies consumed."
+		if session.mode == "challenge":
+			data.notice = "Temporary supplies. Any challenge unlocks are shown in the saved result."
+			data.progress = results_detail.text
+		if session.mode == "gauntlet":
+			data.details.append("Trial bosses defeated: %d of %d" % [session.trial_index+(1 if won else 0),session.trial_bosses.size()])
+			data.details.append("Total trial duration: "+BattleResults.duration(session.trial_elapsed+fight_seconds))
+	else: data.notice = "No progression rewards. Supply rules follow the selected mode."
+	for item in session.match_used:
+		if int(session.match_used[item]) > 0: data.details.append("%s used: %d" % [str(SkillCatalog.ITEMS.get(item,{}).get("name",item)),int(session.match_used[item])])
+	var first := not results_started
+	results_started = true
+	# End-of-deathblow already resolved before this point. Leave its final pose intact.
+	for actor in [player,enemy]: actor.set_physics_process(false)
+	var hud := results_panel.get_parent()
+	for child in hud.get_children():
+		if child != results_panel and child is CanvasItem:
+			if child is Control: child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			if first and not GamePreferences.current().data.reduced_motion: create_tween().tween_property(child,"modulate:a",0,.35)
+			else: child.hide()
+	results_panel.present(data,first)
+
+func result_coaching(source: String) -> String:
+	if source.contains("backstab"): return "Release held thrusts cautiously. After Father counters, watch his landing and follow-up."
+	if source.contains("sweep"): return "Jump over the low sweep, then jump again above the enemy for a head stomp."
+	if source.contains("thrust"): return "Time a neutral dash into the thrust for Mikiri, or deflect at contact."
+	if source.contains("lightning"): return "Catch lightning while airborne, then attack before touching down."
+	if source.contains("grab"): return "Leave the grab's reach; guarding cannot stop it."
+	if source.contains("dragon") or source.contains("flash"): return "Read the first sword slash separately from the travelling shockwave."
+	return "Watch the opponent's recovery, then use a measured attack or timed deflection."

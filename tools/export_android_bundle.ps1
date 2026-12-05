@@ -106,6 +106,7 @@ try {
         bytes=(Get-Item -LiteralPath $bundlePath).Length; sha256=$hash;
         signing='Dedicated RSA-4096 upload key; private key outside repository'; alias=$keyAlias;
         network_contract=$networkContract; built_utc=[DateTime]::UtcNow.ToString('o');
+        dev_mode='Disabled';demo_mode='Disabled';free_mode='Disabled';
         private_signing_directory=$SigningDirectory; device_test='UNTESTED'; play_upload='NOT PERFORMED'
     } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $outputDirectory ($filePrefix+'-build-info.json')) -Encoding utf8
     Write-Output "App bundle ready: $bundlePath"

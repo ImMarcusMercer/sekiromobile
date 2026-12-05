@@ -1,0 +1,26 @@
+[
+	{
+		"passed": true,
+		"resolution": "(1280, 720)"
+	},
+	{
+		"passed": true,
+		"resolution": "(1920, 1080)"
+	},
+	{
+		"passed": true,
+		"resolution": "(1600, 900)"
+	},
+	{
+		"passed": true,
+		"resolution": "(1920, 1200)"
+	},
+	{
+		"passed": true,
+		"resolution": "(2400, 1080)"
+	},
+	{
+		"passed": true,
+		"resolution": "(2340, 1080)"
+	}
+]

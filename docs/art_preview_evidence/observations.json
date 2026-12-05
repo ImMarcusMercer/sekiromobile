@@ -1,0 +1,525 @@
+{
+	"capture": "Godot GL Compatibility, live action simulation, fixed-step MovieWriter; not an Android benchmark",
+	"observations": [
+		{
+			"art": "spear_pierce",
+			"character": "original",
+			"completed": true,
+			"journal": [
+				{
+					"action": "seed",
+					"data": {
+						"seed": -5130079381809390901
+					},
+					"seq": 1,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "art",
+					"data": {
+						"focus": 75.0,
+						"id": "spear_pierce"
+					},
+					"seq": 2,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "weapon_equipped",
+					"data": {
+						"weapon": "spear"
+					},
+					"seq": 3,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "attack",
+					"data": {
+						"kind": "art_spear_pierce",
+						"serial": 1
+					},
+					"seq": 4,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "state",
+					"data": {
+						"value": "ATTACKING"
+					},
+					"seq": 5,
+					"tick": 1,
+					"time": 0.016667
+				},
+				{
+					"action": "state",
+					"data": {
+						"value": "IDLE"
+					},
+					"seq": 6,
+					"tick": 48,
+					"time": 0.8
+				},
+				{
+					"action": "weapon_equipped",
+					"data": {
+						"weapon": "sword"
+					},
+					"seq": 7,
+					"tick": 48,
+					"time": 0.8
+				},
+				{
+					"action": "weapon_equipped",
+					"data": {
+						"weapon": "sword"
+					},
+					"seq": 8,
+					"tick": 48,
+					"time": 0.8
+				},
+				{
+					"action": "weapon_equipped",
+					"data": {
+						"weapon": "sword"
+					},
+					"seq": 9,
+					"tick": 72,
+					"time": 1.2
+				}
+			],
+			"peak_effect_nodes": 0,
+			"runtime_clip": "idle"
+		},
+		{
+			"art": "hammer_quake",
+			"character": "original",
+			"completed": true,
+			"journal": [
+				{
+					"action": "seed",
+					"data": {
+						"seed": -4712792209863265687
+					},
+					"seq": 1,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "art",
+					"data": {
+						"focus": 50.0,
+						"id": "hammer_quake"
+					},
+					"seq": 2,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "weapon_equipped",
+					"data": {
+						"weapon": "hammer"
+					},
+					"seq": 3,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "attack",
+					"data": {
+						"kind": "art_hammer_quake",
+						"serial": 1
+					},
+					"seq": 4,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "state",
+					"data": {
+						"value": "ATTACKING"
+					},
+					"seq": 5,
+					"tick": 1,
+					"time": 0.016667
+				},
+				{
+					"action": "state",
+					"data": {
+						"value": "IDLE"
+					},
+					"seq": 6,
+					"tick": 119,
+					"time": 1.983333
+				},
+				{
+					"action": "weapon_equipped",
+					"data": {
+						"weapon": "sword"
+					},
+					"seq": 7,
+					"tick": 119,
+					"time": 1.983333
+				},
+				{
+					"action": "weapon_equipped",
+					"data": {
+						"weapon": "sword"
+					},
+					"seq": 8,
+					"tick": 119,
+					"time": 1.983333
+				},
+				{
+					"action": "weapon_equipped",
+					"data": {
+						"weapon": "sword"
+					},
+					"seq": 9,
+					"tick": 142,
+					"time": 2.366667
+				}
+			],
+			"peak_effect_nodes": 1,
+			"runtime_clip": "idle"
+		},
+		{
+			"art": "one_mind",
+			"character": "samurai",
+			"completed": true,
+			"journal": [
+				{
+					"action": "seed",
+					"data": {
+						"seed": 204381019611547423
+					},
+					"seq": 1,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "art",
+					"data": {
+						"focus": 45.0,
+						"id": "one_mind"
+					},
+					"seq": 2,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "art_prepare",
+					"data": {
+						"id": "one_mind"
+					},
+					"seq": 3,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "state",
+					"data": {
+						"value": "AIRBORNE"
+					},
+					"seq": 4,
+					"tick": 1,
+					"time": 0.016667
+				},
+				{
+					"action": "state",
+					"data": {
+						"value": "IDLE"
+					},
+					"seq": 5,
+					"tick": 2,
+					"time": 0.033333
+				},
+				{
+					"action": "attack",
+					"data": {
+						"kind": "art_one_mind",
+						"serial": 1
+					},
+					"seq": 6,
+					"tick": 48,
+					"time": 0.8
+				},
+				{
+					"action": "art_release",
+					"data": {
+						"id": "one_mind"
+					},
+					"seq": 7,
+					"tick": 48,
+					"time": 0.8
+				},
+				{
+					"action": "state",
+					"data": {
+						"value": "ATTACKING"
+					},
+					"seq": 8,
+					"tick": 49,
+					"time": 0.816667
+				},
+				{
+					"action": "art_pulse",
+					"data": {
+						"id": "one_mind",
+						"pulse": 0
+					},
+					"seq": 9,
+					"tick": 148,
+					"time": 2.466667
+				},
+				{
+					"action": "art_pulse",
+					"data": {
+						"id": "one_mind",
+						"pulse": 1
+					},
+					"seq": 10,
+					"tick": 154,
+					"time": 2.566667
+				},
+				{
+					"action": "art_pulse",
+					"data": {
+						"id": "one_mind",
+						"pulse": 2
+					},
+					"seq": 11,
+					"tick": 160,
+					"time": 2.666667
+				},
+				{
+					"action": "art_pulse",
+					"data": {
+						"id": "one_mind",
+						"pulse": 3
+					},
+					"seq": 12,
+					"tick": 166,
+					"time": 2.766667
+				},
+				{
+					"action": "art_pulse",
+					"data": {
+						"id": "one_mind",
+						"pulse": 4
+					},
+					"seq": 13,
+					"tick": 172,
+					"time": 2.866667
+				},
+				{
+					"action": "art_pulse",
+					"data": {
+						"id": "one_mind",
+						"pulse": 5
+					},
+					"seq": 14,
+					"tick": 178,
+					"time": 2.966667
+				},
+				{
+					"action": "one_mind_finish_queued",
+					"data": {
+						"at": 2.41666666666666
+					},
+					"seq": 15,
+					"tick": 193,
+					"time": 3.216667
+				},
+				{
+					"action": "attack",
+					"data": {
+						"kind": "art_one_mind_finish",
+						"serial": 2
+					},
+					"seq": 16,
+					"tick": 194,
+					"time": 3.233333
+				},
+				{
+					"action": "one_mind_finish_begin",
+					"data": {},
+					"seq": 17,
+					"tick": 194,
+					"time": 3.233333
+				},
+				{
+					"action": "state",
+					"data": {
+						"value": "IDLE"
+					},
+					"seq": 18,
+					"tick": 240,
+					"time": 4.0
+				},
+				{
+					"action": "weapon_equipped",
+					"data": {
+						"weapon": "sword"
+					},
+					"seq": 19,
+					"tick": 240,
+					"time": 4.0
+				},
+				{
+					"action": "weapon_equipped",
+					"data": {
+						"weapon": "sword"
+					},
+					"seq": 20,
+					"tick": 264,
+					"time": 4.4
+				}
+			],
+			"peak_effect_nodes": 2,
+			"runtime_clip": "idle"
+		},
+		{
+			"art": "mortal_draw",
+			"character": "samurai",
+			"completed": true,
+			"journal": [
+				{
+					"action": "seed",
+					"data": {
+						"seed": 790447492924741344
+					},
+					"seq": 1,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "art",
+					"data": {
+						"focus": 50.0,
+						"id": "mortal_draw"
+					},
+					"seq": 2,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "attack",
+					"data": {
+						"kind": "art_mortal_draw",
+						"serial": 1
+					},
+					"seq": 3,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "state",
+					"data": {
+						"value": "ATTACKING"
+					},
+					"seq": 4,
+					"tick": 1,
+					"time": 0.016667
+				},
+				{
+					"action": "art_pulse",
+					"data": {
+						"id": "mortal_draw",
+						"pulse": 1
+					},
+					"seq": 5,
+					"tick": 75,
+					"time": 1.25
+				},
+				{
+					"action": "state",
+					"data": {
+						"value": "IDLE"
+					},
+					"seq": 6,
+					"tick": 129,
+					"time": 2.15
+				},
+				{
+					"action": "weapon_equipped",
+					"data": {
+						"weapon": "sword"
+					},
+					"seq": 7,
+					"tick": 129,
+					"time": 2.15
+				},
+				{
+					"action": "weapon_equipped",
+					"data": {
+						"weapon": "sword"
+					},
+					"seq": 8,
+					"tick": 152,
+					"time": 2.533333
+				}
+			],
+			"peak_effect_nodes": 2,
+			"runtime_clip": "idle"
+		},
+		{
+			"art": "flowing_edge",
+			"character": "original",
+			"completed": true,
+			"journal": [
+				{
+					"action": "seed",
+					"data": {
+						"seed": 181188607220317312
+					},
+					"seq": 1,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "art",
+					"data": {
+						"focus": 70.0,
+						"id": "flowing_edge"
+					},
+					"seq": 2,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "attack",
+					"data": {
+						"kind": "art_flow",
+						"serial": 1
+					},
+					"seq": 3,
+					"tick": 0,
+					"time": 0.0
+				},
+				{
+					"action": "state",
+					"data": {
+						"value": "ATTACKING"
+					},
+					"seq": 4,
+					"tick": 1,
+					"time": 0.016667
+				},
+				{
+					"action": "state",
+					"data": {
+						"value": "IDLE"
+					},
+					"seq": 5,
+					"tick": 43,
+					"time": 0.716667
+				}
+			],
+			"peak_effect_nodes": 1,
+			"runtime_clip": "idle"
+		}
+	]
+}

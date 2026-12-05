@@ -5,6 +5,7 @@ func _initialize() -> void:
 	call_deferred("check")
 
 func check() -> void:
+	preload("res://tests/oath_test_fixture.gd").isolate("lan_menu")
 	root.size = Vector2i(1280,720)
 	root.content_scale_size = root.size
 	GamePreferences.current().data.pause_unfocused = false
@@ -12,9 +13,10 @@ func check() -> void:
 	var menu = load(GameSession.MENU_SCENE).instantiate()
 	root.add_child(menu)
 	await process_frame
+	menu.show_multiplayer()
 	menu.show_online_mode("practice")
 	assert(menu.page == "lan")
-	var lobby := menu.menu_column.get_node("LanRoomScroll/LanRoom") as LanLobby
+	var lobby := menu.find_child("LanRoom",true,false) as LanLobby
 	assert(is_instance_valid(lobby))
 	lobby.port_input.value = 17781
 	lobby.host_button.pressed.emit()

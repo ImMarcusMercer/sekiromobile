@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-04",
+  "checks": [
+    {
+      "name": "menu-background-smoke",
+      "passed": true,
+      "evidence": [
+        "PASS full-screen menu background, removed labels, preview navigation, automatic native pose at 30/144 FPS; max palm residual 0.00000095553514"
+      ]
+    },
+    {
+      "name": "menu-background-navigation",
+      "passed": true,
+      "evidence": [
+        "PASS menu overhaul: chapter gates, explicit stage confirmation, inspect-before-buy, duplicate purchase guard, character confirmation/preview/ownership, 3+2 equipment slots, loadouts, full-width settings, no forced High, unchanged lobby adapters/inventory, real touch rotation and save reload"
+      ]
+    },
+    {
+      "name": "menu-background-rotation",
+      "passed": true,
+      "evidence": [
+        "PASS menu rotation: mouse/touch, finger ownership, drag direction, release outside, menu isolation, focus cancellation, sword attachment and Samurai"
+      ]
+    },
+    {
+      "name": "menu-background-layout",
+      "passed": true,
+      "evidence": [
+        "PASS responsive menu: six requested resolutions \u00d7 six major screens; all five equipment slots and fixed footer accessible; hidden previews disabled; simulated safe-area mapping"
+      ]
+    }
+  ],
+  "responsive_cases": 36,
+  "physical_android": "PENDING",
+  "sources": [
+    {
+      "file": "scripts\\ui\\menu_controller.gd",
+      "sha256": "ff0cdba25695347d20c0e2819119059c38828906b9645363616dd95f7767049e"
+    },
+    {
+      "file": "scripts\\ui\\menu_screens.gd",
+      "sha256": "6110dc22242aefd7d922e58f99b4633b532a111fa439c5571463b92d83d9ff41"
+    },
+    {
+      "file": "scripts\\ui\\menu_cinematic_pose.gd",
+      "sha256": "34ad116ac99c892cef852f57bdeb3c24d67c8461ef18e88cd2af9368caf5f844"
+    }
+  ]
+}

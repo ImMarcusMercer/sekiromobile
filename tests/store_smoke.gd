@@ -65,57 +65,8 @@ func check() -> void:
 	progress.load_error = ERR_FILE_CORRUPT
 	assert(progress.purchase_character("samurai") != OK and progress.data == before)
 	progress.load_error = OK
-	root.size = Vector2i(1280,720)
-	root.content_scale_size = root.size
-	var menu = load(GameSession.MENU_SCENE).instantiate()
-	root.add_child(menu)
-	current_scene = menu
-	assert(menu.hero.base_character_model == "original")
-	if DisplayServer.get_name() != "headless":
-		await create_timer(.2).timeout
-		await RenderingServer.frame_post_draw
-		DirAccess.make_dir_recursive_absolute("res://builds/validation/store")
-		root.get_texture().get_image().save_png("res://builds/validation/store/original-default.png")
-	menu.show_store("items")
-	var quantity: SpinBox = menu.menu_column.find_child("StoreQuantity",true,false)
-	quantity.value = 5
-	assert(is_instance_valid(quantity) and menu.store_quantity == 5,"Quantity editing must keep its control alive")
-	assert(store_button(menu,"vitality_flask").text.contains("50 credits"))
-	if DisplayServer.get_name() != "headless":
-		await create_timer(.2).timeout
-		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("res://builds/validation/store/item-shop.png")
-	store_button(menu,"vitality_flask").pressed.emit()
-	assert(progress.item_count("vitality_flask") == 5 and progress.data.credits == 950)
-	menu.show_store("characters")
-	assert(menu.breadcrumb.text.contains("STORE"))
-	if DisplayServer.get_name() != "headless":
-		await create_timer(.2).timeout
-		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("res://builds/validation/store/samurai-locked.png")
-	store_button(menu,"samurai").pressed.emit()
-	assert(menu.character_purchase.visible)
-	menu.character_purchase.hide()
-	assert(progress.data.credits == 950 and not progress.owns_character("samurai"))
-	store_button(menu,"samurai").pressed.emit()
-	menu.character_purchase.confirmed.emit()
-	menu.character_purchase.hide()
-	assert(progress.data.credits == 650 and progress.owns_character("samurai"))
-	assert(menu.hero.base_character_model == "samurai" and session.base_character_choice == "samurai")
-	assert(menu.hero.base_character.get_node("SamuraiSecondBase").supplied_katana.get_parent() == menu.hero.katana_model)
-	if DisplayServer.get_name() != "headless":
-		await create_timer(.3).timeout
-		await RenderingServer.frame_post_draw
-		DirAccess.make_dir_recursive_absolute("res://builds/validation/store")
-		root.get_texture().get_image().save_png("res://builds/validation/store/samurai-owned.png")
-	store_button(menu,"original").pressed.emit()
-	assert(progress.data.credits == 650 and menu.hero.base_character_model == "original")
-	progress.load_profile()
-	assert(progress.selected_character() == "original" and progress.owns_character("samurai"))
-	menu.navigate_back()
-	assert(menu.page == "main")
-	menu.queue_free()
-	await process_frame
-	await process_frame
-	print("PASS store: legacy-save migration, original default, ownership gate, bulk items/arts, duplicate/insufficient-safe transactions, failed-save rollback, persistent cosmetic equip, real Samurai/katana menu swap, confirmation and quantity focus")
+	# Structured card selection/purchase/preview interactions are exercised by
+	# menu_overhaul_smoke; retain the independent economy/migration failure gates here.
+	assert(progress.validated(progress.data).size() > 0)
+	print("PASS store economy: migration, original default, ownership gates, bulk quantity validation, duplicate/insufficient transactions, failed-save rollback and persistent character equip")
 	quit()

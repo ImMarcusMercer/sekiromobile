@@ -59,6 +59,9 @@ func check() -> void:
 	touch(0,Vector2(200,350),false)
 	menu.show_main()
 	await settle()
+	# Activating a menu row can rebuild the preview and restore its cinematic
+	# angle. Measure the new mouse gesture relative to that current angle.
+	var mouse_start: float = menu.hero.rotation.y
 	mouse(point,true)
 	assert(menu.showcase_pointer == -2)
 	var motion := InputEventMouseMotion.new()
@@ -66,7 +69,7 @@ func check() -> void:
 	motion.relative = Vector2(-160,0)
 	motion.button_mask = MOUSE_BUTTON_MASK_LEFT
 	send(motion)
-	assert(is_equal_approx(angle_difference(turned,menu.hero.rotation.y),-PI*.5))
+	assert(is_equal_approx(angle_difference(mouse_start,menu.hero.rotation.y),-PI*.5))
 	mouse(Vector2(20,20),false)
 	assert(menu.showcase_pointer == -1)
 	# Both shipped player models use the same whole-character rotation.

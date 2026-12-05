@@ -50,7 +50,7 @@ try {
         $after = [regex]::Match([IO.File]::ReadAllText((Join-Path $output 'boss-test-signature.txt')),$pattern).Groups[1].Value
         if (-not $before -or $before -ne $after) { throw 'Test signing identity changed; previous APK retained.' }
         $backup = Join-Path $output ("MortalBlade-BossTest-before-"+$version+'.apk')
-        if (Test-Path -LiteralPath $backup) { throw 'Test APK backup already exists; verified output retained as pending.' }
+        if (Test-Path -LiteralPath $backup) { $backup = Join-Path $output ('MortalBlade-BossTest-before-'+$version+'-'+[DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss')+'.apk') }
         Move-Item -LiteralPath $apk -Destination $backup
         if (Test-Path -LiteralPath ($apk+'.idsig')) { Move-Item -LiteralPath ($apk+'.idsig') -Destination ($backup+'.idsig') }
     }
@@ -59,6 +59,6 @@ try {
     $hash = (Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash.ToLowerInvariant()
     Set-Content -LiteralPath ($apk+'.sha256') -Encoding ascii -Value "$hash  MortalBlade-BossTest.apk"
     $contract = [regex]::Match([IO.File]::ReadAllText((Join-Path $projectRoot 'scripts/network_manager.gd')),'const BUILD_COMPATIBILITY := "([^"]+)"').Groups[1].Value
-    [ordered]@{file='MortalBlade-BossTest.apk';package=$package;version=$version;version_code=$code;bytes=(Get-Item -LiteralPath $apk).Length;sha256=$hash;built_utc=[DateTime]::UtcNow.ToString('o');network_contract=$contract;dev_mode='Enabled';free_mode='Enabled';architectures=@('armeabi-v7a','arm64-v8a');signing='Existing Godot debug key; debug engine';android_device_boot='Not tested'} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $output 'boss-test-build-info.json') -Encoding utf8
+    [ordered]@{file='MortalBlade-BossTest.apk';package=$package;version=$version;version_code=$code;bytes=(Get-Item -LiteralPath $apk).Length;sha256=$hash;built_utc=[DateTime]::UtcNow.ToString('o');network_contract=$contract;dev_mode='Enabled';demo_mode='Enabled';free_mode='Enabled';architectures=@('armeabi-v7a','arm64-v8a');signing='Existing Godot debug key; debug engine';android_device_boot='Not tested'} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $output 'boss-test-build-info.json') -Encoding utf8
     Write-Output "Test APK ready: $apk / $version ($code) / $([math]::Round((Get-Item -LiteralPath $apk).Length/1MB,1)) MiB"
 } finally { $env:JAVA_HOME = $savedJava }

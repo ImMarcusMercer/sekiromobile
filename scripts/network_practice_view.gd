@@ -37,6 +37,7 @@ var opponent_posture_caption: Label
 var attack_control: CombatButton
 var deathblow_control: CombatButton
 var held_sources := {"attack":{},"guard":{}}
+var battle_results: BattleResults
 var help_label: Label
 
 func _ready() -> void:
@@ -173,6 +174,9 @@ func _ready() -> void:
 	player_posture_caption = hud_label("Your posture", posture)
 	opponent_posture_caption = hud_label("Opponent posture", foe_posture)
 	build_practice_menu(root)
+	battle_results = preload("res://scenes/ui/results/BattleResults.tscn").instantiate()
+	root.add_child(battle_results)
+	battle_results.action_requested.connect(result_navigation)
 	get_viewport().size_changed.connect(layout_hud)
 	GamePreferences.current().changed.connect(refresh_preferences)
 	layout_hud()
@@ -223,6 +227,9 @@ static func warning_for(foe: Fighter) -> String:
 	return CombatRules.warning_type(foe.attack_kind)
 
 func _physics_process(delta: float) -> void:
+	if not world.result.is_empty():
+		if not battle_results.visible: show_battle_result()
+		return
 	if not world.fighters.has(local_id): return
 	var actor: Fighter = world.fighters[local_id]
 	var sign_ := 1.0 if world.config.participants[local_id].slot == 0 else -1.0
@@ -319,6 +326,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_instance_valid(battle_results) and battle_results.visible: return
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_ESCAPE:
 		toggle_menu()
 		get_viewport().set_input_as_handled()
@@ -439,12 +447,7 @@ The match continues while this menu is open."
 	column.add_child(title)
 	var help := Label.new()
 	help_label = help
-	help.text = "Move: joystick / WASD   Jump: Space   Dash: Shift
-Attack: tap / LMB   Thrust: hold attack
-Deflect: tap / RMB   Block: hold deflect
-Arts: 1 / 2 / 3   Items: E / Q
-Deathblow: red marker / F
-PvP deathblows deal damage. Supplies reset each match."
+	help.text = ""
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.add_theme_font_size_override("font_size", 16)
 	column.add_child(help)
@@ -460,11 +463,7 @@ PvP deathblows deal damage. Supplies reset each match."
 
 func refresh_preferences() -> void:
 	if not is_instance_valid(help_label): return
-	var prefs := GamePreferences.current()
-	var bindings := []
-	for action in ["move_forward","move_left","move_back","move_right","jump","dash","attack","guard","heavy","art_1","art_2","art_3","item_1","item_2","deathblow"]:
-		bindings.append(OS.get_keycode_string(prefs.key(action)))
-	help_label.text = "Move: joystick / %s %s %s %s   Jump: %s   Dash: %s\nAttack: tap / LMB / %s   Thrust: hold attack\nDeflect: tap / RMB / %s   Heavy: %s\nArts: %s / %s / %s   Items: %s / %s\nDeathblow: red marker / %s\nThe match continues while this menu is open." % bindings
+	help_label.text = "Drag the joystick to move. Tap Jump or Dash to evade.\nTap Attack to slash; hold to thrust.\nTap Defend to deflect; hold to block. Tap Heavy for a heavy strike.\nTap equipped Art and item buttons to use them.\nTap the red marker for a deathblow. Supplies reset each match.\nThe match continues while this menu is open."
 	layout_hud()
 
 func toggle_menu() -> void:
@@ -479,3 +478,22 @@ func toggle_menu() -> void:
 			if control is CombatButton:
 				control.pointer = -1
 				control.set_held(false)
+
+func show_battle_result() -> void:
+	release_controls(); joystick.release(); input_enabled = false
+	for child in hud.get_children():
+		if child != battle_results and child is CanvasItem: child.hide()
+	var own := multiplayer.get_unique_id()
+	var winner := int(world.result.winner)
+	var actor: Fighter = world.fighters[local_id]
+	var data := {"won":winner == own,"title":"DRAW" if winner == 0 else ("VICTORY" if winner == own else "DEFEATED"),"identity":"Opponent - Private Practice PvP",
+		"stats":[{"label":"Battle duration","value":BattleResults.duration(float(world.result.tick)/Engine.physics_ticks_per_second)}],
+		"details":["Server-confirmed outcome","Hearts remaining: %d" % actor.hearts,"Detailed combat statistics are not included in the network result protocol."],
+		"notice":"Practice match - No ranking, rewards or persistent inventory changes.","retry_label":"Return to Lobby"}
+	battle_results.present(data)
+
+func result_navigation(id: String) -> void:
+	var destination := menu_scene
+	world.network.leave("Match complete. Create or join a room for a rematch.")
+	if id == "menu" and is_instance_valid(destination) and destination.has_method("show_main"):
+		destination.show_main.call_deferred()

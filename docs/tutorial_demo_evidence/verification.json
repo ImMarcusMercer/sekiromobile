@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-05",
+  "regression_suites": 19,
+  "recovery_cases": 96,
+  "directional_cases": 32,
+  "graphical_layout_cases": 42,
+  "reference": {
+    "file": "docs/gameplay.mp4",
+    "seconds": 15.94,
+    "fps_encoded": 30,
+    "analysis": "Sequential frame inspection and enlarged HUD; no source modification"
+  },
+  "recording": {
+    "frames": 578,
+    "fps": 30,
+    "capture": "Fixed-step Godot GL Compatibility; scripted real actions; not an Android benchmark"
+  },
+  "physical_android": "PENDING",
+  "sources": [
+    {
+      "file": "scripts/fighter.gd",
+      "sha256": "743a8b2555c098e0a273163f3009be70b263519e1746e682a92ff8c888ccc5a5"
+    },
+    {
+      "file": "scripts/training_lesson.gd",
+      "sha256": "084d9dbd65bc568a1b69f47d96d7f093bee964553bd42a04e0775efcfc81ca01"
+    },
+    {
+      "file": "scripts/game_session.gd",
+      "sha256": "4f86dca8a19dd963ca3a425954ce09f06f6c9970a4e497843c58fbc16c45e06f"
+    },
+    {
+      "file": "scripts/main.gd",
+      "sha256": "cf59ed427d6cb3b216ef0a96034fee8e55a6e44474fe634a7c504e4a21cb5fc7"
+    },
+    {
+      "file": "scripts/ui/menu_screens.gd",
+      "sha256": "111eb1a39f25ab031cd8569d9b4db1bf08676d1d21b236919376765805f8ba31"
+    },
+    {
+      "file": "docs/gameplay.mp4",
+      "sha256": "ba449b1789193993fa1c622e28054daed01b82858117516c82118fae726af1d7"
+    }
+  ]
+}

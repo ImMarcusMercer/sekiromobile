@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-04",
+  "sources": [
+    {
+      "file": "assets/characters/animations/menu/menu_cinematic.json",
+      "bytes": 7692,
+      "sha256": "b5f39a87a03e668a18d61fe1129d77be0247b5b58b881b31a4cc5e3f5b98b700"
+    },
+    {
+      "file": "scripts/ui/menu_cinematic_pose.gd",
+      "bytes": 3804,
+      "sha256": "34ad116ac99c892cef852f57bdeb3c24d67c8461ef18e88cd2af9368caf5f844"
+    },
+    {
+      "file": "scripts/ui/menu_controller.gd",
+      "bytes": 11830,
+      "sha256": "e2e1c94ea6e8049749b3531ba3e32b48028750fb973707e6ed4e799c5d4abf1a"
+    },
+    {
+      "file": "scripts/ui/menu_studio_atmosphere.gd",
+      "bytes": 1649,
+      "sha256": "52a1fad6fb7cf4c25467c00feb21bef6accb2a38d1d6db99c6dcc7b182475d25"
+    },
+    {
+      "file": "assets/ui/themes/menu_mist.gdshader",
+      "bytes": 885,
+      "sha256": "6e01c7d12c684c9c591b98f01b77a38b94e55ddd8ced12f9700ef6e331020268"
+    },
+    {
+      "file": "art_sources/menu_cinematic/menu_cinematic.blend",
+      "bytes": 22644525,
+      "sha256": "0243897d047c9d9f418d56b391128fdcfd5fa71c44c586a98636b674f6fd52df"
+    },
+    {
+      "file": "art_sources/menu_cinematic/samurai_menu_cinematic.blend",
+      "bytes": 63788690,
+      "sha256": "a3f26e562b85d484800f7eff971d036a1b19a2108b79a5a4a90265962bb70e6f"
+    },
+    {
+      "file": "art_sources/menu_cinematic/menu_cinematic_review.glb",
+      "bytes": 921428,
+      "sha256": "b6f5bb3831c49003c74e02f37de941b9d0098a742bcb4c6a451f23f4d74d130f"
+    }
+  ]
+}

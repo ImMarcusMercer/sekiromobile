@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-05",
+  "version": "1.10.0",
+  "version_code": 15,
+  "regression_suites": 20,
+  "graphical_layout_cases": 17,
+  "actual_ENet_clients": 2,
+  "artifacts": [
+    {
+      "file": "MortalBlade-BossTest.apk",
+      "sha256": "81800353ee7c7ead1773cd0d536296c593f110acd868a0acf4750afde84c9ad2",
+      "bytes": 517883041,
+      "latest_results_ui": "PASS",
+      "testing_feature": true,
+      "demo_dev_access": "ENABLED: debug engine plus test feature",
+      "physical_device_boot": "NOT TESTED"
+    },
+    {
+      "file": "MortalBlade-1.10.0.aab",
+      "sha256": "2cdc7b3427a8a87cc090af09f205e2b98342b353b65c4c0fd89d52a0f5766e70",
+      "bytes": 518125491,
+      "latest_results_ui": "PASS",
+      "testing_feature": false,
+      "demo_dev_access": "DISABLED: release engine, no test feature; menu and launch gates",
+      "physical_device_boot": "NOT TESTED"
+    }
+  ],
+  "phone_boot_and_performance": "PENDING",
+  "google_play_upload": "NOT PERFORMED"
+}

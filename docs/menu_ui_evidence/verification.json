@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-04",
+  "engine": "Godot 4.7.2 GL Compatibility",
+  "host_gpu": "Intel Iris Xe",
+  "profile": "Isolated evidence profile; 16 cleared stages, 257 credits, 525 XP; no owner save edits",
+  "paired_screens": [
+    "campaign",
+    "dev_mode",
+    "equipment",
+    "lan",
+    "main",
+    "multiplayer",
+    "online_private",
+    "optional",
+    "options",
+    "reflections",
+    "single_player",
+    "stage_preview",
+    "store_arts",
+    "store_characters",
+    "store_items",
+    "trials"
+  ],
+  "regressions": [
+    {
+      "name": "combat_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 7.314
+    },
+    {
+      "name": "campaign_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 20.595
+    },
+    {
+      "name": "combat_authority_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.941
+    },
+    {
+      "name": "arsenal_network_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 10.442
+    },
+    {
+      "name": "sweep_counter_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 4.051
+    },
+    {
+      "name": "boss_reference_pressure_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.685
+    },
+    {
+      "name": "oath_storm_gun_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 26.495
+    },
+    {
+      "name": "enemy_block_protection_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.309
+    },
+    {
+      "name": "online_transport_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 5.15
+    },
+    {
+      "name": "menu_overhaul_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 7.849
+    },
+    {
+      "name": "menu_layout_overhaul",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 14.354
+    },
+    {
+      "name": "store_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 2.841
+    },
+    {
+      "name": "menu_rotation_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 4.595
+    },
+    {
+      "name": "online_menu_smoke",
+      "passed": true,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.483
+    }
+  ],
+  "network": {
+    "passed": true,
+    "backend_passed": true,
+    "nakama": "3.42.0",
+    "postgres": "postgres (PostgreSQL) 17.5",
+    "archive_sha256": "79384b422fd1991d3d83985684579ad046d904c143ebda784f35dfe3e14068ae",
+    "topology": "loopback isolated native services",
+    "internet_test": false,
+    "godot_log": "builds\\online\\run-6fa8a8ea3e\\godot.log",
+    "rooms_tested": true,
+    "menu_tested": true,
+    "rooms_passed": true,
+    "rooms_log": "builds\\online\\run-6fa8a8ea3e\\rooms.log"
+  },
+  "responsive_cases": 36,
+  "physical_android": "PENDING",
+  "physical_controller": "PENDING",
+  "video": {
+    "file": "navigation-interactions.mp4",
+    "frames": 806,
+    "fps": 30,
+    "capture": "Scripted real Godot GUI input; MovieWriter fixed-step; normal-speed playback; not an Android performance benchmark"
+  },
+  "source_hashes": [
+    {
+      "file": "scripts/ui/components/menu_card.gd",
+      "sha256": "74f142f7227e51f7596d3816404654a193638b13245e22cf77e228485379537d"
+    },
+    {
+      "file": "scripts/ui/menu_controller.gd",
+      "sha256": "5c0956cb65aa9caf873be83210b54406add4c4099c316f06c313fc5c8d106674"
+    },
+    {
+      "file": "scripts/ui/menu_input_bindings.gd",
+      "sha256": "38edc95c9c4039b084df4c17c833c3626e545f76c87e40beb16b6049784f23e8"
+    },
+    {
+      "file": "scripts/ui/menu_screens.gd",
+      "sha256": "8ae6bab9f510c6b1433b0f8bc86c7cfb62248e032e50a5847161d021e573510e"
+    }
+  ],
+  "final_ui_rechecks": [
+    {
+      "log": "menu-overhaul-final.log",
+      "passed": [
+        "PASS menu overhaul: chapter gates, explicit stage confirmation, inspect-before-buy, duplicate purchase guard, character confirmation/preview/ownership, 3+2 equipment slots, loadouts, full-width settings, no forced High, unchanged lobby adapters/inventory, real touch rotation and save reload"
+      ],
+      "sha256": "b0a88865998b634c68b4d438fca24365ebd0ad40a070fac4f9db575f95e47173"
+    },
+    {
+      "log": "menu-layout-final.log",
+      "passed": [
+        "PASS responsive menu: six requested resolutions \u00d7 six major screens; all five equipment slots and fixed footer accessible; hidden previews disabled; simulated safe-area mapping"
+      ],
+      "sha256": "08167559b03e13fbb154e9f8543205c0384269ad344caa19d2b2a3aeca1f98ae"
+    }
+  ]
+}

@@ -12,7 +12,9 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 TESTS = ["combat_smoke", "campaign_smoke", "combat_authority_smoke",
          "arsenal_network_smoke", "sweep_counter_smoke", "boss_reference_pressure_smoke",
-         "oath_storm_gun_smoke", "enemy_block_protection_smoke", "online_transport_smoke"]
+         "oath_storm_gun_smoke", "enemy_block_protection_smoke", "online_transport_smoke",
+         "menu_overhaul_smoke", "menu_layout_overhaul", "store_smoke", "menu_rotation_smoke", "online_menu_smoke", "menu_cinematic_smoke", "menu_background_smoke", "menu_art_preview_smoke",
+         "tutorial_demo_smoke", "posture_roll_recovery_smoke", "battle_results_smoke"]
 ERROR = re.compile(r"SCRIPT ERROR:|Parse Error:|Assertion failed|Failed to load script|Error loading", re.I)
 
 
