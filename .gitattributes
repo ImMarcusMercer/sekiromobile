@@ -2,3 +2,4 @@
 /backend/deploy/*.sh text eol=lf
 /backend/deploy/*Dockerfile text eol=lf
 /.github/workflows/*.yml text eol=lf
+/cicd-demo/** text eol=lf

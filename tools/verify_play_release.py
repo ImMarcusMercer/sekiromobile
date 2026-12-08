@@ -49,7 +49,7 @@ def main():
             resources[resource]=name
         assert b'boss_asset_testing' not in archive.read(resources['project.binary'])
         for resource in resources:
-            assert not resource.startswith(tuple(f+'/' for f in ['asset_staging','art_sources','scenes/visual_tests','Downloads','labs','backend','builds','docs','tests','tools']))
+            assert not resource.startswith(tuple(f+'/' for f in ['todelete','cicd-demo','asset_staging','art_sources','scenes/visual_tests','Downloads','labs','backend','builds','docs','tests','tools']))
             assert not resource.endswith(('.keystore','.jks','.key','.env','.blend','.blend1'))
             assert '/wolf_two/' not in resource
             assert not resource.endswith(('mortal_blade_high.glb','mortal_blade_low.glb','the_last_oath_high.glb','the_last_oath_low.glb'))
