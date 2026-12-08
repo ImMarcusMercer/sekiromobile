@@ -1,0 +1,15 @@
+{
+  "name": "mortal-blade-local-cicd-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent local CI/CD presentation service; not a multiplayer server.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "lint": "eslint src test tools/package.mjs eslint.config.mjs",
+    "package": "node tools/package.mjs"
+  },
+  "devDependencies": { "eslint": "10.16.0" }
+}
