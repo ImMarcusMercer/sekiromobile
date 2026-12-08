@@ -1,5 +1,6 @@
 """Verify the results UI and testing gates in the two Android build flavors."""
 from compression import zstd
+import configparser
 import hashlib
 import json
 import os
@@ -10,6 +11,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'builds/android'
+PRESETS = configparser.ConfigParser(interpolation=None)
+PRESETS.read(ROOT / 'export_presets.cfg')
 
 
 def inspect(artifact, testing):
@@ -17,6 +20,7 @@ def inspect(artifact, testing):
         assert archive.testzip() is None
         resources = ({name[len('assets/'):]: name for name in archive.namelist() if name.startswith('assets/')}
                      if testing else {name.split('/assets/', 1)[1]: name for name in archive.namelist() if '/assets/' in name})
+        assert not any(path.startswith(('todelete/', 'cicd-demo/')) for path in resources)
         project = archive.read(resources['project.binary'])
         assert (b'boss_asset_testing' in project) == testing
 
@@ -55,7 +59,9 @@ def inspect(artifact, testing):
             badging = (OUT/'boss-test-package.txt').read_text(encoding='utf-16')
             assert 'application-debuggable' in badging
             assert "name='org.sekiromobile.bosstest'" in badging
-            assert "versionCode='15'" in badging and "versionName='1.10.0'" in badging
+            metadata = PRESETS['preset.1.options']
+            assert f"versionCode='{metadata.getint('version/code')}'" in badging
+            assert f"versionName='{json.loads(metadata['version/name'])}'" in badging
         with artifact.open('rb') as stream:
             sha = hashlib.file_digest(stream, 'sha256').hexdigest()
         return {'file': artifact.name, 'sha256': sha, 'bytes': artifact.stat().st_size,
@@ -70,7 +76,8 @@ def main():
     assert 'return OS.is_debug_build() and (OS.has_feature("editor") or OS.has_feature("boss_asset_testing"))' in source
     assert 'static func demo_mode_available() -> bool:\n\treturn dev_mode_available()' in source
     assert 'func start_demo(selection := "both") -> Error:\n\tif not demo_mode_available(): return ERR_UNAUTHORIZED' in source
-    reports = [inspect(OUT/'MortalBlade-BossTest.apk', True), inspect(OUT/'MortalBlade-1.10.0.aab', False)]
+    version = json.loads(PRESETS['preset.2.options']['version/name'])
+    reports = [inspect(OUT/'MortalBlade-BossTest.apk', True), inspect(OUT/f'MortalBlade-{version}.aab', False)]
     (OUT/'results-build-verification.json').write_text(json.dumps(reports, indent=2))
     print('PASS both build flavors: compiled results UI, launch/menu gates, testing feature, debug engine and package/version')
 

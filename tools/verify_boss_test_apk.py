@@ -16,7 +16,8 @@ with zipfile.ZipFile(apk) as archive:
     assert len(profiles)==12
     assert "wolf_two" not in profiles
     assert not any("/wolf_two/" in n for n in names)
-    disabled=(ROOT/"assets/characters/boss_models/wolf_two/model.glb.import").read_text()
+    disabled_path=ROOT/"assets/characters/boss_models/wolf_two/model.glb.import"
+    disabled=disabled_path.read_text() if disabled_path.exists() else ""
     for cache in re.findall(r'res://[^"\n]+\.scn', disabled):
         assert cache.replace("res://","assets/") not in names, "Black Wolf imported cache leaked into APK"
     for role in profiles:
