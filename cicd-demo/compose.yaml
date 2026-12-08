@@ -1,0 +1,18 @@
+services:
+  demo:
+    image: mortal-blade-local-demo:${APP_VERSION:?Set APP_VERSION to the commit ID}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      labels:
+        org.opencontainers.image.revision: ${APP_VERSION}
+    environment:
+      APP_VERSION: ${APP_VERSION}
+    ports:
+      - "127.0.0.1:18081:8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 128m
+    restart: unless-stopped
